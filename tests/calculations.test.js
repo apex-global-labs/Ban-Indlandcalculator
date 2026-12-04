@@ -257,3 +257,15 @@ test("polygon area rejects blank coordinates and self-intersecting boundaries", 
   assert.throws(() => polygonArea([{x:"",y:0},{x:4,y:0},{x:4,y:3},{x:0,y:3}]), /finite x and y/);
   assert.throws(() => polygonArea([{x:0,y:0},{x:4,y:3},{x:0,y:3},{x:4,y:0}]), /Self-intersecting/);
 });
+
+test("polygon area remains accurate when coordinates have a large shared offset", () => {
+  const offset = 1_000_000_000_000;
+  const translatedRectangle = [
+    {x:offset,y:offset},
+    {x:offset+4,y:offset},
+    {x:offset+4,y:offset+3},
+    {x:offset,y:offset+3}
+  ];
+  assert.equal(polygonArea(translatedRectangle), 12);
+  assert.equal(polygonArea([...translatedRectangle].reverse()), 12);
+});
