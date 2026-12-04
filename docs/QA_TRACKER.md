@@ -386,3 +386,21 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - Branch ancestry issue was repaired before merge; PR final comparison was 2 commits ahead / 0 behind and GitHub reported mergeable state `clean`.
 - Pages deployment workflow is `workflow_dispatch` only and has not been dispatched. The GitHub Pages expected URL and sitemap could not be inspected through the available web fetch; this is NOT VERIFIED, not a claimed HTTP failure.
 - Remaining release gates: dispatch Pages workflow from `main` with `https://apex-global-labs.github.io/Ban-Indlandcalculator/`, verify all 20 URLs/assets and sitemap over HTTPS, then complete performance, physical-device, manual assistive-technology and privacy/security review.
+
+
+## Production deployment and post-deploy verification — 2026-12-04
+
+### QA-012 — SEO routes and sitemap
+- Source/build gate: **PASS**. Production build generates canonical URLs, reciprocal hreflang for eight bilingual pairs and a unique 20-URL sitemap; main branch contains 20 HTML routes.
+- GitHub Pages deployment: **PASS** in [Deploy Run #1](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47395417680), including all three browser test/build jobs.
+- Live HTTPS fetch of homepage, 20 routes, static assets and `sitemap.xml`: **NOT VERIFIED**. Web fetch and local HTTP attempts could not resolve the host from this environment. Do not treat tool network failure as a site failure or a site PASS.
+- Search Console submission and sitemap processing: **PENDING**.
+
+### QA-013 — Deployment
+- GitHub Actions Pages deployment: **PASS**. Run #1 completed successfully and reports the configured project URL `https://apex-global-labs.github.io/Ban-Indlandcalculator/`.
+- Deployed artifact source commit: `f4b59fa11d4968fb7767c07b22501b48b50d487b`.
+- Public external HTTP smoke test of the live deployment: **NOT VERIFIED** because outbound DNS resolution failed in the current environment.
+
+### Remaining post-release QA
+- Physical-device mobile testing, performance/Lighthouse measurements, manual screen-reader/assistive-technology testing and legal/privacy review remain outstanding.
+- Regional Katha/Bigha/Decimal factors remain disabled pending jurisdiction-specific authoritative sources and internally consistent test vectors.
