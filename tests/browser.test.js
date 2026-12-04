@@ -513,6 +513,9 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   // Start after the header controls and use Tab/Space only (no pointer activation).
   await page.locator("#theme-toggle").focus();
   await page.keyboard.press("Tab");
+  assert.equal(await page.evaluate(() => document.activeElement?.id), "tool-search",
+    "Keyboard Tab should reach calculator search before calculator tabs");
+  await page.keyboard.press("Tab");
   const keyboardToolOrder = ["converter", "rectangle", "triangle", "quadrilateral", "ownership"];
   for (let index = 0; index < keyboardToolOrder.length; index++) {
     const tool = keyboardToolOrder[index];
