@@ -93,6 +93,7 @@ let activeTool = validTools.has(document.body.dataset.tool) ? document.body.data
 const form = document.querySelector("#calculator-form");
 const resultValue = document.querySelector("#result-value");
 const resultDetail = document.querySelector("#result-detail");
+let currentResultText = "";
 
 function t(key){return translations[language][key] || key;}
 function unitLabel(key){return AREA_UNITS[key].label;}
@@ -109,6 +110,7 @@ function applyLanguage(){
   renderTool();
 }
 function renderTool(){
+  currentResultText = "";
   const tool=tools[activeTool];
   document.querySelector("#tool-title").textContent=tool.title[language];
   document.querySelector("#tool-kicker").textContent=activeTool.replaceAll("_"," ").toUpperCase();
@@ -145,6 +147,7 @@ function renderTool(){
 function read(name){return Number(form.elements.namedItem(name)?.value);}
 function readCoordinate(name){const input=form.elements.namedItem(name);if(!input||input.value.trim()==="")throw new Error(`Coordinate ${name.toUpperCase()} is required.`);return Number(input.value);}
 function showResult(value,detail){
+  currentResultText = [value,detail].filter(Boolean).join("\n");
   resultValue.textContent=value;resultDetail.textContent=detail;
   const copyButton=form.querySelector('[data-action="copy"]');
   if(copyButton) copyButton.disabled=false;
@@ -179,6 +182,7 @@ form.addEventListener("input", event=>{
     event.target.removeAttribute("aria-describedby");
     const copyButton=form.querySelector('[data-action="copy"]');
     if(copyButton) copyButton.disabled=true;
+    currentResultText = "";
     resultValue.textContent="—";
     resultDetail.textContent=t("resultHint");
   }
@@ -192,12 +196,13 @@ form.addEventListener("click",async event=>{
     });
     const error=document.querySelector("#form-error");if(error)error.textContent="";
     const copyButton=form.querySelector('[data-action="copy"]');if(copyButton)copyButton.disabled=true;
+    currentResultText = "";
     resultValue.textContent="—";resultDetail.textContent=t("resultHint");
     form.querySelector("input, select")?.focus();
   }else if(action==="copy"){
     const copyButton=form.querySelector('[data-action="copy"]');
     if(!copyButton||copyButton.disabled)return;
-    const textToCopy=[resultValue.textContent,resultDetail.textContent].filter(Boolean).join("\n");
+    const textToCopy=currentResultText;
     try{
       if(!navigator.clipboard?.writeText)throw new Error("Clipboard API unavailable");
       await navigator.clipboard.writeText(textToCopy);
