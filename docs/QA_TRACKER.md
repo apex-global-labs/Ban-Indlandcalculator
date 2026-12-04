@@ -442,3 +442,13 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - Separate Core CI [Run #47406666613](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47406666613) was still in progress at the time of this entry (Firefox/WebKit passed; Chromium pending).
 - Deployment success does not prove external HTTP reachability. Homepage, all dedicated public routes, assets and `sitemap.xml` remain NOT VERIFIED by live HTTP from this environment.
 - Remaining release acceptance: public smoke tests, physical-device checks, Lighthouse/performance, complete accessibility/manual assistive-technology review, and final privacy/legal review. Regional traditional-unit factors remain intentionally disabled pending jurisdiction-specific approval.
+
+
+## Independent geometry invariant audit — 2026-12-05
+- Added `tests/calculation-invariants.test.js` with an independent BigInt shoelace oracle and invariant checks for reversed winding, cyclic vertex rotation, translation and uniform scaling across rectangle, concave, irregular and triangular fixtures.
+- Added permutation checks for Heron triangle inputs, rectangle quadrilateral diagonal-split invariance, and perimeter overflow/input-shape rejection.
+- Exact PR head: `44e53ecf7b1bb0b7fc67f33542ec3d146a4e9368`.
+- [PR CI Run #47407866598](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47407866598): Chromium, Firefox and WebKit all **PASS**; each browser job completed `npm test` and `npm run build`.
+- [PR #2](https://github.com/apex-global-labs/Ban-Indlandcalculator/pull/2) merged after exact-head CI passed. Merge commit: `8a755c5e1a69800a3f39d8b2cfde6879ea5afc84`.
+- Post-merge main-branch browser checks were queued at the time of this entry; their completion must be verified separately.
+- Scope: tests-only. No production calculation formulas, UI, routes, unit conversion factors or runtime behavior changed. This adds independent regression confidence; it is not a formal mathematical proof or a full release QA PASS.
