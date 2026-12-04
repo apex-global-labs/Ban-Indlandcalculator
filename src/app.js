@@ -264,18 +264,19 @@ function drawPolygonEditor(){
   const gridPath=document.createElementNS(ns,"path");gridPath.setAttribute("d","M 25 0 L 0 0 0 25");gridPath.setAttribute("class","plot-grid-line");pattern.append(gridPath);defs.append(pattern);svg.append(defs);
   const bg=document.createElementNS(ns,"rect");bg.setAttribute("width","600");bg.setAttribute("height","400");bg.setAttribute("fill","url(#plot-grid)");svg.append(bg);
   if(polygonEditorVertices.length!==polygonVertexCount){polygonPlotTransform=null;status.textContent=t("plotEmpty");return;}
-  try{polygonArea(polygonEditorVertices);}catch{polygonPlotTransform=null;status.textContent=t("plotInvalid");return;}
+  let invalid=false;
+  try{polygonArea(polygonEditorVertices);}catch{invalid=true;}
   const xs=polygonEditorVertices.map(p=>p.x),ys=polygonEditorVertices.map(p=>p.y);
   const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
   const scale=320/Math.max(maxX-minX,maxY-minY,1),midX=(minX+maxX)/2,midY=(minY+maxY)/2;
   polygonPlotTransform={scale,midX,midY};
   const points=polygonEditorVertices.map(p=>({x:300+(p.x-midX)*scale,y:200-(p.y-midY)*scale}));
-  const shape=document.createElementNS(ns,"polygon");shape.setAttribute("points",points.map(p=>p.x+","+p.y).join(" "));shape.setAttribute("class","plot-shape");svg.append(shape);
+  const shape=document.createElementNS(ns,"polygon");shape.setAttribute("points",points.map(p=>p.x+","+p.y).join(" "));shape.setAttribute("class",invalid?"plot-shape plot-shape-invalid":"plot-shape");svg.append(shape);
   points.forEach((p,i)=>{
     const circle=document.createElementNS(ns,"circle");circle.setAttribute("cx",p.x);circle.setAttribute("cy",p.y);circle.setAttribute("r","10");circle.setAttribute("class","plot-vertex");circle.dataset.vertexIndex=String(i);svg.append(circle);
     const label=document.createElementNS(ns,"text");label.setAttribute("x",p.x+13);label.setAttribute("y",p.y-13);label.setAttribute("class","plot-vertex-label");label.textContent=String(i+1);svg.append(label);
   });
-  status.textContent=t("plotReady");
+  status.textContent=invalid?t("plotInvalid"):t("plotReady");
 }
 function read(name){return Number(form.elements.namedItem(name)?.value);}
 function readCoordinate(name){const input=form.elements.namedItem(name);if(!input||input.value.trim()==="")throw new Error(`Coordinate ${name.toUpperCase()} is required.`);return Number(input.value);}
