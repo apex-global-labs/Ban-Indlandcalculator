@@ -151,3 +151,12 @@ Latest implementation evidence: four public trust/policy pages (About, Contact, 
 - Evidence: [Run #47403085254](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47403085254), exact head f674aa7732a5a35d8ad730a21aeeae114b1bf609, all three browsers passed tests and production build. About/Privacy updates were also covered by this run.
 - Repeated-copy stability enhancement earns no additional points; exact-head CI passed in Run #47403215767 across Chromium, Firefox and WebKit. GitHub Pages deployment remains pending.
 - Verified Release Gate remains 0 complete work packages. This is not a Core release approval.
+
+
+## Search & Filter release checkpoint — 2026-12-05
+- Search & Filter is implemented in the shared navigation across the homepage and all 14 dedicated Bengali/English calculator routes. It searches localized tool titles and keys, filters the seven calculator tools, reports result/no-result state accessibly, selects the first matching tool when needed, and restores the full list when cleared. Escape clears the query and restores all tools.
+- Implementation commits: `fd1be614`, `ae57fde0`, `25b967f7`, `6f6f04d1`, `7b5b0aba`, `5909eea1`, `5a3e0cf6` (latest exact head `5a3e0cf6b1bc8178159d7f285b244467cf2b24cb`).
+- GitHub Pages deployment [Run #47406666610](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47406666610) completed successfully on that exact head. Chromium, Firefox and WebKit release verification each passed `npm test` and `npm run build`; Pages deploy succeeded.
+- Separate Core CI [Run #47406666613](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47406666613) remains IN PROGRESS at this checkpoint: Firefox and WebKit pass; Chromium is still pending browser installation/test execution. The successful deployment workflow already provides exact-head three-browser release verification.
+- Public live HTTP verification of homepage, dedicated routes, assets and `sitemap.xml` remains NOT VERIFIED: this environment could not retrieve the GitHub Pages URLs. This is a verification limitation, not evidence the site is unavailable.
+- No new implementation credit is awarded for CI/deployment alone. Weighted progress remains Core 24.5/60 = 40.83%; Full Product Vision 24.5/100 = 24.5%. Verified Release Gate remains 0 complete work packages because live smoke checks, physical-device, performance, full accessibility and final privacy/legal review remain open.
