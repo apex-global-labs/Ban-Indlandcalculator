@@ -428,3 +428,8 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - [Run #47403085254](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47403085254), exact head f674aa7732a5a35d8ad730a21aeeae114b1bf609: Chromium, Firefox and WebKit all PASS; each completed tests and production build. About-page tool/action accuracy and Privacy-page clipboard disclosure assertions are included.
 - Latest follow-up df00b591 fixes repeated-copy behavior by preserving the original calculation text; test ba9b1f0 verifies repeated copy does not copy the success message. Latest exact-head CI and GitHub Pages deploy are pending. Older failed runs were caused by test expectation/sequence issues and are superseded by the passing runs above; they are not evidence of a current production failure.
 - Public HTTPS checks, Lighthouse/performance, physical-device QA, manual screen-reader review and final legal/privacy review remain outstanding.
+
+
+## Repeated-copy regression verification — 2026-12-05
+- [Run #47403215767](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47403215767), exact test head ba9b1f092e677972254c284141b92868a94f7db3: Chromium, Firefox and WebKit all PASS; every browser completed npm test and npm run build. The repeated-copy test confirms the copied payload remains the original result plus calculation detail even after a previous copy success message.
+- This closes the current Reset/Copy code-and-test QA loop. GitHub Pages deployment workflow [Run #47403193323](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47403193323) remains pending at the time of this note. Live HTTP verification is still NOT VERIFIED.
