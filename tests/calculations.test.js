@@ -269,3 +269,12 @@ test("polygon area remains accurate when coordinates have a large shared offset"
   assert.equal(polygonArea(translatedRectangle), 12);
   assert.equal(polygonArea([...translatedRectangle].reverse()), 12);
 });
+
+test("polygon area rejects consecutive duplicate vertices including a repeated closing point", () => {
+  assert.throws(() => polygonArea([
+    {x:0,y:0},{x:4,y:0},{x:4,y:0},{x:0,y:3}
+  ]), /Consecutive polygon vertices must be distinct/);
+  assert.throws(() => polygonArea([
+    {x:0,y:0},{x:4,y:0},{x:4,y:3},{x:0,y:0}
+  ]), /Consecutive polygon vertices must be distinct/);
+});
