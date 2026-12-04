@@ -370,3 +370,9 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - Calculation tests now cover rectangle polygon known-answer area, concave polygon, reversed vertex order, blank coordinates and self-intersection rejection. Browser tests cover polygon area and perimeter in both language homepages and blank-coordinate validation.
 - CI Run #442 (`47390682278`) failed on three stale expectations: bilingual pair count 6 vs 8, WebApplication route count 12 vs 16, and a browser worked-example minimum-length assertion. These are corrected in later commits; latest head Run #453 (`47391150890`) is in progress. No PASS claim until all three browsers complete successfully.
 - Regional Katha/Bigha/Decimal factors remain disabled pending jurisdiction-specific authoritative verification. GitHub Pages deployment and live sitemap retrieval remain NOT VERIFIED.
+
+
+## Git history normalization — 2026-12-04
+- Rebased the exact feature tree onto the current `main` commit using a new single-parent commit; no tracked project files were removed or altered by the tree normalization itself.
+- Previous branch ancestry was 470 commits ahead / 4 behind and GitHub reported the PR as non-mergeable. Current compare is expected to be 1 commit ahead / 0 behind; verify after branch update.
+- The earlier WebKit installation was still running on the old SHA and does not validate the normalized branch. Exact-head Chromium, Firefox, WebKit, `npm test`, and `npm run build` must all pass before review/merge.
