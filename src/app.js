@@ -13,7 +13,7 @@ const translations = {
     tabConverter:"একক রূপান্তর",tabRectangle:"আয়তাকার জমি",tabTriangle:"ত্রিভুজের ক্ষেত্রফল",tabQuad:"চার বাহু + কর্ণ",tabOwnership:"মালিকানার অংশ",tabPolygon:"বহুভুজের ক্ষেত্রফল",tabPerimeter:"জমির পরিসীমা",
     resultLabel:"হিসাবের ফলাফল",resultHint:"তথ্য দিয়ে হিসাব শুরু করুন",howTitle:"হিসাব সম্পর্কে জানুন",exampleTitle:"উদাহরণ",faqTitle:"সাধারণ প্রশ্ন",
     footerLine:"বাংলাদেশ ও ভারতের জমির হিসাবের সহায়ক টুল।",
-    calculate:"হিসাব করুন",from:"যে একক থেকে",to:"যে এককে",amount:"পরিমাণ",length:"দৈর্ঘ্য (মিটার)",width:"প্রস্থ (মিটার)",
+    calculate:"হিসাব করুন",reset:"রিসেট",copyResult:"ফলাফল কপি",copied:"ফলাফল কপি হয়েছে।",copyUnavailable:"কপি করা যায়নি; ফলাফল নির্বাচন করে কপি করুন।",from:"যে একক থেকে",to:"যে এককে",amount:"পরিমাণ",length:"দৈর্ঘ্য (মিটার)",width:"প্রস্থ (মিটার)",
     base:"ভূমি (মিটার)",height:"উচ্চতা (মিটার)",a:"প্রথম বাহু AB (মিটার)",b:"দ্বিতীয় বাহু BC (মিটার)",
     c:"তৃতীয় বাহু CD (মিটার)",d:"চতুর্থ বাহু DA (মিটার)",diagonal:"কর্ণ AC (মিটার)",
     totalArea:"মোট জমির পরিমাণ (m²)",numerator:"আপনার অংশের লব",denominator:"মোট অংশের হর",x1:"বিন্দু ১ X (মিটার)",y1:"বিন্দু ১ Y (মিটার)",x2:"বিন্দু ২ X (মিটার)",y2:"বিন্দু ২ Y (মিটার)",x3:"বিন্দু ৩ X (মিটার)",y3:"বিন্দু ৩ Y (মিটার)",x4:"বিন্দু ৪ X (মিটার)",y4:"বিন্দু ৪ Y (মিটার)",side1:"বাহু ১ (মিটার)",side2:"বাহু ২ (মিটার)",side3:"বাহু ৩ (মিটার)",side4:"বাহু ৪ (মিটার)",
@@ -39,7 +39,7 @@ const translations = {
     tabConverter:"Unit converter",tabRectangle:"Rectangle area",tabTriangle:"Triangle area",tabQuad:"4 sides + diagonal",tabOwnership:"Ownership share",tabPolygon:"Polygon area",tabPerimeter:"Plot perimeter",
     resultLabel:"Calculated result",resultHint:"Enter values to calculate",howTitle:"About this calculation",exampleTitle:"Worked example",faqTitle:"Frequently asked questions",
     footerLine:"A supporting land calculation tool for Bangladesh and India.",maintainer:"Ban-Ind Land Calculator Pro",
-    calculate:"Calculate",from:"Convert from",to:"Convert to",amount:"Amount",length:"Length (metres)",width:"Width (metres)",
+    calculate:"Calculate",reset:"Reset",copyResult:"Copy result",copied:"Result copied.",copyUnavailable:"Could not copy; select and copy the result manually.",from:"Convert from",to:"Convert to",amount:"Amount",length:"Length (metres)",width:"Width (metres)",
     base:"Base (metres)",height:"Perpendicular height (metres)",a:"Side AB (metres)",b:"Side BC (metres)",c:"Side CD (metres)",d:"Side DA (metres)",
     diagonal:"Diagonal AC (metres)",totalArea:"Total land area (m²)",numerator:"Your share numerator",denominator:"Total share denominator",x1:"Vertex 1 X (metres)",y1:"Vertex 1 Y (metres)",x2:"Vertex 2 X (metres)",y2:"Vertex 2 Y (metres)",x3:"Vertex 3 X (metres)",y3:"Vertex 3 Y (metres)",x4:"Vertex 4 X (metres)",y4:"Vertex 4 Y (metres)",side1:"Side 1 (metres)",side2:"Side 2 (metres)",side3:"Side 3 (metres)",side4:"Side 4 (metres)",
     descConverter:"Convert a known area into another internationally defined unit.",descRectangle:"Calculate rectangular land area from length and width.",
@@ -137,6 +137,8 @@ function renderTool(){
   form.append(grid);
   const actions=document.createElement("div");actions.className="form-actions";
   const button=document.createElement("button");button.type="submit";button.className="primary-button";button.textContent=t("calculate");actions.append(button);
+  const reset=document.createElement("button");reset.type="button";reset.className="secondary-button";reset.dataset.action="reset";reset.textContent=t("reset");actions.append(reset);
+  const copy=document.createElement("button");copy.type="button";copy.className="secondary-button";copy.dataset.action="copy";copy.textContent=t("copyResult");copy.disabled=true;actions.append(copy);
   const error=document.createElement("span");error.className="form-error";error.id="form-error";error.setAttribute("role","alert");actions.append(error);form.append(actions);
   resultValue.textContent="—";resultDetail.textContent=t("resultHint");
 }
@@ -144,6 +146,8 @@ function read(name){return Number(form.elements.namedItem(name)?.value);}
 function readCoordinate(name){const input=form.elements.namedItem(name);if(!input||input.value.trim()==="")throw new Error(`Coordinate ${name.toUpperCase()} is required.`);return Number(input.value);}
 function showResult(value,detail){
   resultValue.textContent=value;resultDetail.textContent=detail;
+  const copyButton=form.querySelector('[data-action="copy"]');
+  if(copyButton) copyButton.disabled=false;
 }
 function focusInvalidField(message){
   const coordinate = message.match(/Coordinate ([XY][1-4]) is required/i);
@@ -173,6 +177,34 @@ form.addEventListener("input", event=>{
   if (event.target.matches("input, select")) {
     event.target.removeAttribute("aria-invalid");
     event.target.removeAttribute("aria-describedby");
+    const copyButton=form.querySelector('[data-action="copy"]');
+    if(copyButton) copyButton.disabled=true;
+    resultValue.textContent="—";
+    resultDetail.textContent=t("resultHint");
+  }
+});
+form.addEventListener("click",async event=>{
+  const action=event.target.closest("[data-action]")?.dataset.action;
+  if(action==="reset"){
+    form.reset();
+    form.querySelectorAll("[aria-invalid=true]").forEach(field=>{
+      field.removeAttribute("aria-invalid");field.removeAttribute("aria-describedby");
+    });
+    const error=document.querySelector("#form-error");if(error)error.textContent="";
+    const copyButton=form.querySelector('[data-action="copy"]');if(copyButton)copyButton.disabled=true;
+    resultValue.textContent="—";resultDetail.textContent=t("resultHint");
+    form.querySelector("input, select")?.focus();
+  }else if(action==="copy"){
+    const copyButton=form.querySelector('[data-action="copy"]');
+    if(!copyButton||copyButton.disabled)return;
+    const textToCopy=[resultValue.textContent,resultDetail.textContent].filter(Boolean).join("\\n");
+    try{
+      if(!navigator.clipboard?.writeText)throw new Error("Clipboard API unavailable");
+      await navigator.clipboard.writeText(textToCopy);
+      resultDetail.textContent=t("copied");
+    }catch{
+      resultDetail.textContent=t("copyUnavailable");
+    }
   }
 });
 form.addEventListener("submit",event=>{
