@@ -457,6 +457,13 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   await page.locator("#field-x1").fill("1");
   assert.equal(await page.locator("#plot-canvas .plot-vertex").count(),3);
   assert.equal(await page.locator("#plot-status").innerText(),"নকশা প্রস্তুত — স্থানাঙ্ক পরিবর্তন করলে নকশাও বদলাবে।");
+  const plotSvgBox=await page.locator("#plot-canvas").boundingBox();
+  const firstVertexBox=await page.locator('#plot-canvas .plot-vertex[data-vertex-index="0"]').boundingBox();
+  await page.mouse.move(firstVertexBox.x+firstVertexBox.width/2,firstVertexBox.y+firstVertexBox.height/2);
+  await page.mouse.down();
+  await page.mouse.move(plotSvgBox.x+plotSvgBox.width*0.25,plotSvgBox.y+plotSvgBox.height*0.25,{steps:4});
+  await page.mouse.up();
+  assert.notEqual(await page.locator("#field-x1").inputValue(),"1","Dragging a plotted vertex should update its numeric X field");
   // Polygon area and perimeter are exercised on Bengali and English homepages.
   await page.goto(baseUrl);
   await page.locator("#tool-title").waitFor();
