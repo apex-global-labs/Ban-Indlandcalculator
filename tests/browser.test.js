@@ -464,6 +464,24 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   await page.mouse.move(plotSvgBox.x+plotSvgBox.width*0.25,plotSvgBox.y+plotSvgBox.height*0.25,{steps:4});
   await page.mouse.up();
   assert.notEqual(await page.locator("#field-x1").inputValue(),"1","Dragging a plotted vertex should update its numeric X field");
+  // Vertex handles are keyboard-operable and keep focus after the SVG redraw.
+  const keyboardVertex=page.locator('#plot-canvas .plot-vertex[data-vertex-index="1"]');
+  const beforeKeyboardX=Number(await page.locator("#field-x2").inputValue());
+  await keyboardVertex.focus();
+  await page.keyboard.press("ArrowRight");
+  assert.equal(Number(await page.locator("#field-x2").inputValue()),beforeKeyboardX+1);
+  assert.equal(await page.locator('#plot-canvas .plot-vertex[data-vertex-index="1"]').evaluate(el=>el===document.activeElement),true);
+  const beforeShiftY=Number(await page.locator("#field-y2").inputValue());
+  await page.keyboard.press("Shift+ArrowUp");
+  assert.equal(Number(await page.locator("#field-y2").inputValue()),beforeShiftY+10);
+  // Exercise the designer at the agreed responsive viewport widths.
+  for(const width of [320,360,390,768,1440]){
+    await page.setViewportSize({width,height:844});
+    assert.equal(await page.locator("#plot-canvas").isVisible(),true);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),
+      "Horizontal page overflow at "+width+"px");
+  }
+  await page.setViewportSize({width:390,height:844});
   // Polygon area and perimeter are exercised on Bengali and English homepages.
   await page.goto(baseUrl);
   await page.locator("#tool-title").waitFor();
