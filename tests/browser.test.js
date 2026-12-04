@@ -181,7 +181,7 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   await page.locator("#field-length").fill("12");
   await page.locator("#field-width").fill("5");
   await page.locator('#calculator-form button[type="submit"]').click();
-  assert.equal(await page.locator("#result-value").innerText(), "60 m²");
+  assert.equal(await page.locator("#result-value").innerText(), new Intl.NumberFormat("bn-BD", { maximumFractionDigits: 12 }).format(60) + " m²");
   assert.equal(await copyButton.isDisabled(), false);
   await copyButton.click();
   assert.match(await page.evaluate(() => window.__copiedText), /60 m²/);
