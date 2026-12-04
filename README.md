@@ -28,4 +28,4 @@ For the static web app, serve this directory with any local static HTTP server; 
 
 ## Project status
 
-The seven calculator tools have initial UI and calculation support. Dedicated bilingual SEO routes and sitemap coverage for all seven are under QA. This is a development branch. It is not a production release and has not been deployed. Calculations are preliminary estimates, not legal surveys or title verification.
+The seven calculator tools are deployed to GitHub Pages with Bengali and English homepages and 14 dedicated bilingual calculator pages. The production build generates canonical/hreflang metadata and a 20-URL sitemap. Deployment succeeded on 2026-12-04 (GitHub Actions run #1). Live HTTP checks of the public URL, all routes and sitemap, Search Console processing, physical-device QA and manual assistive-technology review remain pending. Calculations are preliminary estimates, not legal surveys or title verification.
