@@ -815,6 +815,15 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
     await page.locator("#language-toggle").click();
   }
 
+  // Public trust pages must accurately describe the current tools and browser-only copy behavior.
+  const aboutSource = await readFile(join(root, "about.html"), "utf8");
+  assert.ok(aboutSource.includes("চারটি ক্রমানুসারী বিন্দু দিয়ে বহুভুজের ক্ষেত্রফল"));
+  assert.ok(aboutSource.includes("Four-vertex polygon area from ordered coordinates"));
+  assert.ok(aboutSource.includes("Reset calculator inputs and copy calculated results"));
+  const privacySource = await readFile(join(root, "privacy.html"), "utf8");
+  assert.ok(privacySource.includes("Clipboard API"));
+  assert.ok(privacySource.includes("does not send the result to an application server"));
+
   // Public trust pages must load, expose a clear heading and link back to the calculator.
   for (const [path, heading] of [
     ["about.html", "আমাদের সম্পর্কে"],
