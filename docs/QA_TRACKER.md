@@ -1,0 +1,372 @@
+# QA Tracker
+
+**Status:** Core calculator and SEO/build automation have substantial cross-browser PASS evidence; full release QA is still NOT PASS. Live GitHub Pages configuration/deployment, live sitemap verification, performance, complete accessibility, real-device checks and final privacy/security review remain open.
+
+## Gate definitions
+- **PASS:** test executed against a known commit/source version and evidence recorded.
+- **BLOCKED:** a known dependency or defect prevents execution or release.
+- **NOT VERIFIED:** evidence is absent, incomplete, or not reproducible.
+- **IN PROGRESS:** work is actively underway.
+
+## Test matrix
+| QA ID | Test area | Acceptance criteria | Status | Current evidence |
+|---|---|---|---|---|
+| QA-001 | Source integrity | New repository files inventoried; source paths and commit recorded | IN PROGRESS | New app files exist on `feat/core-calculator-rebuild`; full audit pending |
+| QA-002 | Formula unit tests | Known-answer and boundary tests pass for every implemented Core calculator | PASS | 16/16 calculation unit tests passed in run 47334279160; app syntax check passed |
+| QA-003 | Invalid input handling | Invalid dimensions, impossible geometry, empty and malformed values handled safely | IN PROGRESS | Positive/finite checks, triangle inequality and share-range tests included; broader adversarial input review remains |
+| QA-004 | Regional conversion | Every supported factor has source, region, date, and test vectors | NOT VERIFIED | Only SI/international units currently enabled; local units intentionally withheld |
+| QA-005 | Regression | UI changes do not alter established calculation outputs | PASS (automated) | Seven calculator flows and expanded 20-route project-subpath regression are under current CI verification; real-device regression remains unverified |
+| QA-006 | Mobile browser | Core flows usable at small-screen widths and touch input | PASS (responsive automation) | 13 viewport widths from 320 to 1440 CSS px pass in Chromium/Firefox/WebKit; physical-device/touch checks remain unverified |
+| QA-007 | Desktop browser | Core flows work at common desktop widths | IN PROGRESS | Core flows at 1440×900 and responsive bounds at 1024/1280/1440 pass in headless browser CI; physical-device checks remain |
+| QA-008 | Accessibility | Keyboard, focus, labels, contrast, and reduced-motion checks pass | IN PROGRESS | Targeted keyboard, labels, ARIA, reduced-motion, text and selected non-text contrast automation pass; complete WCAG audit and manual NVDA/VoiceOver review remain |
+| QA-009 | Performance | Measured on a known build; major regressions resolved | NOT VERIFIED | No measurements yet |
+| QA-010 | Offline/PWA | Offline behavior and update lifecycle verified, if shipped | NOT VERIFIED | Not in current Core implementation |
+| QA-011 | Privacy/security | Local data, import/export, and data handling reviewed | NOT VERIFIED | No personal land-record storage implemented |
+| QA-012 | SEO | Live routes, canonical, sitemap, robots, metadata, and rendered content checked | IN PROGRESS | Unique metadata, structured data, 20-route allowlist, canonical/hreflang/sitemap production build and simulated project-path checks pass; live URL/HTTP fetch and Search Console processing remain unverified |
+| QA-013 | Deployment | Exact Git commit and deployed URL match; smoke tests pass | NOT VERIFIED | No deployment performed |
+
+## Current test evidence
+- [Run #69](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47335571859), commit `b94a6298b2403676bb98b03c7813b66a7d81993e`: `npm test` PASS (17/17); selected key-text contrast assertions pass at >=4.5:1 in both light and dark themes. This is targeted coverage, not a full WCAG audit.
+- [Run #62](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47334864935), commit `da636d406c54f0a3a02b0b246f2473d72eed03e2`: `npm test` PASS; hero eyebrow contrast assertion passed against both specified gradient endpoints.
+- Latest verification: [Run #69](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47335571859), exact head `b94a6298b2403676bb98b03c7813b66a7d81993e`; job `test` completed successfully. `npm test` passed (17/17); selected text contrast assertions passed at >=4.5:1 in both themes.
+- Run #56 re-executed the corrected keyboard focus test after the Tab/Shift+Tab direction fix. The earlier run #45 remains historical evidence for the detailed viewport/keyboard coverage.
+
+- Latest GitHub Actions run: [47335571859](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47335571859), job `test`, conclusion `success`.
+- Exact code commit tested: `b94a6298b2403676bb98b03c7813b66a7d81993e`.
+- Command: `npm test` (includes `node --check src/app.js` and `node --test`).
+- Result: 17 tests, 17 passed, 0 failed (1 Playwright browser smoke + 16 calculation unit tests).
+- Contrast checks: selected key text in light and dark themes, including `.how-section p`, passed the automated >=4.5:1 threshold.
+- Browser: Playwright Chromium headless.
+- Browser checks at 390×844: all five calculator flows and invalid ownership share; Bengali/English and light/dark toggles; no mobile horizontal overflow.
+- Browser checks at 1440×900: all five calculator flows and known-answer outputs; no desktop horizontal overflow.
+- Accessibility checks: all generated input/select controls have non-empty associated labels; clicking rectangle length label focuses its input; keyboard tab order reaches language toggle; visible focus outline is present; Enter activates rectangle calculator and submits keyboard-entered values, returning 96 m².
+- Scope limitation: this is a targeted Chromium smoke/accessibility check, not a full WCAG audit, screen-reader review, reduced-motion audit, cross-browser matrix, or real-device test.
+
+## Release blockers
+- Cross-browser automated regression: PASS in Chromium, Firefox and WebKit (Run #78); real-device regression remains unverified.
+- Regional conversion factors not yet approved.
+- Full keyboard/focus/screen-reader accessibility remains unverified. Selected text contrast and a targeted set of non-text component boundaries have automated assertions; this is not a complete WCAG audit.
+- Performance measurements and final privacy/security/legal-copy review remain incomplete. About, Contact, Privacy and Disclaimer pages are implemented, but their content and live behavior still require final review.
+- No production deployment or release gate has been performed.
+
+A visual preview or successful ZIP creation is not sufficient evidence for a QA PASS.
+
+
+- [Run #73](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47336050964), commit `2bbb96fbbe832173b6280cc084af57749c6e1ad8`: `npm test` PASS (17/17); reduced-motion emulation verifies document scrolling becomes `auto` and calculator tab transition duration is zero.
+- [Run #74](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47336223534), commit `3678ed7b29251ed7e005d17e0d3187deb8bb8171`: `npm test` PASS (17/17); checks calculator tab accessible names and `aria-pressed` state, result `role=status`, and validation `role=alert` assertions.
+- Accessibility remains a targeted automated check, not a full WCAG audit or a substitute for manual NVDA/VoiceOver testing.
+
+
+## Cross-browser regression evidence — 2026-12-04
+- [Run #78](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47337168423), exact code commit `a5f207d70eba3ee5c8d960ff241e69bc8d7f6895`: Chromium, Firefox and WebKit matrix jobs all completed successfully.
+- Each browser job ran `npm test`: 17/17 tests passed (1 Playwright browser smoke + 16 calculation tests), 0 failures.
+- The keyboard focus-ring assertion now uses keyboard Tab navigation to reach the language control; all three engines passed the same assertion.
+- Scope: automated headless CI browsers only. Real-device coverage, manual NVDA/VoiceOver review, full keyboard and non-text contrast audit remain outstanding. This does not establish a release PASS.
+
+## Expanded responsive viewport evidence — 2026-12-04
+- [Run #79](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47338043590), implementation commit `9ff9b6ad1e2e634fa350a66f3aa773c421372447`: Chromium, Firefox and WebKit matrix jobs all completed successfully.
+- The browser test exercised 13 viewport widths: 320, 360, 375, 390, 414, 430, 600, 700, 768, 820, 1024, 1280 and 1440 CSS pixels.
+- At each width, automated assertions checked document horizontal overflow, header brand/actions overlap, and calculator navigation/panel viewport bounds.
+- All three headless browser jobs passed. This is expanded responsive automation, not physical-device/touch testing and not a full accessibility or release PASS.
+- Remaining: non-text contrast audit, manual NVDA/VoiceOver review, broader keyboard review, physical-device validation, performance, privacy/security, SEO and release verification.
+
+
+## Targeted non-text contrast evidence — 2026-12-04
+- [Run #102](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47341602964), test-only commit `3b91d837f8097d6fbec7f234c44b74b9ee51108c`: Chromium, Firefox and WebKit all completed successfully.
+- Each browser job ran 17 tests with 0 failures. The targeted boundary-contrast check covers `.quiet-button`, `.icon-button`, `.tool-tab`, `.calculator-panel`, `.field input` and `.field select` in light and dark themes, requiring at least 3:1 for the tested component/adjacent-background comparisons.
+- The browser test waits 200 ms after switching to dark theme so the declared 150 ms CSS transitions finish before computed colors are measured. This resolves the earlier false failures caused by sampling intermediate transition colors; it does not change calculation logic.
+- Gate: targeted automated non-text contrast check PASS. Not a complete WCAG 1.4.11 audit; untested states/components, manual review, real-device checks and screen-reader review remain outstanding.
+
+
+## Expanded keyboard calculator-tab evidence — 2026-12-04
+- [Run #106](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47342353036), test commit `a4041f4b41014c5534506bec25cfe24075ab702a`: Chromium, Firefox and WebKit matrix jobs all completed successfully.
+- Added keyboard-only traversal across all five calculator tabs using Tab and activation using Space; asserts tab order, `aria-pressed` state and exactly one selected tab.
+- Scope is this targeted headless-browser keyboard test. It does not constitute a complete keyboard accessibility audit or manual assistive-technology/device review.
+
+
+## Calculator form keyboard traversal and error announcement evidence — 2026-12-04
+- [Run #109](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47343219974), corrected test commit `9849c0f6d6b832a9e99bdbc08ac5648ca432a4c9`: Chromium, Firefox and WebKit matrix jobs all completed successfully.
+- The automated browser test checks Tab traversal through input/select controls for all five calculators, focus reaching the submit button, Enter submission and updated result output.
+- Invalid ownership input is checked for a visible, non-empty validation message with `role="alert"`.
+- Scope: targeted headless-browser automation only. This is not a full keyboard accessibility audit, manual screen-reader review, or physical-device validation.
+
+
+## Keyboard validation recovery evidence — 2026-12-04
+- [Run #111](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47343968652), test commit `47d5ed5d92c8596f4c72f2880674b41e5e7c46f0`: Chromium, Firefox and WebKit matrix jobs all completed successfully.
+- Added keyboard-only ownership-form recovery coverage: submit an invalid share, assert the visible non-empty `role="alert"` message, use Shift+Tab to return to the invalid numerator, correct the value, resubmit with Enter, and assert the expected result and cleared error message.
+- Scope: automated headless-browser regression only; it does not establish full accessibility conformance or replace manual screen-reader and physical-device testing.
+
+
+## Automatic invalid-field focus evidence — 2026-12-04
+- [Run #114](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47344414362), test commit `d782ac56ccc074a3dff48b6adfb33b2205f6581d`: Chromium, Firefox and WebKit matrix jobs all completed successfully.
+- On validation failure, the form now maps the validation message to its relevant control, applies `aria-invalid="true"` and `aria-describedby="form-error"`, and moves keyboard focus to that control. When the user edits the field, the invalid/described-by markers are cleared; successful resubmission clears remaining invalid markers.
+- Updated browser regression asserts that an invalid ownership numerator receives focus immediately, is exposed as invalid and associated with the alert, can be corrected using keyboard input, and submits successfully without Shift+Tab recovery.
+- Scope: targeted automated headless-browser verification; field mapping is based on current validation messages and is not a complete accessibility audit or manual screen-reader/device review.
+
+
+## Invalid-field focus mapping regression — 2026-12-04
+- [Run #119](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47345241044), tested commit `cb68f5cb1e679300345b3851950e5745bacbf976`: Chromium, Firefox and WebKit all passed; each browser job completed `npm test` successfully.
+- Added browser assertions for 13 invalid numeric fields across the five calculators: converter (1), rectangle (2), triangle (2), quadrilateral (5), ownership (3). Each case verifies focus moves to the expected field, `aria-invalid="true"` is set, and `aria-describedby="form-error"` is applied.
+- Quadrilateral Heron validation now carries contextual labels for the two triangles split by the diagonal; the mathematical area formula is unchanged.
+- The browser regression dispatches the calculator's custom submit event directly for this matrix so browser-native required-field validation does not intercept the intended application validation path.
+- Scope: automated headless-browser tests only; not a complete WCAG audit or manual screen-reader/physical-device verification.
+
+
+## Invalid-field recovery across repeated submissions — 2026-12-04
+- [Run #121](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47345785829), test commit `54f60506a8c77a567020dbdedea007c429855d7a`: Chromium, Firefox and WebKit all completed successfully; each browser job's `npm test` step passed.
+- Added regression coverage for successive invalid and valid rectangle submissions: editing an invalid field clears its `aria-invalid` and stale `aria-describedby`; a later error focuses the newly invalid field and clears the previous field's invalid state; a successful submission clears the alert and invalid markers and returns the expected 63 m² result; a subsequent invalid submission announces a fresh error.
+- Scope: targeted automated headless-browser regression only; not a complete WCAG audit or manual assistive-technology/physical-device verification.
+
+
+## Quadrilateral geometry validation and field-focus regression — 2026-12-04
+- [Run #128](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47346882612), tested commit `a1176b45e6e207231a59c43cb39cd1acb83f740e`: Chromium, Firefox and WebKit matrix jobs all completed successfully; each `npm test` step passed.
+- Corrected invalid-field focus mapping so a message beginning with `Side A`, `Side B`, `Side C`, `Side D` or `Diagonal` maps to the corresponding control, avoiding substring collisions where a later side's message also mentions Side A.
+- The calculation formula was not changed by this focus-mapping correction.
+- Scope: automated headless-browser regression only; this does not establish full WCAG conformance, manual screen-reader review or physical-device verification.
+
+
+## Exact geometry boundary regression — 2026-12-04
+- [Run #132](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47347873610), test commit `2bd1d14`: Chromium, Firefox and WebKit matrix jobs all completed successfully; each `npm test` step passed.
+- Added exact degenerate-triangle boundary cases for Heron validation and exact diagonal boundary cases for both triangles used by the quadrilateral split, alongside valid-geometry positive/finite-area cases.
+- Corrected test expectations so the lower-bound case identifies the side that violates the triangle inequality; test data for the second split triangle keeps the first triangle valid, ensuring the intended boundary is actually exercised.
+- This change is test-only; the calculation formula and application logic were not changed.
+- Scope: targeted automated headless-browser CI only. Other geometry combinations, real-device checks and complete accessibility/release QA remain outstanding.
+
+
+## Independent calculation integrity audit — 2026-12-04
+
+- Audited `src/calculations.js` and the existing calculation test suite against the documented Core calculator scope.
+- Confirmed the implemented base equations: area conversion through square-metre factors; rectangle length × width; triangle base × perpendicular height ÷ 2; Heron area for each of the two triangles defined by the ordered quadrilateral sides and interior diagonal; and ownership area = total area × numerator ÷ denominator.
+- Geometry sufficiency: four ordered side lengths plus a specified diagonal determine the two component triangles only when the diagonal is an interior diagonal connecting A to C and both triangles satisfy strict triangle inequalities. The UI explains the interior-diagonal assumption. This is not a survey/boundary validation and cannot verify that user-entered vertices correspond to a real parcel.
+- Regional units remain excluded pending jurisdiction-specific verified sources.
+- Numeric integrity risks identified and addressed in source:
+  1. Ownership numerator/denominator now require safe integers; integer-valued Numbers outside JavaScript's exact-integer range are rejected.
+  2. Area outputs from conversion, rectangle, triangle, Heron, quadrilateral and ownership calculations reject overflow and underflow rather than returning Infinity, NaN or zero for a positive mathematical area.
+  3. Heron calculation now uses a scaled Kahan/Heron expression to reduce avoidable overflow and cancellation for large and near-degenerate valid triangles, while retaining the same geometric formula.
+- Added tests for unsafe ownership integers, numeric overflow/underflow, large valid Heron triangles and quadrilateral sum overflow. Source commits: `d21e2ac57c7481f61570783333f8a41e2e0e365d`, `7f3d39679494ea2f9ff8033cdb1c9d99c4c34661`, `84041376256eba4c698acb4585774005aeb28e41`; test commits: `fc74ee3e986218ed9bc1d264943aba4741f00369`, `310a699e66882ad2aa9dbcf1101320987e107f3a`.
+- Initial calculation-integrity CI is now verified: [Run #146](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47349673229) passed Chromium, Firefox and WebKit on head `3a1a289fe28e3aa17b69993ef338dc76af236926`. Two follow-up numerical-stability refinements were then committed (`cb1ebb4` and `1d7c6e8`) to avoid intermediate overflow in valid triangle and ownership calculations; those latest commits require a fresh exact-head CI run before they can be marked PASS.
+- Remaining audit limitations: extreme floating-point precision/underflow boundaries, independent external formula review, manual scenario checks, and legal/jurisdiction interpretation remain open. This targeted change is not a full geometry proof or release QA.
+
+
+## Calculation integrity regression verification — 2026-12-04
+
+- [Run #146](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47349673229) completed successfully on test-fix head `3a1a289fe28e3aa17b69993ef338dc76af236926`.
+- Chromium, Firefox and WebKit matrix jobs all completed; each `npm test` step passed.
+- This verifies the current safe-integer checks, numeric-range guards, scaled Heron implementation and added large-triangle / underflow / overflow test cases on the tested head.
+- Earlier intermediate runs #140–#145 included failures while the boundary expectations and precision cases were being corrected; they are retained as development history and are not treated as successful gates.
+- Scope remains targeted automated regression. This does not certify every possible floating-point input, independently validate land-survey assumptions, or complete manual/device/accessibility/release QA.
+
+
+- Follow-up CI runs #149 and #150 exposed one stale test expectation: the triangle case `base=1e308, height=2` had been expected to throw even though the revised divide-first calculation correctly returns the finite area `1e308`. Updated that assertion to the correct finite result; the code change itself remains as designed. New exact-head verification is pending for test commit `caaf9334f55997615af99d9ea27ba952f6825aa9`.
+
+
+- Final follow-up verification: [Run #151](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47350355336) passed on test commit `caaf9334f55997615af99d9ea27ba952f6825aa9`; Chromium, Firefox and WebKit all completed successfully and each `npm test` step passed.
+- The stale triangle overflow expectation was corrected to assert the mathematically valid finite result. This closes the pending automated regression check for the current numerical-stability refinements; it does not constitute exhaustive numerical proof or release approval.
+
+
+## Ownership validation field-specific feedback regression — 2026-12-04
+
+- [Run #158](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47353340589) passed on source head `b1fc908c97e6c1cf07f554759aec2b14370dd21d`: Chromium, Firefox and WebKit jobs completed successfully, and each `npm test` step passed.
+- Ownership numerator and denominator validation now use distinct safe-whole-number messages; browser regression checks verify that an invalid denominator focuses the denominator field and an invalid numerator focuses the numerator field.
+- Fixed the UI error-message matcher to recognize the singular phrase `whole number`, so these specific validation errors are translated/displayed rather than falling through to the generic calculation error.
+- This closes the targeted automated regression for ownership safe-integer field feedback. It does not complete the full usability audit, manual accessibility/device checks, or release QA.
+
+
+## Localized ownership validation feedback regression — 2026-12-04
+
+- [Run #163](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47354093846) passed on exact test head `8b139178828bfb8920b1f5c4d39cdfdeb8309a80`.
+- Chromium, Firefox and WebKit browser regression jobs all completed successfully; each `npm test` step passed.
+- Browser coverage verifies the unsafe denominator message in Bengali and English, and the unsafe numerator message in English. The test explicitly switches to Bengali before asserting Bengali copy because earlier smoke checks had changed the page language.
+- The prior Run #162 failure was a test setup/locale-state issue, not a calculation failure. This closes the targeted localized ownership validation regression only; broader manual accessibility/device and release QA remain open.
+
+
+## Numeric input and ownership fraction validation regression — 2026-12-04
+
+- [Run #165](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47354567190) passed on exact test head `f59bd26d1ffd12d7eef445cad2cd71bd015f07a3`.
+- Chromium, Firefox and WebKit browser regression jobs all completed successfully; each `npm test` step passed.
+- Added unit coverage for blank and whitespace-only values, negative values, Infinity, -Infinity, NaN, string Infinity and numeric overflow strings across area conversion and rectangle calculations.
+- Added ownership fraction coverage for decimal, zero and negative numerator/denominator values, plus valid numeric-string inputs.
+- This closes the targeted automated input-boundary regression only. UI-specific browser coverage for all malformed text forms, manual device checks, and full release QA remain open.
+
+
+## Calculator form numeric validation browser regression — 2026-12-04
+
+- [Run #167](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47354930065) passed on exact test head `069ba13a581087c4b80f41c0ee10efe454703d8f`.
+- Chromium, Firefox and WebKit browser regression jobs all completed successfully; each `npm test` step passed.
+- Browser tests verify that empty and negative rectangle dimensions focus the correct field and announce validation feedback, and that fractional ownership numerator/denominator values focus the correct share field with safe-whole-number feedback.
+- This closes these targeted browser-level invalid-input scenarios only; exhaustive malformed-input coverage, manual device checks and release QA remain open.
+
+
+## Area conversion intermediate-overflow regression — 2026-12-04
+
+- [Run #170](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47355242673) passed on exact code/test head `2b1945cbd82f14b548a7435adaaf55b48186b0f7`.
+- Chromium, Firefox and WebKit browser regression jobs all completed successfully; all `npm test` steps passed.
+- Added coverage for converting a very large finite Acre input to Hectares where the final converted result remains finite. Conversion now forms the unit ratio before multiplying, avoiding an unnecessary intermediate square-metre overflow.
+- This records the targeted numeric regression only; broader numeric-boundary review, manual device checks and release QA remain open.
+
+
+## Area conversion pairwise round-trip regression — 2026-12-04
+
+- [Run #172](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47355905225) passed on exact test head `18a3f34afd5543eebd2ef696433c5b213fab429d`.
+- Chromium, Firefox and WebKit browser regression jobs all completed successfully; each `npm test` step passed.
+- Added identity-conversion and pairwise forward/reverse round-trip checks for all four supported units: square metre, square foot, acre and hectare (16 source/destination pairs), using an explicit floating-point tolerance.
+- No conversion factors or calculator formulas were changed. This closes the targeted conversion-pair regression only; manual device checks and full release QA remain open.
+
+## Area result display precision regression — 2026-12-04
+
+- [Run #47356709677](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47356709677) passed on exact test head `a6978b51b29abed20be0b1f03a249b9b97aa3daa`; Chromium, Firefox and WebKit jobs all completed successfully and each `npm test` step passed.
+- Audit found that the previous four-decimal default could display a valid small positive area as `0`, despite a non-zero internal calculation.
+- Updated display formatting to retain up to 12 fractional places, first normalizing to 12 significant digits to suppress avoidable binary floating-point noise. Explicit percentage formatting with two decimal places remains supported.
+- Added unit tests for small positive values down to `1e-12`, significant-digit normalization, grouping and two-decimal rounding, plus a browser test proving that the minimum allowed rectangle dimensions display `0.000000000001 m²` rather than zero.
+- No calculation formulas or conversion factors changed. This closes the targeted display-rounding regression only; manual device checks, locale-specific number-format review and full release QA remain open.
+
+
+## Locale-specific Bengali and English result formatting — 2026-12-04
+
+- [Run #163](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47357680729) passed on exact tested head `d02384c795249503c64c1df6e0e04925f06d840d`; Chromium, Firefox and WebKit browser regression jobs all completed successfully, and each `npm test` step passed.
+- Result formatting now follows the selected interface language: Bengali uses `bn-BD` numerals and English uses `en-IN` numerals/grouping.
+- Unit tests cover both locales and small Bengali-formatted values. Browser coverage verifies a Bengali result and then switches to English and verifies Indian-style digit grouping.
+- Existing smoke-test expectations were updated to match the Bengali-first default UI; the tests explicitly verify locale state where required.
+- No calculation formulas or conversion factors changed. This closes the targeted locale-formatting regression only; manual device checks, broader locale review and full release QA remain open.
+
+
+## Locale number-formatting rounding-boundary regression — 2026-12-04
+
+- [Workflow run #185](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47358464630) passed on exact test head `f17c60c46ae687a114807b85867c6c98375cdde5`.
+- Chromium, Firefox and WebKit browser-regression jobs all completed successfully; each `npm test` step passed.
+- Added explicit rounding-boundary assertions for English and Bengali locales, including values immediately below and at half-cent rounding boundaries, carry into the next integer grouping, and Indian digit grouping.
+- No calculation formulas, conversion factors or calculator behavior changed; this is a targeted display-formatting regression only. Manual device checks, broader locale review and full release QA remain open.
+
+## Public trust and policy pages — 2026-12-04
+- Implemented four standalone pages: About, Contact/Feedback, Privacy Policy and Disclaimer.
+- Added homepage footer links to all four pages.
+- Contact route uses the repository's public GitHub Issues page; no private address, phone number or personal email is exposed.
+- Privacy text reflects the current source audit: calculator inputs are processed in-browser; no app-server submission, database, account, or localStorage persistence is implemented. It discloses Google Fonts as a third-party request and distinguishes hosting/provider technical logs.
+- Disclaimer explains preliminary-estimate limitations, quadrilateral assumptions, regional-unit variation, and the need for professional verification for legal/survey decisions.
+- Browser regression verifies each page's H1 and home link, plus all four homepage footer links.
+- Exact tested commit: `ac4b6bb8f980a142f5e2e8cee7d392b0293afb9e`.
+- [GitHub Actions run #188](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47359784806): **PASS**, Chromium, Firefox and WebKit jobs completed successfully; `npm test` passed in each browser.
+- Remaining: legal/privacy copy review; hosting-provider privacy/logging details; canonical public domain and deployment verification; broader SEO/indexing work. This is not a release or monetization approval.
+
+## Bilingual calculator examples and FAQs — 2026-12-04
+
+- Added calculator-specific worked examples and FAQs in Bengali and English for all five current tools: area converter, rectangle, triangle, quadrilateral and ownership share.
+- Content states the applicable formula, units and important limitations; regional Katha/Bigha conversion remains disabled pending jurisdiction-specific source verification.
+- Browser regression checks that each tool renders a Bengali example and FAQ, then switches to English and verifies English-only content.
+- Corrected a Unicode-range assertion in the browser test after the first test version falsely matched English text.
+- [Run #47362882734](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47362882734) passed on exact test head `c51fad25dcbb6c24fa7ac74479206f3185dd26b7`; Chromium, Firefox and WebKit all passed.
+- This closes the bilingual example/FAQ rendering check only. Dedicated calculator URLs, static per-tool SEO metadata, canonical/hreflang and full indexing validation remain open.
+
+
+## Dedicated bilingual calculator routes and SEO smoke checks — 2026-12-04
+
+- Added five dedicated Bengali calculator pages and five dedicated English calculator pages, one for each implemented calculator. Shared runtime and calculation formulas are reused; no duplicate engine was introduced.
+- Each page includes language-specific source title and meta description, a formula explanation, worked example, FAQ and four related-calculator links. Homepage navigation links to all five calculator pages in each language.
+- Browser regression checks the ten routes, `html[lang]`, selected calculator, metadata presence, example/FAQ content and related links; source-level checks confirm content is present in static HTML rather than relying only on JavaScript-rendered text.
+- [Run #47365821536](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47365821536): **PASS**, Chromium, Firefox and WebKit all completed successfully on exact test head `b9ac59da298139c5f79f8a653674163eedee1bb9`.
+- Remaining: content/formula editorial review, canonical and hreflang implementation, sitemap generation after production hostname confirmation, structured data review, and actual deployment/indexing verification. Passing browser CI does not prove Google has indexed these pages.
+
+
+## Unique static SEO metadata regression — 2026-12-04
+
+- Extended the bilingual calculator route test to extract the source-level HTML title and meta description for all ten calculator URLs and assert that all ten titles and all ten descriptions are unique.
+- Corrected a malformed regular-expression delimiter in the test itself; no application calculation logic changed.
+- [Run #47367354565](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47367354565): **PASS**, Chromium, Firefox and WebKit all completed successfully on exact head `e2cbd9a5551b4bd73fa77fbea4177d35163dcc0c`.
+- A separate follow-up adds WebApplication JSON-LD and visible breadcrumb navigation; its browser validation is pending and is not covered by this run.
+
+
+## Structured data and visible breadcrumbs — 2026-12-04
+
+- Added static Schema.org `WebApplication` JSON-LD to Bengali and English homepages and all ten calculator routes. Every block parses as JSON, has the expected schema type, and declares `inLanguage` consistent with the page language.
+- Added visible responsive breadcrumb navigation to all ten calculator routes; each has exactly one navigation landmark, two ordered-list items and a current-page marker.
+- Browser regression covers source HTML and rendered pages. An initial attempt failed because the test used an invalid regex literal; fixed by extracting the JSON-LD script using explicit opening/closing tag positions. Application code was not implicated in that failure.
+- [Run #47368640622](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47368640622): **PASS**, Chromium, Firefox and WebKit all completed successfully on exact test head `5a465a31ce739473c71aa25497e7ab4dfb2e174e`.
+- Sitemap, canonical URLs, hreflang and absolute BreadcrumbList item URLs remain pending production-host confirmation. JSON-LD presence is not a guarantee of Google rich-result display or indexing.
+
+
+## Calculator formula examples and structured data regression — 2026-12-04
+
+- Added browser-level formula/example assertions for the five implemented calculators, covering Bengali and English public routes; also verified the English homepage WebApplication JSON-LD.
+- [Run #47369309456](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47369309456): **PASS**, Chromium, Firefox and WebKit all completed successfully; each browser job ran `npm test` successfully on exact head `fe2771933959b0e03bff1e11b935033e6232f309`.
+- This confirms automated regression coverage for the current examples and schema. It is not a substitute for independent legal/editorial review or Search Console indexing evidence.
+
+
+## Sitemap, SEO metadata, structured data and project-path QA — 2026-12-04
+
+- [Run #47376408007](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47376408007), exact commit `ef0787aecb6a2bc25ea9c69e36100965fe77f0ec`: **PASS** across Chromium, Firefox and WebKit; `tests/indexable-seo.test.js` verifies unique non-empty titles and meta descriptions on all 16 indexable routes.
+- [Run #47376658211](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47376658211): **PASS** across Chromium, Firefox and WebKit; `tests/structured-data.test.js` validates the WebApplication JSON-LD on all 12 homepage/calculator routes.
+- [Run #47376949494](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47376949494), exact commit `06299ea1d280740b933b7bef68338708a7232733`: **PASS** across Chromium, Firefox and WebKit, including `npm test`. Expanded project-path browser regression exercised all 16 allowlisted routes and local CSS/JS asset prefix handling under simulated `/Ban-Indlandcalculator/` deployment path.
+- The initial expanded route test found and fixed a test-server directory-index mapping issue for `/en/`; this was a test harness correction, not a product-route change.
+- QA-012 remains **IN PROGRESS / NOT RELEASE VERIFIED**: metadata and structured data source checks pass, but canonical/hreflang, live sitemap fetch, live route/asset checks, and Search Console processing remain outstanding until GitHub Pages URL/configuration is confirmed.
+- QA-013 deployment remains **NOT VERIFIED**. No production deployment has occurred.
+
+
+## Production artifact and SEO URL build verification — 2026-12-04
+
+- Added a deterministic production staging build that outputs only public site files, all 16 indexable routes, self-referencing canonical URLs, reciprocal `bn`/`en` alternates for six page pairs, and a matching 16-URL sitemap.
+- One shared bilingual route registry is reused by the build and bilingual SEO tests; the sitemap allowlist remains the single indexable-route inventory.
+- Build tests validate canonical uniqueness/self-reference, reciprocal alternate sets, sitemap count, required public assets, exclusion of docs/tests, and rejection of invalid or missing base URLs.
+- [Run #47378156399](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47378156399), exact commit `6e6a141f37f7156a6556dc811f23809aa872f05d`: **PASS** in Chromium, Firefox and WebKit. Each browser job passed both `npm test` and the production `npm run build` command.
+- This is build-artifact verification only. The base URL used in CI is a fixture, not proof of GitHub Pages settings or a live deployment. QA-012 remains IN PROGRESS pending live URL, HTTP, canonical/sitemap fetch and Search Console checks; QA-013 remains NOT VERIFIED.
+
+
+## Controlled deployment workflow preparation — 2026-12-04
+
+- Added `.github/workflows/deploy-pages.yml` as a manual-only deployment workflow. It requires a supplied verified base URL, runs Chromium/Firefox/WebKit test and production-build gates, and deploys only from `main` after all quality jobs pass.
+- The workflow has not been dispatched; this is workflow preparation, not a production deployment. Pages settings and the live public URL remain NOT VERIFIED.
+
+
+## Latest build and documentation CI confirmation — 2026-12-04
+- [Run #47378905906](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47378905906), exact documentation commit `1e064d577b2e16cf0058d36fdb06e27a3d7e060f`: **PASS**. Chromium, Firefox and WebKit jobs each completed `npm test` and `npm run build` successfully.
+- This confirms the latest documentation commit does not break the cross-browser test/build pipeline. It does not change the remaining live-hosting or release blockers.
+
+
+## Draft release PR verification — 2026-12-04
+- Draft [PR #1](https://github.com/apex-global-labs/Ban-Indlandcalculator/pull/1) created from `feat/core-calculator-rebuild` into `main`; it remains open, draft, and unmerged.
+- PR head: `1d4c9ef083af117d96b9369bdf3f31e26edbd684`; [Run #47379958085](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47379958085) passed Chromium, Firefox and WebKit. Each job completed both `npm test` and `npm run build`.
+- User-provided Settings screenshot confirms GitHub Pages Source = GitHub Actions and Enforce HTTPS enabled. It does not show a deployed site URL or deployment result.
+- Live site and sitemap could not be inspected through the external page-open check; status remains NOT VERIFIED, not PASS or FAIL.
+- PR is a review container only. No merge, release or deployment has occurred.
+
+
+## SEO content and accessibility review — 2026-12-04
+
+### SEO content review
+- Reviewed all 10 dedicated calculator pages (5 Bengali + 5 English).
+- Each page has a distinct title and description, a visible formula/assumption section, a worked example, and at least one relevant FAQ.
+- The area converter explicitly limits supported units to m², ft², acre and hectare; regional Katha/Bigha are deferred pending jurisdiction-specific verification.
+- Rectangle and triangle pages state same-unit / perpendicular-height assumptions. The quadrilateral page explains the interior diagonal, Heron split and geometry limits. Ownership share explains numerator/denominator and disclaims legal proof of ownership.
+- The reviewed examples are arithmetically consistent with their stated formulas.
+- This is a focused content review of the current 10 calculator pages, not a claim that all future tools or all search-quality factors are complete.
+
+### Accessibility source review
+- Browser regression contains keyboard-only navigation, visible focus, targeted text/non-text contrast checks, semantic breadcrumb/current-page checks, calculator tab state assertions, and mobile viewport overflow checks.
+- Calculator fields are dynamically created with associated HTML labels; validation adds aria-invalid and aria-describedby references.
+- These checks are useful targeted regression coverage, but do not constitute a complete WCAG 2.1 A/AA conformance audit. Full screen-reader testing, comprehensive component/state contrast coverage and manual assistive-technology review remain outstanding.
+
+### Release decision
+- Keep PR #1 in Draft until remaining accessibility review and final live deployment validation are complete.
+- No merge or deployment has occurred.
+
+
+## Accessibility audit follow-up — 2026-12-04
+
+### Source and automated regression findings
+- Semantic landmarks are present: header, main, calculator navigation, footer and breadcrumb navigation on dedicated calculator pages.
+- The five calculator controls are generated with associated native label elements. Tab buttons expose aria-pressed state; calculation results use a status/live region; validation marks invalid controls with aria-invalid and associates the error text using aria-describedby.
+- Keyboard regression verifies tab navigation, visible 3px focus outlines and Enter activation. Browser regression also checks targeted WCAG text contrast and non-text component boundary contrast, plus mobile viewport overflow.
+- Reduced-motion preference is respected in CSS by disabling smooth scrolling and transitions.
+- These are source and automated checks only. No real screen-reader session (NVDA, VoiceOver or TalkBack) was performed in this environment; dynamic form announcements and reading order therefore remain unverified with assistive technology.
+- Full WCAG 2.1 A/AA conformance remains NOT CLAIMED until manual assistive-technology and broader page-state checks are completed.
+
+### Release status
+- Latest QA documentation commit: 2f478992b96b292889e18a9d8d3a18ac478ed254.
+- [CI run #47382568927](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47382568927) passed all three browser jobs; each ran npm test and npm run build.
+- Keep PR #1 in Draft pending manual assistive-technology review and live production verification.
+
+
+## Seven calculators and 20-route QA update — 2026-12-04
+- Polygon Area and Plot Perimeter now have Bengali and English static entry pages, raising dedicated calculator pages from 10 to 14 and sitemap allowlist from 16 to 20 URLs.
+- Calculation tests now cover rectangle polygon known-answer area, concave polygon, reversed vertex order, blank coordinates and self-intersection rejection. Browser tests cover polygon area and perimeter in both language homepages and blank-coordinate validation.
+- CI Run #442 (`47390682278`) failed on three stale expectations: bilingual pair count 6 vs 8, WebApplication route count 12 vs 16, and a browser worked-example minimum-length assertion. These are corrected in later commits; latest head Run #453 (`47391150890`) is in progress. No PASS claim until all three browsers complete successfully.
+- Regional Katha/Bigha/Decimal factors remain disabled pending jurisdiction-specific authoritative verification. GitHub Pages deployment and live sitemap retrieval remain NOT VERIFIED.

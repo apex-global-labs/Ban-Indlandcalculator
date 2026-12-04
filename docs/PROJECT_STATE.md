@@ -1,0 +1,129 @@
+# Project State
+
+**Updated:** 2026-12-04  
+**Repository:** apex-global-labs/Ban-Indlandcalculator  
+**Working branch:** feat/core-calculator-rebuild  
+**Decision:** Clean rebuild; legacy ZIP recovery is not a prerequisite.
+
+## Verified repository facts
+- Public GitHub repository; default branch remains `main`.
+- The documentation foundation exists on `docs/product-scope-core-advanced-future`.
+- A separate application branch `feat/core-calculator-rebuild` was created from the documentation branch.
+- No changes have been made to `main`; no PR merge or production deployment has occurred.
+
+## Rebuild implementation
+| Area | Status | Evidence |
+|---|---|---|
+| Bengali-first responsive app shell | Targeted Chromium mobile 390×844 and desktop 1440×900 checks PASS | `index.html`, `styles.css`, run `47334864935` |
+| Calculation module | PASS — 16/16 calculation unit tests and syntax check | `src/calculations.js`, `tests/calculations.test.js`, run `47334864935` |
+| Area converter | IMPLEMENTED for m², ft², acre, hectare only | `src/calculations.js` |
+| Rectangle area | IMPLEMENTED | `src/calculations.js` |
+| Triangle area | IMPLEMENTED using base and perpendicular height | `src/calculations.js` |
+| Four sides + interior diagonal | IMPLEMENTED with Heron formula and explicit interior-diagonal assumption | `src/calculations.js`, `src/app.js` |
+| Ownership fraction | IMPLEMENTED | `src/calculations.js` |\n| Four-vertex polygon area | IMPLEMENTED — Shoelace formula; rejects blank/self-intersecting inputs; CI pending | `src/calculations.js`, `src/app.js` |\n| Four-side plot perimeter | IMPLEMENTED — sums four side lengths; CI pending | `src/calculations.js`, `src/app.js` |
+| Bengali/English toggle and light/dark theme | Chromium smoke PASS at mobile and desktop viewports; broader UX QA pending | `src/app.js`, `styles.css`, run `47327756945` |
+| Automated test workflow | PASS — 17/17 tests per Chromium, Firefox and WebKit matrix job | `.github/workflows/core-tests.yml`, `tests/browser.test.js`, run `47337168423` |
+| Keyboard/focus checks | Targeted checks PASS; full accessibility audit pending | `styles.css`, `tests/browser.test.js`, run `47327756945` |
+
+## Deliberate limitations
+- Regional units such as Katha, Bigha and Decimal/Shotok are not enabled until jurisdiction-specific authoritative sources and test vectors are approved.
+- The quadrilateral diagonal must be an interior diagonal. The result is a mathematical estimate, not a survey or legal boundary certification.
+- No personal home address, workplace affiliation, personal contact details or maintainer identity is intentionally published in the public site UI.
+- The legacy V2/V3 ZIP recovery path is discontinued by user decision; new source will be written and maintained directly in GitHub.
+
+## Latest browser and test evidence
+- Cross-browser matrix [Run #78](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47337168423), exact commit `a5f207d70eba3ee5c8d960ff241e69bc8d7f6895`: Chromium, Firefox and WebKit all PASS; each ran 17/17 tests (1 browser smoke + 16 calculation tests).
+- GitHub Actions run [47335571859](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47335571859), code commit `b94a6298b2403676bb98b03c7813b66a7d81993e`: `npm test` passed (17/17); selected text contrast assertions passed at >=4.5:1 in light and dark themes.
+- Playwright Chromium at 390×844 verified all five calculator flows, invalid ownership share handling, language/theme toggles and no horizontal overflow.
+- At 1440×900, all five calculator flows and known-answer results passed; no horizontal overflow.
+- Targeted keyboard checks passed (re-run in Run #56 after correcting Tab/Shift+Tab direction): tab-order focus, visible focus outline, Enter activation of the rectangle calculator, keyboard entry and form submission (12×8=96 m²).
+- Associated labels and label-click focus were also checked.
+- Additional targeted accessibility evidence: Run #73 (`47336050964`) passed reduced-motion emulation (scroll behavior auto; tab transitions zero); Run #74 (`47336223534`) passed calculator tab accessible-name/`aria-pressed`, result `role=status`, and validation `role=alert` assertions. Remaining: manual NVDA/VoiceOver screen-reader testing, broader keyboard testing, untested contrast states/components, real-device testing, performance, privacy/security, SEO, and release verification. Targeted non-text boundary contrast now passes in Chromium, Firefox and WebKit (Run #102).
+
+## Next sequence
+1. Continue accessibility review with manual NVDA/VoiceOver testing, non-text contrast, and broader keyboard coverage.
+2. Run representative real-device regression; automated Chromium/Firefox/WebKit CI matrix is now PASS (Run #78).
+3. Complete About, Contact, Privacy and Disclaimer pages without exposing private address.
+4. Research and approve regional conversion sources before enabling local units.
+5. Reconcile all QA evidence and progress percentage before any release proposal.
+
+## Release safety
+No merge to `main`, no production deployment, and no public contact/address publication have been performed.
+
+## Expanded responsive regression — 2026-12-04
+- [Run #79](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47338043590), implementation commit `9ff9b6ad1e2e634fa350a66f3aa773c421372447`: Chromium, Firefox and WebKit all completed successfully.
+- Automated viewport coverage: 320, 360, 375, 390, 414, 430, 600, 700, 768, 820, 1024, 1280 and 1440 CSS pixels.
+- Each viewport checks horizontal document overflow, header brand/action overlap, and calculator tabs/panel bounds.
+- This does not replace real-device/touch testing. Manual screen-reader review, non-text contrast, performance, privacy/security, SEO and release verification remain outstanding.
+
+## Updated next sequence
+1. Expand keyboard coverage and record the manual NVDA/VoiceOver review limitation; do not claim manual testing unless actually performed.
+2. Complete About, Contact, Privacy and Disclaimer pages without publishing private address or workplace affiliation.
+3. Research and approve regional conversion sources before enabling local units.
+4. Reconcile all QA evidence and progress percentage before any release proposal.
+
+
+## Targeted non-text contrast result — 2026-12-04
+- [Run #102](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47341602964), test-only commit `3b91d837f8097d6fbec7f234c44b74b9ee51108c`: Chromium, Firefox and WebKit all passed 17/17 tests, 0 failures.
+- Automated >=3:1 boundary contrast assertions passed for the selected button, icon button, calculator tab, panel, input and select components in light and dark themes. A 200 ms wait allows the 150 ms theme transitions to complete before measurement.
+- This is a targeted automated check only, not a complete WCAG audit. Manual screen-reader, broader keyboard, untested contrast, real-device, performance, privacy/security, SEO and release work remain open.
+
+
+## Dedicated bilingual calculator routes — 2026-12-04
+- Added ten static calculator entry pages: five Bengali under `calculators/` and five English under `en/calculators/`.
+- Each route reuses the shared app/runtime and existing calculation functions; `body[data-tool]` activates the corresponding calculator. No duplicate formula engine or client-side router was introduced.
+- Each route has its own source-level title, meta description, formula explanation, worked example, FAQ and related-calculator navigation. The homepages link to all five tools in their respective language.
+- [Run #47365821536](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47365821536) passed Chromium, Firefox and WebKit, including route/source assertions, on exact head `b9ac59da298139c5f79f8a653674163eedee1bb9`.
+- Static WebApplication JSON-LD is now present on both homepages and all ten calculator pages; visible breadcrumbs are present on all ten calculator pages. Canonical URLs, hreflang and sitemap remain pending; do not invent a canonical host before the production domain is confirmed. No merge or deployment has occurred.
+
+
+## Structured data and breadcrumb QA — 2026-12-04
+- Added Schema.org `WebApplication` JSON-LD to all 12 homepage/calculator pages, with `inLanguage` aligned to Bengali or English.
+- Added visible responsive breadcrumb navigation to all ten calculator routes; homepages remain the root level.
+- The first new test run exposed a malformed test regex, not an application issue. Replaced the fragile regex extraction with explicit script-tag boundary extraction.
+- [Run #47368640622](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47368640622) passed Chromium, Firefox and WebKit on exact test head `5a465a31ce739473c71aa25497e7ab4dfb2e174e`.
+- Sitemap, canonical URLs, hreflang and absolute BreadcrumbList URLs remain pending production-host confirmation.
+
+
+## Formula/example and homepage schema regression — 2026-12-04
+- [Run #47369309456](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47369309456) passed Chromium, Firefox and WebKit; all three ran `npm test` successfully on exact head `fe2771933959b0e03bff1e11b935033e6232f309`.
+- Current bilingual calculator example/formula regression and English homepage WebApplication JSON-LD assertions are covered by automated tests. Independent editorial/legal review and real Google indexing evidence remain open.
+- Canonical, hreflang and sitemap generation remain blocked on confirmation of the production hostname and final deployment paths.
+
+
+## GitHub Pages hosting decision — 2026-12-04
+- User selected GitHub Pages as the intended hosting platform.
+- Reliability plan: `docs/GITHUB_PAGES_SITEMAP_PLAN.md`.
+- Expected default project-site URL is `https://apex-global-labs.github.io/Ban-Indlandcalculator/`, derived from owner/repository naming; Pages settings and live availability are not yet verified.
+- Sitemap, canonical, and hreflang must use the verified published URL and include the repository path.
+- Project-subdirectory `robots.txt` is not the shared `github.io` host-root robots file; do not treat its Sitemap directive as discovery. Plan is direct Search Console submission using the exact URL-prefix property.
+- Existing `.github/workflows/core-tests.yml` remains the cross-browser CI gate. A separate manual-only `.github/workflows/deploy-pages.yml` has been prepared; it can deploy only from `main` after Chromium/Firefox/WebKit tests and production build pass.
+- The user has separately granted conditional merge/release/deployment authority. This is not immediate deployment permission: all release gates must pass, and the exact Pages URL/settings must first be verified.
+- No Pages settings have been changed and no production deployment has occurred.
+
+
+## Production build and release workflow — 2026-12-04
+- Added `scripts/build-site.js` and `npm run build`. The staging artifact includes only public website files, 16 allowlisted routes, generated self-referencing canonical URLs, reciprocal Bengali/English hreflang on six page pairs, and the matching sitemap.
+- The build uses the existing sitemap route allowlist and one shared bilingual route registry; it does not introduce a duplicate router or formula engine.
+- Build requires a valid `SITEMAP_BASE_URL`; invalid host/path or missing URL stops the build. CI uses the expected Pages URL only as a fixture, not as proof of a live site.
+- [Run #47378156399](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47378156399) passed `npm test` and `npm run build` in Chromium, Firefox and WebKit on exact commit `6e6a141f37f7156a6556dc811f23809aa872f05d`.
+- Added manual-only Pages deployment workflow. It requires the verified URL as dispatch input, runs the three-browser quality/build matrix, and restricts deployment to the `main` branch after all checks pass. It has not been dispatched.
+- The complete 16-route simulated project-subpath regression passed in [Run #47376949494](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47376949494) on commit `06299ea1d280740b933b7bef68338708a7232733`.
+- Still blocked: verify Settings → Pages and live HTTPS URL; then run live route/asset and sitemap HTTP checks; then Search Console submission and fetch/processing verification. No production deployment yet.
+
+
+## Release review update — 2026-12-04
+- User screenshot confirms Repository Settings → Pages has Source set to **GitHub Actions** and **Enforce HTTPS** enabled. This verifies the source selection only; no deployment or public URL was shown.
+- Created draft [PR #1](https://github.com/apex-global-labs/Ban-Indlandcalculator/pull/1) from `feat/core-calculator-rebuild` to `main` for controlled review (409 commits, 46 changed files; 4,738 additions, 1 deletion). It remains unmerged and in draft state.
+- Latest PR head `1d4c9ef083af117d96b9369bdf3f31e26edbd684` passed [Run #47379958085](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47379958085): Chromium, Firefox and WebKit each passed `npm test` and `npm run build`.
+- The live expected URL has not been verified; an external page-open attempt did not return an inspectable response. Treat public HTTP status, route availability, sitemap fetch and Search Console processing as NOT VERIFIED.
+- Merge and deployment remain gated on the remaining release review, full QA, and live-site checks.
+
+
+## Seven calculator / 20-route update — 2026-12-04
+- Added Polygon Area and Plot Perimeter to the shared runtime and Bengali/English homepage tabs; homepage count is seven.
+- Added four dedicated static pages for these tools. `BILINGUAL_PAIRS` now contains eight pairs; sitemap allowlist contains 20 unique URLs.
+- New pages include distinct titles/descriptions, formula explanations, examples, FAQs, WebApplication JSON-LD, breadcrumbs, language switching and calculator tabs.
+- Polygon input validation rejects blank/whitespace coordinates and self-intersecting boundaries. Calculation/browser coverage has been expanded.
+- Current head `818b5af3255339c4b78f19c31078f371c0dc5b45`; exact-head CI Run #453 (`47391150890`) was in progress at last check. Earlier run #442 exposed stale test counts and short example text; those were corrected and await current-head verification.
+- PR #1 remains Draft and unmerged. GitHub Pages is not deployed; no live URL or sitemap fetch is claimed.

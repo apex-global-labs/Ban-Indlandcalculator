@@ -1,0 +1,223 @@
+import {
+  AREA_UNITS, convertArea, rectangleArea, triangleAreaFromBaseHeight,
+  quadrilateralAreaFromDiagonal, ownershipArea, formatNumber, polygonPerimeter, polygonArea
+} from "./calculations.js";
+
+const translations = {
+  bn: {
+    pageTitle:"Ban-Ind Land Calculator Pro — জমির হিসাব সহজে",pageDescription:"বাংলাদেশ ও ভারতের জমির পরিমাপের জন্য সহজ, যাচাইযোগ্য জমি ক্যালকুলেটর। আয়তন, একক রূপান্তর ও মালিকানার অংশ হিসাব করুন।",
+    eyebrow:"BANGLADESH & INDIA • LAND TOOLS", heroTitle:"জমির মাপ ও হিসাব করুন সহজে",
+    heroText:"দৈর্ঘ্য, প্রস্থ, ত্রিভুজ, জমির একক এবং মালিকানার অংশ—সব হিসাব এক জায়গায়।",
+    notice:"ফলাফল প্রাথমিক হিসাবের জন্য। জমির সীমানা, দলিল বা আইনি কাজে ব্যবহারের আগে লাইসেন্সধারী সার্ভেয়ার/সংশ্লিষ্ট কর্তৃপক্ষের মাধ্যমে যাচাই করুন।",
+    coreTools:"CORE TOOLS", chooseTool:"প্রয়োজনীয় ক্যালকুলেটর", toolCount:"৭টি টুল",
+    tabConverter:"একক রূপান্তর",tabRectangle:"আয়তাকার জমি",tabTriangle:"ত্রিভুজের ক্ষেত্রফল",tabQuad:"চার বাহু + কর্ণ",tabOwnership:"মালিকানার অংশ",tabPolygon:"বহুভুজের ক্ষেত্রফল",tabPerimeter:"জমির পরিসীমা",
+    resultLabel:"হিসাবের ফলাফল",resultHint:"তথ্য দিয়ে হিসাব শুরু করুন",howTitle:"হিসাব সম্পর্কে জানুন",exampleTitle:"উদাহরণ",faqTitle:"সাধারণ প্রশ্ন",
+    footerLine:"বাংলাদেশ ও ভারতের জমির হিসাবের সহায়ক টুল।",
+    calculate:"হিসাব করুন",from:"যে একক থেকে",to:"যে এককে",amount:"পরিমাণ",length:"দৈর্ঘ্য (মিটার)",width:"প্রস্থ (মিটার)",
+    base:"ভূমি (মিটার)",height:"উচ্চতা (মিটার)",a:"প্রথম বাহু AB (মিটার)",b:"দ্বিতীয় বাহু BC (মিটার)",
+    c:"তৃতীয় বাহু CD (মিটার)",d:"চতুর্থ বাহু DA (মিটার)",diagonal:"কর্ণ AC (মিটার)",
+    totalArea:"মোট জমির পরিমাণ (m²)",numerator:"আপনার অংশের লব",denominator:"মোট অংশের হর",x1:"বিন্দু ১ X (মিটার)",y1:"বিন্দু ১ Y (মিটার)",x2:"বিন্দু ২ X (মিটার)",y2:"বিন্দু ২ Y (মিটার)",x3:"বিন্দু ৩ X (মিটার)",y3:"বিন্দু ৩ Y (মিটার)",x4:"বিন্দু ৪ X (মিটার)",y4:"বিন্দু ৪ Y (মিটার)",side1:"বাহু ১ (মিটার)",side2:"বাহু ২ (মিটার)",side3:"বাহু ৩ (মিটার)",side4:"বাহু ৪ (মিটার)",
+    descConverter:"একটি পরিচিত ক্ষেত্রফলকে অন্য আন্তর্জাতিক এককে রূপান্তর করুন।",descRectangle:"দৈর্ঘ্য ও প্রস্থ দিয়ে আয়তাকার জমির ক্ষেত্রফল বের করুন।",
+    descTriangle:"ভূমি ও লম্ব উচ্চতা দিয়ে ত্রিভুজের ক্ষেত্রফল বের করুন।",descQuad:"ভেতরের একটি কর্ণ দিয়ে চতুর্ভুজকে দুই ত্রিভুজে ভাগ করে ক্ষেত্রফল বের করুন।",
+    descOwnership:"মোট জমি এবং ভগ্নাংশের ভিত্তিতে আপনার অংশের পরিমাণ বের করুন।",descPolygon:"সীমানার ক্রমানুসারে চারটি বিন্দুর স্থানাঙ্ক দিয়ে ক্ষেত্রফল বের করুন।",descPerimeter:"চারটি বাহুর দৈর্ঘ্য যোগ করে জমির পরিসীমা হিসাব করুন।",
+    formulaConverter:"সূত্র: ফলাফল = প্রদত্ত ক্ষেত্রফল × উৎস এককের m² মান ÷ গন্তব্য এককের m² মান। এখানে কেবল আন্তর্জাতিকভাবে নির্ধারিত m², ft², acre ও hectare একক রাখা হয়েছে; আঞ্চলিক কাঠা/বিঘা/শতক পরে নির্ভরযোগ্য উৎস যাচাই করে যোগ করা হবে।",
+    formulaRectangle:"সূত্র: ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ। দুই মাপ একই এককে (মিটার) দিতে হবে।",
+    formulaTriangle:"সূত্র: ক্ষেত্রফল = ½ × ভূমি × লম্ব উচ্চতা। উচ্চতা অবশ্যই ভূমির ওপর লম্ব হতে হবে।",
+    formulaQuad:"AB ও BC এবং AC দিয়ে প্রথম ত্রিভুজ; CD ও DA এবং AC দিয়ে দ্বিতীয় ত্রিভুজ। উভয়ের Heron সূত্রে ক্ষেত্রফল যোগ করা হয়। সব মাপ একই এককে দিন; AC কর্ণটি অবশ্যই চতুর্ভুজের ভেতরের কর্ণ হতে হবে এবং দুই ত্রিভুজের triangle inequality পূরণ করতে হবে।",
+    formulaOwnership:"সূত্র: আপনার অংশ = মোট জমি × (আপনার লব ÷ মোট হর)। লব হরের বেশি হতে পারবে না।",formulaPolygon:"Shoelace সূত্র: ½ × |Σ(xᵢyᵢ₊₁ − xᵢ₊₁yᵢ)|। চারটি বিন্দু সীমানার ক্রমানুসারে দিন; সব স্থানাঙ্ক মিটারে হতে হবে।",formulaPerimeter:"সূত্র: পরিসীমা = চারটি বাহুর দৈর্ঘ্যের যোগফল। সব মাপ মিটারে দিন।",
+    area:"ক্ষেত্রফল",owned:"আপনার জমির অংশ",percent:"মালিকানার হার",invalid:"ইনপুট যাচাই করুন",
+    errorPositive:"মানটি শূন্যের চেয়ে বড় সংখ্যা হতে হবে।",errorUnit:"এই ক্ষেত্রফল এককটি সমর্থিত নয়।",
+    errorTriangle:"দেওয়া বাহুগুলো দিয়ে ত্রিভুজ গঠন সম্ভব নয়।",errorShareNumerator:"আপনার অংশের লব একটি নিরাপদ পূর্ণসংখ্যা হতে হবে।",errorShareDenominator:"মোট অংশের হর একটি নিরাপদ পূর্ণসংখ্যা হতে হবে.",
+    errorShareRange:"লব হরের চেয়ে বড় হতে পারবে না।",errorResult:"ফলাফল গণনা করা সম্ভব হয়নি."
+  },
+  en: {
+    pageTitle:"Ban-Ind Land Calculator Pro | Land Area Calculators",pageDescription:"Calculate land area, convert square metres, square feet, acres and hectares, and estimate ownership shares with clear formulas and limitations.",
+    eyebrow:"BANGLADESH & INDIA • LAND TOOLS",heroTitle:"Measure and calculate land with confidence",
+    heroText:"Length, width, triangle area, area units and ownership shares in one place.",
+    notice:"Results are for preliminary estimation. Verify boundaries, deeds and legal measurements with a licensed surveyor or relevant authority before relying on them.",
+    coreTools:"CORE TOOLS",chooseTool:"Essential calculators",toolCount:"7 tools",
+    tabConverter:"Unit converter",tabRectangle:"Rectangle area",tabTriangle:"Triangle area",tabQuad:"4 sides + diagonal",tabOwnership:"Ownership share",tabPolygon:"Polygon area",tabPerimeter:"Plot perimeter",
+    resultLabel:"Calculated result",resultHint:"Enter values to calculate",howTitle:"About this calculation",exampleTitle:"Worked example",faqTitle:"Frequently asked questions",
+    footerLine:"A supporting land calculation tool for Bangladesh and India.",maintainer:"Ban-Ind Land Calculator Pro",
+    calculate:"Calculate",from:"Convert from",to:"Convert to",amount:"Amount",length:"Length (metres)",width:"Width (metres)",
+    base:"Base (metres)",height:"Perpendicular height (metres)",a:"Side AB (metres)",b:"Side BC (metres)",c:"Side CD (metres)",d:"Side DA (metres)",
+    diagonal:"Diagonal AC (metres)",totalArea:"Total land area (m²)",numerator:"Your share numerator",denominator:"Total share denominator",x1:"Vertex 1 X (metres)",y1:"Vertex 1 Y (metres)",x2:"Vertex 2 X (metres)",y2:"Vertex 2 Y (metres)",x3:"Vertex 3 X (metres)",y3:"Vertex 3 Y (metres)",x4:"Vertex 4 X (metres)",y4:"Vertex 4 Y (metres)",side1:"Side 1 (metres)",side2:"Side 2 (metres)",side3:"Side 3 (metres)",side4:"Side 4 (metres)",
+    descConverter:"Convert a known area into another internationally defined unit.",descRectangle:"Calculate rectangular land area from length and width.",
+    descTriangle:"Calculate triangle area using its base and perpendicular height.",descQuad:"Split a quadrilateral into two triangles using an interior diagonal and add their areas.",
+    descOwnership:"Calculate your portion from the total land area and a fractional share.",descPolygon:"Calculate a four-vertex polygon area from coordinates entered in boundary order.",descPerimeter:"Calculate a four-sided plot perimeter by adding its side lengths.",
+    formulaConverter:"Formula: result = input area × source unit m² factor ÷ target unit m² factor. Only internationally defined m², ft², acre and hectare are included. Regional units will be added only after source verification.",
+    formulaRectangle:"Formula: area = length × width. Enter both measurements in metres.",
+    formulaTriangle:"Formula: area = ½ × base × perpendicular height. The height must be perpendicular to the base.",
+    formulaQuad:"Triangle ABC uses AB, BC and AC; triangle ACD uses CD, DA and AC. Their Heron areas are added. Use the same unit for all lengths; AC must be an interior diagonal of the quadrilateral, and both triangles must satisfy triangle inequalities.",
+    formulaOwnership:"Formula: your share = total area × (your numerator ÷ total denominator). Numerator cannot exceed denominator.",formulaPolygon:"Shoelace formula: ½ × |Σ(xᵢyᵢ₊₁ − xᵢ₊₁yᵢ)|. Enter four vertices in boundary order, using metres for all coordinates.",formulaPerimeter:"Formula: perimeter = the sum of the four side lengths. Enter all lengths in metres.",
+    area:"Area",owned:"Your land share",percent:"Ownership percentage",invalid:"Please check the inputs",
+    errorPositive:"Value must be a number greater than zero.",errorUnit:"This area unit is not supported.",
+    errorTriangle:"These side lengths cannot form a triangle.",errorShareNumerator:"Share numerator must be a safe whole number.",errorShareDenominator:"Share denominator must be a safe whole number.",
+    errorShareRange:"Share numerator cannot exceed denominator.",errorResult:"The result could not be calculated."
+  }
+};
+
+const tools = {
+  converter:{seoTitle:{bn:"জমির একক রূপান্তর ক্যালকুলেটর | Ban-Ind Land Calculator",en:"Area Unit Converter | Ban-Ind Land Calculator"},seoDescription:{bn:"বর্গমিটার, বর্গফুট, একর ও হেক্টরের মধ্যে জমির ক্ষেত্রফল রূপান্তর করুন।",en:"Convert land area between square metres, square feet, acres and hectares with clear unit factors."},example:{bn:"উদাহরণ: ১ একর = ৪৩,৫৬০ বর্গফুট। একক রূপান্তর কেবল প্রদর্শিত নির্ধারিত এককগুলোর মধ্যে প্রযোজ্য।",en:"Example: 1 acre = 43,560 square feet. Conversion is limited to the supported, defined units."},faq:{bn:["কাঠা ও বিঘা কি এখানে রূপান্তর করা যায়?","এখনো নয়। এসব এককের সংজ্ঞা অঞ্চলভেদে বদলায়; নির্দিষ্ট এলাকার নির্ভরযোগ্য উৎস যাচাই না করে এগুলো যোগ করা হবে না।"],en:["Can I convert Katha and Bigha here?","Not yet. These units vary by region and will be added only after reliable jurisdiction-specific definitions are verified."]},title:{bn:"জমির একক রূপান্তর",en:"Area unit converter"},icon:"⇄",description:"descConverter",formula:"formulaConverter",fields:[
+    {name:"amount",label:"amount",type:"number",min:"0.000001",step:"any",default:"1"},
+    {name:"from",label:"from",type:"select",options:Object.keys(AREA_UNITS)},
+    {name:"to",label:"to",type:"select",options:Object.keys(AREA_UNITS),default:"sqft"}
+  ]},
+  rectangle:{seoTitle:{bn:"আয়তাকার জমির ক্ষেত্রফল ক্যালকুলেটর | Ban-Ind Land Calculator",en:"Rectangle Land Area Calculator | Ban-Ind Land Calculator"},seoDescription:{bn:"দৈর্ঘ্য ও প্রস্থ মিটারে দিয়ে আয়তাকার জমির ক্ষেত্রফল হিসাব করুন। সূত্র, উদাহরণ ও সীমাবদ্ধতা জানুন।",en:"Calculate rectangular land area from length and width in metres. See the formula, worked example and limitations."},example:{bn:"উদাহরণ: দৈর্ঘ্য ২০ মিটার এবং প্রস্থ ৩০ মিটার হলে ক্ষেত্রফল = ২০ × ৩০ = ৬০০ বর্গমিটার।",en:"Example: With a length of 20 metres and width of 30 metres, area = 20 × 30 = 600 m²."},faq:{bn:["দৈর্ঘ্য ও প্রস্থ কোন এককে দিতে হবে?","এই ক্যালকুলেটরে দুই মাপই মিটারে দিতে হবে। অন্য এককে মাপ থাকলে আগে একক রূপান্তর টুল ব্যবহার করুন।"],en:["Which units should I use for length and width?","Enter both measurements in metres. Convert other units first using the area or length units available to you."]},title:{bn:"আয়তাকার জমির ক্ষেত্রফল",en:"Rectangle land area"},icon:"▱",description:"descRectangle",formula:"formulaRectangle",fields:[
+    {name:"length",label:"length",type:"number",min:"0.000001",step:"any"},
+    {name:"width",label:"width",type:"number",min:"0.000001",step:"any"}
+  ]},
+  triangle:{seoTitle:{bn:"ত্রিভুজের ক্ষেত্রফল ক্যালকুলেটর | Ban-Ind Land Calculator",en:"Triangle Land Area Calculator | Ban-Ind Land Calculator"},seoDescription:{bn:"ভূমি ও লম্ব উচ্চতা ব্যবহার করে ত্রিভুজাকার জমির ক্ষেত্রফল হিসাব করুন।",en:"Calculate triangular land area using a base and perpendicular height, with a clear formula and example."},example:{bn:"উদাহরণ: ভূমি ১০ মিটার ও লম্ব উচ্চতা ৮ মিটার হলে ক্ষেত্রফল = ½ × ১০ × ৮ = ৪০ বর্গমিটার।",en:"Example: With a 10-metre base and 8-metre perpendicular height, area = ½ × 10 × 8 = 40 m²."},faq:{bn:["যেকোনো পাশের দৈর্ঘ্য কি উচ্চতা হিসেবে দেওয়া যাবে?","না। উচ্চতা অবশ্যই নির্বাচিত ভূমির ওপর লম্ব দূরত্ব হতে হবে; তির্যক বাহুর দৈর্ঘ্য উচ্চতা নয়।"],en:["Can I use any side length as the height?","No. Height must be the perpendicular distance to the selected base, not the length of a sloping side."]},title:{bn:"ত্রিভুজের ক্ষেত্রফল",en:"Triangle area"},icon:"△",description:"descTriangle",formula:"formulaTriangle",fields:[
+    {name:"base",label:"base",type:"number",min:"0.000001",step:"any"},
+    {name:"height",label:"height",type:"number",min:"0.000001",step:"any"}
+  ]},
+  quadrilateral:{seoTitle:{bn:"চার বাহু ও কর্ণ দিয়ে ক্ষেত্রফল ক্যালকুলেটর | Ban-Ind Land Calculator",en:"Quadrilateral Land Area Calculator | Ban-Ind Land Calculator"},seoDescription:{bn:"চার বাহু ও একটি ভেতরের কর্ণ দিয়ে দুটি ত্রিভুজের ক্ষেত্রফল যোগ করে হিসাব করুন।",en:"Estimate quadrilateral area from four ordered sides and an interior diagonal by splitting it into two triangles."},example:{bn:"উদাহরণ: চার বাহু ৫ মিটার করে এবং ভেতরের কর্ণ ৬ মিটার হলে দুটি ৫-৫-৬ ত্রিভুজের ক্ষেত্রফল ১২ বর্গমিটার করে; মোট ২৪ বর্গমিটার।",en:"Example: For four 5-metre sides and an interior diagonal of 6 metres, each 5-5-6 triangle has area 12 m²; total area is 24 m²."},faq:{bn:["চার বাহু দিলেই কি জমির সঠিক ক্ষেত্রফল পাওয়া যায়?","না। এই পদ্ধতিতে চার বাহুর সঙ্গে একটি ভেতরের কর্ণও প্রয়োজন। কর্ণটি দুই ত্রিভুজের বৈধতা নিশ্চিত করতে হবে; এটি জরিপ বা সীমানা যাচাই নয়।"],en:["Are four side lengths enough to determine the exact parcel area?","No. This method also needs an interior diagonal. Both resulting triangles must be valid; the calculation does not verify a surveyed boundary or parcel." ]},title:{bn:"চার বাহু ও কর্ণ দিয়ে ক্ষেত্রফল",en:"Quadrilateral area"},icon:"◇",description:"descQuad",formula:"formulaQuad",fields:[
+    {name:"a",label:"a",type:"number",min:"0.000001",step:"any"},
+    {name:"b",label:"b",type:"number",min:"0.000001",step:"any"},
+    {name:"c",label:"c",type:"number",min:"0.000001",step:"any"},
+    {name:"d",label:"d",type:"number",min:"0.000001",step:"any"},
+    {name:"diagonal",label:"diagonal",type:"number",min:"0.000001",step:"any"}
+  ]},
+  polygon:{seoTitle:{bn:"চার বিন্দুর বহুভুজ ক্ষেত্রফল",en:"Four-Vertex Polygon Area"},seoDescription:{bn:"চারটি বিন্দুর স্থানাঙ্ক দিয়ে জমির বহুভুজ ক্ষেত্রফল হিসাব করুন।",en:"Calculate a four-vertex polygon area from ordered coordinates."},example:{bn:"(০,০), (৪,০), (৪,৩), (০,৩) দিলে ক্ষেত্রফল ১২ বর্গমিটার।",en:"Coordinates (0,0), (4,0), (4,3), (0,3) produce 12 m²."},faq:{bn:["বিন্দু কীভাবে দেব?","সীমানা ধরে ধারাবাহিক ক্রমে চারটি বিন্দু দিন।"],en:["How do I enter vertices?","Enter four boundary vertices consecutively in clockwise or counter-clockwise order."]},title:{bn:"চার বিন্দুর বহুভুজ ক্ষেত্রফল",en:"Four-vertex polygon area"},icon:"⬠",description:"descPolygon",formula:"formulaPolygon",fields:["x1","y1","x2","y2","x3","y3","x4","y4"].map(name=>({name,label:name,type:"number",step:"any"}))},
+  perimeter:{seoTitle:{bn:"জমির পরিসীমা ক্যালকুলেটর",en:"Land Plot Perimeter Calculator"},seoDescription:{bn:"চারটি বাহুর দৈর্ঘ্য যোগ করে পরিসীমা হিসাব করুন।",en:"Calculate a four-sided plot perimeter from its side lengths."},example:{bn:"উদাহরণ: চার বাহুর দৈর্ঘ্য ২০, ১৫, ২০ ও ১৫ মিটার হলে মোট পরিসীমা ৭০ মিটার।",en:"Example: A plot with sides of 20, 15, 20 and 15 metres has a total perimeter of 70 metres."},faq:{bn:["জমির পরিসীমা বলতে কী বোঝায়?","জমির চারপাশের মোট দৈর্ঘ্যই পরিসীমা।"],en:["What is perimeter?","Perimeter is the total length around the plot boundary."]},title:{bn:"জমির পরিসীমা",en:"Land plot perimeter"},icon:"↔",description:"descPerimeter",formula:"formulaPerimeter",fields:[1,2,3,4].map(n=>({name:"side"+n,label:"side"+n,type:"number",min:"0.000001",step:"any"}))},
+  ownership:{seoTitle:{bn:"মালিকানার অংশের হিসাব ক্যালকুলেটর | Ban-Ind Land Calculator",en:"Land Ownership Share Calculator | Ban-Ind Land Calculator"},seoDescription:{bn:"মোট জমির ক্ষেত্রফল ও আপনার ভগ্নাংশের অংশ দিয়ে জমির পরিমাণ ও মালিকানার হার হিসাব করুন।",en:"Calculate a land share and ownership percentage from total area and a fractional ownership ratio."},example:{bn:"উদাহরণ: মোট জমি ১,০০০ বর্গমিটার এবং অংশ ১/৪ হলে আপনার অংশ = ১,০০০ × ১ ÷ ৪ = ২৫০ বর্গমিটার (২৫%)।",en:"Example: If total land is 1,000 m² and your share is 1/4, your portion is 1,000 × 1 ÷ 4 = 250 m² (25%)."},faq:{bn:["লব ও হর কী বোঝায়?","লব হলো আপনার অংশের সংখ্যা, আর হর হলো মোট সমান অংশের সংখ্যা। লব হরের চেয়ে বেশি হতে পারবে না। এই হিসাব নিজে থেকে আইনি মালিকানা প্রমাণ করে না।"],en:["What do numerator and denominator mean?","The numerator is the number of shares assigned to you; the denominator is the total number of equal shares. The numerator cannot exceed the denominator. This calculation does not prove legal ownership."]},title:{bn:"মালিকানার অংশের হিসাব",en:"Ownership share calculator"},icon:"◉",description:"descOwnership",formula:"formulaOwnership",fields:[
+    {name:"totalArea",label:"totalArea",type:"number",min:"0.000001",step:"any"},
+    {name:"numerator",label:"numerator",type:"number",min:"1",step:"1"},
+    {name:"denominator",label:"denominator",type:"number",min:"1",step:"1"}
+  ]}
+};
+
+let language = document.documentElement.lang === "en" ? "en" : "bn";
+const validTools = new Set(["converter","rectangle","triangle","quadrilateral","ownership","polygon","perimeter"]);
+let activeTool = validTools.has(document.body.dataset.tool) ? document.body.dataset.tool : "converter";
+const form = document.querySelector("#calculator-form");
+const resultValue = document.querySelector("#result-value");
+const resultDetail = document.querySelector("#result-detail");
+
+function t(key){return translations[language][key] || key;}
+function unitLabel(key){return AREA_UNITS[key].label;}
+function number(value,maximumFractionDigits=12){return formatNumber(value,maximumFractionDigits,language==="bn"?"bn-BD":"en-IN");}
+function applyLanguage(){
+  document.documentElement.lang = language;
+  const activeDefinition = tools[activeTool];
+  document.title = document.body.dataset.tool ? activeDefinition.seoTitle[language] : t("pageTitle");
+  const metaDescription = document.querySelector("#meta-description");
+  if(metaDescription) metaDescription.content = document.body.dataset.tool ? activeDefinition.seoDescription[language] : t("pageDescription");
+  document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n);});
+  document.querySelector("#language-toggle").textContent = language==="bn"?"English":"বাংলা";
+  document.querySelector("#tool-count").textContent=t("toolCount");
+  renderTool();
+}
+function renderTool(){
+  const tool=tools[activeTool];
+  document.querySelector("#tool-title").textContent=tool.title[language];
+  document.querySelector("#tool-kicker").textContent=activeTool.replaceAll("_"," ").toUpperCase();
+  document.querySelector("#tool-icon").textContent=tool.icon;
+  document.querySelector("#tool-description").textContent=t(tool.description);
+  document.querySelector("#formula-explanation").textContent=t(tool.formula);
+  document.querySelector("#worked-example").textContent=tool.example[language];
+  document.querySelector("#faq-question").textContent=tool.faq[language][0];
+  document.querySelector("#faq-answer").textContent=tool.faq[language][1];
+  document.querySelectorAll(".tool-tab").forEach(tab => tab.setAttribute("aria-pressed", String(tab.dataset.tool === activeTool)));
+  form.innerHTML="";
+  const grid=document.createElement("div");grid.className="form-grid";
+  for(const field of tool.fields){
+    const wrap=document.createElement("div");wrap.className="field";
+    const label=document.createElement("label");label.htmlFor=`field-${field.name}`;label.textContent=t(field.label);wrap.append(label);
+    let input;
+    if(field.type==="select"){
+      input=document.createElement("select");
+      for(const key of field.options){const option=document.createElement("option");option.value=key;option.textContent=unitLabel(key);input.append(option);}
+      input.value=field.default || field.options[0];
+    }else{
+      input=document.createElement("input");input.type="number";input.min=field.min;input.step=field.step;input.inputMode="decimal";input.placeholder=field.label;input.value=field.default||"";
+    }
+    input.id=`field-${field.name}`;input.name=field.name;input.required=true;wrap.append(input);grid.append(wrap);
+  }
+  form.append(grid);
+  const actions=document.createElement("div");actions.className="form-actions";
+  const button=document.createElement("button");button.type="submit";button.className="primary-button";button.textContent=t("calculate");actions.append(button);
+  const error=document.createElement("span");error.className="form-error";error.id="form-error";error.setAttribute("role","alert");actions.append(error);form.append(actions);
+  resultValue.textContent="—";resultDetail.textContent=t("resultHint");
+}
+function read(name){return Number(form.elements.namedItem(name)?.value);}
+function readCoordinate(name){const input=form.elements.namedItem(name);if(!input||input.value.trim()==="")throw new Error("Coordinate values are required.");return Number(input.value);}
+function showResult(value,detail){
+  resultValue.textContent=value;resultDetail.textContent=detail;
+}
+function focusInvalidField(message){
+  const fieldByMessage = [
+    [/Share numerator|cannot exceed|whole numbers/, "numerator"],
+    [/Share denominator/, "denominator"],
+    [/Total area/, "totalArea"],
+    [/^Area/, activeTool === "converter" ? "amount" : "totalArea"],
+    [/Length/, "length"], [/Width/, "width"], [/Base/, "base"], [/Height/, "height"],
+    [/^Side A/, "a"], [/^Side B/, "b"], [/^Side C/, "c"], [/^Side D/, "d"],
+    [/^Diagonal/, "diagonal"]
+  ];
+  const match = fieldByMessage.find(([pattern]) => pattern.test(message));
+  const field = match ? form.elements.namedItem(match[1]) : form.querySelector("input, select");
+  if (!field || typeof field.focus !== "function") return;
+  field.setAttribute("aria-invalid", "true");
+  field.setAttribute("aria-describedby", "form-error");
+  field.focus();
+}
+form.addEventListener("input", event=>{
+  if (event.target.matches("input, select")) {
+    event.target.removeAttribute("aria-invalid");
+    event.target.removeAttribute("aria-describedby");
+  }
+});
+form.addEventListener("submit",event=>{
+  event.preventDefault();
+  const error=document.querySelector("#form-error");error.textContent="";
+  form.querySelectorAll("[aria-invalid=true]").forEach(field=>{
+    field.removeAttribute("aria-invalid");field.removeAttribute("aria-describedby");
+  });
+  try{
+    let value,detail;
+    if(activeTool==="converter"){
+      const from=form.elements.from.value,to=form.elements.to.value;
+      value=convertArea(read("amount"),from,to);
+      showResult(`${number(value)} ${unitLabel(to)}`,`${number(read("amount"))} ${unitLabel(from)} = ${number(value)} ${unitLabel(to)}`);
+      return;
+    }
+    if(activeTool==="rectangle"){
+      value=rectangleArea(read("length"),read("width"));detail=`${t("area")}: ${number(value)} m²`;
+    }else if(activeTool==="triangle"){
+      value=triangleAreaFromBaseHeight(read("base"),read("height"));detail=`${t("area")}: ${number(value)} m²`;
+    }else if(activeTool==="quadrilateral"){
+      value=quadrilateralAreaFromDiagonal(read("a"),read("b"),read("c"),read("d"),read("diagonal"));detail=`${t("area")}: ${number(value)} m²`;
+    }else if(activeTool==="polygon"){
+      value=polygonArea([1,2,3,4].map(n=>({x:readCoordinate("x"+n),y:readCoordinate("y"+n)})));detail=`${t("area")}: ${number(value)} m²`;
+    }else if(activeTool==="perimeter"){
+      value=polygonPerimeter([1,2,3,4].map(n=>read("side"+n)));
+      showResult(`${number(value)} m`,language==="bn"?"মোট সীমানার দৈর্ঘ্য":"Total boundary length");return;
+    }else{
+      const result=ownershipArea(read("totalArea"),read("numerator"),read("denominator"));
+      showResult(`${number(result.area)} m²`,`${t("owned")}: ${number(result.area)} m² • ${t("percent")}: ${number(result.percentage,2)}%`);
+      return;
+    }
+    showResult(`${number(value)} m²`,detail);
+  }catch(err){
+    const message=err.message||"";
+    if(message.includes("greater than zero")) error.textContent=t("errorPositive");
+    else if(message.includes("Unsupported area unit")) error.textContent=t("errorUnit");
+    else if(message.includes("cannot form a triangle")) error.textContent=t("errorTriangle");
+    else if(message.includes("Share numerator")) error.textContent=t("errorShareNumerator");
+    else if(message.includes("Share denominator")) error.textContent=t("errorShareDenominator");
+    else if(message.includes("cannot exceed")) error.textContent=t("errorShareRange");
+    else error.textContent=t("errorResult");
+    focusInvalidField(message);
+  }
+});
+document.querySelector("#tool-tabs").addEventListener("click",event=>{
+  const button=event.target.closest("[data-tool]");if(!button)return;
+  activeTool=button.dataset.tool;
+  document.querySelectorAll(".tool-tab").forEach(tab=>tab.classList.toggle("active",tab===button));
+  renderTool();
+});
+document.querySelector("#language-toggle").addEventListener("click",()=>{language=language==="bn"?"en":"bn";applyLanguage();});
+document.querySelector("#theme-toggle").addEventListener("click",()=>document.body.classList.toggle("dark"));
+document.querySelector("#year").textContent=new Date().getFullYear();
+applyLanguage();

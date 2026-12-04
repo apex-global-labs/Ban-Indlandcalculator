@@ -1,0 +1,65 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  INDEXABLE_ROUTES,
+  buildSitemapXml,
+  normalizeSitemapBaseUrl
+} from "../scripts/generate-sitemap.js";
+
+const validBase = "https://apex-global-labs.github.io/Ban-Indlandcalculator/";
+
+test("sitemap base URL is normalized to the exact HTTPS project path", () => {
+  assert.equal(normalizeSitemapBaseUrl("https://apex-global-labs.github.io/Ban-Indlandcalculator"), validBase);
+  assert.equal(normalizeSitemapBaseUrl(validBase), validBase);
+});
+
+test("sitemap base URL rejects missing, insecure, wrong-host and wrong-path values", () => {
+  assert.throws(() => normalizeSitemapBaseUrl(""), /required/);
+  assert.throws(() => normalizeSitemapBaseUrl("http://apex-global-labs.github.io/Ban-Indlandcalculator/"), /HTTPS/);
+  assert.throws(() => normalizeSitemapBaseUrl("https://example.com/Ban-Indlandcalculator/"), /host must be/);
+  assert.throws(() => normalizeSitemapBaseUrl("https://apex-global-labs.github.io/"), /base path must be/);
+  assert.throws(() => normalizeSitemapBaseUrl(validBase + "?preview=1"), /query parameters/);
+});
+
+test("sitemap contains only the unique approved Bengali and English static routes", () => {
+  const xml = buildSitemapXml(validBase);
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+  assert.equal(locs.length, INDEXABLE_ROUTES.length);
+  assert.equal(new Set(locs).size, locs.length);
+  assert.ok(locs.includes(validBase));
+  assert.ok(locs.includes(validBase + "en/"));
+  assert.ok(locs.includes(validBase + "calculators/area-converter.html"));
+  assert.ok(locs.includes(validBase + "en/calculators/ownership-share.html"));
+  assert.ok(locs.includes(validBase + "calculators/polygon-area.html"));
+  assert.ok(locs.includes(validBase + "calculators/plot-perimeter.html"));
+  assert.ok(locs.includes(validBase + "en/calculators/polygon-area.html"));
+  assert.ok(locs.includes(validBase + "en/calculators/plot-perimeter.html"));
+  assert.ok(locs.includes(validBase + "privacy.html"));
+  for (const loc of locs) {
+    const url = new URL(loc);
+    assert.equal(url.protocol, "https:");
+    assert.equal(url.hostname, "apex-global-labs.github.io");
+    assert.ok(url.pathname.startsWith("/Ban-Indlandcalculator/"));
+    assert.equal(url.search, "");
+    assert.equal(url.hash, "");
+  }
+});
+
+test("sitemap output is valid XML structure and does not include unapproved query variants", () => {
+  const xml = buildSitemapXml(validBase);
+  assert.match(xml, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
+  assert.match(xml, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
+  assert.equal((xml.match(/<url>/g) || []).length, INDEXABLE_ROUTES.length);
+  assert.doesNotMatch(xml, /\?lang=|#|localhost|\.netlify\.app/);
+});
+
+test("every allowlisted route maps to an existing HTML file in the repository", async () => {
+  const { access } = await import("node:fs/promises");
+  const { fileURLToPath } = await import("node:url");
+  const { dirname, resolve } = await import("node:path");
+  const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+  for (const route of INDEXABLE_ROUTES) {
+    const relativeFile = route === "" ? "index.html" : route.endsWith("/") ? route + "index.html" : route;
+    try { await access(resolve(root, relativeFile)); } catch { assert.fail(`Missing sitemap route file: ${relativeFile}`); }
+  }
+});

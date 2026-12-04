@@ -1,0 +1,85 @@
+# Calculator Inventory
+
+**Status:** Reconciled against the clean rebuild branch. Initial implementations exist for seven Core tools; full browser QA and release acceptance remain pending.  
+**Source of initial names:** Earlier project scope notes; current implementation evidence is listed below.  
+**Rule:** IMPLEMENTED means code exists, not that the calculator has passed full QA.
+
+| ID | Calculator / feature | Known from prior archive notes | Tier proposal | Current verification |
+|---|---|---|---|---|
+| CALC-001 | Land Unit Converter | V2 | Core | IMPLEMENTED — international units only; regional units pending sources |
+| CALC-002 | Length × Width Area | V2 | Core | IMPLEMENTED — unit test included; browser QA pending |
+| CALC-003 | Four Sides + Diagonal | V2 | Core, subject to geometry validation | IMPLEMENTED — Heron split; diagonal must be interior; QA pending |
+| CALC-004 | Triangle Area Calculator | V2 | Core | IMPLEMENTED — base/perpendicular height; unit test included |
+| CALC-005 | Khatian Share (Ana-Gonda-Kora-Kranti) | V2 | Advanced pending regional/legal validation | NOT VERIFIED |
+| CALC-006 | Irregular Polygon Area | V3 addition | Advanced | NOT VERIFIED |
+| CALC-007 | Land Partition | V3 addition | Advanced | NOT VERIFIED |
+| CALC-008 | Ownership Fraction | V3 addition | Core basic / Advanced extended | IMPLEMENTED — fraction calculator; unit test included |
+| CALC-009 | Rectangular Perimeter | V3 addition | Advanced | NOT VERIFIED |
+| CALC-010 | Plot Price Comparison | V3 addition | Advanced | NOT VERIFIED |
+| CALC-011 | Map Scale Calculator | V3 addition | Advanced | NOT VERIFIED |\n| CALC-012 | Four-Vertex Polygon Area | New Core addition | Core | IMPLEMENTED — Shoelace formula; blank coordinates and self-intersections rejected; CI pending |\n| CALC-013 | Four-Side Plot Perimeter | New Core addition | Core | IMPLEMENTED — sum of four side lengths; CI pending |
+
+## Candidate backlog — not confirmed as implemented
+- Circular plot area.
+- Trapezoid area.
+- Multiple-plot aggregation.
+- Sale/valuation estimator.
+- Registration-cost estimator.
+- Advanced ownership/inheritance distribution.
+- GPS and coordinate-based area.
+
+## Required audit fields for every calculator
+- Source file and route.
+- Input labels and units.
+- Formula and derivation.
+- Geometric assumptions and sufficiency of measurements.
+- Valid and invalid input boundaries.
+- Precision and rounding rules.
+- Regional applicability and source references.
+- Expected test cases and observed results.
+- Mobile and desktop usability.
+- Status: PLANNED / IN PROGRESS / PASS / BLOCKED / NOT VERIFIED.
+
+Do not mark a calculator PASS until the source implementation has been inspected and calculation tests have passed.
+
+
+## Reconciled implementation and route inventory — 2026-12-04
+
+- Repository tree audited at `f36aa70a8840f2914f9c0dc1ed0215815815162e`; 19 tracked tree entries, including directories.
+- Actual application entry points: `index.html`, `styles.css`, `src/app.js`, `src/calculations.js`.
+- Public entry pages: Bengali homepage `index.html` and English homepage `en/index.html`.
+- Dedicated static calculator routes: five Bengali pages under `calculators/` and five English pages under `en/calculators/` (ten URLs total). They share `src/app.js` and the same five calculator implementations; `body[data-tool]` selects the active tool. They are static HTML entry pages, not a client-side router.
+- Each calculator page has source-level language, title, meta description, worked example, FAQ and four related-calculator links. `robots.txt` exists and permits crawling. Sitemap, canonical and hreflang are pending production-host confirmation.
+- Five implemented calculator tabs: converter, rectangle, triangle, quadrilateral and ownership share. The converter exposes only m², ft², acre and hectare.
+- `CALC-005` Khatian Share is not implemented; it must remain unverified until regional/legal share rules are sourced.
+- `CALC-008` Ownership Fraction is implemented as a basic fraction/percentage calculator; it is not a full inheritance or legal ownership-distribution engine.
+- Runtime code has no application framework, API client, database, localStorage or fetch-based persistence. Playwright is development-only.
+- UI and calculator metadata currently share `src/app.js`; formula functions are isolated in `src/calculations.js`.
+- Browser and calculation tests are in `tests/browser.test.js` and `tests/calculations.test.js`; CI matrix is Chromium, Firefox and WebKit.
+- Third-party request: Google Fonts is referenced by `index.html`. This requires privacy disclosure or a separately reviewed self-hosting decision.
+- This inventory records source presence and structure only; it does not certify all calculations, accessibility, privacy/security, performance or release readiness.
+
+
+## Dedicated bilingual calculator routes — 2026-12-04
+
+- Bengali: `calculators/area-converter.html`, `calculators/rectangle-area.html`, `calculators/triangle-area.html`, `calculators/quadrilateral-area.html`, `calculators/ownership-share.html`.
+- English: `en/calculators/area-converter.html`, `en/calculators/rectangle-area.html`, `en/calculators/triangle-area.html`, `en/calculators/quadrilateral-area.html`, `en/calculators/ownership-share.html`.
+- All ten pages reuse the shared calculator runtime and formulas; no duplicate calculation engine or registry was added.
+- Source-level route assertions and browser rendering checks passed in Chromium, Firefox and WebKit in [Run #47365821536](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47365821536).
+
+
+## Structured data and breadcrumbs — 2026-12-04
+
+- All 12 public homepage/calculator entry pages include a static Schema.org `WebApplication` JSON-LD block with a language value matching the HTML document (`bn` or `en`).
+- All ten dedicated calculator routes expose a visible, responsive breadcrumb navigation with a home link and current-page label. The homepage does not show a breadcrumb.
+- JSON-LD source parsing, schema type/language and rendered breadcrumb assertions are included in the browser regression suite. CI Run #47368640622 passed Chromium, Firefox and WebKit on exact test head `5a465a31ce739473c71aa25497e7ab4dfb2e174e`.
+- BreadcrumbList structured data is intentionally not added yet because its item URLs should be absolute and the production canonical hostname has not been confirmed.
+
+
+## Seven-calculator / bilingual route reconciliation — 2026-12-04
+
+- Current calculator tabs: converter, rectangle, triangle, quadrilateral, ownership share, polygon area and plot perimeter (seven total).
+- New Bengali routes: `calculators/polygon-area.html`, `calculators/plot-perimeter.html`.
+- New English routes: `en/calculators/polygon-area.html`, `en/calculators/plot-perimeter.html`.
+- Bilingual route registry now has eight pairs including both homepages; sitemap allowlist contains 20 unique URLs.
+- New tool pages use the shared `src/app.js` and calculation functions; no second formula engine or route registry has been created.
+- Current cross-browser CI is pending after updating tests for the 20-route inventory. Do not mark new tools PASS until exact-head Chromium, Firefox and WebKit jobs succeed.

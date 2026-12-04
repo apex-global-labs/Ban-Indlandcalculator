@@ -1,0 +1,114 @@
+# Progress Tracker
+
+**Updated:** 2026-12-04  
+**Branch:** feat/core-calculator-rebuild  
+**Measurement:** Partial points are awarded only against explicitly listed, evidence-backed subcriteria. These are implementation-work percentages, not release approval.
+
+## Progress views
+
+1. **Core Release Work Progress:** partial weighted progress within Core (60 points maximum).
+2. **Full Product Vision Work Progress:** partial weighted progress across Core + Advanced + Future (100 points maximum).
+3. **Verified Release Gate:** count of complete work packages whose full acceptance criteria have passed.
+4. **Documentation Foundation:** planning document read-back only; never product implementation.
+
+## Core — 60 points
+
+| Package | Weight | Earned now | Evidence-based subcriteria / remaining work | Status |
+|---|---:|---:|---|---|
+| Clean rebuild baseline and repository source inventory | 5 | 2 | Separate app branch and initial source tree created; complete dependency/file audit remains | IN PROGRESS |
+| Full source/code/route inventory | 5 | 2.5 | Recursive source tree, core source files, dependencies, calculator metadata and root-only route structure documented; detailed per-file review and remaining security/performance audits remain | IN PROGRESS |
+| Calculation architecture and formula baseline | 5 | 2.5 | Pure calculation module, input guards and formula notes created; independent formula/edge-case review remains | IN PROGRESS |
+| Regional unit evidence and conversion tests | 10 | 0 | Bangladesh/India jurisdictional factors and authoritative test vectors not yet approved | NOT VERIFIED |
+| Core calculator suite and tests | 15 | 9 | Seven initial Core calculator implementations, including four-vertex polygon area and four-side perimeter; latest calculation/browser regression for these additions is pending; real-device coverage remains | IN PROGRESS |
+| Responsive UX, Bengali/English, accessibility | 8 | 3.5 | 390×844 Chromium smoke passed language/theme toggles and no-overflow check; desktop/device/accessibility audits remain | IN PROGRESS |
+| Privacy, About, Contact, Disclaimer | 4 | 2.5 | Four standalone pages implemented and linked; all four page headings/home links and homepage footer links pass Chromium/Firefox/WebKit browser CI; legal/privacy review and hosting-provider details remain | IN PROGRESS |
+| Core SEO and indexable content | 3 | 2 | Homepage and fourteen static bilingual calculator routes have source titles/descriptions, formula/example/FAQ content, internal links and WebApplication JSON-LD; 20-route canonical/hreflang/sitemap build checks are pending final CI confirmation and indexing remains | IN PROGRESS |
+| Core regression, performance, release QA | 5 | 0 | Automated Chromium/Firefox/WebKit regression passes (Run #78); performance, real-device and release-gate evidence remain outstanding | NOT VERIFIED |
+| **Core subtotal** | **60** | **24** | **40% weighted implementation work** | **IN PROGRESS** |
+
+## Advanced — 30 points
+
+| Package | Weight | Earned now | Status |
+|---|---:|---:|---|
+| Extended calculator suite | 6 | 0 | PLANNED |
+| My Land Dashboard and local storage | 5 | 0 | PLANNED |
+| 2D Plot Designer | 4 | 0 | PLANNED |
+| Interactive 3D preview | 4 | 0 | PLANNED |
+| Reports and exports | 3 | 0 | PLANNED |
+| PWA and expanded offline features | 2 | 0 | PLANNED |
+| Additional language support | 2 | 0 | PLANNED |
+| Expanded SEO content and coverage | 4 | 0 | PLANNED |
+| **Advanced subtotal** | **30** | **0** | **0%** |
+
+## Future — 10 points
+
+| Package | Weight | Earned now | Status |
+|---|---:|---:|---|
+| GPS / GIS integrations | 3 | 0 | PLANNED |
+| Jurisdiction-specific legal/fee research tools | 2 | 0 | PLANNED |
+| Additional regional profiles and languages | 2 | 0 | PLANNED |
+| Optional cloud sync and security review | 2 | 0 | PLANNED |
+| Other validated user-requested research | 1 | 0 | PLANNED |
+| **Future subtotal** | **10** | **0** | **0%** |
+
+## Current calculation
+
+- **Core Release Work Progress:** 24 / 60 = **40%**.
+- **Full Product Vision Work Progress:** 24 / 100 = **24%**.
+- **Verified Release Gate:** 0 complete work packages; no release PASS claimed.
+- **Documentation Foundation:** 8 / 8 planning documents previously read back = **100% documentation verification** only.
+
+Latest QA evidence: Run #73 (`47336050964`, commit `2bbb96fbbe832173b6280cc084af57749c6e1ad8`) passed 17/17 tests including reduced-motion emulation; Run #74 (`47336223534`, commit `3678ed7b29251ed7e005d17e0d3187deb8bb8171`) passed 17/17 tests including calculator tab accessible-name/`aria-pressed`, result `role=status`, and validation `role=alert` checks. Run #69 (`47335571859`) remains evidence for selected text contrast >=4.5:1 in both themes; Run #56 remains evidence for corrected keyboard focus sequence. Automated Chromium/Firefox/WebKit matrix passed in Run #78 (`47337168423`, commit `a5f207d70eba3ee5c8d960ff241e69bc8d7f6895`), with 17/17 tests per browser and 0 failures. Manual screen-reader, broader keyboard, untested contrast states/components and real-device checks remain pending; targeted non-text component boundary contrast passed in Run #102. Progress is now 22.5/60 (37.5%) Core and 22.5/100 (22.5%) Full Vision after the four public trust/policy pages were implemented and browser-verified. QA-only improvements do not independently increase implementation progress. another weighted product feature. The legacy ZIP-recovery path was replaced by the user's clean-rebuild decision.
+
+## Rules
+
+- Partial points require the subcriteria and evidence stated in the table.
+- A code file being present does not automatically make a feature release-ready.
+- IN PROGRESS, PLANNED, BLOCKED, and NOT VERIFIED are not complete work packages.
+- The Verified Release Gate counts only complete packages with all acceptance criteria and evidence passed.
+- Keep historical percentages and commit references so progress is auditable.
+- Change weights only through a documented scope-change decision.
+
+
+Latest cross-browser evidence: [Run #78](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47337168423), commit `a5f207d70eba3ee5c8d960ff241e69bc8d7f6895` — Chromium, Firefox and WebKit each passed 17/17 tests. This is QA evidence only; weighted implementation progress remains 20.5/60 (34.17%) Core and 20.5/100 (20.5%) Full Vision, with no release gate PASS.
+
+Latest responsive QA evidence: [Run #79](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47338043590), implementation commit `9ff9b6ad1e2e634fa350a66f3aa773c421372447` — Chromium, Firefox and WebKit all passed automated checks at 13 viewport widths (320–1440 CSS px), covering horizontal overflow, header overlap, and calculator tab/panel bounds. This is headless browser evidence, not physical-device validation. Weighted progress remains 18/60 (30%) Core and 18/100 (18%) Full Vision; QA-only work does not earn additional implementation points. No release gate PASS is claimed.
+
+
+Latest targeted non-text contrast evidence: [Run #102](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47341602964), test-only commit `3b91d837f8097d6fbec7f234c44b74b9ee51108c` — Chromium, Firefox and WebKit each passed 17/17 tests with 0 failures. Selected component boundaries passed >=3:1 checks in light and dark themes. This is QA evidence only; weighted implementation progress remains 20.5/60 (34.17%) Core and 20.5/100 (20.5%) Full Vision, and no release gate PASS is claimed.
+
+
+## Source and route inventory update — 2026-12-04
+
+- The recursive Git tree and application entry points were audited at head `f36aa70a8840f2914f9c0dc1ed0215815815162e`.
+- `docs/ARCHITECTURE.md` now records the as-built architecture, runtime/development dependencies, root-only route structure, external Google Fonts request and audit limitations.
+- `docs/CALCULATOR_INVENTORY.md` now reconciles the five implemented calculator tabs with the actual root-only route and clarifies that Khatian Share and advanced ownership distribution remain unverified.
+- Partial credit of 2.5/5 is assigned to the source/code/route inventory package: the repository tree, primary source files, dependencies, calculator metadata and route structure are documented; detailed per-file review and separate security/performance audits remain open.
+- Updated weighted implementation progress: Core 20.5/60 = 34.17%; Full Product Vision 20.5/100 = 20.5%. This is not a release approval; Verified Release Gate remains 0.
+
+Latest implementation evidence: four public trust/policy pages (About, Contact, Privacy, Disclaimer) plus homepage footer navigation passed Chromium, Firefox and WebKit in [run #188](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47359784806), exact commit `ac4b6bb8f980a142f5e2e8cee7d392b0293afb9e`. Legal/privacy review, hosting-provider details, canonical domain, sitemap/robots and deployment remain outstanding.
+
+
+## Dedicated bilingual calculator SEO routes — 2026-12-04
+
+- Core SEO package increased from 0.5/3 to 1.5/3 after implementing and browser-verifying ten dedicated static calculator URLs (five Bengali and five English), unique source metadata, tool-specific formula/example/FAQ content and internal links.
+- [Run #47365821536](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47365821536) passed Chromium, Firefox and WebKit on exact head `b9ac59da298139c5f79f8a653674163eedee1bb9`.
+- Remaining SEO work includes content/editorial verification, canonical, hreflang, sitemap after hostname confirmation, structured data and real indexing validation. The weighted credit is partial and does not indicate release readiness.
+- Updated weighted progress: Core 23.5/60 = 39.17%; Full Product Vision 23.5/100 = 23.5%. Verified Release Gate remains 0 complete work packages.
+
+
+## Structured data and breadcrumb SEO work — 2026-12-04
+
+- Core SEO package increased from 1.5/3 to 2/3 after adding and verifying WebApplication JSON-LD on 12 public entry pages and visible breadcrumb navigation on all ten calculator routes.
+- [Run #47368640622](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47368640622) passed Chromium, Firefox and WebKit on exact head `5a465a31ce739473c71aa25497e7ab4dfb2e174e`.
+- Remaining SEO work includes canonical, hreflang, sitemap after hostname confirmation, editorial review and real indexing validation. This partial score is not release approval.
+- Updated weighted progress: Core 24/60 = 40%; Full Product Vision 24/100 = 24%. Verified Release Gate remains 0 complete work packages.
+
+
+## Seven-calculator / 20-route implementation update — 2026-12-04
+
+- The shared calculator runtime now exposes seven tools: converter, rectangle, triangle, quadrilateral, ownership share, four-vertex polygon area and four-side perimeter.
+- Added four static calculator pages: Bengali/English Polygon Area and Bengali/English Plot Perimeter. `BILINGUAL_PAIRS` now contains eight pairs; `INDEXABLE_ROUTES` contains 20 URLs.
+- Build and sitemap tests were updated to require all 20 routes. Browser tests now exercise polygon/perimeter in Bengali and English and reject blank polygon coordinates. Calculation tests reject blank/whitespace coordinates and self-intersecting boundaries.
+- Latest head at this update: `818b5af3255339c4b78f19c31078f371c0dc5b45`. CI Run #453 (`47391150890`) is in progress; prior run #442 exposed stale hard-coded counts in structured-data and bilingual-route tests, plus a too-short worked-example assertion. Those assertions/content have been corrected in later commits and must be revalidated by the latest head.
+- Weighted progress remains Core 24/60 = 40%; Full Product Vision 24/100 = 24% until current browser/build evidence passes. No release gate PASS is claimed.
