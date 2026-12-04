@@ -135,3 +135,12 @@ No merge to `main`, no production deployment, and no public contact/address publ
 - Exact tested PR head: `4734edd1bb8c2f5586a4a089dbb9d8f7839f3d5e`; push Run #476 (`47393340668`) and PR Run #477 (`47393350449`) each passed Chromium, Firefox and WebKit, with `npm test` and `npm run build` in every browser job.
 - GitHub Pages workflow remains manual-only. No deployment run or live HTTP verification is recorded; expected URL and sitemap remain unverified live.
 - Outstanding release work: dispatch Pages workflow from `main` with the verified project URL, verify all 20 routes/assets and sitemap over HTTPS, then perform performance, physical-device, manual accessibility and privacy/security checks.
+
+
+## Authoritative deployment state — 2026-12-04
+- PR #1 is merged to `main` as `c33ed62add624a7860aec581ba1d412058a61d64`.
+- GitHub Pages deployment [Run #47395417680](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47395417680) completed successfully. The deployment job published commit `f4b59fa11d4968fb7767c07b22501b48b50d487b` and GitHub Actions reported environment URL `https://apex-global-labs.github.io/Ban-Indlandcalculator/`.
+- Exact deployment workflow release matrix: Chromium, Firefox and WebKit all PASS; each ran `npm test` and `npm run build`; deploy job PASS.
+- Production source tree contains 20 HTML routes (2 homepages, 14 calculator pages, 4 policy/information pages). The generated build includes the 20-route sitemap and eight bilingual route pairs.
+- Public URL and sitemap direct HTTP checks remain NOT VERIFIED because outbound DNS resolution failed in this execution environment. Deployment success is confirmed by GitHub Actions, but it does not independently prove every route is reachable from all networks.
+- Search Console submission/processing, performance measurements, physical-device QA, manual screen-reader review and final legal/privacy review remain pending.
