@@ -260,6 +260,15 @@ function renderTool(){
   const error=document.createElement("span");error.className="form-error";error.id="form-error";error.setAttribute("role","alert");actions.append(error);form.append(actions);
   resultValue.textContent="—";resultDetail.textContent=t("resultHint");
 }
+function invalidatePolygonResult(){
+  currentResultText="";
+  resultValue.textContent="—";
+  resultDetail.textContent=t("resultHint");
+  const copyButton=form.querySelector('[data-action="copy"]');
+  if(copyButton)copyButton.disabled=true;
+  const error=form.querySelector("#form-error");
+  if(error)error.textContent="";
+}
 function readPolygonEditorInputs(){
   const points=[];
   for(let i=1;i<=polygonVertexCount;i++){
