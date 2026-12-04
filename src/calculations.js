@@ -181,6 +181,13 @@ export function polygonArea(vertices) {
     }
     return { x: Number(point.x), y: Number(point.y) };
   });
+  for (let i = 0; i < points.length; i += 1) {
+    const current = points[i];
+    const next = points[(i + 1) % points.length];
+    if (current.x === next.x && current.y === next.y) {
+      throw new Error("Consecutive polygon vertices must be distinct.");
+    }
+  }
   const cross = (a, b, c) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
   const onSegment = (a, b, p) =>
     Math.min(a.x, b.x) <= p.x && p.x <= Math.max(a.x, b.x) &&
