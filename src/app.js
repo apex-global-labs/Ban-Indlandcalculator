@@ -27,7 +27,7 @@ const translations = {
     formulaOwnership:"সূত্র: আপনার অংশ = মোট জমি × (আপনার লব ÷ মোট হর)। লব হরের বেশি হতে পারবে না।",formulaPolygon:"Shoelace সূত্র: ½ × |Σ(xᵢyᵢ₊₁ − xᵢ₊₁yᵢ)|। চারটি বিন্দু সীমানার ক্রমানুসারে দিন; সব স্থানাঙ্ক মিটারে হতে হবে।",formulaPerimeter:"সূত্র: পরিসীমা = চারটি বাহুর দৈর্ঘ্যের যোগফল। সব মাপ মিটারে দিন।",
     area:"ক্ষেত্রফল",owned:"আপনার জমির অংশ",percent:"মালিকানার হার",invalid:"ইনপুট যাচাই করুন",
     errorPositive:"মানটি শূন্যের চেয়ে বড় সংখ্যা হতে হবে।",errorUnit:"এই ক্ষেত্রফল এককটি সমর্থিত নয়।",
-    errorTriangle:"দেওয়া বাহুগুলো দিয়ে ত্রিভুজ গঠন সম্ভব নয়।",errorShareNumerator:"আপনার অংশের লব একটি নিরাপদ পূর্ণসংখ্যা হতে হবে।",errorShareDenominator:"মোট অংশের হর একটি নিরাপদ পূর্ণসংখ্যা হতে হবে.",
+    errorTriangle:"দেওয়া বাহুগুলো দিয়ে ত্রিভুজ গঠন সম্ভব নয়।",errorCoordinates:"বহুভুজের প্রতিটি বিন্দুর X ও Y স্থানাঙ্ক দিতে হবে।",errorPolygon:"বহুভুজের সীমানা যেন নিজেকে ছেদ না করে এবং ক্ষেত্রফল শূন্যের বেশি হয়।",errorShareNumerator:"আপনার অংশের লব একটি নিরাপদ পূর্ণসংখ্যা হতে হবে।",errorShareDenominator:"মোট অংশের হর একটি নিরাপদ পূর্ণসংখ্যা হতে হবে.",
     errorShareRange:"লব হরের চেয়ে বড় হতে পারবে না।",errorResult:"ফলাফল গণনা করা সম্ভব হয়নি."
   },
   en: {
@@ -52,7 +52,7 @@ const translations = {
     formulaOwnership:"Formula: your share = total area × (your numerator ÷ total denominator). Numerator cannot exceed denominator.",formulaPolygon:"Shoelace formula: ½ × |Σ(xᵢyᵢ₊₁ − xᵢ₊₁yᵢ)|. Enter four vertices in boundary order, using metres for all coordinates.",formulaPerimeter:"Formula: perimeter = the sum of the four side lengths. Enter all lengths in metres.",
     area:"Area",owned:"Your land share",percent:"Ownership percentage",invalid:"Please check the inputs",
     errorPositive:"Value must be a number greater than zero.",errorUnit:"This area unit is not supported.",
-    errorTriangle:"These side lengths cannot form a triangle.",errorShareNumerator:"Share numerator must be a safe whole number.",errorShareDenominator:"Share denominator must be a safe whole number.",
+    errorTriangle:"These side lengths cannot form a triangle.",errorCoordinates:"Enter both X and Y coordinates for every polygon vertex.",errorPolygon:"The polygon boundary must not cross itself, and its area must be greater than zero.",errorShareNumerator:"Share numerator must be a safe whole number.",errorShareDenominator:"Share denominator must be a safe whole number.",
     errorShareRange:"Share numerator cannot exceed denominator.",errorResult:"The result could not be calculated."
   }
 };
@@ -141,7 +141,7 @@ function renderTool(){
   resultValue.textContent="—";resultDetail.textContent=t("resultHint");
 }
 function read(name){return Number(form.elements.namedItem(name)?.value);}
-function readCoordinate(name){const input=form.elements.namedItem(name);if(!input||input.value.trim()==="")throw new Error("Coordinate values are required.");return Number(input.value);}
+function readCoordinate(name){const input=form.elements.namedItem(name);if(!input||input.value.trim()==="")throw new Error(`Coordinate ${name.toUpperCase()} is required.`);return Number(input.value);}
 function showResult(value,detail){
   resultValue.textContent=value;resultDetail.textContent=detail;
 }
@@ -153,10 +153,14 @@ function focusInvalidField(message){
     [/^Area/, activeTool === "converter" ? "amount" : "totalArea"],
     [/Length/, "length"], [/Width/, "width"], [/Base/, "base"], [/Height/, "height"],
     [/^Side A/, "a"], [/^Side B/, "b"], [/^Side C/, "c"], [/^Side D/, "d"],
-    [/^Diagonal/, "diagonal"]
+    [/^Diagonal/, "diagonal"],
+    [/^Side ([1-4])/, (_, side) => `side${side}`],
+    [/Coordinate ([XY][1-4]) is required/i, (_, coordinate) => coordinate.toLowerCase()],
+    [/Vertex ([1-4]) must have finite/i, (_, vertex) => `x${vertex}`]
   ];
   const match = fieldByMessage.find(([pattern]) => pattern.test(message));
-  const field = match ? form.elements.namedItem(match[1]) : form.querySelector("input, select");
+  const fieldName = match ? (typeof match[1] === "function" ? message.replace(match[0], match[1]) : match[1]) : null;
+  const field = fieldName ? form.elements.namedItem(fieldName) : form.querySelector("input, select");
   if (!field || typeof field.focus !== "function") return;
   field.setAttribute("aria-invalid", "true");
   field.setAttribute("aria-describedby", "form-error");
@@ -207,6 +211,8 @@ form.addEventListener("submit",event=>{
     else if(message.includes("Share numerator")) error.textContent=t("errorShareNumerator");
     else if(message.includes("Share denominator")) error.textContent=t("errorShareDenominator");
     else if(message.includes("cannot exceed")) error.textContent=t("errorShareRange");
+    else if(message.includes("Coordinate") || message.includes("finite x and y")) error.textContent=t("errorCoordinates");
+    else if(message.includes("Self-intersecting") || message.includes("Polygon area result")) error.textContent=t("errorPolygon");
     else error.textContent=t("errorResult");
     focusInvalidField(message);
   }
