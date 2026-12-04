@@ -76,7 +76,7 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
     ["triangle-area","triangle","Triangle Land Area","ত্রিভুজের ক্ষেত্রফল"],
     ["quadrilateral-area","quadrilateral","Quadrilateral Land Area","চার বাহু ও কর্ণ দিয়ে ক্ষেত্রফল"],
     ["ownership-share","ownership","Ownership share calculator","মালিকানার অংশের হিসাব"],
-    ["polygon-area","polygon","Four-Vertex Polygon Area","চার বিন্দুর বহুভুজ ক্ষেত্রফল"],
+    ["polygon-area","polygon","Polygon Area Calculator","বহুভুজের ক্ষেত্রফল ক্যালকুলেটর"],
     ["plot-perimeter","perimeter","Land Plot Perimeter","জমির পরিসীমা"]
   ];
   for (const [slug,tool,enTitle,bnTitle] of routes) {
@@ -197,7 +197,7 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   await englishSearch.fill("polygon");
   assert.equal(await page.locator('.tool-tab:not([hidden])').count(), 1);
   assert.equal(await page.locator('.tool-tab:not([hidden])').getAttribute("data-tool"), "polygon");
-  assert.equal(await page.locator("#tool-title").innerText(), "Four-vertex polygon area");
+  assert.equal(await page.locator("#tool-title").innerText(), "Polygon area");
   await englishSearch.fill("no matching tool");
   assert.equal(await page.locator('.tool-tab:not([hidden])').count(), 0);
   assert.equal(await page.locator("#tool-search-status").innerText(), "No calculators found.");
