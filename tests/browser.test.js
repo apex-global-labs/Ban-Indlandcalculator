@@ -450,6 +450,13 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   await page.locator('#calculator-form button[type="submit"]').click();
   assert.match(await page.locator('#result-value').innerText(),/6/);
 
+  // 2D designer preview is synchronized with coordinate inputs.
+  assert.equal(await page.locator("#plot-canvas").count(),1);
+  assert.equal(await page.locator("#plot-canvas .plot-vertex").count(),4);
+  assert.equal(await page.locator("#plot-status").innerText(),"নকশা প্রস্তুত — স্থানাঙ্ক পরিবর্তন করলে নকশাও বদলাবে।");
+  await page.locator("#field-x1").fill("1");
+  assert.equal(await page.locator("#plot-canvas .plot-vertex").count(),4);
+  assert.equal(await page.locator("#plot-status").innerText(),"নকশা প্রস্তুত — স্থানাঙ্ক পরিবর্তন করলে নকশাও বদলাবে।");
   // Polygon area and perimeter are exercised on Bengali and English homepages.
   await page.goto(baseUrl);
   await page.locator("#tool-title").waitFor();
