@@ -1,0 +1,41 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { resolve, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { INDEXABLE_ROUTES } from "../scripts/generate-sitemap.js";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const appRoutes = INDEXABLE_ROUTES.filter(route =>
+  route === "" || route === "en/" || route.includes("/calculators/") || route.startsWith("calculators/")
+);
+
+test("all homepage and calculator routes expose valid localized WebApplication JSON-LD", async () => {
+  assert.equal(appRoutes.length, 16);
+
+  for (const route of appRoutes) {
+    const file = route === "" ? "index.html" : route.endsWith("/") ? route + "index.html" : route;
+    const html = await readFile(resolve(root, file), "utf8");
+    const lang = html.match(/<html\s+lang="([^"]+)"/i)?.[1];
+    assert.ok(lang === "bn" || lang === "en", file + " must declare Bengali or English document language");
+
+    const blocks = [...html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+    assert.equal(blocks.length, 1, file + " must contain exactly one JSON-LD block");
+
+    let schema;
+    try {
+      schema = JSON.parse(blocks[0][1]);
+    } catch (error) {
+      assert.fail(file + " has invalid JSON-LD: " + error.message);
+    }
+
+    assert.equal(schema["@context"], "https://schema.org", file + " must use Schema.org context");
+    assert.equal(schema["@type"], "WebApplication", file + " must describe the calculator as a WebApplication");
+    assert.equal(schema.applicationCategory, "UtilitiesApplication", file + " must declare the utilities category");
+    assert.equal(schema.operatingSystem, "Any", file + " must declare supported operating system");
+    assert.equal(schema.isAccessibleForFree, true, file + " must declare free access accurately");
+    assert.equal(schema.inLanguage, lang, file + " JSON-LD language must match the HTML language");
+    assert.ok(typeof schema.name === "string" && schema.name.trim().length >= 8, file + " must have a useful schema name");
+    assert.ok(typeof schema.description === "string" && schema.description.trim().length >= 30, file + " must have a useful schema description");
+  }
+});

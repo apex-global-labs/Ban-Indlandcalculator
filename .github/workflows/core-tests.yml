@@ -1,0 +1,31 @@
+name: Core calculation and browser tests
+
+on:
+  push:
+    branches:
+      - feat/core-calculator-rebuild
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    name: ${{ matrix.browser }} browser regression
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-package-lock
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npm test
+        env:
+          PLAYWRIGHT_BROWSER: ${{ matrix.browser }}
+      - run: npm run build
+        env:
+          SITEMAP_BASE_URL: https://apex-global-labs.github.io/Ban-Indlandcalculator/

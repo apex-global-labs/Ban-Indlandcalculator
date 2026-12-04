@@ -1,0 +1,215 @@
+export const AREA_UNITS = Object.freeze({
+  sqm: { label: "m²", squareMetres: 1 },
+  sqft: { label: "ft²", squareMetres: 0.09290304 },
+  acre: { label: "acre", squareMetres: 4046.8564224 },
+  hectare: { label: "hectare", squareMetres: 10000 }
+});
+
+function positiveFinite(value, label) {
+  const number = Number(value);
+  if (!Number.isFinite(number) || number <= 0) {
+    throw new Error(`${label} must be a number greater than zero.`);
+  }
+  return number;
+}
+
+function positiveFiniteResult(value, label) {
+  if (!Number.isFinite(value) || value <= 0) {
+    throw new Error(`${label} result is outside the supported numeric range.`);
+  }
+  return value;
+}
+
+export function convertArea(value, fromUnit, toUnit) {
+  const amount = positiveFinite(value, "Area");
+  const from = AREA_UNITS[fromUnit];
+  const to = AREA_UNITS[toUnit];
+  if (!from || !to) throw new Error("Unsupported area unit.");
+  // Form the unit ratio first so an intermediate square-metre product cannot
+  // overflow when the final converted value is still representable.
+  return positiveFiniteResult(amount * (from.squareMetres / to.squareMetres), "Area conversion");
+}
+
+export function rectangleArea(length, width) {
+  return positiveFiniteResult(
+    positiveFinite(length, "Length") * positiveFinite(width, "Width"),
+    "Rectangle area"
+  );
+}
+
+export function triangleAreaFromBaseHeight(base, height) {
+  const b = positiveFinite(base, "Base");
+  const h = positiveFinite(height, "Height");
+  // Divide the larger dimension first to avoid an unnecessary intermediate overflow.
+  const area = b >= h ? (b / 2) * h : b * (h / 2);
+  return positiveFiniteResult(area, "Triangle area");
+}
+
+export function heronArea(sideA, sideB, sideC, labels = ["Side A", "Side B", "Side C"]) {
+  const a = positiveFinite(sideA, labels[0]);
+  const b = positiveFinite(sideB, labels[1]);
+  const c = positiveFinite(sideC, labels[2]);
+  const sides = [a, b, c].sort((left, right) => right - left);
+  const [largest, middle, smallest] = sides;
+  const x = 1;
+  const y = middle / largest;
+  const z = smallest / largest;
+  if (y + z <= x) {
+    const invalidLabel = a >= b && a >= c ? labels[0] : b >= a && b >= c ? labels[1] : labels[2];
+    throw new Error(`${invalidLabel} cannot form a triangle with the other two sides.`);
+  }
+  // Scaled Kahan/Heron form avoids avoidable overflow and cancellation
+  // in the unscaled semiperimeter product for large or near-degenerate sides.
+  const normalizedArea = 0.25 * Math.sqrt(
+    (x + (y + z)) * (z - (x - y)) * (z + (x - y)) * (x + (y - z))
+  );
+  return positiveFiniteResult(largest * (largest * normalizedArea), "Triangle area");
+}
+
+/**
+ * Quadrilateral vertices A-B-C-D in order:
+ * AB=a, BC=b, CD=c, DA=d and diagonal AC=e.
+ * The diagonal divides the shape into triangles ABC and ACD.
+ */
+export function quadrilateralAreaFromDiagonal(a, b, c, d, diagonal) {
+  const ac = positiveFinite(diagonal, "Diagonal");
+  const first = heronArea(a, b, ac, ["Side A", "Side B", "Diagonal"]);
+  const second = heronArea(c, d, ac, ["Side C", "Side D", "Diagonal"]);
+  return positiveFiniteResult(first + second, "Quadrilateral area");
+}
+
+export function ownershipArea(totalArea, numerator, denominator) {
+  const area = positiveFinite(totalArea, "Total area");
+  const n = positiveFinite(numerator, "Share numerator");
+  const d = positiveFinite(denominator, "Share denominator");
+  if (!Number.isSafeInteger(n)) {
+    throw new Error("Share numerator must be a safe whole number.");
+  }
+  if (!Number.isSafeInteger(d)) {
+    throw new Error("Share denominator must be a safe whole number.");
+  }
+  if (n > d) throw new Error("Share numerator cannot exceed denominator.");
+  return {
+    // Divide first: n <= d, so the ratio is in (0, 1] and cannot inflate area.
+    area: positiveFiniteResult(area * (n / d), "Ownership area"),
+    percentage: n / d * 100
+  };
+}
+
+export function formatNumber(value, maximumFractionDigits = 12, locale = "en-IN") {
+  if (!Number.isFinite(value)) throw new Error("Result is not finite.");
+  // Limit binary floating-point noise while retaining enough decimal places
+  // for the smallest values allowed by the calculator inputs.
+  const displayValue = Number(value.toPrecision(12));
+  return new Intl.NumberFormat(locale, {
+    maximumFractionDigits,
+    useGrouping: true
+  }).format(displayValue);
+}
+
+/**
+ * Build a jurisdiction-scoped area-unit profile.
+ * Factors are square metres per unit and must be supplied with a traceable source.
+ * No regional profile is enabled by default: local conventions can conflict.
+ */
+export function createRegionalAreaUnitProfile({ id, jurisdiction, source, units }) {
+  if (typeof id !== "string" || !/^[a-z0-9-]{2,40}$/.test(id)) {
+    throw new Error("Profile id must be a lowercase identifier.");
+  }
+  if (typeof jurisdiction !== "string" || !jurisdiction.trim()) {
+    throw new Error("Profile jurisdiction is required.");
+  }
+  if (typeof source !== "string" || !/^https:\/\//.test(source)) {
+    throw new Error("A verifiable HTTPS source is required for a regional profile.");
+  }
+  if (!units || typeof units !== "object" || Array.isArray(units) || Object.keys(units).length === 0) {
+    throw new Error("At least one regional unit definition is required.");
+  }
+  const normalized = {};
+  for (const [key, definition] of Object.entries(units)) {
+    if (!/^[a-z][a-z0-9_]{1,24}$/.test(key) || !definition ||
+        typeof definition.label !== "string" || !definition.label.trim() ||
+        !Number.isFinite(definition.squareMetres) || definition.squareMetres <= 0) {
+      throw new Error("Each regional unit needs a key, label and positive square-metre factor.");
+    }
+    normalized[key] = Object.freeze({
+      label: definition.label.trim(),
+      squareMetres: definition.squareMetres
+    });
+  }
+  return Object.freeze({
+    id,
+    jurisdiction: jurisdiction.trim(),
+    source,
+    units: Object.freeze(normalized)
+  });
+}
+
+export function convertAreaWithProfile(value, fromUnit, toUnit, profile) {
+  if (!profile || !profile.units) throw new Error("A regional unit profile is required.");
+  const from = profile.units[fromUnit];
+  const to = profile.units[toUnit];
+  if (!from || !to) throw new Error("Unsupported regional area unit for this jurisdiction.");
+  const amount = positiveFinite(value, "Area");
+  return positiveFiniteResult(amount * (from.squareMetres / to.squareMetres), "Area conversion");
+}
+
+/** Perimeter of a polygon from its ordered side lengths. */
+export function polygonPerimeter(sideLengths) {
+  if (!Array.isArray(sideLengths) || sideLengths.length < 3) {
+    throw new Error("A polygon needs at least three side lengths.");
+  }
+  const sides = sideLengths.map((side, index) => positiveFinite(side, `Side ${index + 1}`));
+  const total = sides.reduce((sum, side) => sum + side, 0);
+  return positiveFiniteResult(total, "Polygon perimeter");
+}
+
+/**
+ * Polygon area using the shoelace formula.
+ * Vertices must be supplied in boundary order using one consistent linear unit.
+ * Self-intersecting polygons are not supported.
+ */
+export function polygonArea(vertices) {
+  if (!Array.isArray(vertices) || vertices.length < 3) {
+    throw new Error("A polygon needs at least three vertices.");
+  }
+  const points = vertices.map((point, index) => {
+    if (!point || point.x == null || point.y == null || (typeof point.x === "string" && point.x.trim() === "") ||
+        (typeof point.y === "string" && point.y.trim() === "") ||
+        !Number.isFinite(Number(point.x)) || !Number.isFinite(Number(point.y))) {
+      throw new Error(`Vertex ${index + 1} must have finite x and y coordinates.`);
+    }
+    return { x: Number(point.x), y: Number(point.y) };
+  });
+  const cross = (a, b, c) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+  const onSegment = (a, b, p) =>
+    Math.min(a.x, b.x) <= p.x && p.x <= Math.max(a.x, b.x) &&
+    Math.min(a.y, b.y) <= p.y && p.y <= Math.max(a.y, b.y);
+  const intersects = (a, b, c, d) => {
+    const abC = cross(a, b, c), abD = cross(a, b, d);
+    const cdA = cross(c, d, a), cdB = cross(c, d, b);
+    if (((abC > 0 && abD < 0) || (abC < 0 && abD > 0)) &&
+        ((cdA > 0 && cdB < 0) || (cdA < 0 && cdB > 0))) return true;
+    return (abC === 0 && onSegment(a, b, c)) || (abD === 0 && onSegment(a, b, d)) ||
+      (cdA === 0 && onSegment(c, d, a)) || (cdB === 0 && onSegment(c, d, b));
+  };
+  for (let i = 0; i < points.length; i += 1) {
+    const nextI = (i + 1) % points.length;
+    for (let j = i + 1; j < points.length; j += 1) {
+      const nextJ = (j + 1) % points.length;
+      if (i === j || nextI === j || nextJ === i) continue;
+      if (intersects(points[i], points[nextI], points[j], points[nextJ])) {
+        throw new Error("Self-intersecting polygons are not supported.");
+      }
+    }
+  }
+  let twiceArea = 0;
+  for (let i = 0; i < points.length; i += 1) {
+    const current = points[i];
+    const next = points[(i + 1) % points.length];
+    twiceArea += current.x * next.y - next.x * current.y;
+  }
+  const area = Math.abs(twiceArea) / 2;
+  return positiveFiniteResult(area, "Polygon area");
+}
+

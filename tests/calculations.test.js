@@ -1,0 +1,259 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  convertArea, rectangleArea, triangleAreaFromBaseHeight,
+  heronArea, quadrilateralAreaFromDiagonal, ownershipArea, formatNumber,
+  createRegionalAreaUnitProfile, convertAreaWithProfile, polygonPerimeter, polygonArea
+} from "../src/calculations.js";
+
+test("area conversion uses defined square-metre factors",()=>{
+  assert.equal(convertArea(1,"acre","sqm"),4046.8564224);
+  assert.equal(convertArea(1,"hectare","sqm"),10000);
+  assert.equal(convertArea(1,"sqm","sqft"),1/0.09290304);
+});
+test("rejects unsupported area units and non-positive values",()=>{
+  assert.throws(()=>convertArea(1,"katha","sqm"),/Unsupported/);
+  assert.throws(()=>convertArea(0,"sqm","sqft"),/greater than zero/);
+  assert.throws(()=>convertArea(-2,"sqm","sqft"),/greater than zero/);
+});
+test("rectangle area is length multiplied by width",()=>{
+  assert.equal(rectangleArea(20,10),200);
+  assert.throws(()=>rectangleArea(0,10),/greater than zero/);
+});
+test("triangle area uses perpendicular base and height",()=>{
+  assert.equal(triangleAreaFromBaseHeight(10,6),30);
+});
+test("Heron formula calculates a 3-4-5 triangle",()=>{
+  assert.equal(heronArea(3,4,5),6);
+  assert.throws(()=>heronArea(1,2,3),/cannot form a triangle/);
+});
+test("quadrilateral area sums the two diagonal triangles",()=>{
+  // A 4m x 3m rectangle split by a 5m diagonal: two 6m² triangles.
+  assert.equal(quadrilateralAreaFromDiagonal(4,3,4,3,5),12);
+  assert.throws(()=>quadrilateralAreaFromDiagonal(1,2,1,2,5),/cannot form a triangle/);
+});
+test("ownership share is calculated from a valid fraction",()=>{
+  assert.deepEqual(ownershipArea(120,1,4),{area:30,percentage:25});
+  assert.throws(()=>ownershipArea(120,5,4),/cannot exceed/);
+  assert.throws(()=>ownershipArea(120,1.5,4),/whole number/);
+});
+
+test("area conversion round-trips between supported units",()=>{
+  const acres=2.5;
+  const squareMetres=convertArea(acres,"acre","sqm");
+  const roundTrip=convertArea(squareMetres,"sqm","acre");
+  assert.ok(Math.abs(roundTrip-acres)<1e-12);
+  assert.ok(Math.abs(convertArea(acres,"acre","hectare")-1.0117141056)<1e-10);
+});
+test("all dimension functions reject non-finite values",()=>{
+  assert.throws(()=>rectangleArea(Infinity,2),/greater than zero/);
+  assert.throws(()=>triangleAreaFromBaseHeight(NaN,2),/greater than zero/);
+  assert.throws(()=>heronArea(3,4,-5),/greater than zero/);
+});
+test("triangle area rejects zero and negative dimensions",()=>{
+  assert.throws(()=>triangleAreaFromBaseHeight(0,5),/greater than zero/);
+  assert.throws(()=>triangleAreaFromBaseHeight(5,-1),/greater than zero/);
+});
+test("quadrilateral calculation rejects invalid or degenerate diagonal triangles",()=>{
+  assert.throws(()=>quadrilateralAreaFromDiagonal(4,3,4,3,0),/greater than zero/);
+  assert.throws(()=>quadrilateralAreaFromDiagonal(2,2,2,2,10),/cannot form a triangle/);
+});
+test("ownership share accepts full ownership and rejects zero denominator",()=>{
+  assert.deepEqual(ownershipArea(75,1,1),{area:75,percentage:100});
+  assert.throws(()=>ownershipArea(75,1,0),/greater than zero/);
+});
+test("number formatting preserves small non-zero values and controls rounding",()=>{
+  assert.equal(formatNumber(0.000001),"0.000001");
+  assert.equal(formatNumber(1e-12),"0.000000000001");
+  assert.equal(formatNumber(1234.56789,2),"1,234.57");
+  assert.equal(formatNumber(1.23456789012345),"1.23456789012");
+  assert.equal(formatNumber(43560.00000000001),"43,560");
+  assert.equal(formatNumber(1234567.89,2,"en-IN"),"12,34,567.89");
+  assert.equal(formatNumber(1234567.89,2,"bn-BD"),"১২,৩৪,৫৬৭.৮৯");
+  assert.equal(formatNumber(0.000001,12,"bn-BD"),"০.০০০০০১");
+});
+
+test("number formatting rejects non-finite results",()=>{
+  assert.equal(typeof formatNumber(1234.5),"string");
+  assert.throws(()=>formatNumber(Infinity),/not finite/);
+});
+
+
+test("quadrilateral area scales with the square of linear dimensions",()=>{
+  const base=quadrilateralAreaFromDiagonal(4,3,4,3,5);
+  const doubled=quadrilateralAreaFromDiagonal(8,6,8,6,10);
+  assert.equal(base,12);
+  assert.equal(doubled,base*4);
+});
+test("quadrilateral rejects a diagonal that cannot fit either triangle",()=>{
+  assert.throws(()=>quadrilateralAreaFromDiagonal(2,3,4,5,10),/cannot form a triangle/);
+  assert.throws(()=>quadrilateralAreaFromDiagonal(2,3,4,5,1),/cannot form a triangle/);
+});
+test("Heron formula remains positive for a valid near-degenerate triangle",()=>{
+  const area=heronArea(2,2,3.999);
+  assert.ok(area>0);
+  assert.ok(Number.isFinite(area));
+});
+
+
+test("Heron validation identifies the specific side that violates triangle inequality",()=>{
+  assert.throws(()=>heronArea(2,3,6,["Side A","Side B","Diagonal"]),/Diagonal cannot form a triangle/);
+  assert.throws(()=>heronArea(10,2,3,["Side A","Side B","Diagonal"]),/Side A cannot form a triangle/);
+  assert.throws(()=>heronArea(2,10,3,["Side A","Side B","Diagonal"]),/Side B cannot form a triangle/);
+});
+
+
+test("Heron formula rejects every exact degenerate triangle boundary",()=>{
+  assert.throws(()=>heronArea(2,3,5),/Side C cannot form a triangle/);
+  assert.throws(()=>heronArea(2,5,3),/Side B cannot form a triangle/);
+  assert.throws(()=>heronArea(5,2,3),/Side A cannot form a triangle/);
+});
+
+test("quadrilateral rejects exact diagonal boundaries for both split triangles",()=>{
+  // For triangle ABC, diagonal AC must be strictly between |a-b| and a+b.
+  assert.throws(()=>quadrilateralAreaFromDiagonal(2,3,4,3,5),/Diagonal cannot form a triangle/);
+  assert.throws(()=>quadrilateralAreaFromDiagonal(2,3,4,3,1),/Side B cannot form a triangle/);
+  // For triangle ACD, the same strict bounds apply to sides C and D.
+  assert.throws(()=>quadrilateralAreaFromDiagonal(4,3,2,3,5),/Diagonal cannot form a triangle/);
+  assert.throws(()=>quadrilateralAreaFromDiagonal(2,2,4,3,1),/Side C cannot form a triangle/);
+});
+
+test("quadrilateral valid geometry produces a finite positive area",()=>{
+  for (const values of [
+    [4,3,4,3,5],
+    [7,8,6,5,9],
+    [2,2,2,2,2]
+  ]) {
+    const area=quadrilateralAreaFromDiagonal(...values);
+    assert.ok(Number.isFinite(area) && area>0, "Expected a finite positive area for " + values.join(","));
+  }
+});
+
+
+test("ownership share rejects unsafe integer fractions that cannot be represented exactly",()=>{
+  assert.throws(()=>ownershipArea(100,9007199254740992,9007199254740992),/Share numerator must be a safe whole number/);
+  assert.throws(()=>ownershipArea(100,1,9007199254740992),/Share denominator must be a safe whole number/);
+});
+
+test("area calculations reject results outside the finite numeric range",()=>{
+  assert.throws(()=>rectangleArea(1e308,2),/outside the supported numeric range/);
+  assert.equal(triangleAreaFromBaseHeight(1e308,2),1e308);
+  assert.throws(()=>convertArea(1e308,"acre","sqm"),/outside the supported numeric range/);
+  assert.deepEqual(ownershipArea(1e308,1,1),{area:1e308,percentage:100});
+});
+
+
+test("scaled Heron calculation remains finite for large valid triangles",()=>{
+  const area=heronArea(1e154,1e154,1e154);
+  const expected=(Math.sqrt(3)/4)*1e308;
+  assert.ok(Number.isFinite(area));
+  assert.ok(Math.abs(area-expected)/expected<1e-12);
+});
+
+test("area calculations reject positive inputs whose results underflow or overflow",()=>{
+  assert.throws(()=>heronArea(1e-200,1e-200,1e-200),/outside the supported numeric range/);
+  assert.throws(()=>quadrilateralAreaFromDiagonal(1.5e154,1.5e154,1.5e154,1.5e154,1.5e154),/outside the supported numeric range/);
+});
+
+
+test("triangle and ownership calculations avoid avoidable intermediate overflow",()=>{
+  assert.equal(triangleAreaFromBaseHeight(1e308,2),1e308);
+  assert.equal(triangleAreaFromBaseHeight(2,1e308),1e308);
+  assert.equal(ownershipArea(1e308,2,2).area,1e308);
+  assert.equal(ownershipArea(1e308,1,2).area,5e307);
+});
+
+
+test("numeric input validation rejects blank, whitespace, negative and non-finite values",()=>{
+  for (const invalid of ["", "   ", -1, "-2", Infinity, -Infinity, NaN, "Infinity", "1e309"]) {
+    assert.throws(()=>rectangleArea(invalid,2),/greater than zero/,
+      "Rectangle length should reject invalid value " + String(invalid));
+    assert.throws(()=>convertArea(invalid,"sqm","sqft"),/greater than zero/,
+      "Area conversion should reject invalid value " + String(invalid));
+  }
+});
+
+test("ownership fractions require positive safe whole numbers for both fields",()=>{
+  for (const [numerator,denominator] of [[1.5,4],[1,4.5],[0,4],[1,0],[-1,4],[1,-4]]) {
+    assert.throws(()=>ownershipArea(100,numerator,denominator),
+      /greater than zero|safe whole number/,
+      "Ownership should reject fraction " + numerator + "/" + denominator);
+  }
+  assert.deepEqual(ownershipArea("100","2","5"),{area:40,percentage:40});
+});
+
+
+test("area conversion avoids intermediate overflow when the converted result is finite",()=>{
+  const converted=convertArea(1e308,"acre","hectare");
+  assert.ok(Number.isFinite(converted));
+  assert.ok(Math.abs(converted/1e308-(4046.8564224/10000))<1e-12);
+});
+
+
+test("every supported area-unit pair converts and round-trips within floating-point tolerance",()=>{
+  const units=["sqm","sqft","acre","hectare"];
+  const amount=123.456789;
+  for (const fromUnit of units) {
+    assert.equal(convertArea(amount,fromUnit,fromUnit),amount,
+      "Identity conversion should preserve " + fromUnit);
+    for (const toUnit of units) {
+      const converted=convertArea(amount,fromUnit,toUnit);
+      assert.ok(Number.isFinite(converted) && converted>0,
+        "Expected a finite positive conversion from " + fromUnit + " to " + toUnit);
+      const roundTrip=convertArea(converted,toUnit,fromUnit);
+      assert.ok(Math.abs(roundTrip-amount)<=Math.max(1,amount)*1e-12,
+        "Round-trip precision exceeded tolerance for " + fromUnit + " -> " + toUnit);
+    }
+  }
+});
+
+
+test("number formatting handles rounding boundaries and locale-specific grouping",()=>{
+  assert.equal(formatNumber(1.0049,2,"en-IN"),"1");
+  assert.equal(formatNumber(1.005,2,"en-IN"),"1.01");
+  assert.equal(formatNumber(999.994,2,"en-IN"),"999.99");
+  assert.equal(formatNumber(999.995,2,"en-IN"),"1,000");
+  assert.equal(formatNumber(1234567.895,2,"en-IN"),"12,34,567.9");
+  assert.equal(formatNumber(1.005,2,"bn-BD"),"১.০১");
+  assert.equal(formatNumber(999.995,2,"bn-BD"),"১,০০০");
+});
+
+test("regional unit profiles require jurisdiction and traceable factors", () => {
+  const profile = createRegionalAreaUnitProfile({
+    id: "test-district",
+    jurisdiction: "Test District",
+    source: "https://example.gov/land-units",
+    units: { local_unit: { label: "Local unit", squareMetres: 100 } }
+  });
+  assert.equal(convertAreaWithProfile(2, "local_unit", "local_unit", profile), 2);
+  assert.throws(() => createRegionalAreaUnitProfile({
+    id: "missing-source", jurisdiction: "Test", source: "not-a-url",
+    units: { local_unit: { label: "Local", squareMetres: 100 } }
+  }), /HTTPS source/);
+  assert.throws(() => createRegionalAreaUnitProfile({
+    id: "bad-factor", jurisdiction: "Test", source: "https://example.gov/source",
+    units: { local_unit: { label: "Local", squareMetres: 0 } }
+  }), /positive square-metre factor/);
+  assert.throws(() => convertAreaWithProfile(1, "local_unit", "other", profile), /Unsupported regional/);
+});
+
+test("polygon perimeter validates at least three positive sides", () => {
+  assert.equal(polygonPerimeter([3, 4, 5]), 12);
+  assert.throws(() => polygonPerimeter([2, 3]), /at least three/);
+  assert.throws(() => polygonPerimeter([2, 0, 3]), /greater than zero/);
+});
+
+test("shoelace polygon area handles rectangles, concave shapes and reversed order", () => {
+  const rectangle = [{x:0,y:0},{x:4,y:0},{x:4,y:3},{x:0,y:3}];
+  assert.equal(polygonArea(rectangle), 12);
+  assert.equal(polygonArea([...rectangle].reverse()), 12);
+  assert.equal(polygonArea([{x:0,y:0},{x:4,y:0},{x:2,y:1},{x:4,y:4},{x:0,y:4}]), 12);
+  assert.throws(() => polygonArea([{x:0,y:0},{x:1,y:1}]), /at least three/);
+  assert.throws(() => polygonArea([{x:0,y:0},{x:1,y:1},{x:NaN,y:2}]), /finite x and y/);
+  assert.throws(() => polygonArea([{x:0,y:0},{x:1,y:0},{x:2,y:0}]), /outside the supported numeric range/);
+});
+
+test("polygon area rejects blank coordinates and self-intersecting boundaries", () => {
+  assert.throws(() => polygonArea([{x:"",y:0},{x:4,y:0},{x:4,y:3},{x:0,y:3}]), /finite x and y/);
+  assert.throws(() => polygonArea([{x:0,y:0},{x:4,y:3},{x:0,y:3},{x:4,y:0}]), /Self-intersecting/);
+});

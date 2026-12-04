@@ -1,0 +1,19 @@
+{
+  "name": "ban-ind-land-calculator-pro",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mobile-first Bengali and English land calculation tools for Bangladesh and India.",
+  "scripts": {
+    "test": "node --check src/app.js && node --test",
+    "test:core": "node --test tests/*.test.js",
+    "sitemap:generate": "node scripts/generate-sitemap.js",
+    "build": "node scripts/build-site.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.1"
+  }
+}

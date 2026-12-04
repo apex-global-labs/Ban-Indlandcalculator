@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12372a">
+  <meta id="meta-description" name="description" content="Convert a known area into another internationally defined unit.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ban-Ind Land Calculator Pro">
+  <meta property="og:title" content="Area unit converter | Ban-Ind Land Calculator">
+  <meta property="og:description" content="Convert a known area into another internationally defined unit.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Area unit converter | Ban-Ind Land Calculator">
+  <meta name="twitter:description" content="Convert a known area into another internationally defined unit.">
+  <title>Area unit converter | Ban-Ind Land Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="module" src="../../src/app.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Area unit converter",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "inLanguage": "en",
+    "description": "A free area unit converter with a clear formula, worked example and limitations."
+  }
+  </script>
+</head>
+<body data-tool="converter">
+  <header class="site-header">
+    <a class="brand" href="../../en/index.html" aria-label="Ban-Ind Land Calculator Pro home">
+      <span class="brand-mark" aria-hidden="true">ভূ</span>
+      <span><strong>Ban-Ind Land Calculator</strong><small>Clear and practical land calculations</small></span>
+    </a>
+    <div class="header-actions">
+      <button id="language-toggle" class="quiet-button" type="button" aria-label="Switch language">বাংলা</button>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Change theme">◐</button>
+    </div>
+  </header>
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol><li><a href="../../en/index.html">Home</a></li><li aria-current="page">Area unit converter</li></ol>
+    </nav>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="eyebrow">BANGLADESH & INDIA • LAND TOOLS</p>
+        <h1 data-i18n="heroTitle">Calculate land area with clarity</h1>
+        <p data-i18n="heroText">Calculate rectangles, triangles, area-unit conversions and ownership shares in one place.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="plot-outline"><span></span><span></span><span></span><span></span></div>
+        <div class="plot-label">LAND<br>MEASURE</div>
+      </div>
+    </section>
+
+    <section class="notice" role="note">
+      <span aria-hidden="true">ⓘ</span>
+      <p data-i18n="notice">Results are preliminary estimates. Verify boundaries, deeds and legal measurements with a qualified surveyor or relevant authority before relying on them.</p>
+    </section>
+
+    <section class="section-heading">
+      <div><p class="eyebrow" data-i18n="coreTools">CORE TOOLS</p><h2 data-i18n="chooseTool">Essential calculators</h2></div>
+      <span class="tool-count" id="tool-count">5 tools</span>
+    </section>
+
+    <nav class="tool-tabs" aria-label="Calculator tools" id="tool-tabs">
+      <button class="tool-tab active" data-tool="converter" type="button"><span>⇄</span><b data-i18n="tabConverter">Area converter</b></button>
+      <button class="tool-tab" data-tool="rectangle" type="button"><span>▱</span><b data-i18n="tabRectangle">Rectangle area</b></button>
+      <button class="tool-tab" data-tool="triangle" type="button"><span>△</span><b data-i18n="tabTriangle">Triangle area</b></button>
+      <button class="tool-tab" data-tool="quadrilateral" type="button"><span>◇</span><b data-i18n="tabQuad">Four sides + diagonal</b></button>
+      <button class="tool-tab" data-tool="ownership" type="button"><span>◉</span><b data-i18n="tabOwnership">Ownership share</b></button>
+    </nav>
+
+    <section class="calculator-panel" aria-live="polite">
+      <div class="panel-intro"><div><p class="eyebrow" id="tool-kicker">AREA CONVERTER</p><h2 id="tool-title">Area unit converter</h2></div><span class="panel-icon" id="tool-icon">⇄</span></div>
+      <p class="tool-description" id="tool-description">Convert a known area into another internationally defined unit.</p>
+      <form id="calculator-form" novalidate></form>
+      <div id="result" class="result-card" role="status" aria-live="polite">
+        <span class="result-label" data-i18n="resultLabel">Calculated result</span>
+        <strong id="result-value">—</strong>
+        <span id="result-detail" class="result-detail" data-i18n="resultHint">Enter values to calculate</span>
+      </div>
+    </section>
+
+    <section class="how-section">
+      <h2 data-i18n="howTitle">About this calculation</h2>
+      <p id="formula-explanation">Formula: result = input area × source unit m² factor ÷ target unit m² factor. Only internationally defined m², ft², acre and hectare are included. Regional units will be added only after source verification.</p>
+    </section>
+    <section class="how-section" aria-labelledby="example-title">
+      <h2 id="example-title" data-i18n="exampleTitle">Worked example</h2>
+      <p id="worked-example">Example: 1 acre = 43,560 square feet. Conversion is limited to the supported, defined units.</p>
+    </section>
+    <section class="how-section" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-i18n="faqTitle">Frequently asked questions</h2>
+      <h3 id="faq-question">Can I convert Katha and Bigha here?</h3>
+      <p id="faq-answer">Not yet. These units vary by region and will be added only after reliable jurisdiction-specific definitions are verified.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>Ban-Ind Land Calculator Pro</strong><p data-i18n="footerLine">An independent land calculation tool for Bangladesh and India.</p>
+      <nav class="footer-links" aria-label="Information and policies">
+        <a href="../../about.html?lang=en">About</a><a href="../../contact.html?lang=en">Contact</a>
+        <a href="../../privacy.html?lang=en">Privacy</a><a href="../../disclaimer.html?lang=en">Disclaimer</a><a href="../../calculators/area-converter.html">বাংলা</a>
+      </nav>
+      <nav class="footer-links" aria-label="Related calculators"><a href="../../en/calculators/rectangle-area.html">Rectangle area</a><a href="../../en/calculators/triangle-area.html">Triangle area</a><a href="../../en/calculators/quadrilateral-area.html">Quadrilateral area</a><a href="../../en/calculators/ownership-share.html">Ownership share</a></nav>
+    </div>
+    <p class="footer-meta">© <span id="year"></span> <span data-i18n="maintainer">Ban-Ind Land Calculator Pro</span></p>
+  </footer>
+</body>
+</html>
