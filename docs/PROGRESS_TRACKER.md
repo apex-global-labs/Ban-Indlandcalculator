@@ -122,3 +122,15 @@ Latest implementation evidence: four public trust/policy pages (About, Contact, 
 - Seven calculators, eight bilingual route pairs and 20 indexable sitemap URLs are implemented. Regional Katha/Bigha/Decimal remains withheld pending jurisdiction-specific verified factors.
 - GitHub Pages workflow is manual-only and has not been dispatched. Live URL, 20 live routes, sitemap HTTP retrieval, real-device checks, performance measurements and manual assistive-technology review remain NOT VERIFIED.
 - Weighted implementation progress remains Core 24/60 = 40% and Full Product Vision 24/100 = 24%; merge and CI evidence do not substitute for remaining product and release acceptance work.
+
+
+## Production deployment checkpoint — 2026-12-04
+
+- PR #1 merged to `main` as squash commit `c33ed62add624a7860aec581ba1d412058a61d64`.
+- GitHub Pages deployment workflow [Run #1](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47395417680) completed with conclusion **success**. All three release verification jobs (Chromium, Firefox, WebKit) passed `npm test` and `npm run build`; deploy job also succeeded.
+- GitHub Pages deployment log reports the published environment URL: `https://apex-global-labs.github.io/Ban-Indlandcalculator/`.
+- Main branch contains 20 HTML routes: 2 homepages, 14 dedicated calculator pages (7 tools × 2 languages), and 4 Bengali policy/information pages. Build configuration generates 20 unique sitemap URLs and reciprocal hreflang across eight Bengali/English pairs.
+- `robots.txt` currently contains only `User-agent: *` and `Allow: /`. A repository-subpath robots file is not the shared github.io origin-root robots policy; sitemap submission should be made directly in the correct Search Console URL-prefix property.
+- Live HTTP checks could not be completed from this execution environment because DNS/network resolution failed; this is **NOT VERIFIED**, not evidence that the site is down. Do not claim every public route or sitemap fetch has been independently checked.
+- Next acceptance: perform public HTTPS smoke checks for homepage, all 20 sitemap URLs, CSS/JS assets, canonical/hreflang and sitemap XML; then check real mobile devices, performance and manual screen-reader behavior. Search Console submission/processing remains pending.
+- Weighted implementation progress remains Core 24/60 = 40% and Full Product Vision 24/100 = 24%; deployment and QA do not add implementation points by themselves.
