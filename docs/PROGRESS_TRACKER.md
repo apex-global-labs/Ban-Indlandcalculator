@@ -149,5 +149,5 @@ Latest implementation evidence: four public trust/policy pages (About, Contact, 
 ## Reset/Copy implementation credit and latest QA — 2026-12-05
 - Added 0.5 implementation point to the Core responsive UX package for bilingual Reset/Copy actions and their tested interaction behavior. Core is now 24.5/60 = 40.83%; Full Product Vision is 24.5/100 = 24.5%.
 - Evidence: [Run #47403085254](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47403085254), exact head f674aa7732a5a35d8ad730a21aeeae114b1bf609, all three browsers passed tests and production build. About/Privacy updates were also covered by this run.
-- Repeated-copy stability enhancement is a separate follow-up and earns no additional points; exact-head CI and deployment are pending.
+- Repeated-copy stability enhancement earns no additional points; exact-head CI passed in Run #47403215767 across Chromium, Firefox and WebKit. GitHub Pages deployment remains pending.
 - Verified Release Gate remains 0 complete work packages. This is not a Core release approval.
