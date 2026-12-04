@@ -113,3 +113,12 @@ Do not mark a calculator PASS until the source implementation has been inspected
 - The bilingual About page lists all seven calculators and the new actions. Privacy disclosure explains user-triggered clipboard copying and no app-server transmission of copied results.
 - Run #47403085254 passed Chromium, Firefox and WebKit including Reset/Copy and About/Privacy assertions on exact head f674aa7732a5a35d8ad730a21aeeae114b1bf609.
 - A subsequent repeated-copy stability fix and regression test are committed on latest main (df00b591 / ba9b1f0) and await exact-head CI and deployment verification.
+
+
+## Search & Filter and current deployment — 2026-12-05
+- Shared navigation now includes bilingual Search & Filter across the homepage and all 14 dedicated calculator routes; it filters the seven implemented calculator tools without changing calculation formulas or route registries.
+- Search supports localized titles/keys, live result/no-result messaging, first-match fallback, clear-to-restore, and Escape-to-clear. Automated regression is included in the browser suite.
+- Exact head `5a3e0cf6b1bc8178159d7f285b244467cf2b24cb` was deployed successfully by [GitHub Pages Run #47406666610](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47406666610); Chromium, Firefox and WebKit release-verification jobs passed tests and build.
+- Separate Core CI Run #47406666613 was still in progress at this checkpoint (Firefox and WebKit passed; Chromium pending).
+- The configured Pages URL is `https://apex-global-labs.github.io/Ban-Indlandcalculator/`; direct public HTTP verification of the homepage, dedicated routes, assets and sitemap remains NOT VERIFIED from this execution environment.
+- The seven calculator implementations and regional-unit restrictions are unchanged. Regional Katha/Bigha/Decimal factors remain disabled until jurisdictional sources and internally consistent test vectors pass review.
