@@ -13,7 +13,7 @@ const translations = {
     tabConverter:"একক রূপান্তর",tabRectangle:"আয়তাকার জমি",tabTriangle:"ত্রিভুজের ক্ষেত্রফল",tabQuad:"চার বাহু + কর্ণ",tabOwnership:"মালিকানার অংশ",tabPolygon:"বহুভুজের ক্ষেত্রফল",tabPerimeter:"জমির পরিসীমা",
     resultLabel:"হিসাবের ফলাফল",resultHint:"তথ্য দিয়ে হিসাব শুরু করুন",howTitle:"হিসাব সম্পর্কে জানুন",exampleTitle:"উদাহরণ",faqTitle:"সাধারণ প্রশ্ন",
     footerLine:"বাংলাদেশ ও ভারতের জমির হিসাবের সহায়ক টুল।",
-    calculate:"হিসাব করুন",reset:"রিসেট",copyResult:"ফলাফল কপি",copied:"ফলাফল কপি হয়েছে।",copyUnavailable:"কপি করা যায়নি; ফলাফল নির্বাচন করে কপি করুন।",from:"যে একক থেকে",to:"যে এককে",amount:"পরিমাণ",length:"দৈর্ঘ্য (মিটার)",width:"প্রস্থ (মিটার)",
+    calculate:"হিসাব করুন",reset:"রিসেট",copyResult:"ফলাফল কপি",copied:"ফলাফল কপি হয়েছে।",copyUnavailable:"কপি করা যায়নি; ফলাফল নির্বাচন করে কপি করুন।",addVertex:"আরও বিন্দু যোগ করুন",removeVertex:"শেষ বিন্দু বাদ দিন",vertexLimit:"বহুভুজে ৩ থেকে ১২টি বিন্দু দেওয়া যাবে।",from:"যে একক থেকে",to:"যে এককে",amount:"পরিমাণ",length:"দৈর্ঘ্য (মিটার)",width:"প্রস্থ (মিটার)",
     base:"ভূমি (মিটার)",height:"উচ্চতা (মিটার)",a:"প্রথম বাহু AB (মিটার)",b:"দ্বিতীয় বাহু BC (মিটার)",
     c:"তৃতীয় বাহু CD (মিটার)",d:"চতুর্থ বাহু DA (মিটার)",diagonal:"কর্ণ AC (মিটার)",
     totalArea:"মোট জমির পরিমাণ (m²)",numerator:"আপনার অংশের লব",denominator:"মোট অংশের হর",x1:"বিন্দু ১ X (মিটার)",y1:"বিন্দু ১ Y (মিটার)",x2:"বিন্দু ২ X (মিটার)",y2:"বিন্দু ২ Y (মিটার)",x3:"বিন্দু ৩ X (মিটার)",y3:"বিন্দু ৩ Y (মিটার)",x4:"বিন্দু ৪ X (মিটার)",y4:"বিন্দু ৪ Y (মিটার)",side1:"বাহু ১ (মিটার)",side2:"বাহু ২ (মিটার)",side3:"বাহু ৩ (মিটার)",side4:"বাহু ৪ (মিটার)",
@@ -39,7 +39,7 @@ const translations = {
     tabConverter:"Unit converter",tabRectangle:"Rectangle area",tabTriangle:"Triangle area",tabQuad:"4 sides + diagonal",tabOwnership:"Ownership share",tabPolygon:"Polygon area",tabPerimeter:"Plot perimeter",
     resultLabel:"Calculated result",resultHint:"Enter values to calculate",howTitle:"About this calculation",exampleTitle:"Worked example",faqTitle:"Frequently asked questions",
     footerLine:"A supporting land calculation tool for Bangladesh and India.",maintainer:"Ban-Ind Land Calculator Pro",
-    calculate:"Calculate",reset:"Reset",copyResult:"Copy result",copied:"Result copied.",copyUnavailable:"Could not copy; select and copy the result manually.",from:"Convert from",to:"Convert to",amount:"Amount",length:"Length (metres)",width:"Width (metres)",
+    calculate:"Calculate",reset:"Reset",copyResult:"Copy result",copied:"Result copied.",copyUnavailable:"Could not copy; select and copy the result manually.",addVertex:"Add vertex",removeVertex:"Remove last vertex",vertexLimit:"A polygon must have between 3 and 12 vertices.",from:"Convert from",to:"Convert to",amount:"Amount",length:"Length (metres)",width:"Width (metres)",
     base:"Base (metres)",height:"Perpendicular height (metres)",a:"Side AB (metres)",b:"Side BC (metres)",c:"Side CD (metres)",d:"Side DA (metres)",
     diagonal:"Diagonal AC (metres)",totalArea:"Total land area (m²)",numerator:"Your share numerator",denominator:"Total share denominator",x1:"Vertex 1 X (metres)",y1:"Vertex 1 Y (metres)",x2:"Vertex 2 X (metres)",y2:"Vertex 2 Y (metres)",x3:"Vertex 3 X (metres)",y3:"Vertex 3 Y (metres)",x4:"Vertex 4 X (metres)",y4:"Vertex 4 Y (metres)",side1:"Side 1 (metres)",side2:"Side 2 (metres)",side3:"Side 3 (metres)",side4:"Side 4 (metres)",
     descConverter:"Convert a known area into another internationally defined unit.",descRectangle:"Calculate rectangular land area from length and width.",
@@ -90,12 +90,21 @@ const tools = {
 let language = document.documentElement.lang === "en" ? "en" : "bn";
 const validTools = new Set(["converter","rectangle","triangle","quadrilateral","ownership","polygon","perimeter"]);
 let activeTool = validTools.has(document.body.dataset.tool) ? document.body.dataset.tool : "converter";
+let polygonVertexCount = 4;
 const form = document.querySelector("#calculator-form");
 const resultValue = document.querySelector("#result-value");
 const resultDetail = document.querySelector("#result-detail");
 let currentResultText = "";
 
-function t(key){return translations[language][key] || key;}
+function t(key){
+  const coordinate=key.match(/^([xy])(\\d+)$/);
+  if(coordinate){
+    const index=Number(coordinate[2]);
+    const numeral=language==="bn"?new Intl.NumberFormat("bn-BD",{useGrouping:false}).format(index):String(index);
+    return language==="bn"?`বিন্দু ${numeral} ${coordinate[1].toUpperCase()} (মিটার)`:`Vertex ${index} ${coordinate[1].toUpperCase()} (metres)`;
+  }
+  return translations[language][key] || key;
+}
 function unitLabel(key){return AREA_UNITS[key].label;}
 function number(value,maximumFractionDigits=12){return formatNumber(value,maximumFractionDigits,language==="bn"?"bn-BD":"en-IN");}
 function mountToolSearch(){
@@ -184,7 +193,10 @@ function renderTool(){
   document.querySelectorAll(".tool-tab").forEach(tab => tab.setAttribute("aria-pressed", String(tab.dataset.tool === activeTool)));
   form.innerHTML="";
   const grid=document.createElement("div");grid.className="form-grid";
-  for(const field of tool.fields){
+  const fields=activeTool==="polygon"
+    ? Array.from({length:polygonVertexCount},(_,index)=>["x","y"].map(axis=>({name:axis+(index+1),label:axis+(index+1),type:"number",step:"any"}))).flat()
+    : tool.fields;
+  for(const field of fields){
     const wrap=document.createElement("div");wrap.className="field";
     const label=document.createElement("label");label.htmlFor=`field-${field.name}`;label.textContent=t(field.label);wrap.append(label);
     let input;
@@ -198,6 +210,13 @@ function renderTool(){
     input.id=`field-${field.name}`;input.name=field.name;input.required=true;wrap.append(input);grid.append(wrap);
   }
   form.append(grid);
+  if(activeTool==="polygon"){
+    const vertexActions=document.createElement("div");vertexActions.className="form-actions polygon-vertex-actions";
+    const add=document.createElement("button");add.type="button";add.className="secondary-button";add.dataset.action="add-vertex";add.textContent=t("addVertex");add.disabled=polygonVertexCount>=12;
+    const remove=document.createElement("button");remove.type="button";remove.className="secondary-button";remove.dataset.action="remove-vertex";remove.textContent=t("removeVertex");remove.disabled=polygonVertexCount<=3;
+    const count=document.createElement("span");count.className="vertex-count";count.setAttribute("aria-live","polite");count.textContent=language==="bn"?`${new Intl.NumberFormat("bn-BD").format(polygonVertexCount)}টি বিন্দু`:`${polygonVertexCount} vertices`;
+    vertexActions.append(add,remove,count);form.append(vertexActions);
+  }
   const actions=document.createElement("div");actions.className="form-actions";
   const button=document.createElement("button");button.type="submit";button.className="primary-button";button.textContent=t("calculate");actions.append(button);
   const reset=document.createElement("button");reset.type="button";reset.className="secondary-button";reset.dataset.action="reset";reset.textContent=t("reset");actions.append(reset);
@@ -214,9 +233,9 @@ function showResult(value,detail){
   if(copyButton) copyButton.disabled=false;
 }
 function focusInvalidField(message){
-  const coordinate = message.match(/Coordinate ([XY][1-4]) is required/i);
+  const coordinate = message.match(/Coordinate ([XY](?:[1-9]|1[0-2])) is required/i);
   const numberedSide = message.match(/^Side ([1-4])/i);
-  const vertex = message.match(/Vertex ([1-4]) must have finite/i);
+  const vertex = message.match(/Vertex (1[0-2]|[1-9]) must have finite/i);
   const fieldByMessage = [
     [/Share numerator|cannot exceed|whole numbers/, "numerator"],
     [/Share denominator/, "denominator"],
@@ -250,7 +269,16 @@ form.addEventListener("input", event=>{
 });
 form.addEventListener("click",async event=>{
   const action=event.target.closest("[data-action]")?.dataset.action;
-  if(action==="reset"){
+  if(action==="add-vertex" || action==="remove-vertex"){
+    const values=Object.fromEntries([...form.querySelectorAll("input")].map(input=>[input.name,input.value]));
+    polygonVertexCount=Math.max(3,Math.min(12,polygonVertexCount+(action==="add-vertex"?1:-1)));
+    renderTool();
+    for(const [name,value] of Object.entries(values)){
+      const input=form.elements.namedItem(name);if(input)input.value=value;
+    }
+    const target=form.querySelector(`#field-x${action==="add-vertex"?polygonVertexCount:polygonVertexCount}`);
+    target?.focus();
+  }else if(action==="reset"){
     form.reset();
     form.querySelectorAll("[aria-invalid=true]").forEach(field=>{
       field.removeAttribute("aria-invalid");field.removeAttribute("aria-describedby");
@@ -294,7 +322,7 @@ form.addEventListener("submit",event=>{
     }else if(activeTool==="quadrilateral"){
       value=quadrilateralAreaFromDiagonal(read("a"),read("b"),read("c"),read("d"),read("diagonal"));detail=`${t("area")}: ${number(value)} m²`;
     }else if(activeTool==="polygon"){
-      value=polygonArea([1,2,3,4].map(n=>({x:readCoordinate("x"+n),y:readCoordinate("y"+n)})));detail=`${t("area")}: ${number(value)} m²`;
+      value=polygonArea(Array.from({length:polygonVertexCount},(_,index)=>({x:readCoordinate("x"+(index+1)),y:readCoordinate("y"+(index+1))})));detail=`${t("area")}: ${number(value)} m²`;
     }else if(activeTool==="perimeter"){
       value=polygonPerimeter([1,2,3,4].map(n=>read("side"+n)));
       showResult(`${number(value)} m`,language==="bn"?"মোট সীমানার দৈর্ঘ্য":"Total boundary length");return;
