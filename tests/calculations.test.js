@@ -278,3 +278,20 @@ test("polygon area rejects consecutive duplicate vertices including a repeated c
     {x:0,y:0},{x:4,y:0},{x:4,y:3},{x:0,y:0}
   ]), /Consecutive polygon vertices must be distinct/);
 });
+
+
+test("polygon area supports triangles and polygons with more than four ordered vertices", () => {
+  const triangle = [{x:0,y:0},{x:4,y:0},{x:0,y:3}];
+  const pentagon = [{x:0,y:0},{x:4,y:0},{x:5,y:2},{x:2,y:4},{x:0,y:3}];
+  const hexagon = [{x:0,y:0},{x:4,y:0},{x:5,y:2},{x:4,y:4},{x:1,y:4},{x:0,y:2}];
+  const twelveVertexRectangle = [
+    {x:0,y:0},{x:2,y:0},{x:4,y:0},{x:4,y:1},
+    {x:4,y:2},{x:4,y:3},{x:2,y:3},{x:0,y:3},
+    {x:0,y:2},{x:0,y:1},{x:0,y:0.5},{x:0,y:0.25}
+  ];
+  assert.equal(polygonArea(triangle), 6);
+  assert.equal(polygonArea(pentagon), 15);
+  assert.equal(polygonArea(hexagon), 17);
+  assert.equal(polygonArea(twelveVertexRectangle), 12);
+  assert.equal(polygonArea([...pentagon].reverse()), 15);
+});
