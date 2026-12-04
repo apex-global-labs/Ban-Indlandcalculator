@@ -197,7 +197,7 @@ form.addEventListener("click",async event=>{
   }else if(action==="copy"){
     const copyButton=form.querySelector('[data-action="copy"]');
     if(!copyButton||copyButton.disabled)return;
-    const textToCopy=[resultValue.textContent,resultDetail.textContent].filter(Boolean).join("\\n");
+    const textToCopy=[resultValue.textContent,resultDetail.textContent].filter(Boolean).join("\n");
     try{
       if(!navigator.clipboard?.writeText)throw new Error("Clipboard API unavailable");
       await navigator.clipboard.writeText(textToCopy);
