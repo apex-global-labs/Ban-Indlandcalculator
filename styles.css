@@ -42,3 +42,8 @@ select:focus-visible {
 @media(max-width:700px){.plot-designer{padding:12px}#plot-canvas{max-height:300px}}
 
 .plot-shape-invalid{fill:var(--danger);fill-opacity:.12;stroke:var(--danger)}
+
+.plot-keyboard-hint{margin:0 0 8px;color:var(--muted);font-size:12px}
+#plot-canvas{touch-action:none}
+.plot-vertex{cursor:grab;outline:none}
+.plot-vertex:focus{stroke:var(--ink);stroke-width:5;filter:drop-shadow(0 0 2px var(--surface))}
