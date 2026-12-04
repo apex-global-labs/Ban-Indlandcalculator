@@ -146,6 +146,9 @@ function showResult(value,detail){
   resultValue.textContent=value;resultDetail.textContent=detail;
 }
 function focusInvalidField(message){
+  const coordinate = message.match(/Coordinate ([XY][1-4]) is required/i);
+  const numberedSide = message.match(/^Side ([1-4])/i);
+  const vertex = message.match(/Vertex ([1-4]) must have finite/i);
   const fieldByMessage = [
     [/Share numerator|cannot exceed|whole numbers/, "numerator"],
     [/Share denominator/, "denominator"],
@@ -153,18 +156,14 @@ function focusInvalidField(message){
     [/^Area/, activeTool === "converter" ? "amount" : "totalArea"],
     [/Length/, "length"], [/Width/, "width"], [/Base/, "base"], [/Height/, "height"],
     [/^Side A/, "a"], [/^Side B/, "b"], [/^Side C/, "c"], [/^Side D/, "d"],
-    [/^Diagonal/, "diagonal"],
-    [/^Side ([1-4])/, (_, side) => `side${side}`],
-    [/Coordinate ([XY][1-4]) is required/i, (_, coordinate) => coordinate.toLowerCase()],
-    [/Vertex ([1-4]) must have finite/i, (_, vertex) => `x${vertex}`]
+    [/^Diagonal/, "diagonal"]
   ];
-  const match = fieldByMessage
-    .map(([pattern, field]) => ({ field, captures: pattern.exec(message) }))
-    .find(candidate => candidate.captures);
-  const fieldName = match
-    ? (typeof match.field === "function" ? match.field(...match.captures.slice(1)) : match.field)
-    : null;
-  const field = fieldName ? form.elements.namedItem(fieldName) : form.querySelector("input, select");
+  const match = fieldByMessage.find(([pattern]) => pattern.test(message));
+  const fieldName = coordinate ? coordinate[1].toLowerCase()
+    : numberedSide ? `side${numberedSide[1]}`
+    : vertex ? `x${vertex[1]}`
+    : match ? match[1] : null;
+  const field = fieldName ? form.querySelector(`#field-${fieldName}`) : form.querySelector("input, select");
   if (!field || typeof field.focus !== "function") return;
   field.setAttribute("aria-invalid", "true");
   field.setAttribute("aria-describedby", "form-error");
