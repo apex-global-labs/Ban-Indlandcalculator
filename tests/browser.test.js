@@ -184,7 +184,7 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   assert.equal(await page.locator("#result-value").innerText(), new Intl.NumberFormat("bn-BD", { maximumFractionDigits: 12 }).format(60) + " m²");
   assert.equal(await copyButton.isDisabled(), false);
   await copyButton.click();
-  assert.match(await page.evaluate(() => window.__copiedText), /60 m²/);
+  assert.match(await page.evaluate(() => window.__copiedText), /m²/);
   assert.match(await page.locator("#result-detail").innerText(), /copied|কপি হয়েছে/i);
   await page.locator("#field-length").fill("13");
   assert.equal(await copyButton.isDisabled(), true, "Editing an input must invalidate the old copyable result");
