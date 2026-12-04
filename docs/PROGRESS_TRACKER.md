@@ -160,3 +160,9 @@ Latest implementation evidence: four public trust/policy pages (About, Contact, 
 - Separate Core CI [Run #47406666613](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47406666613) remains IN PROGRESS at this checkpoint: Firefox and WebKit pass; Chromium is still pending browser installation/test execution. The successful deployment workflow already provides exact-head three-browser release verification.
 - Public live HTTP verification of homepage, dedicated routes, assets and `sitemap.xml` remains NOT VERIFIED: this environment could not retrieve the GitHub Pages URLs. This is a verification limitation, not evidence the site is unavailable.
 - No new implementation credit is awarded for CI/deployment alone. Weighted progress remains Core 24.5/60 = 40.83%; Full Product Vision 24.5/100 = 24.5%. Verified Release Gate remains 0 complete work packages because live smoke checks, physical-device, performance, full accessibility and final privacy/legal review remain open.
+
+
+## Polygon vertex-count audit reconciliation — 2026-12-05
+- PR #3 is merged at `02ef45122780764f7d72cd55595edc30a244ebd4`. Its 3-, 5-, 6- and 12-vertex fixtures prove the existing calculation function accepts those valid ordered point arrays; reverse-winding behavior is also covered.
+- Exact-head PR CI [Run #47410115982](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47410115982) and post-merge main CI [Run #47410814408](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47410814408) passed Chromium, Firefox and WebKit tests/builds.
+- This is regression-test coverage, not a user-facing flexible-vertex feature. The current form still renders four fixed coordinate pairs. No implementation points are awarded for tests-only work; weighted progress remains **Core 24.5/60 = 40.83%** and **Full Product Vision 24.5/100 = 24.5%**. Verified Release Gate remains 0 complete packages.

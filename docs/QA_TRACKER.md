@@ -452,3 +452,11 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - [PR #2](https://github.com/apex-global-labs/Ban-Indlandcalculator/pull/2) merged after exact-head CI passed. Merge commit: `8a755c5e1a69800a3f39d8b2cfde6879ea5afc84`.
 - Post-merge main-branch browser checks were queued at the time of this entry; their completion must be verified separately.
 - Scope: tests-only. No production calculation formulas, UI, routes, unit conversion factors or runtime behavior changed. This adds independent regression confidence; it is not a formal mathematical proof or a full release QA PASS.
+
+
+## Polygon vertex-count regression coverage — 2026-12-05
+- PR #3 added tests-only known-answer fixtures for triangle (3 vertices), pentagon (5), hexagon (6), and a 12-vertex rectangle boundary, plus reversed-winding coverage.
+- Exact PR head: `9913a52339fd27b617335aee38431ca07892b7a6`; [PR #3](https://github.com/apex-global-labs/Ban-Indlandcalculator/pull/3).
+- [PR CI Run #47410115982](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47410115982): Chromium, Firefox and WebKit each passed `npm test` and `npm run build`.
+- PR #3 merged to main as `02ef45122780764f7d72cd55595edc30a244ebd4`; post-merge main CI [Run #47410814408](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47410814408) also passed all three browser jobs and production builds.
+- Scope is tests-only: no calculator UI, formulas, route, sitemap or production runtime behavior changed. The live Polygon calculator remains a fixed four-vertex form. Flexible 3–12 vertex input is a separate future product task and must not be described as already implemented.
