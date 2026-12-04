@@ -412,6 +412,9 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   for (const [name,value] of Object.entries({x1:"0",y1:"0",x2:"4",y2:"3",x3:"0",y3:"3",x4:"4",y4:"0"})) await page.locator(`#field-${name}`).fill(value);
   await page.locator("#calculator-form button[type=submit]").click();
   assert.match(await page.locator("#form-error").innerText(), /must not cross itself/);
+  for (const [name,value] of Object.entries({x1:"0",y1:"0",x2:"4",y2:"0",x3:"4",y3:"0",x4:"0",y4:"3"})) await page.locator(`#field-${name}`).fill(value);
+  await page.locator("#calculator-form button[type=submit]").click();
+  assert.match(await page.locator("#form-error").innerText(), /consecutive vertices must be distinct/);
   await page.locator('[data-tool="perimeter"]').click();
   for (const [name,value] of Object.entries({side1:"20",side2:"15",side3:"20",side4:"15"})) await page.locator(`#field-${name}`).fill(value);
   await page.locator("#calculator-form button[type=submit]").click();
