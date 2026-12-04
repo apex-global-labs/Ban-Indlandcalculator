@@ -361,17 +361,32 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   assert.match(await page.locator("#result-value").innerText(), /১২ m²/);
   await page.locator("#field-x2").fill("");
   await page.locator("#calculator-form button[type=submit]").click();
-  assert.ok((await page.locator("#form-error").innerText()).length > 0, "blank polygon coordinates must be rejected");
+  assert.match(await page.locator("#form-error").innerText(), /স্থানাঙ্ক/);
+  assert.equal(await page.evaluate(() => document.activeElement?.id), "field-x2");
+  assert.equal(await page.locator("#field-x2").getAttribute("aria-invalid"), "true");
+
+  // A self-crossing polygon receives a specific Bengali explanation.
+  for (const [name,value] of Object.entries({x1:"0",y1:"0",x2:"4",y2:"3",x3:"0",y3:"3",x4:"4",y4:"0"})) await page.locator(`#field-${name}`).fill(value);
+  await page.locator("#calculator-form button[type=submit]").click();
+  assert.match(await page.locator("#form-error").innerText(), /বহুভুজের সীমানা/);
   await page.goto(new URL("en/index.html", baseUrl).toString());
   await page.locator("#tool-title").waitFor();
   await page.locator('[data-tool="polygon"]').click();
   for (const [name,value] of Object.entries({x1:"0",y1:"0",x2:"4",y2:"0",x3:"4",y3:"3",x4:"0",y4:"3"})) await page.locator(`#field-${name}`).fill(value);
   await page.locator("#calculator-form button[type=submit]").click();
   assert.match(await page.locator("#result-value").innerText(), /12 m²/);
+  for (const [name,value] of Object.entries({x1:"0",y1:"0",x2:"4",y2:"3",x3:"0",y3:"3",x4:"4",y4:"0"})) await page.locator(`#field-${name}`).fill(value);
+  await page.locator("#calculator-form button[type=submit]").click();
+  assert.match(await page.locator("#form-error").innerText(), /must not cross itself/);
   await page.locator('[data-tool="perimeter"]').click();
   for (const [name,value] of Object.entries({side1:"20",side2:"15",side3:"20",side4:"15"})) await page.locator(`#field-${name}`).fill(value);
   await page.locator("#calculator-form button[type=submit]").click();
   assert.match(await page.locator("#result-value").innerText(), /70 m/);
+  await page.locator("#field-side3").fill("0");
+  await page.locator("#calculator-form button[type=submit]").click();
+  assert.match(await page.locator("#form-error").innerText(), /greater than zero/);
+  assert.equal(await page.evaluate(() => document.activeElement?.id), "field-side3");
+  assert.equal(await page.locator("#field-side3").getAttribute("aria-invalid"), "true");
 
   // Every generated calculator input must have an associated visible label.
   const labelsValid = await page.locator("#calculator-form input, #calculator-form select").evaluateAll(controls => controls.every(control => {
