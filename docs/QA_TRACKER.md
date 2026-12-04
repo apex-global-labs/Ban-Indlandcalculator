@@ -362,7 +362,7 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 ### Release status
 - Latest QA documentation commit: 2f478992b96b292889e18a9d8d3a18ac478ed254.
 - [CI run #47382568927](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47382568927) passed all three browser jobs; each ran npm test and npm run build.
-- Keep PR #1 in Draft pending manual assistive-technology review and live production verification.
+- PR #1 is merged. Manual assistive-technology review and live production verification remain pending.
 
 
 ## Seven calculators and 20-route QA update — 2026-12-04
@@ -384,7 +384,7 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - [Push Run #476](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47393340668) and [PR Run #477](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47393350449) both completed successfully. Each run has Chromium, Firefox and WebKit jobs; every job passed `npm test` and `npm run build`.
 - Bilingual route registry: 8 pairs. Indexable sitemap allowlist: 20 unique URLs. Dedicated calculator pages: 14 (7 tools × 2 languages).
 - Branch ancestry issue was repaired before merge; PR final comparison was 2 commits ahead / 0 behind and GitHub reported mergeable state `clean`.
-- Pages deployment workflow is `workflow_dispatch` only and has not been dispatched. The GitHub Pages expected URL and sitemap could not be inspected through the available web fetch; this is NOT VERIFIED, not a claimed HTTP failure.
+- Pages deployment workflow was manually dispatched once and succeeded in Run #1; after the Node 24 workflow update, a fresh deployment is pending. The GitHub Pages expected URL and sitemap could not be inspected through the available web fetch; this is NOT VERIFIED, not a claimed HTTP failure.
 - Remaining release gates: dispatch Pages workflow from `main` with `https://apex-global-labs.github.io/Ban-Indlandcalculator/`, verify all 20 URLs/assets and sitemap over HTTPS, then complete performance, physical-device, manual assistive-technology and privacy/security review.
 
 
@@ -404,3 +404,10 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 ### Remaining post-release QA
 - Physical-device mobile testing, performance/Lighthouse measurements, manual screen-reader/assistive-technology testing and legal/privacy review remain outstanding.
 - Regional Katha/Bigha/Decimal factors remain disabled pending jurisdiction-specific authoritative sources and internally consistent test vectors.
+
+
+## Current CI follow-up — Node 24 workflow update — 2026-12-04
+- Run #480 [47397142088](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47397142088) is on main commit `7908a49cf19b33243c4d0b5fd4096d9f4bda60cd`.
+- Chromium browser regression: **PASS**. WebKit browser regression: **PASS**. Firefox browser regression: **IN PROGRESS** (Playwright installation). Overall run is not yet PASS until Firefox completes successfully.
+- GitHub Pages deployment job was aligned to Node.js 24 and Actions v7. A fresh deployment is still required to validate the updated deploy job.
+- Live HTTP validation of the homepage, all 20 sitemap URLs, assets and sitemap XML remains **NOT VERIFIED**; tool-side DNS/network failure is not a site failure result.
