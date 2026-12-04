@@ -76,7 +76,7 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
     ["triangle-area","triangle","Triangle Land Area","ত্রিভুজের ক্ষেত্রফল"],
     ["quadrilateral-area","quadrilateral","Quadrilateral Land Area","চার বাহু ও কর্ণ দিয়ে ক্ষেত্রফল"],
     ["ownership-share","ownership","Ownership share calculator","মালিকানার অংশের হিসাব"],
-    ["polygon-area","polygon","Four-Vertex Polygon Area","চার বিন্দুর বহুভুজ ক্ষেত্রফল"],
+    ["polygon-area","polygon","Polygon Area Calculator","বহুভুজের ক্ষেত্রফল ক্যালকুলেটর"],
     ["plot-perimeter","perimeter","Land Plot Perimeter","জমির পরিসীমা"]
   ];
   for (const [slug,tool,enTitle,bnTitle] of routes) {
@@ -197,7 +197,7 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   await englishSearch.fill("polygon");
   assert.equal(await page.locator('.tool-tab:not([hidden])').count(), 1);
   assert.equal(await page.locator('.tool-tab:not([hidden])').getAttribute("data-tool"), "polygon");
-  assert.equal(await page.locator("#tool-title").innerText(), "Four-vertex polygon area");
+  assert.equal(await page.locator("#tool-title").innerText(), "Polygon area");
   await englishSearch.fill("no matching tool");
   assert.equal(await page.locator('.tool-tab:not([hidden])').count(), 0);
   assert.equal(await page.locator("#tool-search-status").innerText(), "No calculators found.");
@@ -421,6 +421,25 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   await page.locator("#calculator-form button[type=submit]").click();
   assert.match(await page.locator("#result-value").innerText(), /75 m²/);
   assert.match(await page.locator("#result-detail").innerText(), /30%/);
+
+  // Flexible polygon form: default four points, add up to twelve, and remove down to three.
+  await page.locator('[data-tool="polygon"]').click();
+  assert.equal(await page.locator('#calculator-form input[name^="x"]').count(),4);
+  await page.locator('[data-action="add-vertex"]').click();
+  assert.equal(await page.locator('#calculator-form input[name^="x"]').count(),5);
+  await page.locator('#field-x5').fill("0");
+  await page.locator('#field-y5').fill("0");
+  for(let i=0;i<7;i++) await page.locator('[data-action="add-vertex"]').click();
+  assert.equal(await page.locator('#calculator-form input[name^="x"]').count(),12);
+  assert.equal(await page.locator('[data-action="add-vertex"]').isDisabled(),true);
+  for(let i=0;i<9;i++) await page.locator('[data-action="remove-vertex"]').click();
+  assert.equal(await page.locator('#calculator-form input[name^="x"]').count(),3);
+  assert.equal(await page.locator('[data-action="remove-vertex"]').isDisabled(),true);
+  await page.locator('#field-x1').fill("0"); await page.locator('#field-y1').fill("0");
+  await page.locator('#field-x2').fill("4"); await page.locator('#field-y2').fill("0");
+  await page.locator('#field-x3').fill("0"); await page.locator('#field-y3').fill("3");
+  await page.locator('#calculator-form button[type="submit"]').click();
+  assert.match(await page.locator('#result-value').innerText(),/6/);
 
   // Polygon area and perimeter are exercised on Bengali and English homepages.
   await page.goto(baseUrl);
