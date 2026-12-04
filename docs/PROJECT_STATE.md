@@ -2,20 +2,20 @@
 
 **Updated:** 2026-12-04  
 **Repository:** apex-global-labs/Ban-Indlandcalculator  
-**Working branch:** feat/core-calculator-rebuild  
+**Current branch:** main (PR #1 merged)  
 **Decision:** Clean rebuild; legacy ZIP recovery is not a prerequisite.
 
 ## Verified repository facts
 - Public GitHub repository; default branch remains `main`.
 - The documentation foundation exists on `docs/product-scope-core-advanced-future`.
-- A separate application branch `feat/core-calculator-rebuild` was created from the documentation branch.
-- No changes have been made to `main`; no PR merge or production deployment has occurred.
+- Application work was developed on `feat/core-calculator-rebuild` and merged into `main` through PR #1.
+- PR #1 squash merge: `c33ed62add624a7860aec581ba1d412058a61d64` (2026-12-04). Production deployment has not occurred.
 
 ## Rebuild implementation
 | Area | Status | Evidence |
 |---|---|---|
 | Bengali-first responsive app shell | Targeted Chromium mobile 390×844 and desktop 1440×900 checks PASS | `index.html`, `styles.css`, run `47334864935` |
-| Calculation module | PASS — 16/16 calculation unit tests and syntax check | `src/calculations.js`, `tests/calculations.test.js`, run `47334864935` |
+| Calculation module | PASS — exact-head `npm test` and production build across Chromium, Firefox and WebKit | `src/calculations.js`, `tests/calculations.test.js`, run `47334864935` |
 | Area converter | IMPLEMENTED for m², ft², acre, hectare only | `src/calculations.js` |
 | Rectangle area | IMPLEMENTED | `src/calculations.js` |
 | Triangle area | IMPLEMENTED using base and perpendicular height | `src/calculations.js` |
@@ -103,7 +103,7 @@ No merge to `main`, no production deployment, and no public contact/address publ
 
 
 ## Production build and release workflow — 2026-12-04
-- Added `scripts/build-site.js` and `npm run build`. The staging artifact includes only public website files, 16 allowlisted routes, generated self-referencing canonical URLs, reciprocal Bengali/English hreflang on six page pairs, and the matching sitemap.
+- Added `scripts/build-site.js` and `npm run build`. The staging artifact includes only public website files, 20 allowlisted routes, generated self-referencing canonical URLs, reciprocal Bengali/English hreflang on eight bilingual pairs, and the matching sitemap.
 - The build uses the existing sitemap route allowlist and one shared bilingual route registry; it does not introduce a duplicate router or formula engine.
 - Build requires a valid `SITEMAP_BASE_URL`; invalid host/path or missing URL stops the build. CI uses the expected Pages URL only as a fixture, not as proof of a live site.
 - [Run #47378156399](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47378156399) passed `npm test` and `npm run build` in Chromium, Firefox and WebKit on exact commit `6e6a141f37f7156a6556dc811f23809aa872f05d`.
@@ -127,3 +127,11 @@ No merge to `main`, no production deployment, and no public contact/address publ
 - Polygon input validation rejects blank/whitespace coordinates and self-intersecting boundaries. Calculation/browser coverage has been expanded.
 - Current head `818b5af3255339c4b78f19c31078f371c0dc5b45`; exact-head CI Run #453 (`47391150890`) was in progress at last check. Earlier run #442 exposed stale test counts and short example text; those were corrected and await current-head verification.
 - PR #1 remains Draft and unmerged. GitHub Pages is not deployed; no live URL or sitemap fetch is claimed.
+
+
+## Current authoritative state after PR #1 merge — 2026-12-04
+- `main` contains the seven-calculator Bengali/English site and 20-route build/sitemap configuration.
+- Merge commit: `c33ed62add624a7860aec581ba1d412058a61d64`.
+- Exact tested PR head: `4734edd1bb8c2f5586a4a089dbb9d8f7839f3d5e`; push Run #476 (`47393340668`) and PR Run #477 (`47393350449`) each passed Chromium, Firefox and WebKit, with `npm test` and `npm run build` in every browser job.
+- GitHub Pages workflow remains manual-only. No deployment run or live HTTP verification is recorded; expected URL and sitemap remain unverified live.
+- Outstanding release work: dispatch Pages workflow from `main` with the verified project URL, verify all 20 routes/assets and sitemap over HTTPS, then perform performance, physical-device, manual accessibility and privacy/security checks.

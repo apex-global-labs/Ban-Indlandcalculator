@@ -1,7 +1,7 @@
 # Progress Tracker
 
 **Updated:** 2026-12-04  
-**Branch:** feat/core-calculator-rebuild  
+**Branch:** main (PR #1 merged; feature branch retained for traceability)  
 **Measurement:** Partial points are awarded only against explicitly listed, evidence-backed subcriteria. These are implementation-work percentages, not release approval.
 
 ## Progress views
@@ -19,11 +19,11 @@
 | Full source/code/route inventory | 5 | 2.5 | Recursive source tree, core source files, dependencies, calculator metadata and root-only route structure documented; detailed per-file review and remaining security/performance audits remain | IN PROGRESS |
 | Calculation architecture and formula baseline | 5 | 2.5 | Pure calculation module, input guards and formula notes created; independent formula/edge-case review remains | IN PROGRESS |
 | Regional unit evidence and conversion tests | 10 | 0 | Bangladesh/India jurisdictional factors and authoritative test vectors not yet approved | NOT VERIFIED |
-| Core calculator suite and tests | 15 | 9 | Seven initial Core calculator implementations, including four-vertex polygon area and four-side perimeter; latest calculation/browser regression for these additions is pending; real-device coverage remains | IN PROGRESS |
+| Core calculator suite and tests | 15 | 9 | Seven Core calculators implemented and exact-head Chromium/Firefox/WebKit CI passes; physical-device and broader manual edge-case checks remain | IN PROGRESS |
 | Responsive UX, Bengali/English, accessibility | 8 | 3.5 | 390×844 Chromium smoke passed language/theme toggles and no-overflow check; desktop/device/accessibility audits remain | IN PROGRESS |
 | Privacy, About, Contact, Disclaimer | 4 | 2.5 | Four standalone pages implemented and linked; all four page headings/home links and homepage footer links pass Chromium/Firefox/WebKit browser CI; legal/privacy review and hosting-provider details remain | IN PROGRESS |
-| Core SEO and indexable content | 3 | 2 | Homepage and fourteen static bilingual calculator routes have source titles/descriptions, formula/example/FAQ content, internal links and WebApplication JSON-LD; 20-route canonical/hreflang/sitemap build checks are pending final CI confirmation and indexing remains | IN PROGRESS |
-| Core regression, performance, release QA | 5 | 0 | Automated Chromium/Firefox/WebKit regression passes (Run #78); performance, real-device and release-gate evidence remain outstanding | NOT VERIFIED |
+| Core SEO and indexable content | 3 | 2 | Homepage and fourteen static bilingual calculator routes have source titles/descriptions, formula/example/FAQ content, internal links and WebApplication JSON-LD; 20-route canonical/hreflang/sitemap build checks pass in exact-head CI; live indexing and Search Console remain unverified | IN PROGRESS |
+| Core regression, performance, release QA | 5 | 0 | Exact-head Chromium/Firefox/WebKit regression plus npm test and production build pass (Runs #476/#477); performance, real-device, accessibility and live deployment checks remain outstanding | NOT VERIFIED |
 | **Core subtotal** | **60** | **24** | **40% weighted implementation work** | **IN PROGRESS** |
 
 ## Advanced — 30 points
@@ -112,3 +112,13 @@ Latest implementation evidence: four public trust/policy pages (About, Contact, 
 - Build and sitemap tests were updated to require all 20 routes. Browser tests now exercise polygon/perimeter in Bengali and English and reject blank polygon coordinates. Calculation tests reject blank/whitespace coordinates and self-intersecting boundaries.
 - Latest head at this update: `818b5af3255339c4b78f19c31078f371c0dc5b45`. CI Run #453 (`47391150890`) is in progress; prior run #442 exposed stale hard-coded counts in structured-data and bilingual-route tests, plus a too-short worked-example assertion. Those assertions/content have been corrected in later commits and must be revalidated by the latest head.
 - Weighted progress remains Core 24/60 = 40%; Full Product Vision 24/100 = 24% until current browser/build evidence passes. No release gate PASS is claimed.
+
+
+## Post-merge release checkpoint — 2026-12-04
+
+- PR #1 merged to `main` by squash commit `c33ed62add624a7860aec581ba1d412058a61d64`.
+- The feature branch history was normalized before merge; final PR diff was 50 files, 2 commits ahead / 0 behind, and GitHub reported a clean merge state.
+- Exact final PR head `4734edd1bb8c2f5586a4a089dbb9d8f7839f3d5e` passed push Run #476 (`47393340668`) and PR Run #477 (`47393350449`): Chromium, Firefox and WebKit all passed `npm test` and `npm run build`.
+- Seven calculators, eight bilingual route pairs and 20 indexable sitemap URLs are implemented. Regional Katha/Bigha/Decimal remains withheld pending jurisdiction-specific verified factors.
+- GitHub Pages workflow is manual-only and has not been dispatched. Live URL, 20 live routes, sitemap HTTP retrieval, real-device checks, performance measurements and manual assistive-technology review remain NOT VERIFIED.
+- Weighted implementation progress remains Core 24/60 = 40% and Full Product Vision 24/100 = 24%; merge and CI evidence do not substitute for remaining product and release acceptance work.

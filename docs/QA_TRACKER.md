@@ -1,6 +1,6 @@
 # QA Tracker
 
-**Status:** Core calculator and SEO/build automation have substantial cross-browser PASS evidence; full release QA is still NOT PASS. Live GitHub Pages configuration/deployment, live sitemap verification, performance, complete accessibility, real-device checks and final privacy/security review remain open.
+**Status:** Core calculator and 20-route SEO/build automation pass exact-head Chromium/Firefox/WebKit CI. Full release QA remains NOT PASS until GitHub Pages is deployed and live-verified, and performance, complete accessibility, physical-device and final privacy/security reviews are completed.
 
 ## Gate definitions
 - **PASS:** test executed against a known commit/source version and evidence recorded.
@@ -11,18 +11,18 @@
 ## Test matrix
 | QA ID | Test area | Acceptance criteria | Status | Current evidence |
 |---|---|---|---|---|
-| QA-001 | Source integrity | New repository files inventoried; source paths and commit recorded | IN PROGRESS | New app files exist on `feat/core-calculator-rebuild`; full audit pending |
+| QA-001 | Source integrity | New repository files inventoried; source paths and commit recorded | PASS (repository snapshot) | 50-file PR #1 merged to `main` as `c33ed62add624a7860aec581ba1d412058a61d64` |
 | QA-002 | Formula unit tests | Known-answer and boundary tests pass for every implemented Core calculator | PASS | 16/16 calculation unit tests passed in run 47334279160; app syntax check passed |
-| QA-003 | Invalid input handling | Invalid dimensions, impossible geometry, empty and malformed values handled safely | IN PROGRESS | Positive/finite checks, triangle inequality and share-range tests included; broader adversarial input review remains |
+| QA-003 | Invalid input handling | Invalid dimensions, impossible geometry, empty and malformed values handled safely | PASS (automated scope) | Exact-head `npm test` passed in Chromium/Firefox/WebKit; broader adversarial/manual review remains |
 | QA-004 | Regional conversion | Every supported factor has source, region, date, and test vectors | NOT VERIFIED | Only SI/international units currently enabled; local units intentionally withheld |
-| QA-005 | Regression | UI changes do not alter established calculation outputs | PASS (automated) | Seven calculator flows and expanded 20-route project-subpath regression are under current CI verification; real-device regression remains unverified |
+| QA-005 | Regression | UI changes do not alter established calculation outputs | PASS (automated) | Exact-head Runs #476/#477 passed all three browsers; each ran `npm test` and `npm run build`; real-device regression remains unverified |
 | QA-006 | Mobile browser | Core flows usable at small-screen widths and touch input | PASS (responsive automation) | 13 viewport widths from 320 to 1440 CSS px pass in Chromium/Firefox/WebKit; physical-device/touch checks remain unverified |
 | QA-007 | Desktop browser | Core flows work at common desktop widths | IN PROGRESS | Core flows at 1440×900 and responsive bounds at 1024/1280/1440 pass in headless browser CI; physical-device checks remain |
 | QA-008 | Accessibility | Keyboard, focus, labels, contrast, and reduced-motion checks pass | IN PROGRESS | Targeted keyboard, labels, ARIA, reduced-motion, text and selected non-text contrast automation pass; complete WCAG audit and manual NVDA/VoiceOver review remain |
 | QA-009 | Performance | Measured on a known build; major regressions resolved | NOT VERIFIED | No measurements yet |
 | QA-010 | Offline/PWA | Offline behavior and update lifecycle verified, if shipped | NOT VERIFIED | Not in current Core implementation |
 | QA-011 | Privacy/security | Local data, import/export, and data handling reviewed | NOT VERIFIED | No personal land-record storage implemented |
-| QA-012 | SEO | Live routes, canonical, sitemap, robots, metadata, and rendered content checked | IN PROGRESS | Unique metadata, structured data, 20-route allowlist, canonical/hreflang/sitemap production build and simulated project-path checks pass; live URL/HTTP fetch and Search Console processing remain unverified |
+| QA-012 | SEO | Live routes, canonical, sitemap, robots, metadata, and rendered content checked | PASS (build/source); live NOT VERIFIED | Unique metadata, structured data, 20-route allowlist, canonical/hreflang/sitemap production build and simulated project-path checks pass; live URL/HTTP fetch and Search Console processing remain unverified |
 | QA-013 | Deployment | Exact Git commit and deployed URL match; smoke tests pass | NOT VERIFIED | No deployment performed |
 
 ## Current test evidence
@@ -376,3 +376,13 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - Rebased the exact feature tree onto the current `main` commit using a new single-parent commit; no tracked project files were removed or altered by the tree normalization itself.
 - Previous branch ancestry was 470 commits ahead / 4 behind and GitHub reported the PR as non-mergeable. Current compare is expected to be 1 commit ahead / 0 behind; verify after branch update.
 - The earlier WebKit installation was still running on the old SHA and does not validate the normalized branch. Exact-head Chromium, Firefox, WebKit, `npm test`, and `npm run build` must all pass before review/merge.
+
+
+## Post-merge exact-head release checkpoint — 2026-12-04
+- PR #1 merged to `main`: `c33ed62add624a7860aec581ba1d412058a61d64`.
+- Final tested PR head: `4734edd1bb8c2f5586a4a089dbb9d8f7839f3d5e`.
+- [Push Run #476](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47393340668) and [PR Run #477](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47393350449) both completed successfully. Each run has Chromium, Firefox and WebKit jobs; every job passed `npm test` and `npm run build`.
+- Bilingual route registry: 8 pairs. Indexable sitemap allowlist: 20 unique URLs. Dedicated calculator pages: 14 (7 tools × 2 languages).
+- Branch ancestry issue was repaired before merge; PR final comparison was 2 commits ahead / 0 behind and GitHub reported mergeable state `clean`.
+- Pages deployment workflow is `workflow_dispatch` only and has not been dispatched. The GitHub Pages expected URL and sitemap could not be inspected through the available web fetch; this is NOT VERIFIED, not a claimed HTTP failure.
+- Remaining release gates: dispatch Pages workflow from `main` with `https://apex-global-labs.github.io/Ban-Indlandcalculator/`, verify all 20 URLs/assets and sitemap over HTTPS, then complete performance, physical-device, manual assistive-technology and privacy/security review.

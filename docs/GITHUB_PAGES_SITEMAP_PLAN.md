@@ -2,9 +2,9 @@
 
 **Updated:** 2026-12-04  
 **Repository:** apex-global-labs/Ban-Indlandcalculator  
-**Working branch:** feat/core-calculator-rebuild  
+**Current branch:** main (PR #1 merged)  
 **Hosting decision:** GitHub Pages (user-confirmed)  
-**Release status:** Conditional release authorization granted by user; no Pages settings changed and no deployment has occurred. Merge/deploy only after the required verification gates pass.
+**Release status:** PR #1 merged after exact-head three-browser CI passed. Pages deployment is still pending; the workflow is manual-only and live URL/sitemap are not yet verified.
 
 ## 1. Hosting model and expected URL
 
@@ -216,3 +216,14 @@ Rules for the eventual page-head implementation:
 - PR head `1d4c9ef083af117d96b9369bdf3f31e26edbd684` passed [Run #47379958085](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47379958085) in Chromium, Firefox and WebKit, including `npm test` and `npm run build`.
 - The expected public URL and live sitemap response remain NOT VERIFIED. An external page-open attempt did not provide an inspectable response; this must not be interpreted as either a live HTTP failure or a successful site.
 - Next release gates: complete code/content/privacy/accessibility/performance review; merge only after checks and review pass; deploy from `main`; then verify every allowlisted route, assets, canonical/hreflang and sitemap over live HTTPS.
+
+
+## 15. Post-merge release checkpoint — 2026-12-04
+
+- PR #1 was squash-merged to `main` as `c33ed62add624a7860aec581ba1d412058a61d64` after the final branch history was normalized.
+- Final PR head `4734edd1bb8c2f5586a4a089dbb9d8f7839f3d5e` passed both push Run #476 (`47393340668`) and pull-request Run #477 (`47393350449`). Chromium, Firefox and WebKit all passed `npm test` and `npm run build` in both runs.
+- The production build now contains 20 allowlisted URLs: Bengali/English homepages, fourteen calculator pages, and four policy pages. The route registry has eight language pairs; the sitemap contains the same 20 routes.
+- GitHub Pages source and HTTPS settings were previously confirmed by the user's screenshot. This does not establish that the site has been deployed.
+- `.github/workflows/deploy-pages.yml` is intentionally manual-only (`workflow_dispatch`) and deploys only from `main` after its own three-browser quality/build matrix. The current GitHub connector exposes read/rerun workflow actions but no workflow-dispatch action, so I cannot start that manual run from this session.
+- Expected input when dispatching from the repository Actions UI: `https://apex-global-labs.github.io/Ban-Indlandcalculator/` (must match the confirmed Pages project URL). After dispatch, verify deployment URL, all 20 routes/assets, canonical/hreflang and `/Ban-Indlandcalculator/sitemap.xml` over HTTPS.
+- Live site and sitemap remain NOT VERIFIED; the external page-open attempt was not inspectable and must not be described as a 404 or success.

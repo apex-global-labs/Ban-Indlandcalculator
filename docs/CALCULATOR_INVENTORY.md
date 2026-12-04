@@ -1,6 +1,6 @@
 # Calculator Inventory
 
-**Status:** Reconciled against the clean rebuild branch. Initial implementations exist for seven Core tools; full browser QA and release acceptance remain pending.  
+**Status:** Seven Core tools are implemented and exact-head Chromium/Firefox/WebKit CI passes. Live release acceptance, physical-device checks and jurisdiction-specific regional-unit verification remain pending.  
 **Source of initial names:** Earlier project scope notes; current implementation evidence is listed below.  
 **Rule:** IMPLEMENTED means code exists, not that the calculator has passed full QA.
 
@@ -83,3 +83,11 @@ Do not mark a calculator PASS until the source implementation has been inspected
 - Bilingual route registry now has eight pairs including both homepages; sitemap allowlist contains 20 unique URLs.
 - New tool pages use the shared `src/app.js` and calculation functions; no second formula engine or route registry has been created.
 - Current cross-browser CI is pending after updating tests for the 20-route inventory. Do not mark new tools PASS until exact-head Chromium, Firefox and WebKit jobs succeed.
+
+
+## Post-merge implementation verification — 2026-12-04
+- PR #1 merged to `main` as `c33ed62add624a7860aec581ba1d412058a61d64`.
+- Exact PR head `4734edd1bb8c2f5586a4a089dbb9d8f7839f3d5e` passed both Run #476 (push) and Run #477 (pull request): Chromium, Firefox and WebKit; each ran `npm test` and `npm run build` successfully.
+- Seven homepage tools and fourteen dedicated bilingual calculator routes are present; eight bilingual pairs and 20 unique indexable URLs are configured.
+- CALC-012 and CALC-013 automated cross-browser acceptance is PASS. Regional Katha/Bigha/Decimal and other unverified jurisdiction-specific conversions remain disabled.
+- GitHub Pages deployment and live route/sitemap verification remain NOT VERIFIED.
