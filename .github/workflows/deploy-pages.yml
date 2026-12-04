@@ -67,7 +67,7 @@ jobs:
       - run: npm install --no-package-lock
       - run: npm run build
         env:
-          SITEMAP_BASE_URL: ${{ inputs.site_base_url }}
+          SITEMAP_BASE_URL: ${{ inputs.site_base_url || 'https://apex-global-labs.github.io/Ban-Indlandcalculator/' }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
