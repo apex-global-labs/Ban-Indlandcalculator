@@ -152,3 +152,13 @@ PR #1 has been merged and GitHub Pages deployment Run #1 succeeded. External liv
 - Node 24 Actions update is committed on main. Run #480 [47397142088](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47397142088): Chromium PASS, WebKit PASS, Firefox still running Playwright installation at the time of update.
 - Main-branch deployment workflow also uses Node 24 and current Pages actions. A fresh deployment after this workflow-only update is pending.
 - Remaining: Firefox CI completion, fresh deployment workflow validation, live HTTP/sitemap checks, mobile-device testing, performance measurements, manual assistive-technology review and legal/privacy review.
+
+
+## Latest CI and deployment reconciliation — 2026-12-05
+- Current main commit at verification: `392880bf27b489f45698b5ab9e3abd429382fc29`.
+- Core CI Run #485 ([47398466397](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47398466397)) completed successfully on the current main commit: Chromium, Firefox and WebKit each passed `npm test` and `npm run build`.
+- GitHub Pages Deploy Run #3 ([47398466548](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47398466548)) completed successfully: all three release-verification browser jobs, production build, Pages artifact upload and deploy job passed. The deployed code corresponds to main commit `392880bf27b489f45698b5ab9e3abd429382fc29`.
+- This supersedes earlier notes that Run #480/#484/#485 or a fresh deployment were still pending. Those earlier entries are retained as historical checkpoints.
+- Public live HTTPS checks for the homepage, 20 sitemap URLs, assets and `sitemap.xml` remain **NOT VERIFIED** because DNS/network access from this execution environment has not produced a usable HTTP response. This is not evidence of site failure.
+- Search Console submission/processing, physical-device QA, Lighthouse/performance measurements, manual assistive-technology review and final privacy/legal review remain pending.
+- Weighted implementation progress remains **Core 24/60 = 40%** and **Full Product Vision 24/100 = 24%**. CI and deployment are QA/release evidence, not new feature implementation credit.
