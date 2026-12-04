@@ -104,3 +104,12 @@ Do not mark a calculator PASS until the source implementation has been inspected
 - Main commit `392880bf27b489f45698b5ab9e3abd429382fc29` passed Core CI Run #485 ([47398466397](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47398466397)): Chromium, Firefox and WebKit each passed tests and production build.
 - All seven Core calculator implementations remain implemented; this CI result confirms regression/build status, not jurisdictional suitability or survey/legal accuracy.
 - Live public routes and sitemap HTTP retrieval remain NOT VERIFIED; physical-device and manual accessibility checks remain pending.
+
+
+## Core form actions and polygon boundary validation — 2026-12-05
+- All seven calculator forms now expose localized Reset and Copy Result actions through the existing shared form renderer; no second form framework or calculation engine was introduced.
+- Reset clears current values/results and invalid state, then returns keyboard focus to the first input. Copy is available only for a current result and uses the browser Clipboard API after explicit user action.
+- Duplicate consecutive polygon vertices and repeated closing points are rejected. Localized error feedback and regression coverage passed in cross-browser CI Run #47402704478.
+- The bilingual About page lists all seven calculators and the new actions. Privacy disclosure explains user-triggered clipboard copying and no app-server transmission of copied results.
+- Run #47403085254 passed Chromium, Firefox and WebKit including Reset/Copy and About/Privacy assertions on exact head f674aa7732a5a35d8ad730a21aeeae114b1bf609.
+- A subsequent repeated-copy stability fix and regression test are committed on latest main (df00b591 / ba9b1f0) and await exact-head CI and deployment verification.
