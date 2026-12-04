@@ -213,6 +213,19 @@ function renderTool(){
     const notice=document.createElement("small");notice.className="plot-disclaimer";notice.textContent=t("plotNotice");
     designer.append(heading,hint,keyboardHint,svg,status,notice);form.append(designer);
     polygonEditorVertices=readPolygonEditorInputs();drawPolygonEditor();
+    svg.addEventListener("pointerdown",event=>{
+      if(polygonDragIndex!==null||!polygonPlotTransform||polygonEditorVertices.length!==polygonVertexCount)return;
+      const rect=svg.getBoundingClientRect();
+      const px=(event.clientX-rect.left)*600/rect.width,py=(event.clientY-rect.top)*400/rect.height;
+      const {scale,midX,midY}=polygonPlotTransform;
+      let nearest=-1,nearestDistance=Infinity;
+      polygonEditorVertices.forEach((point,index)=>{
+        const vx=300+(point.x-midX)*scale,vy=200-(point.y-midY)*scale;
+        const distance=(vx-px)**2+(vy-py)**2;
+        if(distance<nearestDistance){nearest=index;nearestDistance=distance;}
+      });
+      if(nearestDistance<=24**2){polygonDragIndex=nearest;svg.setPointerCapture(event.pointerId);event.preventDefault();}
+    });
     svg.addEventListener("pointermove",event=>{
       if(polygonDragIndex===null||!polygonPlotTransform)return;
       const rect=svg.getBoundingClientRect(),px=(event.clientX-rect.left)*600/rect.width,py=(event.clientY-rect.top)*400/rect.height;
