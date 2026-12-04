@@ -52,7 +52,7 @@
 ## Current calculation
 - Full Product Vision: **0 / 100 points = 0% verified implementation progress**.
 - Core Release: **0 / 60 points = 0% verified Core implementation progress**.
-- Documentation Foundation: **7 / 7 required planning documents read back successfully = 100% documentation-file verification**.
+- Documentation Foundation: **8 / 8 project documentation files read back successfully = 100% documentation-file verification**.
 
 The documentation percentage must never be reported as product completion.
 
