@@ -213,12 +213,6 @@ function renderTool(){
     const notice=document.createElement("small");notice.className="plot-disclaimer";notice.textContent=t("plotNotice");
     designer.append(heading,hint,keyboardHint,svg,status,notice);form.append(designer);
     polygonEditorVertices=readPolygonEditorInputs();drawPolygonEditor();
-    svg.addEventListener("pointerdown",event=>{
-      const target=event.target.closest("[data-vertex-index]");
-      if(!target||!polygonPlotTransform)return;
-      polygonDragIndex=Number(target.dataset.vertexIndex);
-      svg.setPointerCapture(event.pointerId);event.preventDefault();
-    });
     svg.addEventListener("pointermove",event=>{
       if(polygonDragIndex===null||!polygonPlotTransform)return;
       const rect=svg.getBoundingClientRect(),px=(event.clientX-rect.left)*600/rect.width,py=(event.clientY-rect.top)*400/rect.height;
@@ -297,7 +291,7 @@ function drawPolygonEditor(){
   const points=polygonEditorVertices.map(p=>({x:300+(p.x-midX)*scale,y:200-(p.y-midY)*scale}));
   const shape=document.createElementNS(ns,"polygon");shape.setAttribute("points",points.map(p=>p.x+","+p.y).join(" "));shape.setAttribute("class",invalid?"plot-shape plot-shape-invalid":"plot-shape");svg.append(shape);
   points.forEach((p,i)=>{
-    const circle=document.createElementNS(ns,"circle");circle.setAttribute("cx",p.x);circle.setAttribute("cy",p.y);circle.setAttribute("r","10");circle.setAttribute("class","plot-vertex");circle.dataset.vertexIndex=String(i);circle.setAttribute("tabindex","0");circle.setAttribute("role","button");circle.setAttribute("aria-label",`${t("vertexNumber")} ${i+1}: X ${polygonEditorVertices[i].x}, Y ${polygonEditorVertices[i].y}`);svg.append(circle);
+    const circle=document.createElementNS(ns,"circle");circle.setAttribute("cx",p.x);circle.setAttribute("cy",p.y);circle.setAttribute("r","10");circle.setAttribute("class","plot-vertex");circle.dataset.vertexIndex=String(i);circle.setAttribute("tabindex","0");circle.setAttribute("role","button");circle.setAttribute("aria-label",`${t("vertexNumber")} ${i+1}: X ${polygonEditorVertices[i].x}, Y ${polygonEditorVertices[i].y}`);svg.append(circle);\n    circle.addEventListener("pointerdown",event=>{\n      if(!polygonPlotTransform)return;\n      polygonDragIndex=i;svg.setPointerCapture(event.pointerId);event.preventDefault();\n    });
     const label=document.createElementNS(ns,"text");label.setAttribute("x",p.x+13);label.setAttribute("y",p.y-13);label.setAttribute("class","plot-vertex-label");label.textContent=String(i+1);svg.append(label);
   });
   status.textContent=invalid?t("plotInvalid"):t("plotReady");
