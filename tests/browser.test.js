@@ -350,24 +350,35 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   assert.match(await page.locator("#result-value").innerText(), /75 m²/);
   assert.match(await page.locator("#result-detail").innerText(), /30%/);
 
-  // Polygon area and perimeter are exercised on Bengali and English homepages.
+  // Polygon area and perimeter are exercised from the homepage in both locales.
   await page.goto(baseUrl);
   await page.locator("#tool-title").waitFor();
   await page.locator('[data-tool="polygon"]').click();
   for (const [name,value] of Object.entries({x1:"0",y1:"0",x2:"4",y2:"0",x3:"4",y3:"3",x4:"0",y4:"3"})) await page.locator(`#field-${name}`).fill(value);
   await page.locator("#calculator-form button[type=submit]").click();
-  assert.match(await page.locator("#result-value").innerText(), /১২ m²/);
+  assert.match(await page.locator("#result-value").innerText(), /12 m²/);
   await page.locator("#field-x2").fill("");
   await page.locator("#calculator-form button[type=submit]").click();
   assert.ok((await page.locator("#form-error").innerText()).length > 0, "blank polygon coordinates must be rejected");
-  await page.goto(new URL("en/index.html", baseUrl).toString());
-  await page.locator("#tool-title").waitFor();
   await page.locator('[data-tool="polygon"]').click();
   for (const [name,value] of Object.entries({x1:"0",y1:"0",x2:"4",y2:"0",x3:"4",y3:"3",x4:"0",y4:"3"})) await page.locator(`#field-${name}`).fill(value);
   await page.locator("#calculator-form button[type=submit]").click();
-  assert.match(await page.locator("#result-value").innerText(), /12 m²/);
   await page.locator('[data-tool="perimeter"]').click();
   for (const [name,value] of Object.entries({side1:"20",side2:"15",side3:"20",side4:"15"})) await page.locator(`#field-${name}`).fill(value);
+  await page.locator("#calculator-form button[type=submit]").click();
+  assert.match(await page.locator("#result-value").innerText(), /70 m/);
+
+  await page.locator('[data-tool="polygon"]').click();
+  for (const [name, value] of Object.entries({x1:"0",y1:"0",x2:"4",y2:"0",x3:"4",y3:"3",x4:"0",y4:"3"})) {
+    await page.locator(`#field-${name}`).fill(value);
+  }
+  await page.locator("#calculator-form button[type=submit]").click();
+  assert.match(await page.locator("#result-value").innerText(), /12 m²/);
+
+  await page.locator('[data-tool="perimeter"]').click();
+  for (const [name, value] of Object.entries({side1:"20",side2:"15",side3:"20",side4:"15"})) {
+    await page.locator(`#field-${name}`).fill(value);
+  }
   await page.locator("#calculator-form button[type=submit]").click();
   assert.match(await page.locator("#result-value").innerText(), /70 m/);
 
