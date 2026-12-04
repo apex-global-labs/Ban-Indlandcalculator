@@ -200,6 +200,10 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   await englishSearch.fill("");
   assert.equal(await page.locator(".tool-tab:not([hidden])").count(), 7);
 
+  // Restore Bengali locale before the existing Bengali-number and calculator checks.
+  await page.goto(baseUrl);
+  await page.locator("#tool-title").waitFor();
+
   assert.equal(await page.locator("#result").getAttribute("role"), "status");
   assert.equal(await page.locator("#form-error").getAttribute("role"), "alert");
 
