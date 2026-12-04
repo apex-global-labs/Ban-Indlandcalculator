@@ -170,6 +170,36 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   })));
   assert.ok(tabSemantics.every(tab => tab.name.length > 0 && tab.pressed !== null));
   assert.equal(tabSemantics.filter(tab => tab.pressed === "true").length, 1);
+
+  // Bilingual calculator search: localized labels, live filtering, no-results and reset.
+  const searchInput = page.locator("#tool-search");
+  assert.equal(await searchInput.getAttribute("type"), "search");
+  assert.ok(await page.locator('label[for="tool-search"]').innerText());
+  await searchInput.fill("ত্রিভুজ");
+  assert.equal(await page.locator('.tool-tab:not([hidden])').count(), 1);
+  assert.equal(await page.locator('.tool-tab:not([hidden])').getAttribute("data-tool"), "triangle");
+  assert.equal(await page.locator("#tool-title").innerText(), "ত্রিভুজের ক্ষেত্রফল");
+  await searchInput.fill("এমন কিছু নেই");
+  assert.equal(await page.locator('.tool-tab:not([hidden])').count(), 0);
+  assert.match(await page.locator("#tool-search-status").innerText(), /কোনো ক্যালকুলেটর পাওয়া যায়নি/);
+  await searchInput.fill("");
+  assert.equal(await page.locator(".tool-tab:not([hidden])").count(), 7);
+  assert.equal(await page.locator("#tool-search-status").innerText(), "");
+
+  await page.goto(new URL("en/index.html", baseUrl).toString());
+  await page.locator("#tool-title").waitFor();
+  const englishSearch = page.locator("#tool-search");
+  assert.equal(await page.locator('label[for="tool-search"]').innerText(), "Find a calculator");
+  await englishSearch.fill("polygon");
+  assert.equal(await page.locator('.tool-tab:not([hidden])').count(), 1);
+  assert.equal(await page.locator('.tool-tab:not([hidden])').getAttribute("data-tool"), "polygon");
+  assert.equal(await page.locator("#tool-title").innerText(), "Polygon area");
+  await englishSearch.fill("no matching tool");
+  assert.equal(await page.locator('.tool-tab:not([hidden])').count(), 0);
+  assert.equal(await page.locator("#tool-search-status").innerText(), "No calculators found.");
+  await englishSearch.fill("");
+  assert.equal(await page.locator(".tool-tab:not([hidden])").count(), 7);
+
   assert.equal(await page.locator("#result").getAttribute("role"), "status");
   assert.equal(await page.locator("#form-error").getAttribute("role"), "alert");
 
