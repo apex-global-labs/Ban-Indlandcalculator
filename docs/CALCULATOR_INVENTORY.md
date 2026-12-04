@@ -122,3 +122,11 @@ Do not mark a calculator PASS until the source implementation has been inspected
 - Separate Core CI Run #47406666613 was still in progress at this checkpoint (Firefox and WebKit passed; Chromium pending).
 - The configured Pages URL is `https://apex-global-labs.github.io/Ban-Indlandcalculator/`; direct public HTTP verification of the homepage, dedicated routes, assets and sitemap remains NOT VERIFIED from this execution environment.
 - The seven calculator implementations and regional-unit restrictions are unchanged. Regional Katha/Bigha/Decimal factors remain disabled until jurisdictional sources and internally consistent test vectors pass review.
+
+
+## Polygon editor reconciliation — 2026-12-05
+
+- The Polygon Area calculator now accepts **3–12 boundary-ordered vertices**, not only four. The dynamic count controls preserve existing coordinates; see merged PR #5 and exact-head three-browser CI [Run #541](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47412268749).
+- Browser regression was strengthened to assert coordinate preservation when adding vertices in PR #7; exact-head CI is recorded separately in the QA tracker when complete.
+- The existing `polygonArea()` implementation remains the sole geometry engine. It validates finite coordinates, consecutive duplicate points, self-intersections and positive area.
+- The current Polygon input is a coordinate form, **not** a visual plot editor. The separate 2D Plot Designer remains planned and is specified in `docs/2D_PLOT_DESIGNER_PLAN.md`.

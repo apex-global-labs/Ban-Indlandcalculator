@@ -462,3 +462,11 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - Exact-head CI [Run #47412268749](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47412268749): Chromium, Firefox and WebKit each passed `npm test` and `npm run build`.
 - Merge is confirmed. A post-merge main-branch run and a new GitHub Pages deployment have not yet been verified; do not claim the flexible input is live until deployment succeeds and public smoke checks are performed.
 - Scope is limited to Polygon input and its localized content/tests; calculation core formulas remain unchanged. This feature does not establish survey/legal parcel accuracy.
+
+
+## Flexible Polygon input regression and metadata correction — 2026-12-05
+- PR #7 merged to main as `cf9956cdf43e396836e8d4589179fdb2716184c5`.
+- Exact-head CI [Run #544](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47412916764) passed Chromium, Firefox and WebKit. Each browser ran `npm test` and `npm run build` successfully.
+- Added browser assertions that existing X/Y coordinate values remain unchanged when adding a vertex.
+- Corrected Polygon page WebApplication JSON-LD: English description now identifies Polygon Area rather than Ownership Share; Bengali description now accurately states the 3–12 coordinate scope.
+- This is regression/metadata QA evidence; no additional weighted implementation points are assigned. Public Pages deployment and live HTTP verification remain separate acceptance items.
