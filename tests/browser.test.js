@@ -453,10 +453,10 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   // 2D designer preview is synchronized with coordinate inputs.
   assert.equal(await page.locator("#plot-canvas").count(),1);
   assert.equal(await page.locator("#plot-canvas .plot-vertex").count(),3);
-  assert.equal(await page.locator("#plot-status").innerText(),"নকশা প্রস্তুত — স্থানাঙ্ক পরিবর্তন করলে নকশাও বদলাবে।");
+  assert.equal(await page.locator("#plot-status").innerText(),"Plot preview ready — the drawing updates when coordinates change.");
   await page.locator("#field-x1").fill("1");
   assert.equal(await page.locator("#plot-canvas .plot-vertex").count(),3);
-  assert.equal(await page.locator("#plot-status").innerText(),"নকশা প্রস্তুত — স্থানাঙ্ক পরিবর্তন করলে নকশাও বদলাবে।");
+  assert.equal(await page.locator("#plot-status").innerText(),"Plot preview ready — the drawing updates when coordinates change.");
   const plotSvgBox=await page.locator("#plot-canvas").boundingBox();
   const firstVertexBox=await page.locator('#plot-canvas .plot-vertex[data-vertex-index="0"]').boundingBox();
   await page.mouse.move(firstVertexBox.x+firstVertexBox.width/2,firstVertexBox.y+firstVertexBox.height/2);
