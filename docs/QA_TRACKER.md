@@ -433,3 +433,12 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 ## Repeated-copy regression verification — 2026-12-05
 - [Run #47403215767](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47403215767), exact test head ba9b1f092e677972254c284141b92868a94f7db3: Chromium, Firefox and WebKit all PASS; every browser completed npm test and npm run build. The repeated-copy test confirms the copied payload remains the original result plus calculation detail even after a previous copy success message.
 - This closes the current Reset/Copy code-and-test QA loop. GitHub Pages deployment workflow [Run #47403193323](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47403193323) remains pending at the time of this note. Live HTTP verification is still NOT VERIFIED.
+
+
+## Search & Filter deployment verification — 2026-12-05
+- Search & Filter implementation is present on all seven calculator tabs and 14 dedicated Bengali/English calculator routes. Localized search, filtering, result status, fallback selection, clear behavior and Escape-to-clear are covered by browser regression tests.
+- Exact head: `5a3e0cf6b1bc8178159d7f285b244467cf2b24cb`.
+- [GitHub Pages Deploy Run #47406666610](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47406666610) completed successfully. Chromium, Firefox and WebKit release-verification jobs each passed `npm test` and `npm run build`; Pages deployment succeeded.
+- Separate Core CI [Run #47406666613](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47406666613) was still in progress at the time of this entry (Firefox/WebKit passed; Chromium pending).
+- Deployment success does not prove external HTTP reachability. Homepage, all dedicated public routes, assets and `sitemap.xml` remain NOT VERIFIED by live HTTP from this environment.
+- Remaining release acceptance: public smoke tests, physical-device checks, Lighthouse/performance, complete accessibility/manual assistive-technology review, and final privacy/legal review. Regional traditional-unit factors remain intentionally disabled pending jurisdiction-specific approval.
