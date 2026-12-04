@@ -411,3 +411,13 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - Chromium browser regression: **PASS**. WebKit browser regression: **PASS**. Firefox browser regression: **IN PROGRESS** (Playwright installation). Overall run is not yet PASS until Firefox completes successfully.
 - GitHub Pages deployment job was aligned to Node.js 24 and Actions v7. A fresh deployment is still required to validate the updated deploy job.
 - Live HTTP validation of the homepage, all 20 sitemap URLs, assets and sitemap XML remains **NOT VERIFIED**; tool-side DNS/network failure is not a site failure result.
+
+
+## Latest CI and deployment reconciliation — 2026-12-05
+- Current main commit at verification: `392880bf27b489f45698b5ab9e3abd429382fc29`.
+- Core CI Run #485 ([47398466397](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47398466397)) completed successfully on the current main commit: Chromium, Firefox and WebKit each passed `npm test` and `npm run build`.
+- GitHub Pages Deploy Run #3 ([47398466548](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47398466548)) completed successfully: all three release-verification browser jobs, production build, Pages artifact upload and deploy job passed. The deployed code corresponds to main commit `392880bf27b489f45698b5ab9e3abd429382fc29`.
+- This supersedes earlier notes that Run #480/#484/#485 or a fresh deployment were still pending. Those earlier entries are retained as historical checkpoints.
+- Public live HTTPS checks for the homepage, 20 sitemap URLs, assets and `sitemap.xml` remain **NOT VERIFIED** because DNS/network access from this execution environment has not produced a usable HTTP response. This is not evidence of site failure.
+- Search Console submission/processing, physical-device QA, Lighthouse/performance measurements, manual assistive-technology review and final privacy/legal review remain pending.
+- Weighted implementation progress remains **Core 24/60 = 40%** and **Full Product Vision 24/100 = 24%**. CI and deployment are QA/release evidence, not new feature implementation credit.
