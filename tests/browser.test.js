@@ -422,6 +422,25 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   assert.match(await page.locator("#result-value").innerText(), /75 m²/);
   assert.match(await page.locator("#result-detail").innerText(), /30%/);
 
+  // Flexible polygon form: default four points, add up to twelve, and remove down to three.
+  await page.locator('[data-tool="polygon"]').click();
+  assert.equal(await page.locator('#calculator-form input[name^="x"]').count(),4);
+  await page.locator('[data-action="add-vertex"]').click();
+  assert.equal(await page.locator('#calculator-form input[name^="x"]').count(),5);
+  await page.locator('#field-x5').fill("0");
+  await page.locator('#field-y5').fill("0");
+  for(let i=0;i<7;i++) await page.locator('[data-action="add-vertex"]').click();
+  assert.equal(await page.locator('#calculator-form input[name^="x"]').count(),12);
+  assert.equal(await page.locator('[data-action="add-vertex"]').isDisabled(),true);
+  for(let i=0;i<9;i++) await page.locator('[data-action="remove-vertex"]').click();
+  assert.equal(await page.locator('#calculator-form input[name^="x"]').count(),3);
+  assert.equal(await page.locator('[data-action="remove-vertex"]').isDisabled(),true);
+  await page.locator('#field-x1').fill("0"); await page.locator('#field-y1').fill("0");
+  await page.locator('#field-x2').fill("4"); await page.locator('#field-y2').fill("0");
+  await page.locator('#field-x3').fill("0"); await page.locator('#field-y3').fill("3");
+  await page.locator('#calculator-form button[type="submit"]').click();
+  assert.match(await page.locator('#result-value').innerText(),/6/);
+
   // Polygon area and perimeter are exercised on Bengali and English homepages.
   await page.goto(baseUrl);
   await page.locator("#tool-title").waitFor();
