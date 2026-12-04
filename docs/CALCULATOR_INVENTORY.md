@@ -1,22 +1,22 @@
 # Calculator Inventory
 
-**Status:** Seven Core tools are implemented and exact-head Chromium/Firefox/WebKit CI passes. Live release acceptance, physical-device checks and jurisdiction-specific regional-unit verification remain pending.  
+**Status:** Seven Core tools are implemented. The merged PR head passed Chromium/Firefox/WebKit; subsequent Node 24 main-branch CI is tracked separately. GitHub Pages deployment succeeded, while live HTTP acceptance, physical-device checks and jurisdiction-specific regional-unit verification remain pending.  
 **Source of initial names:** Earlier project scope notes; current implementation evidence is listed below.  
 **Rule:** IMPLEMENTED means code exists, not that the calculator has passed full QA.
 
 | ID | Calculator / feature | Known from prior archive notes | Tier proposal | Current verification |
 |---|---|---|---|---|
 | CALC-001 | Land Unit Converter | V2 | Core | IMPLEMENTED — international units only; regional units pending sources |
-| CALC-002 | Length × Width Area | V2 | Core | IMPLEMENTED — unit test included; browser QA pending |
-| CALC-003 | Four Sides + Diagonal | V2 | Core, subject to geometry validation | IMPLEMENTED — Heron split; diagonal must be interior; QA pending |
-| CALC-004 | Triangle Area Calculator | V2 | Core | IMPLEMENTED — base/perpendicular height; unit test included |
+| CALC-002 | Length × Width Area | V2 | Core | IMPLEMENTED — unit and cross-browser regression covered; physical-device QA pending |
+| CALC-003 | Four Sides + Diagonal | V2 | Core, subject to geometry validation | IMPLEMENTED — Heron split; diagonal must be interior; automated regression passed |
+| CALC-004 | Triangle Area Calculator | V2 | Core | IMPLEMENTED — base/perpendicular height; unit and cross-browser regression passed |
 | CALC-005 | Khatian Share (Ana-Gonda-Kora-Kranti) | V2 | Advanced pending regional/legal validation | NOT VERIFIED |
 | CALC-006 | Irregular Polygon Area | V3 addition | Advanced | NOT VERIFIED |
 | CALC-007 | Land Partition | V3 addition | Advanced | NOT VERIFIED |
-| CALC-008 | Ownership Fraction | V3 addition | Core basic / Advanced extended | IMPLEMENTED — fraction calculator; unit test included |
+| CALC-008 | Ownership Fraction | V3 addition | Core basic / Advanced extended | IMPLEMENTED — fraction calculator; unit and cross-browser regression passed |
 | CALC-009 | Rectangular Perimeter | V3 addition | Advanced | NOT VERIFIED |
 | CALC-010 | Plot Price Comparison | V3 addition | Advanced | NOT VERIFIED |
-| CALC-011 | Map Scale Calculator | V3 addition | Advanced | NOT VERIFIED |\n| CALC-012 | Four-Vertex Polygon Area | New Core addition | Core | IMPLEMENTED — Shoelace formula; blank coordinates and self-intersections rejected; CI pending |\n| CALC-013 | Four-Side Plot Perimeter | New Core addition | Core | IMPLEMENTED — sum of four side lengths; CI pending |
+| CALC-011 | Map Scale Calculator | V3 addition | Advanced | NOT VERIFIED |\n| CALC-012 | Four-Vertex Polygon Area | New Core addition | Core | IMPLEMENTED — Shoelace formula; blank coordinates and self-intersections rejected; cross-browser CI passed on tested PR head |\n| CALC-013 | Four-Side Plot Perimeter | New Core addition | Core | IMPLEMENTED — sum of four side lengths; cross-browser CI passed on tested PR head |
 
 ## Candidate backlog — not confirmed as implemented
 - Circular plot area.
@@ -91,3 +91,10 @@ Do not mark a calculator PASS until the source implementation has been inspected
 - Seven homepage tools and fourteen dedicated bilingual calculator routes are present; eight bilingual pairs and 20 unique indexable URLs are configured.
 - CALC-012 and CALC-013 automated cross-browser acceptance is PASS. Regional Katha/Bigha/Decimal and other unverified jurisdiction-specific conversions remain disabled.
 - GitHub Pages deployment and live route/sitemap verification remain NOT VERIFIED.
+
+
+## Current deployment reconciliation — 2026-12-04
+- The earlier five-route/five-tool descriptions above are historical snapshots and are superseded by the seven-tool, 14-dedicated-route reconciliation below.
+- PR #1 is merged. GitHub Pages deployment Run #1 succeeded and published the project site URL. Direct external HTTP validation of all routes/assets and sitemap remains NOT VERIFIED.
+- The latest Node 24 main-branch CI run #480 is still in progress at the time of this update: Chromium and WebKit PASS; Firefox is installing its Playwright browser. Do not mark this run fully green until Firefox completes.
+- Regional unit factors remain disabled pending jurisdiction-specific authoritative sources and internally consistent test vectors.
