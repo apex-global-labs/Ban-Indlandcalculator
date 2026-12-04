@@ -266,6 +266,7 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   assert.ok(lightTextContrast.every(item => item.ratio >= 4.5), "Light theme text contrast below WCAG AA: " + JSON.stringify(lightTextContrast.filter(item => item.ratio < 4.5)));
 
   // Converter: 1 acre -> 4046.8564 m².
+  await page.locator('.tool-tab[data-tool="converter"]').click();
   await page.locator("#field-amount").fill("1");
   await page.locator("#field-from").selectOption("acre");
   await page.locator("#field-to").selectOption("sqm");
