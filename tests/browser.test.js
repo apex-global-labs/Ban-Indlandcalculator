@@ -364,6 +364,11 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   assert.match(await page.locator("#form-error").innerText(), /স্থানাঙ্ক/);
   assert.equal(await page.evaluate(() => document.activeElement?.id), "field-x2");
   assert.equal(await page.locator("#field-x2").getAttribute("aria-invalid"), "true");
+  await page.locator("#field-x2").fill("4");
+  await page.locator("#field-y2").fill("");
+  await page.locator("#calculator-form button[type=submit]").click();
+  assert.equal(await page.evaluate(() => document.activeElement?.id), "field-y2");
+  assert.equal(await page.locator("#field-y2").getAttribute("aria-invalid"), "true");
 
   // A self-crossing polygon receives a specific Bengali explanation.
   for (const [name,value] of Object.entries({x1:"0",y1:"0",x2:"4",y2:"3",x3:"0",y3:"3",x4:"4",y4:"0"})) await page.locator(`#field-${name}`).fill(value);
