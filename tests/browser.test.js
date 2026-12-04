@@ -425,8 +425,17 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   // Flexible polygon form: default four points, add up to twelve, and remove down to three.
   await page.locator('[data-tool="polygon"]').click();
   assert.equal(await page.locator('#calculator-form input[name^="x"]').count(),4);
+  // Existing coordinate values must survive adding and removing vertices.
+  await page.locator('#field-x1').fill("1");
+  await page.locator('#field-y1').fill("2");
+  await page.locator('#field-x2').fill("5");
+  await page.locator('#field-y2').fill("2");
   await page.locator('[data-action="add-vertex"]').click();
   assert.equal(await page.locator('#calculator-form input[name^="x"]').count(),5);
+  assert.equal(await page.locator('#field-x1').inputValue(),"1");
+  assert.equal(await page.locator('#field-y1').inputValue(),"2");
+  assert.equal(await page.locator('#field-x2').inputValue(),"5");
+  assert.equal(await page.locator('#field-y2').inputValue(),"2");
   await page.locator('#field-x5').fill("0");
   await page.locator('#field-y5').fill("0");
   for(let i=0;i<7;i++) await page.locator('[data-action="add-vertex"]').click();
