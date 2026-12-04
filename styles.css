@@ -40,3 +40,5 @@ select:focus-visible {
 .plot-status{min-height:22px;margin:8px 0 2px}
 .plot-disclaimer{display:block;color:var(--muted);font-size:11px}
 @media(max-width:700px){.plot-designer{padding:12px}#plot-canvas{max-height:300px}}
+
+.plot-shape-invalid{fill:var(--danger);fill-opacity:.12;stroke:var(--danger)}
