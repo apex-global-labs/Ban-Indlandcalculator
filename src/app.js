@@ -9,7 +9,7 @@ const translations = {
     eyebrow:"BANGLADESH & INDIA • LAND TOOLS", heroTitle:"জমির মাপ ও হিসাব করুন সহজে",
     heroText:"দৈর্ঘ্য, প্রস্থ, ত্রিভুজ, জমির একক এবং মালিকানার অংশ—সব হিসাব এক জায়গায়।",
     notice:"ফলাফল প্রাথমিক হিসাবের জন্য। জমির সীমানা, দলিল বা আইনি কাজে ব্যবহারের আগে লাইসেন্সধারী সার্ভেয়ার/সংশ্লিষ্ট কর্তৃপক্ষের মাধ্যমে যাচাই করুন।",
-    coreTools:"CORE TOOLS", chooseTool:"প্রয়োজনীয় ক্যালকুলেটর", toolCount:"৭টি টুল",
+    coreTools:"CORE TOOLS", chooseTool:"প্রয়োজনীয় ক্যালকুলেটর", toolCount:"৭টি টুল",toolSearchLabel:"ক্যালকুলেটর খুঁজুন",toolSearchPlaceholder:"নাম লিখে খুঁজুন (যেমন: ত্রিভুজ)",toolSearchEmpty:"কোনো ক্যালকুলেটর পাওয়া যায়নি।",toolSearchCount:"মিলেছে:",
     tabConverter:"একক রূপান্তর",tabRectangle:"আয়তাকার জমি",tabTriangle:"ত্রিভুজের ক্ষেত্রফল",tabQuad:"চার বাহু + কর্ণ",tabOwnership:"মালিকানার অংশ",tabPolygon:"বহুভুজের ক্ষেত্রফল",tabPerimeter:"জমির পরিসীমা",
     resultLabel:"হিসাবের ফলাফল",resultHint:"তথ্য দিয়ে হিসাব শুরু করুন",howTitle:"হিসাব সম্পর্কে জানুন",exampleTitle:"উদাহরণ",faqTitle:"সাধারণ প্রশ্ন",
     footerLine:"বাংলাদেশ ও ভারতের জমির হিসাবের সহায়ক টুল।",
@@ -35,7 +35,7 @@ const translations = {
     eyebrow:"BANGLADESH & INDIA • LAND TOOLS",heroTitle:"Measure and calculate land with confidence",
     heroText:"Length, width, triangle area, area units and ownership shares in one place.",
     notice:"Results are for preliminary estimation. Verify boundaries, deeds and legal measurements with a licensed surveyor or relevant authority before relying on them.",
-    coreTools:"CORE TOOLS",chooseTool:"Essential calculators",toolCount:"7 tools",
+    coreTools:"CORE TOOLS",chooseTool:"Essential calculators",toolCount:"7 tools",toolSearchLabel:"Find a calculator",toolSearchPlaceholder:"Search by name (e.g. triangle)",toolSearchEmpty:"No calculators found.",toolSearchCount:"Matches:",
     tabConverter:"Unit converter",tabRectangle:"Rectangle area",tabTriangle:"Triangle area",tabQuad:"4 sides + diagonal",tabOwnership:"Ownership share",tabPolygon:"Polygon area",tabPerimeter:"Plot perimeter",
     resultLabel:"Calculated result",resultHint:"Enter values to calculate",howTitle:"About this calculation",exampleTitle:"Worked example",faqTitle:"Frequently asked questions",
     footerLine:"A supporting land calculation tool for Bangladesh and India.",maintainer:"Ban-Ind Land Calculator Pro",
@@ -98,6 +98,58 @@ let currentResultText = "";
 function t(key){return translations[language][key] || key;}
 function unitLabel(key){return AREA_UNITS[key].label;}
 function number(value,maximumFractionDigits=12){return formatNumber(value,maximumFractionDigits,language==="bn"?"bn-BD":"en-IN");}
+function mountToolSearch(){
+  const nav=document.querySelector("#tool-tabs");
+  if(!nav || document.querySelector("#tool-search")) return;
+  const wrapper=document.createElement("div");
+  wrapper.className="tool-search";
+  const label=document.createElement("label");
+  label.htmlFor="tool-search";
+  label.dataset.i18n="toolSearchLabel";
+  const input=document.createElement("input");
+  input.id="tool-search";
+  input.type="search";
+  input.autocomplete="off";
+  input.setAttribute("aria-controls","tool-tabs");
+  const status=document.createElement("p");
+  status.id="tool-search-status";
+  status.setAttribute("role","status");
+  status.setAttribute("aria-live","polite");
+  wrapper.append(label,input,status);
+  nav.parentNode.insertBefore(wrapper,nav);
+}
+function updateToolSearch(){
+  const input=document.querySelector("#tool-search");
+  if(!input) return;
+  const query=input.value.trim().toLocaleLowerCase().normalize("NFKC");
+  const aliases={
+    converter:"area unit conversion একক রূপান্তর জমির মাপ",
+    rectangle:"আয়তাকার আয়তক্ষেত্র rectangular",
+    triangle:"ত্রিভুজ triangular",
+    quadrilateral:"চতুর্ভুজ চার বাহু কর্ণ four sides diagonal",
+    ownership:"মালিকানা অংশ share fraction",
+    polygon:"বহুভুজ সীমানা vertex vertices",
+    perimeter:"পরিসীমা boundary circumference"
+  };
+  const tabs=[...document.querySelectorAll(".tool-tab")];
+  const matches=[];
+  for(const tab of tabs){
+    const haystack=(tab.innerText+" "+tab.dataset.tool+" "+(aliases[tab.dataset.tool]||"")).toLocaleLowerCase().normalize("NFKC");
+    const matched=!query || haystack.includes(query);
+    tab.hidden=!matched;
+    if(matched) matches.push(tab);
+  }
+  const status=document.querySelector("#tool-search-status");
+  status.textContent=query ? (matches.length ? t("toolSearchCount")+" "+matches.length : t("toolSearchEmpty")) : "";
+  if(query && matches.length){
+    const active=tabs.find(tab=>tab.dataset.tool===activeTool);
+    if(active?.hidden){
+      activeTool=matches[0].dataset.tool;
+      tabs.forEach(tab=>tab.classList.toggle("active",tab===matches[0]));
+      renderTool();
+    }
+  }
+}
 function applyLanguage(){
   document.documentElement.lang = language;
   const activeDefinition = tools[activeTool];
@@ -107,7 +159,10 @@ function applyLanguage(){
   document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n);});
   document.querySelector("#language-toggle").textContent = language==="bn"?"English":"বাংলা";
   document.querySelector("#tool-count").textContent=t("toolCount");
+  const searchInput=document.querySelector("#tool-search");
+  if(searchInput) searchInput.placeholder=t("toolSearchPlaceholder");
   renderTool();
+  updateToolSearch();
 }
 function renderTool(){
   currentResultText = "";
@@ -257,11 +312,14 @@ form.addEventListener("submit",event=>{
     focusInvalidField(message);
   }
 });
+mountToolSearch();
+document.querySelector("#tool-search").addEventListener("input",updateToolSearch);
 document.querySelector("#tool-tabs").addEventListener("click",event=>{
   const button=event.target.closest("[data-tool]");if(!button)return;
   activeTool=button.dataset.tool;
   document.querySelectorAll(".tool-tab").forEach(tab=>tab.classList.toggle("active",tab===button));
   renderTool();
+  updateToolSearch();
 });
 document.querySelector("#language-toggle").addEventListener("click",()=>{language=language==="bn"?"en":"bn";applyLanguage();});
 document.querySelector("#theme-toggle").addEventListener("click",()=>document.body.classList.toggle("dark"));
