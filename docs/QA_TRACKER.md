@@ -452,3 +452,13 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - [PR #2](https://github.com/apex-global-labs/Ban-Indlandcalculator/pull/2) merged after exact-head CI passed. Merge commit: `8a755c5e1a69800a3f39d8b2cfde6879ea5afc84`.
 - Post-merge main-branch browser checks were queued at the time of this entry; their completion must be verified separately.
 - Scope: tests-only. No production calculation formulas, UI, routes, unit conversion factors or runtime behavior changed. This adds independent regression confidence; it is not a formal mathematical proof or a full release QA PASS.
+
+
+## Flexible Polygon vertex input — 2026-12-05
+- Implemented dynamic 3–12 vertex coordinate input on the Polygon calculator, with Bengali/English Add/Remove controls, coordinate preservation when changing vertex count, and calculation over the selected ordered points.
+- Updated both dedicated Polygon SEO pages and localized descriptions/FAQ to describe 3–12 vertices.
+- Added browser regression coverage for default four points, add/remove boundaries (3 and 12), and a triangle calculation.
+- PR #5 merged as `f833b2cfb43c0d24acd66d9f7932089e4ed45b34`: https://github.com/apex-global-labs/Ban-Indlandcalculator/pull/5
+- Exact-head CI [Run #47412268749](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47412268749): Chromium, Firefox and WebKit each passed `npm test` and `npm run build`.
+- Merge is confirmed. A post-merge main-branch run and a new GitHub Pages deployment have not yet been verified; do not claim the flexible input is live until deployment succeeds and public smoke checks are performed.
+- Scope is limited to Polygon input and its localized content/tests; calculation core formulas remain unchanged. This feature does not establish survey/legal parcel accuracy.
