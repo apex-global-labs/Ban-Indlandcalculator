@@ -193,7 +193,7 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   await englishSearch.fill("polygon");
   assert.equal(await page.locator('.tool-tab:not([hidden])').count(), 1);
   assert.equal(await page.locator('.tool-tab:not([hidden])').getAttribute("data-tool"), "polygon");
-  assert.equal(await page.locator("#tool-title").innerText(), "Polygon area");
+  assert.equal(await page.locator("#tool-title").innerText(), "Four-vertex polygon area");
   await englishSearch.fill("no matching tool");
   assert.equal(await page.locator('.tool-tab:not([hidden])').count(), 0);
   assert.equal(await page.locator("#tool-search-status").innerText(), "No calculators found.");
