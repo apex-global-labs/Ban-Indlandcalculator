@@ -179,6 +179,10 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   assert.equal(await page.locator('.tool-tab:not([hidden])').count(), 1);
   assert.equal(await page.locator('.tool-tab:not([hidden])').getAttribute("data-tool"), "triangle");
   assert.equal(await page.locator("#tool-title").innerText(), "ত্রিভুজের ক্ষেত্রফল");
+  await searchInput.press("Escape");
+  assert.equal(await searchInput.inputValue(), "");
+  assert.equal(await page.locator(".tool-tab:not([hidden])").count(), 7,
+    "Escape should clear the query and restore every calculator");
   await searchInput.fill("এমন কিছু নেই");
   assert.equal(await page.locator('.tool-tab:not([hidden])').count(), 0);
   assert.match(await page.locator("#tool-search-status").innerText(), /কোনো ক্যালকুলেটর পাওয়া যায়নি/);
