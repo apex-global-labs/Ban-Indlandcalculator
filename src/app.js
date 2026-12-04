@@ -96,6 +96,8 @@ const resultDetail = document.querySelector("#result-detail");
 let currentResultText = "";
 let polygonVertexCount = 4;
 let polygonEditorVertices = [];
+let polygonPlotTransform = null;
+let polygonDragIndex = null;
 
 function t(key){return translations[language][key] || key;}
 function unitLabel(key){return AREA_UNITS[key].label;}
@@ -210,6 +212,24 @@ function renderTool(){
     const notice=document.createElement("small");notice.className="plot-disclaimer";notice.textContent=t("plotNotice");
     designer.append(heading,hint,svg,status,notice);form.append(designer);
     polygonEditorVertices=readPolygonEditorInputs();drawPolygonEditor();
+    svg.addEventListener("pointerdown",event=>{
+      const target=event.target.closest("[data-vertex-index]");
+      if(!target||!polygonPlotTransform)return;
+      polygonDragIndex=Number(target.dataset.vertexIndex);
+      svg.setPointerCapture(event.pointerId);event.preventDefault();
+    });
+    svg.addEventListener("pointermove",event=>{
+      if(polygonDragIndex===null||!polygonPlotTransform)return;
+      const rect=svg.getBoundingClientRect(),px=(event.clientX-rect.left)*600/rect.width,py=(event.clientY-rect.top)*400/rect.height;
+      const {scale,midX,midY}=polygonPlotTransform,index=polygonDragIndex;
+      const x=form.elements.namedItem("x"+(index+1)),y=form.elements.namedItem("y"+(index+1));
+      if(!x||!y)return;
+      x.value=String(Number((midX+(px-300)/scale).toFixed(4)));
+      y.value=String(Number((midY-(py-200)/scale).toFixed(4)));
+      polygonEditorVertices=readPolygonEditorInputs();drawPolygonEditor();invalidatePolygonResult();
+    });
+    const stopPolygonDrag=()=>{polygonDragIndex=null;};
+    svg.addEventListener("pointerup",stopPolygonDrag);svg.addEventListener("pointercancel",stopPolygonDrag);svg.addEventListener("lostpointercapture",stopPolygonDrag);
   }
   if(activeTool === "polygon"){
     const vertexActions=document.createElement("div");vertexActions.className="vertex-actions";
@@ -243,15 +263,16 @@ function drawPolygonEditor(){
   pattern.id="plot-grid";pattern.setAttribute("width","25");pattern.setAttribute("height","25");pattern.setAttribute("patternUnits","userSpaceOnUse");
   const gridPath=document.createElementNS(ns,"path");gridPath.setAttribute("d","M 25 0 L 0 0 0 25");gridPath.setAttribute("class","plot-grid-line");pattern.append(gridPath);defs.append(pattern);svg.append(defs);
   const bg=document.createElementNS(ns,"rect");bg.setAttribute("width","600");bg.setAttribute("height","400");bg.setAttribute("fill","url(#plot-grid)");svg.append(bg);
-  if(polygonEditorVertices.length!==polygonVertexCount){status.textContent=t("plotEmpty");return;}
-  try{polygonArea(polygonEditorVertices);}catch{status.textContent=t("plotInvalid");return;}
+  if(polygonEditorVertices.length!==polygonVertexCount){polygonPlotTransform=null;status.textContent=t("plotEmpty");return;}
+  try{polygonArea(polygonEditorVertices);}catch{polygonPlotTransform=null;status.textContent=t("plotInvalid");return;}
   const xs=polygonEditorVertices.map(p=>p.x),ys=polygonEditorVertices.map(p=>p.y);
   const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
   const scale=320/Math.max(maxX-minX,maxY-minY,1),midX=(minX+maxX)/2,midY=(minY+maxY)/2;
+  polygonPlotTransform={scale,midX,midY};
   const points=polygonEditorVertices.map(p=>({x:300+(p.x-midX)*scale,y:200-(p.y-midY)*scale}));
   const shape=document.createElementNS(ns,"polygon");shape.setAttribute("points",points.map(p=>p.x+","+p.y).join(" "));shape.setAttribute("class","plot-shape");svg.append(shape);
   points.forEach((p,i)=>{
-    const circle=document.createElementNS(ns,"circle");circle.setAttribute("cx",p.x);circle.setAttribute("cy",p.y);circle.setAttribute("r","10");circle.setAttribute("class","plot-vertex");svg.append(circle);
+    const circle=document.createElementNS(ns,"circle");circle.setAttribute("cx",p.x);circle.setAttribute("cy",p.y);circle.setAttribute("r","10");circle.setAttribute("class","plot-vertex");circle.dataset.vertexIndex=String(i);svg.append(circle);
     const label=document.createElementNS(ns,"text");label.setAttribute("x",p.x+13);label.setAttribute("y",p.y-13);label.setAttribute("class","plot-vertex-label");label.textContent=String(i+1);svg.append(label);
   });
   status.textContent=t("plotReady");
