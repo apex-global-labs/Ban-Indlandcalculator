@@ -168,3 +168,10 @@ Latest implementation evidence: four public trust/policy pages (About, Contact, 
 - Merged to main as `f833b2cfb43c0d24acd66d9f7932089e4ed45b34`.
 - Weighted implementation progress remains **Core 24.5/60 = 40.83%** and **Full Product Vision 24.5/100 = 24.5%** because the current tracker does not define a separately weighted subcriterion for dynamic Polygon input. No speculative points added.
 - Post-merge main CI, GitHub Pages redeployment and public live smoke tests remain unverified. The verified release gate remains 0 complete work packages.
+
+
+## Polygon regression/SEO metadata QA checkpoint — 2026-12-05
+- PR #7 merged as `cf9956cdf43e396836e8d4589179fdb2716184c5`; exact-head CI [Run #544](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47412916764) passed Chromium, Firefox and WebKit tests and builds.
+- QA now explicitly checks coordinate preservation when increasing vertex count; Polygon structured data metadata was corrected in both languages.
+- QA-only changes do not alter weighted implementation progress: Core 24.5/60 (40.83%), Full Vision 24.5/100 (24.5%). Verified Release Gate remains 0 complete work packages.
+- 2D Plot Designer remains planned; design constraints and acceptance criteria are documented in `docs/2D_PLOT_DESIGNER_PLAN.md`. No implementation progress is claimed for the plan.
