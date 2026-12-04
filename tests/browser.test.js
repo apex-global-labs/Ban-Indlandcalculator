@@ -37,6 +37,12 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   browser = await browserType.launch({ headless: true });
   t.after(async () => { await browser?.close(); await new Promise(resolve => server?.close(resolve)); });
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: async text => { window.__copiedText = text; } }
+    });
+  });
   const pageErrors = [];
   page.on("pageerror", error => pageErrors.push(error.message));
   await page.goto(baseUrl);
@@ -167,6 +173,29 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   assert.equal(await page.locator("#result").getAttribute("role"), "status");
   assert.equal(await page.locator("#form-error").getAttribute("role"), "alert");
 
+  // Reset clears inputs and stale results; copy is enabled only for a current result.
+  await page.locator('.tool-tab[data-tool="rectangle"]').click();
+  const copyButton = page.locator('#calculator-form [data-action="copy"]');
+  const resetButton = page.locator('#calculator-form [data-action="reset"]');
+  assert.equal(await copyButton.isDisabled(), true);
+  await page.locator("#field-length").fill("12");
+  await page.locator("#field-width").fill("5");
+  await page.locator('#calculator-form button[type="submit"]').click();
+  assert.equal(await page.locator("#result-value").innerText(), "60 m²");
+  assert.equal(await copyButton.isDisabled(), false);
+  await copyButton.click();
+  assert.match(await page.evaluate(() => window.__copiedText), /60 m²/);
+  assert.match(await page.locator("#result-detail").innerText(), /copied|কপি হয়েছে/i);
+  await page.locator("#field-length").fill("13");
+  assert.equal(await copyButton.isDisabled(), true, "Editing an input must invalidate the old copyable result");
+  assert.equal(await page.locator("#result-value").innerText(), "—");
+  await resetButton.click();
+  assert.equal(await page.locator("#field-length").inputValue(), "");
+  assert.equal(await page.locator("#field-width").inputValue(), "");
+  assert.equal(await copyButton.isDisabled(), true);
+  assert.equal(await page.locator("#result-value").innerText(), "—");
+  assert.equal(await page.locator("#field-length").evaluate(el => el === document.activeElement), true,
+    "Reset should return focus to the first calculator field");
 
   // Hero eyebrow text must meet WCAG AA contrast against both gradient endpoints.
   const heroEyebrowContrast = await page.locator(".hero .eyebrow").evaluate(el => {
