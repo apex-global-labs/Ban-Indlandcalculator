@@ -158,8 +158,12 @@ function focusInvalidField(message){
     [/Coordinate ([XY][1-4]) is required/i, (_, coordinate) => coordinate.toLowerCase()],
     [/Vertex ([1-4]) must have finite/i, (_, vertex) => `x${vertex}`]
   ];
-  const match = fieldByMessage.find(([pattern]) => pattern.test(message));
-  const fieldName = match ? (typeof match[1] === "function" ? message.replace(match[0], match[1]) : match[1]) : null;
+  const match = fieldByMessage
+    .map(([pattern, field]) => ({ field, captures: pattern.exec(message) }))
+    .find(candidate => candidate.captures);
+  const fieldName = match
+    ? (typeof match.field === "function" ? match.field(...match.captures.slice(1)) : match.field)
+    : null;
   const field = fieldName ? form.elements.namedItem(fieldName) : form.querySelector("input, select");
   if (!field || typeof field.focus !== "function") return;
   field.setAttribute("aria-invalid", "true");
