@@ -110,6 +110,12 @@ function mountToolSearch(){
   input.id="tool-search";
   input.type="search";
   input.autocomplete="off";
+  input.addEventListener("keydown",event=>{
+    if(event.key==="Escape" && input.value){
+      input.value="";
+      updateToolSearch();
+    }
+  });
   input.setAttribute("aria-controls","tool-tabs");
   const status=document.createElement("p");
   status.id="tool-search-status";
