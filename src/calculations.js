@@ -203,10 +203,21 @@ export function polygonArea(vertices) {
       }
     }
   }
+  // Translate the polygon to its first vertex before applying shoelace.
+  // Area is translation-invariant; this avoids subtracting huge nearly equal
+  // products when a small plot is represented with large map/grid coordinates.
+  const origin = points[0];
+  const localPoints = points.map(point => ({
+    x: point.x - origin.x,
+    y: point.y - origin.y
+  }));
+  if (localPoints.some(point => !Number.isFinite(point.x) || !Number.isFinite(point.y))) {
+    throw new Error("Polygon coordinates exceed the supported numeric range.");
+  }
   let twiceArea = 0;
-  for (let i = 0; i < points.length; i += 1) {
-    const current = points[i];
-    const next = points[(i + 1) % points.length];
+  for (let i = 0; i < localPoints.length; i += 1) {
+    const current = localPoints[i];
+    const next = localPoints[(i + 1) % localPoints.length];
     twiceArea += current.x * next.y - next.x * current.y;
   }
   const area = Math.abs(twiceArea) / 2;
