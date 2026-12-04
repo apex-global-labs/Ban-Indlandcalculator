@@ -421,3 +421,10 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - Public live HTTPS checks for the homepage, 20 sitemap URLs, assets and `sitemap.xml` remain **NOT VERIFIED** because DNS/network access from this execution environment has not produced a usable HTTP response. This is not evidence of site failure.
 - Search Console submission/processing, physical-device QA, Lighthouse/performance measurements, manual assistive-technology review and final privacy/legal review remain pending.
 - Weighted implementation progress remains **Core 24/60 = 40%** and **Full Product Vision 24/100 = 24%**. CI and deployment are QA/release evidence, not new feature implementation credit.
+
+
+## Reset/Copy, localized polygon validation and trust-page QA — 2026-12-05
+- [Run #47402704478](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47402704478), exact head ec646ba06fece4e374171522940b2757dcd47947: Chromium, Firefox and WebKit all PASS; each completed tests and production build. This includes Reset/Copy workflow tests and localized duplicate-consecutive-polygon-vertex validation.
+- [Run #47403085254](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47403085254), exact head f674aa7732a5a35d8ad730a21aeeae114b1bf609: Chromium, Firefox and WebKit all PASS; each completed tests and production build. About-page tool/action accuracy and Privacy-page clipboard disclosure assertions are included.
+- Latest follow-up df00b591 fixes repeated-copy behavior by preserving the original calculation text; test ba9b1f0 verifies repeated copy does not copy the success message. Latest exact-head CI and GitHub Pages deploy are pending. Older failed runs were caused by test expectation/sequence issues and are superseded by the passing runs above; they are not evidence of a current production failure.
+- Public HTTPS checks, Lighthouse/performance, physical-device QA, manual screen-reader review and final legal/privacy review remain outstanding.
