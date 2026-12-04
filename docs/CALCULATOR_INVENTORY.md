@@ -98,3 +98,9 @@ Do not mark a calculator PASS until the source implementation has been inspected
 - PR #1 is merged. GitHub Pages deployment Run #1 succeeded and published the project site URL. Direct external HTTP validation of all routes/assets and sitemap remains NOT VERIFIED.
 - The latest Node 24 main-branch CI run #480 is still in progress at the time of this update: Chromium and WebKit PASS; Firefox is installing its Playwright browser. Do not mark this run fully green until Firefox completes.
 - Regional unit factors remain disabled pending jurisdiction-specific authoritative sources and internally consistent test vectors.
+
+
+## Latest exact-head verification — 2026-12-05
+- Main commit `392880bf27b489f45698b5ab9e3abd429382fc29` passed Core CI Run #485 ([47398466397](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47398466397)): Chromium, Firefox and WebKit each passed tests and production build.
+- All seven Core calculator implementations remain implemented; this CI result confirms regression/build status, not jurisdictional suitability or survey/legal accuracy.
+- Live public routes and sitemap HTTP retrieval remain NOT VERIFIED; physical-device and manual accessibility checks remain pending.
