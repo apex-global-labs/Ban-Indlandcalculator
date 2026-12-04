@@ -1,6 +1,6 @@
 # Progress Tracker
 
-**Updated:** 2026-12-04  
+**Updated:** 2026-12-05  
 **Branch:** main (PR #1 merged; feature branch retained for traceability)  
 **Measurement:** Partial points are awarded only against explicitly listed, evidence-backed subcriteria. These are implementation-work percentages, not release approval.
 
@@ -20,11 +20,11 @@
 | Calculation architecture and formula baseline | 5 | 2.5 | Pure calculation module, input guards and formula notes created; independent formula/edge-case review remains | IN PROGRESS |
 | Regional unit evidence and conversion tests | 10 | 0 | Bangladesh/India jurisdictional factors and authoritative test vectors not yet approved | NOT VERIFIED |
 | Core calculator suite and tests | 15 | 9 | Seven Core calculators implemented and exact-head Chromium/Firefox/WebKit CI passes; physical-device and broader manual edge-case checks remain | IN PROGRESS |
-| Responsive UX, Bengali/English, accessibility | 8 | 3.5 | 390×844 Chromium smoke passed language/theme toggles and no-overflow check; desktop/device/accessibility audits remain | IN PROGRESS |
+| Responsive UX, Bengali/English, accessibility | 8 | 4.0 | Responsive language/theme baseline plus localized Reset/Copy actions; browser tests cover clearing stale results, clipboard copy, input invalidation and focus restoration; physical-device and broader accessibility audits remain | IN PROGRESS |
 | Privacy, About, Contact, Disclaimer | 4 | 2.5 | Four standalone pages implemented and linked; all four page headings/home links and homepage footer links pass Chromium/Firefox/WebKit browser CI; legal/privacy review and hosting-provider details remain | IN PROGRESS |
 | Core SEO and indexable content | 3 | 2 | Homepage and fourteen static bilingual calculator routes have source titles/descriptions, formula/example/FAQ content, internal links and WebApplication JSON-LD; 20-route canonical/hreflang/sitemap build checks pass in exact-head CI; live indexing and Search Console remain unverified | IN PROGRESS |
 | Core regression, performance, release QA | 5 | 0 | Exact-head Chromium/Firefox/WebKit regression plus npm test and production build pass (Runs #476/#477); performance, real-device, accessibility and live deployment checks remain outstanding | NOT VERIFIED |
-| **Core subtotal** | **60** | **24** | **40% weighted implementation work** | **IN PROGRESS** |
+| **Core subtotal** | **60** | **24.5** | **40.83% weighted implementation work** | **IN PROGRESS** |
 
 ## Advanced — 30 points
 
@@ -53,8 +53,8 @@
 
 ## Current calculation
 
-- **Core Release Work Progress:** 24 / 60 = **40%**.
-- **Full Product Vision Work Progress:** 24 / 100 = **24%**.
+- **Core Release Work Progress:** 24.5 / 60 = **40.83%**.
+- **Full Product Vision Work Progress:** 24.5 / 100 = **24.5%**.
 - **Verified Release Gate:** 0 complete work packages; no release PASS claimed.
 - **Documentation Foundation:** 8 / 8 planning documents previously read back = **100% documentation verification** only.
 
@@ -144,3 +144,10 @@ Latest implementation evidence: four public trust/policy pages (About, Contact, 
 - Public live HTTPS checks for the homepage, 20 sitemap URLs, assets and `sitemap.xml` remain **NOT VERIFIED** because DNS/network access from this execution environment has not produced a usable HTTP response. This is not evidence of site failure.
 - Search Console submission/processing, physical-device QA, Lighthouse/performance measurements, manual assistive-technology review and final privacy/legal review remain pending.
 - Weighted implementation progress remains **Core 24/60 = 40%** and **Full Product Vision 24/100 = 24%**. CI and deployment are QA/release evidence, not new feature implementation credit.
+
+
+## Reset/Copy implementation credit and latest QA — 2026-12-05
+- Added 0.5 implementation point to the Core responsive UX package for bilingual Reset/Copy actions and their tested interaction behavior. Core is now 24.5/60 = 40.83%; Full Product Vision is 24.5/100 = 24.5%.
+- Evidence: [Run #47403085254](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47403085254), exact head f674aa7732a5a35d8ad730a21aeeae114b1bf609, all three browsers passed tests and production build. About/Privacy updates were also covered by this run.
+- Repeated-copy stability enhancement is a separate follow-up and earns no additional points; exact-head CI and deployment are pending.
+- Verified Release Gate remains 0 complete work packages. This is not a Core release approval.
