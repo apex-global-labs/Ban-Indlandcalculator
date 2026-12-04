@@ -9,7 +9,7 @@
 - Public GitHub repository; default branch remains `main`.
 - The documentation foundation exists on `docs/product-scope-core-advanced-future`.
 - Application work was developed on `feat/core-calculator-rebuild` and merged into `main` through PR #1.
-- PR #1 squash merge: `c33ed62add624a7860aec581ba1d412058a61d64` (2026-12-04). Production deployment has not occurred.
+- PR #1 squash merge: `c33ed62add624a7860aec581ba1d412058a61d64` (2026-12-04). GitHub Pages deployment Run #1 succeeded; external live HTTP acceptance remains unverified.
 
 ## Rebuild implementation
 | Area | Status | Evidence |
@@ -20,7 +20,7 @@
 | Rectangle area | IMPLEMENTED | `src/calculations.js` |
 | Triangle area | IMPLEMENTED using base and perpendicular height | `src/calculations.js` |
 | Four sides + interior diagonal | IMPLEMENTED with Heron formula and explicit interior-diagonal assumption | `src/calculations.js`, `src/app.js` |
-| Ownership fraction | IMPLEMENTED | `src/calculations.js` |\n| Four-vertex polygon area | IMPLEMENTED — Shoelace formula; rejects blank/self-intersecting inputs; CI pending | `src/calculations.js`, `src/app.js` |\n| Four-side plot perimeter | IMPLEMENTED — sums four side lengths; CI pending | `src/calculations.js`, `src/app.js` |
+| Ownership fraction | IMPLEMENTED | `src/calculations.js` |\n| Four-vertex polygon area | IMPLEMENTED — Shoelace formula; rejects blank/self-intersecting inputs; cross-browser CI passed on tested PR head | `src/calculations.js`, `src/app.js` |\n| Four-side plot perimeter | IMPLEMENTED — sums four side lengths; CI pending | `src/calculations.js`, `src/app.js` |
 | Bengali/English toggle and light/dark theme | Chromium smoke PASS at mobile and desktop viewports; broader UX QA pending | `src/app.js`, `styles.css`, run `47327756945` |
 | Automated test workflow | PASS — 17/17 tests per Chromium, Firefox and WebKit matrix job | `.github/workflows/core-tests.yml`, `tests/browser.test.js`, run `47337168423` |
 | Keyboard/focus checks | Targeted checks PASS; full accessibility audit pending | `styles.css`, `tests/browser.test.js`, run `47327756945` |
@@ -48,7 +48,7 @@
 5. Reconcile all QA evidence and progress percentage before any release proposal.
 
 ## Release safety
-No merge to `main`, no production deployment, and no public contact/address publication have been performed.
+PR #1 has been merged and GitHub Pages deployment Run #1 succeeded. External live HTTP acceptance remains unverified. No private contact/address publication has been performed.
 
 ## Expanded responsive regression — 2026-12-04
 - [Run #79](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47338043590), implementation commit `9ff9b6ad1e2e634fa350a66f3aa773c421372447`: Chromium, Firefox and WebKit all completed successfully.
@@ -144,3 +144,11 @@ No merge to `main`, no production deployment, and no public contact/address publ
 - Production source tree contains 20 HTML routes (2 homepages, 14 calculator pages, 4 policy/information pages). The generated build includes the 20-route sitemap and eight bilingual route pairs.
 - Public URL and sitemap direct HTTP checks remain NOT VERIFIED because outbound DNS resolution failed in this execution environment. Deployment success is confirmed by GitHub Actions, but it does not independently prove every route is reachable from all networks.
 - Search Console submission/processing, performance measurements, physical-device QA, manual screen-reader review and final legal/privacy review remain pending.
+
+
+## Current release and CI reconciliation — 2026-12-04
+- Deployment workflow Run #1 [47395417680](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47395417680) completed successfully and published the GitHub Pages project site. This supersedes earlier historical notes stating deployment had not occurred.
+- Public HTTPS verification of homepage, all 20 indexable URLs, assets and sitemap could not be completed from the available network tools; status is NOT VERIFIED, not FAIL.
+- Node 24 Actions update is committed on main. Run #480 [47397142088](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47397142088): Chromium PASS, WebKit PASS, Firefox still running Playwright installation at the time of update.
+- Main-branch deployment workflow also uses Node 24 and current Pages actions. A fresh deployment after this workflow-only update is pending.
+- Remaining: Firefox CI completion, fresh deployment workflow validation, live HTTP/sitemap checks, mobile-device testing, performance measurements, manual assistive-technology review and legal/privacy review.
