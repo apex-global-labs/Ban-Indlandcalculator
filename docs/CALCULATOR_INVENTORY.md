@@ -145,6 +145,6 @@ Do not mark a calculator PASS until the source implementation has been inspected
 ## Map Scale route/navigation reconciliation — 2026-12-05
 - CALC-011 is implemented on the independent Draft PR #10 branch, not on main.
 - The eight calculator tools are exposed through the shared homepage navigation and all 16 dedicated Bengali/English calculator routes.
-- The bilingual route registry contains nine pairs (two homepages plus seven dedicated calculator pairs?); verify exact counts in the route tests before treating this note as final.
+- The bilingual route registry contains nine bilingual pairs (one homepage pair plus eight dedicated calculator pairs); verify exact counts in the route tests before treating this note as final.
 - Sitemap target is 22 URLs: two homepages plus 16 calculator pages plus four informational pages. Exact build/CI verification is pending.
 - No weighted implementation progress is awarded until exact-head Chromium, Firefox and WebKit CI and all acceptance checks pass.
