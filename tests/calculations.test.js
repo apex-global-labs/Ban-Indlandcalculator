@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  convertArea, rectangleArea, triangleAreaFromBaseHeight,
+  convertArea, rectangleArea, rectangularPerimeter, plotPriceComparison, triangleAreaFromBaseHeight,
   heronArea, quadrilateralAreaFromDiagonal, ownershipArea, formatNumber,
   createRegionalAreaUnitProfile, convertAreaWithProfile, polygonPerimeter, polygonArea
 } from "../src/calculations.js";
