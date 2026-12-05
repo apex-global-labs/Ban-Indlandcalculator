@@ -106,3 +106,11 @@ Provide a simple 2D visual editor so a user can sketch a plot boundary, adjust i
 - Exact tested code head: `a207145f3c28c69238eb81ccaa18bc39f22dd876`; [Run #586](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47491510788) passed Chromium, Firefox and WebKit `npm test` + `npm run build`.
 - Added Playwright screenshots for concave five-vertex and valid 12-vertex editor states, with CI artifact upload per browser. [Run #587](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47491578857), exact head `f86144c98813c0518943dfc061b305c3087fd5d7`, passed all three browser tests/builds and published three browser-specific screenshot artifacts.
 - Screenshot artifacts enable review but do not mean the screenshots were manually approved. Physical touch-device and manual screen-reader/assistive-technology QA remain outstanding; PR #9 remains Draft/unmerged/undeployed.
+
+
+## Dynamic vertex label localization and screenshot visual review — 2026-12-05
+- Cross-browser screenshot inspection exposed that dynamically added vertices 5–12 displayed raw labels such as `x5`/`y5`, unlike the first four coordinate fields.
+- Updated the shared Polygon form renderer to generate complete coordinate labels for every vertex, with Bengali numerals/text in Bengali and English labels in English.
+- Added browser assertions for the fifth vertex's X/Y labels in both Bengali and English locales.
+- Exact tested code head: `5f66a5fbc947af40a5021cf037ea95a8901b02fd`; [Run #589](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47491961362) passed Chromium, Firefox and WebKit tests/builds and uploaded screenshots for all three browsers.
+- Reviewed the new 12-vertex Firefox screenshot: all coordinate labels now display fully and consistently. This visual review covers the captured desktop screenshot only; it is not physical touch or screen-reader QA. PR #9 remains Draft/unmerged/undeployed pending those manual gates.

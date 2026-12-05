@@ -209,3 +209,9 @@ Latest implementation evidence: four public trust/policy pages (About, Contact, 
 - Exact tested code head `a207145f3c28c69238eb81ccaa18bc39f22dd876`; [Run #586](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47491510788) passed Chromium, Firefox and WebKit tests/builds.
 - Added concave and 12-vertex editor screenshots with per-browser CI artifact upload. Exact head `f86144c98813c0518943dfc061b305c3087fd5d7`; [Run #587](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47491578857) passed all three browsers' `npm test` and `npm run build`, and produced three screenshot artifacts.
 - Automated CI and screenshot creation do not satisfy physical touch, manual screen-reader or visual sign-off. No weighted feature progress is awarded; Core remains 24.5/60 (40.83%) and Full Product Vision remains 24.5/100 (24.5%). PR #9 remains Draft/unmerged; post-merge CI, Pages deployment and public HTTP smoke verification remain future gates.
+
+
+## Polygon coordinate label visual QA correction — 2026-12-05
+- Cross-browser screenshot review found that dynamically added coordinate fields 5–12 had raw `xN`/`yN` labels. Corrected all dynamic labels for Bengali and English and added explicit locale assertions.
+- Exact tested code head `5f66a5fbc947af40a5021cf037ea95a8901b02fd`; [Run #589](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47491961362) passed all Chromium, Firefox and WebKit tests/builds and produced browser screenshot artifacts.
+- Reviewed the updated Firefox 12-vertex screenshot; the coordinate labels are now consistent. Physical touch and manual screen-reader/assistive-technology QA remain outstanding; no weighted feature progress is awarded. Core remains 24.5/60 (40.83%) and Full Product Vision 24.5/100 (24.5%). PR #9 remains Draft/unmerged; deployment and public verification remain future gates.

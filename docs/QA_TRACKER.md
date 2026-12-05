@@ -508,3 +508,10 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - Exact tested code head `a207145f3c28c69238eb81ccaa18bc39f22dd876`; [Run #586](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47491510788) passed Chromium, Firefox and WebKit `npm test` + `npm run build`.
 - Added screenshot captures for concave five-vertex and 12-vertex SVG states, plus per-browser GitHub Actions artifact upload. [Run #587](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47491578857), exact head `f86144c98813c0518943dfc061b305c3087fd5d7`, passed all browser tests/builds and produced Chromium, Firefox and WebKit artifacts.
 - Artifacts are available from the Run #587 page. Screenshot capture is not manual visual sign-off; touch-device testing and manual screen-reader/assistive-technology review remain blockers. PR #9 remains Draft, unmerged and undeployed.
+
+
+## Dynamic polygon coordinate label localization — 2026-12-05
+- Screenshot visual review found dynamic coordinate fields 5–12 displayed raw `xN`/`yN` labels. Fixed the shared renderer to create full localized labels for every vertex, including Bengali numerals and wording.
+- Added English and Bengali browser assertions for the fifth vertex X/Y labels.
+- Exact tested head `5f66a5fbc947af40a5021cf037ea95a8901b02fd`; [Run #589](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47491961362) passed Chromium, Firefox and WebKit tests/builds and uploaded all three browser screenshot artifacts.
+- Reviewed the 12-vertex Firefox screenshot and confirmed the labels render consistently. This does not replace physical touch or screen-reader/manual assistive-technology QA. PR #9 remains Draft/unmerged/undeployed.
