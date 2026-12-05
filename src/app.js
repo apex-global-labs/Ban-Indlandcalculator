@@ -198,7 +198,7 @@ function renderTool(){
       input=document.createElement("input");input.type="number";input.min=field.min;input.step=field.step;input.inputMode="decimal";input.placeholder=field.label;input.value=field.default||"";
     }
     input.id=`field-${field.name}`;input.name=field.name;input.required=true;
-      if(field.type==="number" && !field.min) input.min="0";
+      if(field.type==="number" && !field.min && activeTool!=="polygon") input.min="0";
       wrap.append(input);grid.append(wrap);
   }
   form.append(grid);
