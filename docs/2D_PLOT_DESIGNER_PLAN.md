@@ -76,3 +76,11 @@ Provide a simple 2D visual editor so a user can sketch a plot boundary, adjust i
 - Automated acceptance evidence: [Run #573](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47481877839), exact head above; Chromium, Firefox and WebKit each passed `npm test` and `npm run build`. Coverage includes pointer drag, keyboard movement/focus, zero-area invalid-state recovery, stale-result invalidation and responsive widths 320/360/390/768/1440.
 - Still open before merge/release: explicit visual-preview fixtures for concave/12-vertex shapes; touch-device/manual physical QA; focused screen-reader/reduced-motion review; visual screenshot review; confirm no unexpected network/persistence changes in final diff. Existing calculation tests for polygon edge cases do not replace these editor-specific checks.
 - Do not mark the MVP complete or award weighted progress until the remaining acceptance items are resolved, PR is merged, post-merge CI and Pages deployment pass. Public HTTP smoke verification remains a separate release gate.
+
+
+## Editor geometry fixtures and exact-head CI — 2026-12-05
+- Added browser-level visual-editor fixtures for a valid concave five-vertex polygon and a valid 12-vertex polygon; tests assert vertex rendering, valid SVG shape state and the 12-vertex Add limit.
+- Exact head: `7708e41c157070a06c95e41fc10fc79f5fbe6d24`.
+- [Run #576](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47489270764) passed Chromium, Firefox and WebKit; each browser completed `npm test` and `npm run build`.
+- Remaining before merge: manual physical touch-device QA, focused screen-reader/accessibility review, visual screenshot review and final diff review. Automated Pointer Events coverage is not a substitute for physical-device testing.
+- PR #9 remains Draft, unmerged and undeployed; weighted progress remains unchanged until all acceptance/release gates are met.
