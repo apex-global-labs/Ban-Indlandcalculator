@@ -218,7 +218,11 @@ function renderTool(){
 }
 function read(name){
   const input=form.elements.namedItem(name);
-  if(!input || input.value.trim()==="") throw new Error("Value must be a number greater than zero.");
+  const labels={amount:"Area",length:"Length",width:"Width",base:"Base",height:"Height",
+    a:"Side A",b:"Side B",c:"Side C",d:"Side D",diagonal:"Diagonal",
+    totalArea:"Total area",numerator:"Share numerator",denominator:"Share denominator",
+    side1:"Side 1",side2:"Side 2",side3:"Side 3",side4:"Side 4"};
+  if(!input || input.value.trim()==="") throw new Error(`${labels[name]||name} must be a number greater than zero.`);
   return Number(input.value);
 }
 function readCoordinate(name){const input=form.elements.namedItem(name);if(!input||input.value.trim()==="")throw new Error(`Coordinate ${name.toUpperCase()} is required.`);return Number(input.value);}
