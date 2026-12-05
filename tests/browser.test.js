@@ -456,6 +456,13 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   assert.equal(await page.locator("#plot-canvas").count(),1);
   assert.equal(await page.locator("#plot-canvas").getAttribute("role"),"group",
     "Interactive vertex controls must not be nested inside an SVG image role.");
+  assert.equal(await page.locator("#plot-canvas").getAttribute("aria-labelledby"),"plot-designer-title");
+  assert.equal(await page.locator("#plot-status").getAttribute("role"),"status");
+  assert.equal(await page.locator("#plot-status").getAttribute("aria-live"),"polite");
+  const initialVertex=page.locator("#plot-canvas .plot-vertex").first();
+  assert.equal(await initialVertex.getAttribute("role"),"button");
+  assert.equal(await initialVertex.getAttribute("tabindex"),"0");
+  assert.match(await initialVertex.getAttribute("aria-label"),/Vertex 1: X/);
   assert.equal(await page.locator("#plot-canvas .plot-vertex").count(),3);
   assert.equal(await page.locator("#plot-status").innerText(),"Plot preview ready — the drawing updates when coordinates change.");
   await page.locator("#field-x1").fill("1");
