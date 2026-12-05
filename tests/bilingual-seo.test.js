@@ -47,7 +47,7 @@ test("all bilingual SEO mapping pairs resolve to existing pages with correct lan
     }
   }
 
-  assert.equal(BILINGUAL_PAIRS.length, 10);
+  assert.equal(BILINGUAL_PAIRS.length, 11);
   assert.equal(allTitles.size, 22);
 
   // Sitemap allowlist is the canonical indexable-route inventory: every bilingual page pair must be included exactly once.
