@@ -477,3 +477,10 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - Fixtures: 2 cm at 1:50,000 = 1,000 m; 1 cm at 1:25,000 = 250 m; 4 cm at 1:10,000 = 400 m.
 - Validation rejects non-positive map lengths, non-positive/non-integer/unsafe denominators and results outside finite numeric range.
 - Exact-head cross-browser CI is pending; this is not a PASS.
+
+
+## CALC-011 Map Scale exact-head CI — 2026-12-05
+- [Run #628](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47494698891), code/test head `0bb7f58b09c9028fa786618758535e3b20fafca2`: Chromium, Firefox and WebKit all passed `npm test` and `npm run build`.
+- [Run #629](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47494786115), exact head `0df488e56e55e7b6f5291b1cf5f135e040eb0b28`: all three browsers again passed tests and production build after inventory reconciliation.
+- Browser coverage includes Bengali and English result rendering, 1:50,000 and 1:25,000 known-answer cases, all 16 calculator routes, unique titles/descriptions, route allowlist, structured data and sitemap generation.
+- CALC-011 is automated QA PASS on this PR head only. PR #10 remains Draft/open; merge, deployment, public HTTP smoke, physical-device and full accessibility checks are separate gates.
