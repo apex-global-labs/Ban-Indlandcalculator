@@ -33,6 +33,7 @@
   </script>
 </head>
 <body data-tool="polygon">
+  <a class="skip-link" href="#main-content">মূল কনটেন্টে যান</a>
   <header class="site-header">
     <a class="brand" href="../index.html" aria-label="Ban-Ind Land Calculator Pro home">
       <span class="brand-mark" aria-hidden="true">ভূ</span>
@@ -47,7 +48,7 @@
       <ol><li><a href="../index.html">হোম</a></li><li aria-current="page">বহুভুজের ক্ষেত্রফল ক্যালকুলেটর</li></ol>
     </nav>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="hero">
       <div class="hero-copy">
         <p class="eyebrow" data-i18n="eyebrow">BANGLADESH & INDIA • LAND TOOLS</p>
@@ -79,11 +80,11 @@
       <button class="tool-tab active" data-tool="polygon" type="button"><span>⬠</span><b data-i18n="tabPolygon">বহুভুজের ক্ষেত্রফল</b></button><button class="tool-tab" data-tool="perimeter" type="button"><span>↔</span><b data-i18n="tabPerimeter">জমির পরিসীমা</b></button>
     </nav>
 
-    <section class="calculator-panel" aria-live="polite">
+    <section class="calculator-panel">
       <div class="panel-intro"><div><p class="eyebrow" id="tool-kicker">AREA CONVERTER</p><h2 id="tool-title">বহুভুজের ক্ষেত্রফল</h2></div><span class="panel-icon" id="tool-icon">⇄</span></div>
       <p class="tool-description" id="tool-description">সীমানার ক্রমানুসারে ৩ থেকে ১২টি বিন্দুর X/Y স্থানাঙ্ক দিয়ে জমির ক্ষেত্রফল হিসাব করুন।</p>
       <form id="calculator-form" novalidate></form>
-      <div id="result" class="result-card" role="status" aria-live="polite">
+      <div id="result" class="result-card" role="status" aria-live="polite" aria-atomic="true">
         <span class="result-label" data-i18n="resultLabel">হিসাবের ফলাফল</span>
         <strong id="result-value">—</strong>
         <span id="result-detail" class="result-detail" data-i18n="resultHint">তথ্য দিয়ে হিসাব শুরু করুন</span>
