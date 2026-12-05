@@ -70,3 +70,16 @@
 - Calculation and browser tests cover factor relationships, opt-in switching, source attribution, geographic scope and workspace restoration.
 - Bangladesh and West Bengal local factors remain disabled because the evidence audit identified unresolved source discrepancies.
 - Implementation is on PR #33 only. Exact-head CI and Lighthouse are pending; this is not a QA PASS, merge or deployment checkpoint.
+
+
+## Regional profile exact-head QA and mobile performance investigation — 2026-12-05
+
+- Application-code head: `0c7c2ed03bab2bfe94b7cd3b3a3422c024aff042` (Assam regional profile integration).
+- Core CI Run [#47542381168](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47542381168): Chromium, Firefox and WebKit browser regression jobs all completed successfully. Each job includes the test/build gates defined by the workflow.
+- Same-runner Lighthouse comparison Run [#47542381148](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47542381148): PASS; artifact `lighthouse-pr-baseline-candidate` (ID `15941614412`), 16 reports (four routes × two viewports × baseline/candidate).
+- Candidate LCP/TBT/CLS (ms / ms / score): homepage desktop 489/0/0; homepage mobile 2112/26/0; area-converter desktop 446/0/0; area-converter mobile 1954/50/0; plot-perimeter desktop 406/0/0; plot-perimeter mobile 1954/37/0; polygon-area desktop 483/0/0; polygon-area mobile 2105/50/0. Candidate performance scores: 0.97–1.00.
+- Same-runner mobile LCP candidate minus baseline: homepage +143 ms; area converter +150 ms; plot perimeter +150 ms; polygon area +151 ms. Mobile TBT increased by 0–50 ms; candidate CLS is zero on all eight reports. Desktop LCP changes range from -39 ms to +79 ms, with zero TBT and zero CLS.
+- LCP phase breakdown attributes the mobile difference primarily to render delay (+140–151 ms), not TTFB (about 451–454 ms on both baseline and candidate). The LCP element is the Bengali hero H1. Candidate reports show `styles.css` as render-blocking and `src/app.js` with one or more ~87–101 ms long tasks; unused-JavaScript estimates are about 21–23 KB. These are diagnostic signals from a local static preview, not proof of a field regression.
+- Source-size comparison: `src/app.js` grew from 53,824 to 65,704 characters (+11,880; about +22.1%) from PR #32 to this PR head; `styles.css` changed by only 51 characters. The added application code includes the three area calculators and regional profile UI/logic. This supports investigating initial JS execution and lazy-loading opportunities, but does not establish that the added code alone caused the LCP shift.
+- **Disposition:** browser/build and Lighthouse workflows PASS. CLS remains zero in candidate reports. The +143–151 ms mobile LCP delta is consistent across four routes in this run and resembles the earlier comparison, so it remains an explicit performance follow-up. Do not make a speculative CSS/JS patch from one lab sample; next performance batch should run repeated same-profile samples and evaluate a minimal deferred/lazy-loaded non-critical calculator module against exact-head browser and Lighthouse gates. No calculation logic should change.
+- Manual Android/iPhone, physical keyboard, NVDA, VoiceOver and public post-deployment checks remain NOT VERIFIED. This PR is still Draft, stacked on PR #32, and not deployed.
