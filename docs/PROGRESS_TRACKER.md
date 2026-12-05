@@ -227,3 +227,9 @@ Latest implementation evidence: four public trust/policy pages (About, Contact, 
 - Exact PR head `b3f1eb7acfdfc74700467de57522a336333dd06e`; [Run #593](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47492368773) completed successfully: Chromium, Firefox and WebKit passed tests, production build and screenshot artifact upload.
 - Each browser artifact includes full-page captures at 320, 360, 390, 768 and 1440 CSS px, plus concave and 12-vertex cases. Firefox 320px screenshot review confirms stacked controls, visible plot preview and no apparent horizontal overflow.
 - These are browser-based screenshots, not physical-device/touch or manual screen-reader QA. No feature completion points added; Core remains 24.5/60 (40.83%), Full Product Vision 24.5/100 (24.5%). PR #9 remains Draft/unmerged; physical touch and assistive-technology acceptance still block merge.
+
+
+## 2D Plot Designer visual QA evidence — 2026-12-05
+- Manually reviewed Firefox full-page screenshots at 320, 360, 390, 768 and 1440 CSS-pixel widths from Run #593. Mobile stacking and desktop two-column coordinate layout appear consistent; SVG preview and action controls remain visible.
+- This is screenshot review only. Physical touch-device and manual screen-reader checks remain outstanding; PR #9 stays Draft.
+- QA evidence alone does not add implementation points. Core remains 24.5/60 (40.83%); Full Product Vision remains 24.5/100 (24.5%) pending separately weighted accepted implementation work.
