@@ -1,0 +1,101 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { extname, join, normalize, relative, isAbsolute } from "node:path";
+import { chromium, firefox, webkit } from "playwright";
+
+const root = process.cwd();
+
+test("opt-in local workspace saves projects, history, favorites and supports CSV/JSON/PDF-print workflows", async () => {
+  const server = createServer(async (req, res) => {
+    try {
+      const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+      const relativePath = pathname.replace(/^\\/+/, "") || "index.html";
+      const filePath = normalize(join(root, relativePath));
+      const pathFromRoot = relative(root, filePath);
+      if (pathFromRoot.startsWith("..") || isAbsolute(pathFromRoot)) throw new Error("Invalid path");
+      const body = await readFile(filePath);
+      const extension = extname(filePath);
+      const mime = extension === ".html" ? "text/html; charset=utf-8" :
+        extension === ".css" ? "text/css; charset=utf-8" :
+        extension === ".js" ? "text/javascript; charset=utf-8" : "application/octet-stream";
+      res.writeHead(200, { "content-type": mime });
+      res.end(body);
+    } catch {
+      res.writeHead(404);
+      res.end("Not found");
+    }
+  });
+  await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
+  const baseUrl = `http://127.0.0.1:${server.address().port}`;
+  const browserType = ({ chromium, firefox, webkit })[process.env.PLAYWRIGHT_BROWSER || "chromium"];
+  let browser;
+  try {
+    browser = await browserType.launch({ headless: true });
+    const context = await browser.newContext({ acceptDownloads: true });
+    const page = await context.newPage();
+    const pageErrors = [];
+    page.on("pageerror", error => pageErrors.push(error.message));
+    page.on("dialog", dialog => dialog.accept());
+    await page.goto(baseUrl);
+    await page.locator("#workspace-enable").waitFor();
+    assert.equal(await page.locator("#workspace-panel").isVisible(), false);
+    await page.locator("#workspace-enable").click();
+    await page.locator("#workspace-panel").waitFor({state:"visible"});
+
+    await page.locator('.tool-tab[data-tool="rectPerimeter"]').click();
+    await page.locator("#field-length").fill("20");
+    await page.locator("#field-width").fill("10");
+    await page.locator('#calculator-form button[type="submit"]').click();
+    await page.waitForFunction(() => document.querySelector("#workspace-history-count")?.textContent === "1");
+
+    await page.locator("#workspace-project-name").fill("North field");
+    await page.locator("#workspace-save").click();
+    await page.waitForFunction(() => document.querySelector("#workspace-project-count")?.textContent === "1");
+    await page.locator("#workspace-projects button").filter({hasText:"☆ Favourite"}).click();
+    await page.waitForFunction(() => document.querySelector("#workspace-favorite-count")?.textContent === "1");
+
+    await page.locator("#workspace-projects button").filter({hasText:"Open"}).click();
+    assert.equal(await page.locator("body").getAttribute("data-tool"), null,
+      "the homepage stays a shared entry point; the active calculator is controlled by its selected tab");
+    assert.equal(await page.locator("#field-length").inputValue(), "20");
+    assert.equal(await page.locator("#field-width").inputValue(), "10");
+
+    const csvPromise = page.waitForEvent("download");
+    await page.locator("#workspace-export-csv").click();
+    const csvDownload = await csvPromise;
+    assert.equal(csvDownload.suggestedFilename(), "ban-ind-land-workspace.csv");
+    assert.equal(await csvDownload.failure(), null);
+
+    const jsonPromise = page.waitForEvent("download");
+    await page.locator("#workspace-export-json").click();
+    const jsonDownload = await jsonPromise;
+    assert.equal(jsonDownload.suggestedFilename(), "ban-ind-land-workspace-backup.json");
+    const backupPath = await jsonDownload.path();
+    const backup = JSON.parse(await readFile(backupPath, "utf8"));
+    assert.equal(backup.schemaVersion, 1);
+    assert.equal(backup.projects.length, 1);
+    assert.equal(backup.history.length, 1);
+    assert.equal(backup.favorites.length, 1);
+
+    await page.locator("#workspace-clear-history").click();
+    await page.waitForFunction(() => document.querySelector("#workspace-history-count")?.textContent === "0");
+    await page.locator("#workspace-import-json").setInputFiles({
+      name: "workspace-backup.json",
+      mimeType: "application/json",
+      buffer: await readFile(backupPath)
+    });
+    await page.waitForFunction(() => document.querySelector("#workspace-project-count")?.textContent === "2");
+    await page.waitForFunction(() => document.querySelector("#workspace-history-count")?.textContent === "1");
+    await page.waitForFunction(() => document.querySelector("#workspace-favorite-count")?.textContent === "2");
+
+    await page.evaluate(() => { window.__printInvoked = false; window.print = () => { window.__printInvoked = true; }; });
+    await page.locator("#workspace-print").click();
+    assert.equal(await page.evaluate(() => window.__printInvoked), true);
+    assert.deepEqual(pageErrors, []);
+  } finally {
+    await browser?.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});
