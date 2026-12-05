@@ -6,5 +6,7 @@ export const BILINGUAL_PAIRS = Object.freeze([
   { name: "quadrilateral area", bn: "calculators/quadrilateral-area.html", en: "en/calculators/quadrilateral-area.html", tool: "quadrilateral" },
   { name: "ownership share", bn: "calculators/ownership-share.html", en: "en/calculators/ownership-share.html", tool: "ownership" },
   { name: "polygon area", bn: "calculators/polygon-area.html", en: "en/calculators/polygon-area.html", tool: "polygon" },
-  { name: "plot perimeter", bn: "calculators/plot-perimeter.html", en: "en/calculators/plot-perimeter.html", tool: "perimeter" }
+  { name: "plot perimeter", bn: "calculators/plot-perimeter.html", en: "en/calculators/plot-perimeter.html", tool: "perimeter" },
+  { name: "rectangle perimeter", bn: "calculators/rect-perimeter.html", en: "en/calculators/rect-perimeter.html", tool: "rectPerimeter" },
+  { name: "plot price comparison", bn: "calculators/plot-price-comparison.html", en: "en/calculators/plot-price-comparison.html", tool: "plotPrice" }
 ]);
