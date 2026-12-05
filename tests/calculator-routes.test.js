@@ -385,7 +385,7 @@ test("keyboard, focus, announcements and mobile interaction are accessible on al
         // The first keyboard stop is the skip link; Enter moves focus to main content.
         await page.keyboard.press("Tab");
         assert.equal(await page.evaluate(() => document.activeElement?.className), "skip-link", `${route} skip link is first in tab order`);
-        await submit.press("Enter");
+        await page.keyboard.press("Enter");
         assert.equal(await page.evaluate(() => document.activeElement?.id), "main-content", `${route} skip link moves focus to main`);
 
         const firstFieldName = Object.keys(fixture.inputs)[0];
@@ -454,10 +454,10 @@ test("keyboard, focus, announcements and mobile interaction are accessible on al
         assert.equal(await page.evaluate(() => document.activeElement?.dataset?.action), "reset");
         await page.keyboard.press("Tab");
         assert.equal(await page.evaluate(() => document.activeElement?.dataset?.action), "copy");
-        await submit.press("Enter");
+        await page.keyboard.press("Enter");
         assert.ok(await page.evaluate(() => window.__copiedText?.length > 0), `${route} keyboard copy works`);
         await page.keyboard.press("Shift+Tab");
-        await submit.press("Enter");
+        await page.keyboard.press("Enter");
         assert.equal(await resultValue.innerText(), "—");
         assert.equal(await copy.isDisabled(), true);
         assert.equal(await page.evaluate(() => document.activeElement?.id), firstFieldId,
