@@ -241,7 +241,10 @@ function renderTool(){
     polygonEditorVertices=readPolygonEditorInputs();drawPolygonEditor();
     const beginPolygonDrag=event=>{
       svg.dataset.pointerDown="received";
-      if(polygonDragIndex!==null||!polygonPlotTransform||polygonEditorVertices.length!==polygonVertexCount)return;
+      if(polygonDragIndex!==null){svg.dataset.dragBlocked="already-dragging";return;}
+      if(!polygonPlotTransform){svg.dataset.dragBlocked="missing-transform";return;}
+      if(polygonEditorVertices.length!==polygonVertexCount){svg.dataset.dragBlocked="vertex-count-mismatch:"+polygonEditorVertices.length+"/"+polygonVertexCount;return;}
+      delete svg.dataset.dragBlocked;
       const handle=event.target.closest?.(".plot-vertex");
       let nearest=handle?Number(handle.dataset.vertexIndex):-1;
       if(nearest<0){
