@@ -79,7 +79,7 @@ test("browser smoke: all ten calculators, language, theme and mobile layout", as
     ["polygon-area","polygon","Polygon Area Calculator","বহুভুজের ক্ষেত্রফল ক্যালকুলেটর"],
     ["plot-perimeter","perimeter","Land Plot Perimeter","জমির পরিসীমা"],
     ["rect-perimeter","rectPerimeter","Rectangle Perimeter Calculator","আয়তাকার জমির পরিসীমা"],
-    ["plot-price-comparison","plotPrice","Plot Price Comparison","জমির দাম তুলনা"],
+    ["plot-price-comparison","plotPrice","Plot Price Comparison","জমির প্রতি বর্গমিটার দাম তুলনা"],
     ["map-scale","mapScale","Map Scale Calculator","মানচিত্রের স্কেল"],
     ["map-scale","mapScale","Map Scale Calculator","মানচিত্রের স্কেল ক্যালকুলেটর"]
   ];
