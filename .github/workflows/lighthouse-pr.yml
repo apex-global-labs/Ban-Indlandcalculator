@@ -13,6 +13,11 @@ on:
       - "offline.html"
       - "scripts/build-site.js"
       - "scripts/serve-static.js"
+      - "scripts/summarize-lighthouse-comparison.js"
+      - "tests/lighthouse-median.test.js"
+      - "tests/lighthouse-workflow.test.js"
+      - "package.json"
+      - "package-lock.json"
       - ".github/workflows/lighthouse-pr.yml"
       - ".github/workflows/core-tests.yml"
 
