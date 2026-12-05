@@ -275,7 +275,6 @@ async function initWorkspace() {
       await renderDashboard();
     } catch (error) { setStatus(error.message || "Could not add to local history.", true); }
   });
-  window.addEventListener("landcalc:result", event => { lastResult = event.detail; });
 }
 
 initWorkspace();
