@@ -40,7 +40,7 @@ async function applyGlobalMarkup(directory, outputDir = directory) {
       /<link href="(https:\/\/fonts\.googleapis\.com\/css2\?family=Hind\+Siliguri[^"]*)" rel="stylesheet">/g,
       (_match, originalHref) => {
         const href = originalHref.replace("display=swap", "display=optional");
-        return `<link href="${href}" rel="stylesheet" media="print" onload="this.media='all'">\\n  <noscript><link href="${href}" rel="stylesheet"></noscript>`;
+        return `<link href="${href}" rel="stylesheet" media="print" onload="this.media='all'">\n  <noscript><link href="${href}" rel="stylesheet"></noscript>`;
       }
     );
     html = html.replace(/(<a class="brand" href="[^"]+") aria-label="Ban-Ind Land Calculator Pro home">/g, "$1>");
@@ -48,7 +48,7 @@ async function applyGlobalMarkup(directory, outputDir = directory) {
     if (!html.includes('rel="icon"')) {
       let iconHref = relative(dirname(file), join(outputDir, "favicon.svg")).replaceAll("\\\\", "/");
       if (!iconHref.startsWith(".")) iconHref = `./${iconHref}`;
-      html = html.replace("</title>", `</title>\\n  <link rel="icon" type="image/svg+xml" href="${iconHref}">`);
+      html = html.replace("</title>", `</title>\n  <link rel="icon" type="image/svg+xml" href="${iconHref}">`);
     }
     await writeFile(file, html, "utf8");
   }
