@@ -234,7 +234,7 @@ function renderTool(){
     const heading=document.createElement("h3");heading.id="plot-designer-title";heading.textContent=t("plotDesigner");
     const hint=document.createElement("p");hint.className="plot-designer-hint";hint.textContent=t("plotHint");
     const keyboardHint=document.createElement("p");keyboardHint.className="plot-keyboard-hint";keyboardHint.textContent=t("plotKeyboardHint");
-    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.id="plot-canvas";svg.setAttribute("viewBox","0 0 600 400");svg.setAttribute("role","img");svg.setAttribute("aria-labelledby","plot-designer-title");
+    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.id="plot-canvas";svg.setAttribute("viewBox","0 0 600 400");svg.setAttribute("role","group");svg.setAttribute("aria-labelledby","plot-designer-title");
     const status=document.createElement("p");status.id="plot-status";status.className="plot-status";status.setAttribute("role","status");status.setAttribute("aria-live","polite");
     const notice=document.createElement("small");notice.className="plot-disclaimer";notice.textContent=t("plotNotice");
     designer.append(heading,hint,keyboardHint,svg,status,notice);form.append(designer);
