@@ -1,0 +1,70 @@
+name: Pull request Lighthouse comparison
+
+on:
+  pull_request:
+    paths:
+      - "index.html"
+      - "calculators/**"
+      - "en/**"
+      - "styles.css"
+      - "src/**"
+      - "service-worker.js"
+      - "manifest.webmanifest"
+      - "offline.html"
+      - "scripts/build-site.js"
+      - "scripts/serve-static.js"
+      - ".github/workflows/lighthouse-pr.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    name: Same-profile mobile and desktop Lighthouse comparison
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          package-manager-cache: false
+      - name: Install dependencies
+        run: npm ci
+      - name: Build the exact pull request head
+        run: SITEMAP_BASE_URL=https://apex-global-labs.github.io/Ban-Indlandcalculator/ npm run build
+      - name: Start local production preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/serve-static.js dist 4173 > /tmp/landcalc-preview.log 2>&1 &
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/landcalc-preview.log
+          exit 1
+      - name: Run Lighthouse on the same four routes and device profiles
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p lighthouse-pr-reports
+          base="http://127.0.0.1:4173/"
+          while IFS="|" read -r slug route; do
+            url="${base}${route}"
+            npx --yes lighthouse@12.8.2 "$url" --output html --output json --output-path="lighthouse-pr-reports/${slug}-mobile" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --quiet
+            npx --yes lighthouse@12.8.2 "$url" --preset=desktop --output=html,json --output-path="lighthouse-pr-reports/${slug}-desktop" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --quiet
+          done <<'ROUTES'
+          homepage|
+          area-converter|calculators/area-converter.html
+          polygon-area|calculators/polygon-area.html
+          plot-perimeter|calculators/plot-perimeter.html
+          ROUTES
+      - name: Upload exact-head Lighthouse reports
+        uses: actions/upload-artifact@v6
+        with:
+          name: lighthouse-pr-reports
+          path: lighthouse-pr-reports/
+          if-no-files-found: error
+          retention-days: 14
