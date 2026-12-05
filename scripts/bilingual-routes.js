@@ -7,5 +7,5 @@ export const BILINGUAL_PAIRS = Object.freeze([
   { name: "ownership share", bn: "calculators/ownership-share.html", en: "en/calculators/ownership-share.html", tool: "ownership" },
   { name: "polygon area", bn: "calculators/polygon-area.html", en: "en/calculators/polygon-area.html", tool: "polygon" },
   { name: "map scale", bn: "calculators/map-scale.html", en: "en/calculators/map-scale.html", tool: "mapScale" },
-  { name: "plot perimeter", "calculators/plot-perimeter.html", en: "en/calculators/plot-perimeter.html", tool: "perimeter" }
+  { name: "plot perimeter", bn: "calculators/plot-perimeter.html", en: "en/calculators/plot-perimeter.html", tool: "perimeter" }
 ]);
