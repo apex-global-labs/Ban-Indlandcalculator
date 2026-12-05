@@ -42,12 +42,12 @@ export async function buildSite({ baseUrl, outputDir = resolve(ROOT, "dist") }) 
     let html = await readFile(file, "utf8");
     html = html.replace(/\n?\s*<link\s+rel=["']canonical["'][^>]*>/gi, "");
     html = html.replace(/\n?\s*<link\s+rel=["']alternate["'][^>]*hreflang=["'][^"']+["'][^>]*>/gi, "");
-    const stylesheetMatch = html.match(/<link\\s+rel=["']stylesheet["']\\s+href=["']([^"']*styles\\.css)["']\\s*>/i);
+    const stylesheetMatch = html.match(/<link\s+rel=["']stylesheet["']\s+href=["']([^"']*styles\.css)["']\s*>/i);
     if (stylesheetMatch) {
       const stylesheetHref = stylesheetMatch[1];
-      const criticalStylesheet = '<style data-critical-css>\\n' + criticalCss + '\\n</style>\\n  <link rel="preload" as="style" href="' + stylesheetHref + '" onload="this.onload=null;this.rel=\\'stylesheet\\'">\\n  <noscript><link rel="stylesheet" href="' + stylesheetHref + '"></noscript>';
+      const criticalStylesheet = '<style data-critical-css>\n' + criticalCss + '\n</style>\n  <link rel="preload" as="style" href="' + stylesheetHref + '" onload="this.onload=null;this.rel=\'stylesheet\'">\n  <noscript><link rel="stylesheet" href="' + stylesheetHref + '"></noscript>';
       html = html.replace(stylesheetMatch[0], criticalStylesheet);
-    } else if (!/<link\\s+rel=["']stylesheet["']\\s+href=["'][^"']*pages\\.css["']\\s*>/i.test(html)) {
+    } else if (!/<link\s+rel=["']stylesheet["']\s+href=["'][^"']*pages\.css["']\s*>/i.test(html)) {
       throw new Error("Missing expected stylesheet in indexable route: " + routeFile(route));
     }
     const headClose = html.indexOf("</head>");
