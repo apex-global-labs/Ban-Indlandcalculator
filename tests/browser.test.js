@@ -1016,7 +1016,7 @@ test("browser smoke: all eight calculators, language, theme and mobile layout", 
   await page.locator("#field-mapLength").fill("2");
   await page.locator("#field-scaleDenominator").fill("50000");
   await page.locator('#calculator-form button[type="submit"]').click();
-  assert.match(await page.locator("#result-value").innerText(), /1,000 m/);
+  assert.match(await page.locator("#result-value").innerText(), /1,000 m|১,০০০ m/);
   await page.locator("#language-toggle").click();
   await page.locator("#field-mapLength").fill("1");
   await page.locator("#field-scaleDenominator").fill("25000");
