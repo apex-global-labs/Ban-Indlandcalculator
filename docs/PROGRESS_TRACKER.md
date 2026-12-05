@@ -175,3 +175,12 @@ Latest implementation evidence: four public trust/policy pages (About, Contact, 
 - QA now explicitly checks coordinate preservation when increasing vertex count; Polygon structured data metadata was corrected in both languages.
 - QA-only changes do not alter weighted implementation progress: Core 24.5/60 (40.83%), Full Vision 24.5/100 (24.5%). Verified Release Gate remains 0 complete work packages.
 - 2D Plot Designer remains planned; design constraints and acceptance criteria are documented in `docs/2D_PLOT_DESIGNER_PLAN.md`. No implementation progress is claimed for the plan.
+
+
+## 2D Plot Designer MVP candidate — 2026-12-05
+
+- PR #9 is open and Draft at exact head `10b345c402ed33b2f5d0dcdada12961a3374fa88`; it has not been merged or deployed.
+- The first implementation slice now includes responsive SVG preview, pointer drag, keyboard vertex movement, Bengali/English guidance, invalid-shape feedback and stale-result invalidation.
+- [Run #573](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47481877839) passed Chromium, Firefox and WebKit `npm test` + `npm run build`.
+- Remaining editor acceptance: concave/12-vertex visual fixtures, manual touch-device and screen-reader/reduced-motion review, final visual/source review. Merge and weighted progress remain blocked until those gates pass.
+- Weighted implementation progress remains unchanged: **Core 24.5/60 (40.83%)** and **Full Product Vision 24.5/100 (24.5%)**. CI success alone does not award feature-completion points.
