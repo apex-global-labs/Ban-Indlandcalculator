@@ -1,6 +1,6 @@
 # Project State
 
-**Updated:** 2026-12-04  
+**Updated:** 2026-12-05  
 **Repository:** apex-global-labs/Ban-Indlandcalculator  
 **Current branch:** main (PR #1 merged)  
 **Decision:** Clean rebuild; legacy ZIP recovery is not a prerequisite.
@@ -181,3 +181,13 @@ PR #1 has been merged and GitHub Pages deployment Run #1 succeeded. External liv
 - PR #10 (CALC-011 Map Scale) remains open Draft on an independent branch. Exact-head Run #636 passed Chromium, Firefox and WebKit tests/builds. It is not merged or deployed; Advanced work remains gated on Core stability.
 - Do not credit PR #9 or #10 as released or deployed. Do not enable local units without the source-register approval checklist.
 - Main post-merge CI for PR #12, [Run #640](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47495735039), completed PASS on merge commit `5c504c2d2c3380b004e7008d963f2f6f7310e093`; Chromium, Firefox and WebKit all passed tests and production build.
+
+
+## Authoritative latest state — 2026-12-05 (after PR #17)
+- Current `main` commit: `c61188f1f8f5c81a7e040d10a23f67d8d596c281`.
+- Post-merge Core CI [Run #47502868903](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47502868903) completed PASS in Chromium, Firefox and WebKit.
+- PR #17 exact-head CI [Run #47502689441](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47502689441) passed before squash merge. Its privacy-boundary regression test is now on main; this is source-level regression protection, not a completed provider/privacy/legal review.
+- Latest independently verified Pages deployment remains commit `8bc41306922d202c95e73697d4eb09b7757e6eb4`, with successful post-deploy smoke [Run #47497759019](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47497759019). PR #17 changed tests/docs only; do not claim it was deployed as a new app build.
+- Lighthouse workflow is configured, but no report artifact or performance baseline has been collected. QA-009 remains NOT VERIFIED; no LCP/TBT/CLS or Lighthouse score is available to report.
+- PR #9 remains Draft pending physical touch-device and manual NVDA/VoiceOver review. PR #10 remains Draft/unmerged and outside the Core release.
+- Weighted progress remains Core 24.5/60 = 40.83%; Full Product Vision 24.5/100 = 24.5%. No credit is assigned for docs, test or workflow automation alone.
