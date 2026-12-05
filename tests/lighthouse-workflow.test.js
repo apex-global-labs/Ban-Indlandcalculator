@@ -19,8 +19,18 @@ test("Lighthouse PR workflow takes three paired samples for every route and view
     assert.ok(workflow.includes(route), `workflow must include ${route}`);
   }
 
+  assert.match(workflow, /summarize-lighthouse-comparison\.js lighthouse-pr-reports/);
   assert.match(workflow, /actions\/upload-artifact@v6/);
-  assert.match(workflow, /if-no-files-found: error/);\n  for (const path of ["scripts/summarize-lighthouse-comparison.js", "tests/lighthouse-median.test.js", "tests/lighthouse-workflow.test.js", "package.json", "package-lock.json"]) {\n    assert.ok(workflow.includes(`- "${path}"`), `workflow must rerun when ${path} changes`);\n  }
+  assert.match(workflow, /if-no-files-found: error/);
+  for (const path of [
+    "scripts/summarize-lighthouse-comparison.js",
+    "tests/lighthouse-median.test.js",
+    "tests/lighthouse-workflow.test.js",
+    "package.json",
+    "package-lock.json"
+  ]) {
+    assert.ok(workflow.includes(`- "${path}"`), `workflow must rerun when ${path} changes`);
+  }
   // 4 routes × 2 viewports × 3 samples × 2 targets = 48 Lighthouse reports.
   assert.equal(4 * 2 * 3 * 2, 48);
 });
