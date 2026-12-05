@@ -191,3 +191,9 @@ Latest implementation evidence: four public trust/policy pages (About, Contact, 
 - Exact-head [Run #576](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47489270764) passed Chromium, Firefox and WebKit tests/builds.
 - Core and Full Product Vision weighted progress remain **24.5/60 (40.83%)** and **24.5/100 (24.5%)**. The PR remains unmerged and the manual/release acceptance gates are not complete; no feature-completion credit is assigned.
 - Outstanding: physical touch QA, screen-reader/manual accessibility review, visual screenshot review, merge, post-merge CI, Pages deployment and public HTTP smoke verification.
+
+
+## 2D Plot Designer accessibility test update — 2026-12-05
+- Added browser regression assertions for updated vertex accessible names after Arrow/Shift+Arrow movement, logical focus retention and ready preview status.
+- Exact-head [Run #580](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47490046035) passed Chromium, Firefox and WebKit `npm test` + `npm run build`.
+- Automated QA evidence does not satisfy physical touch or manual screen-reader review. PR #9 remains Draft and unmerged; no weighted feature progress is awarded. Core remains 24.5/60 (40.83%); Full Product Vision remains 24.5/100 (24.5%).
