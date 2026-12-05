@@ -77,7 +77,8 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
     ["quadrilateral-area","quadrilateral","Quadrilateral Land Area","চার বাহু ও কর্ণ দিয়ে ক্ষেত্রফল"],
     ["ownership-share","ownership","Ownership share calculator","মালিকানার অংশের হিসাব"],
     ["polygon-area","polygon","Polygon Area Calculator","বহুভুজের ক্ষেত্রফল ক্যালকুলেটর"],
-    ["plot-perimeter","perimeter","Land Plot Perimeter","জমির পরিসীমা"]
+    ["plot-perimeter","perimeter","Land Plot Perimeter","জমির পরিসীমা"],
+    ["map-scale","mapScale","Map Scale Calculator","মানচিত্রের স্কেল ক্যালকুলেটর"]
   ];
   for (const [slug,tool,enTitle,bnTitle] of routes) {
     for (const [lang,pathPrefix,expectedTitle] of [["bn","calculators/",bnTitle],["en","en/calculators/",enTitle]]) {
@@ -1009,5 +1010,16 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
     }
   }
 
+  await page.goto(baseUrl);
+  await page.locator('[data-tool="mapScale"]').click();
+  await page.locator("#field-mapLength").fill("2");
+  await page.locator("#field-scaleDenominator").fill("50000");
+  await page.locator('#calculator-form button[type="submit"]').click();
+  assert.match(await page.locator("#result-value").innerText(), /1,000 m/);
+  await page.locator("#language-toggle").click();
+  await page.locator("#field-mapLength").fill("1");
+  await page.locator("#field-scaleDenominator").fill("25000");
+  await page.locator('#calculator-form button[type="submit"]').click();
+  assert.match(await page.locator("#result-value").innerText(), /250 m/);
   assert.deepEqual(pageErrors, []);
 });
