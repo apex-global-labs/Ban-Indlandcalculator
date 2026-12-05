@@ -59,13 +59,13 @@ test("2D Plot Designer: mobile touch-pointer emulation updates canonical coordin
     }
 
     const svg = page.locator("#plot-canvas");
-    const vertex = page.locator('#plot-canvas .plot-vertex[data-vertex-index="0"]');
+    const vertex = page.locator('#plot-canvas .plot-vertex-hit[data-vertex-index="0"]');
     await svg.scrollIntoViewIfNeeded();
     const beforeX = Number(await page.locator("#field-x1").inputValue());
     const beforeY = Number(await page.locator("#field-y1").inputValue());
     const box = await vertex.boundingBox();
     assert.ok(box, "The first vertex should be visible in the mobile viewport");
-    const start = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    const start = { x: box.x + box.width / 2 + 10, y: box.y + box.height / 2 };
     const target = { x: start.x + 18, y: start.y - 12 };
 
     // Dispatch a touch-typed PointerEvent sequence in a touch-capable mobile
@@ -82,7 +82,9 @@ test("2D Plot Designer: mobile touch-pointer emulation updates canonical coordin
         clientX: point.x,
         clientY: point.y
       });
-      document.dispatchEvent(pointer("pointerdown", start));
+      const hitTarget = document.querySelector("#plot-canvas .plot-vertex-hit[data-vertex-index='0']");
+      if (!hitTarget) throw new Error("Expanded touch hit target is missing");
+      hitTarget.dispatchEvent(pointer("pointerdown", start));
       document.dispatchEvent(pointer("pointermove", target));
       document.dispatchEvent(pointer("pointerup", target));
       window.__touchPointerSequence = {
@@ -96,6 +98,8 @@ test("2D Plot Designer: mobile touch-pointer emulation updates canonical coordin
     assert.equal(touch.supported, true);
     assert.ok(touch.touchPoints > 0, "The emulated mobile context should expose touch capability");
     assert.equal(touch.svgPresent, true);
+    assert.ok(box.width >= 24 && box.height >= 24,
+      "The transparent vertex target should meet the 24 CSS-pixel minimum at the mobile viewport");
     const afterX = Number(await page.locator("#field-x1").inputValue());
     const afterY = Number(await page.locator("#field-y1").inputValue());
     assert.notEqual(afterX, beforeX, "A touch-typed pointer drag should update the first vertex X coordinate");
