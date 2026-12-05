@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { polygonArea, polygonPerimeter, heronArea, quadrilateralAreaFromDiagonal } from "../src/calculations.js";
+import { polygonArea, polygonPerimeter, heronArea, quadrilateralAreaFromDiagonal, rectangleArea, triangleAreaFromBaseHeight, ownershipArea, convertArea } from "../src/calculations.js";
 
 // Independent exact-integer oracle: unlike the production implementation,
 // this test computes the shoelace sum with BigInt before converting the final
@@ -142,9 +142,13 @@ test("near-degenerate triangle boundary stays consistent across scale factors", 
 });
 
 test("cross-calculator mathematical identities agree within floating-point tolerance", () => {
-  assert.equal(polygonArea([{x:0,y:0},{x:4,y:0},{x:4,y:3},{x:0,y:3}]), 12);
-  assert.equal(quadrilateralAreaFromDiagonal(4,3,4,3,5), 12);
+  const rect = rectangleArea(4,3);
+  assert.equal(rect, 12);
+  assert.equal(polygonArea([{x:0,y:0},{x:4,y:0},{x:4,y:3},{x:0,y:3}]), rect);
+  assert.equal(quadrilateralAreaFromDiagonal(4,3,4,3,5), rect);
+  assert.equal(triangleAreaFromBaseHeight(3,4), heronArea(3,4,5));
   assert.equal(heronArea(3,4,5), 6);
+  assert.equal(ownershipArea(rect, 1, 1).area, convertArea(rect, "sqm", "sqm"));
   assert.equal(quadrilateralAreaFromDiagonal(3,4,3,4,5), 12);
   assert.equal(polygonPerimeter([4,3,4,3]), 14);
   assert.equal(polygonPerimeter([5,5,5,5]), 20);
