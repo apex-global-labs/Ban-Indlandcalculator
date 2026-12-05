@@ -118,8 +118,8 @@ function updatePolygonDrag(event){
   const status=form.querySelector("#plot-status");if(status)status.textContent=invalid?t("plotInvalid"):t("plotReady");
   invalidatePolygonResult();
 }
-document.addEventListener("pointermove",updatePolygonDrag);
-document.addEventListener("mousemove",updatePolygonDrag);
+document.addEventListener("pointermove",updatePolygonDrag,true);
+document.addEventListener("mousemove",updatePolygonDrag,true);
 document.addEventListener("pointerup",()=>{if(polygonDragIndex!==null){polygonDragIndex=null;drawPolygonEditor();}});
 document.addEventListener("mouseup",()=>{if(polygonDragIndex!==null){polygonDragIndex=null;drawPolygonEditor();}});
 document.addEventListener("pointercancel",()=>{if(polygonDragIndex!==null){polygonDragIndex=null;drawPolygonEditor();}});
@@ -318,6 +318,9 @@ function drawPolygonEditor(){
   const shape=document.createElementNS(ns,"polygon");shape.setAttribute("points",points.map(p=>p.x+","+p.y).join(" "));shape.setAttribute("class",invalid?"plot-shape plot-shape-invalid":"plot-shape");svg.append(shape);
   points.forEach((p,i)=>{
     const circle=document.createElementNS(ns,"circle");circle.setAttribute("cx",p.x);circle.setAttribute("cy",p.y);circle.setAttribute("r","10");circle.setAttribute("class","plot-vertex");circle.dataset.vertexIndex=String(i);circle.setAttribute("tabindex","0");circle.setAttribute("role","button");circle.setAttribute("aria-label",`${t("vertexNumber")} ${i+1}: X ${polygonEditorVertices[i].x}, Y ${polygonEditorVertices[i].y}`);svg.append(circle);
+    const startVertexDrag=event=>{if(!polygonPlotTransform||polygonDragIndex!==null)return;polygonDragIndex=i;event.preventDefault();};
+    circle.addEventListener("pointerdown",startVertexDrag);
+    circle.addEventListener("mousedown",startVertexDrag);
     const label=document.createElementNS(ns,"text");label.setAttribute("x",p.x+13);label.setAttribute("y",p.y-13);label.setAttribute("class","plot-vertex-label");label.textContent=String(i+1);svg.append(label);
   });
   status.textContent=invalid?t("plotInvalid"):t("plotReady");
