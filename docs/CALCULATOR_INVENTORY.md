@@ -16,7 +16,7 @@
 | CALC-008 | Ownership Fraction | V3 addition | Core basic / Advanced extended | IMPLEMENTED — fraction calculator; unit and cross-browser regression passed |
 | CALC-009 | Rectangular Perimeter | V3 addition | Advanced | NOT VERIFIED |
 | CALC-010 | Plot Price Comparison | V3 addition | Advanced | NOT VERIFIED |
-| CALC-011 | Map Scale Calculator | V3 addition | Advanced | NOT VERIFIED |\n| CALC-012 | Four-Vertex Polygon Area | New Core addition | Core | IMPLEMENTED — Shoelace formula; blank coordinates and self-intersections rejected; cross-browser CI passed on tested PR head |\n| CALC-013 | Four-Side Plot Perimeter | New Core addition | Core | IMPLEMENTED — sum of four side lengths; cross-browser CI passed on tested PR head |
+| CALC-011 | Map Scale Calculator | V3 addition | Advanced | IMPLEMENTED IN DRAFT PR — representative 1:N scale to ground-distance conversion; exact-head QA pending |\n| CALC-012 | Four-Vertex Polygon Area | New Core addition | Core | IMPLEMENTED — Shoelace formula; blank coordinates and self-intersections rejected; cross-browser CI passed on tested PR head |\n| CALC-013 | Four-Side Plot Perimeter | New Core addition | Core | IMPLEMENTED — sum of four side lengths; cross-browser CI passed on tested PR head |
 
 ## Candidate backlog — not confirmed as implemented
 - Circular plot area.
@@ -130,3 +130,11 @@ Do not mark a calculator PASS until the source implementation has been inspected
 - Browser regression was strengthened to assert coordinate preservation when adding vertices in PR #7; exact-head CI is recorded separately in the QA tracker when complete.
 - The existing `polygonArea()` implementation remains the sole geometry engine. It validates finite coordinates, consecutive duplicate points, self-intersections and positive area.
 - The current Polygon input is a coordinate form, **not** a visual plot editor. The separate 2D Plot Designer remains planned and is specified in `docs/2D_PLOT_DESIGNER_PLAN.md`.
+
+
+## Map Scale Calculator implementation draft — 2026-12-05
+- Added bilingual dedicated routes for original CALC-011 Map Scale and a shared homepage tool tab.
+- Formula: ground distance (m) = map distance (cm) × representative-scale denominator ÷ 100. The denominator must be a positive safe integer; output is linear distance, not area.
+- Explicit limitation: assumes a representative scale and horizontal map measurement; it does not establish parcel area, boundaries, geodetic distance or legal survey facts.
+- Existing calculation module and shared form renderer are reused; no new engine or registry introduced.
+- Exact-head CI and route/sitemap checks pending.
