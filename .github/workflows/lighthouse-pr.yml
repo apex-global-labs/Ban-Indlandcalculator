@@ -14,6 +14,7 @@ on:
       - "scripts/build-site.js"
       - "scripts/serve-static.js"
       - ".github/workflows/lighthouse-pr.yml"
+      - ".github/workflows/core-tests.yml"
 
 permissions:
   contents: read
