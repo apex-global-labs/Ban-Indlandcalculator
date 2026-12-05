@@ -313,7 +313,8 @@ form.addEventListener("submit",event=>{
     }else if(activeTool==="polygon"){
       value=polygonArea(Array.from({length:polygonVertexCount},(_,i)=>i+1).map(n=>({x:readCoordinate("x"+n),y:readCoordinate("y"+n)})));detail=`${t("area")}: ${number(value)} m²`;
     }else if(activeTool==="mapScale"){
-      const distance=mapScaleGroundDistance(read("mapLength"),read("scaleDenominator"));\n      showResult(`${number(distance)} m`,`${number(distance/1000,6)} km • 1:${number(read("scaleDenominator"),0)}`);return;
+      const distance=mapScaleGroundDistance(read("mapLength"),read("scaleDenominator"));
+      showResult(`${number(distance)} m`,`${number(distance/1000,6)} km • 1:${number(read("scaleDenominator"),0)}`);return;
     }else if(activeTool==="perimeter"){
       value=polygonPerimeter([1,2,3,4].map(n=>read("side"+n)));
       showResult(`${number(value)} m`,language==="bn"?"মোট সীমানার দৈর্ঘ্য":"Total boundary length");return;
