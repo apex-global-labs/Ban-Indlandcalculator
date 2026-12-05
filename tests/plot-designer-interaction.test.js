@@ -42,6 +42,7 @@ test("2D plot designer synchronizes SVG, keyboard, pointer, dynamic vertices and
     const coordinates = {x1:"0",y1:"0",x2:"8",y2:"0",x3:"8",y3:"6",x4:"0",y4:"6"};
     for (const [name,value] of Object.entries(coordinates)) await page.locator(`#field-${name}`).fill(value);
 
+    await page.evaluate(() => document.fonts.ready);
     const svg = page.locator("#plot-canvas");
     assert.equal(await svg.getAttribute("role"), "group");
     assert.equal(await svg.getAttribute("aria-labelledby"), "plot-designer-title");
