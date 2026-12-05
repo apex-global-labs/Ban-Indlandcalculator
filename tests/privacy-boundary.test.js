@@ -56,3 +56,22 @@ test("clipboard access is limited to the enabled user-activated copy action", as
   assert.match(source, /if\(!navigator\.clipboard\?\.writeText\)throw new Error\("Clipboard API unavailable"\)/, "Clipboard API availability must be checked before writing");
   assert.match(source, /navigator\.clipboard\.writeText\(textToCopy\)/, "Clipboard write must use the current result payload");
 });
+
+
+test("opt-in workspace uses browser-local IndexedDB only and does not transmit project data", async () => {
+  const source = await readFile(join(root, "src/workspace.js"), "utf8");
+  assert.match(source, /indexedDB\.open\(DB_NAME, DB_VERSION\)/);
+  assert.match(source, /if \(!enabled\) return/);
+  for (const [api, pattern] of [
+    ["fetch", /\\bfetch\\s*\\(/i],
+    ["XMLHttpRequest", /\\bXMLHttpRequest\\b/],
+    ["WebSocket", /\\bWebSocket\\b/],
+    ["sendBeacon", /\\bsendBeacon\\b/],
+    ["localStorage", /\\blocalStorage\\b/],
+    ["sessionStorage", /\\bsessionStorage\\b/],
+    ["document cookies", /document\\s*\\.\\s*cookie/]
+  ]) assert.doesNotMatch(source, pattern, `Workspace must not use ${api}`);
+  const privacy = await readFile(join(root, "privacy.html"), "utf8");
+  assert.match(privacy, /IndexedDB/);
+  assert.match(privacy, /JSON Backup/);
+});
