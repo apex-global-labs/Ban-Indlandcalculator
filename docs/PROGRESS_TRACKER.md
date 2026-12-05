@@ -197,3 +197,8 @@ Latest implementation evidence: four public trust/policy pages (About, Contact, 
 - Added browser regression assertions for updated vertex accessible names after Arrow/Shift+Arrow movement, logical focus retention and ready preview status.
 - Exact-head [Run #580](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47490046035) passed Chromium, Firefox and WebKit `npm test` + `npm run build`.
 - Automated QA evidence does not satisfy physical touch or manual screen-reader review. PR #9 remains Draft and unmerged; no weighted feature progress is awarded. Core remains 24.5/60 (40.83%); Full Product Vision remains 24.5/100 (24.5%).
+
+## 2D Plot Designer preview refresh regression — 2026-12-05
+- Source review found and fixed stale SVG preview after vertex Add/Remove and Reset; browser regression coverage was added for both workflows.
+- Exact tested code head `39681ee6e3c16a0494abb8dbfad084a3875db163`; [Run #583](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47490655040) passed Chromium, Firefox and WebKit tests/builds.
+- Automated CI evidence only; physical touch, manual assistive-technology and visual screenshot QA remain open. PR #9 remains Draft/unmerged; no weighted feature progress is awarded. Core remains 24.5/60 (40.83%); Full Product Vision remains 24.5/100 (24.5%).
