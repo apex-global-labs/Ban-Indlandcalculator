@@ -29,6 +29,7 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
         assert.ok(html.includes('<link rel="preload" as="style" href="') && html.includes('styles.css" onload='), file + " must preload deferred styles.css");
         assert.ok(html.includes('<noscript><link rel="stylesheet" href=') && html.includes('styles.css"></noscript>'), file + " must preserve the no-script stylesheet fallback");
         assert.ok(html.includes(".hero h1{"), file + " critical CSS must include the LCP heading");
+        assert.ok(html.includes(".skip-link{position:absolute"), file + " critical CSS must reserve the skip-link outside document flow");
       } else {
         assert.equal((html.match(/data-critical-css/g) || []).length, 0, file + " content pages must not receive calculator critical CSS");
         assert.ok(html.includes("pages.css"), file + " must retain its content stylesheet");
