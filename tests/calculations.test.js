@@ -429,7 +429,7 @@ test("Heron accepts valid highly skinny triangles without ratio-sum cancellation
   const area = heronArea(1e16, 1e16, 1);
   assert.ok(Number.isFinite(area) && area > 0);
   assert.ok(Math.abs(area / 5e15 - 1) < 1e-12);
-  assert.throws(() => heronArea(1e16, 1e16, 0.5), /cannot form a triangle/);
+  assert.throws(() => heronArea(1e16, 1e16 - 2, 1), /cannot form a triangle/);
 });
 
 test("quadrilateral split accepts skinny valid triangles at large scale", () => {
