@@ -104,7 +104,8 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
         "quadrilateral-area": lang === "en" ? "total area is 24 m²" : "মোট ২৪ বর্গমিটার",
         "ownership-share": lang === "en" ? "250 m² (25%)" : "২৫০ বর্গমিটার (২৫%)",
         "polygon-area": lang === "en" ? "produce an area of 12 m²" : "ক্ষেত্রফল ১২ বর্গমিটার",
-        "plot-perimeter": lang === "en" ? "total perimeter of 70 metres" : "মোট পরিসীমা ৭০ মিটার",\n        "map-scale": lang === "en" ? "2 cm represents 1,000 m" : "২ সেমি = বাস্তবে ১,০০০ মিটার"
+        "plot-perimeter": lang === "en" ? "total perimeter of 70 metres" : "মোট পরিসীমা ৭০ মিটার",
+        "map-scale": lang === "en" ? "2 cm represents 1,000 m" : "২ সেমি = বাস্তবে ১,০০০ মিটার"
       };
       assert.ok(sourceHtml.includes(exampleChecks[slug]), lang + " " + slug + " worked example must contain the checked result");
       if (slug === "rectangle-area") {
