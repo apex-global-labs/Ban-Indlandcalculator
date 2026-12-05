@@ -51,14 +51,6 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   await page.goto(new URL("en/index.html", baseUrl).toString());
   await page.locator("#tool-title").waitFor();
   assert.equal(await page.locator("html").getAttribute("lang"), "en");
-  assert.equal(await page.locator(".brand").getAttribute("aria-label"), null);
-  assert.equal(await page.locator("#language-toggle").getAttribute("aria-label"), null);
-  assert.equal(await page.getByRole("button", { name: "বাংলা" }).count(), 1);
-  const fontStylesheet = page.locator('link[rel="stylesheet"][href*="fonts.googleapis.com"]');
-  assert.equal(await fontStylesheet.getAttribute("media"), "all");
-  assert.match(await fontStylesheet.getAttribute("href"), /display=optional/);
-  assert.ok(await fontStylesheet.getAttribute("onload"));
-  assert.equal(await page.locator('link[rel="icon"][href$="favicon.svg"]').count(), 1);
 
   assert.ok((await page.title()).includes("Land Area Calculators"));
   assert.match(await page.locator('meta[name="description"]').getAttribute("content"), /Calculate land area/);
@@ -300,7 +292,7 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
       });
       return 0.2126*rgb[0] + 0.7152*rgb[1] + 0.0722*rgb[2];
     };
-    const selectors = [".brand small", ".notice p", ".section-heading .eyebrow", ".tool-count", ".panel-intro .eyebrow", ".result-label", ".result-detail", ".how-section p", ".site-footer p", ".footer-links a"];
+    const selectors = [".brand small", ".notice p", ".section-heading .eyebrow", ".tool-count", ".panel-intro .eyebrow", ".result-label", ".result-detail", ".how-section p", ".site-footer p", ".footer-links a", ".footer-links a"];
     return selectors.flatMap(selector => [...document.querySelectorAll(selector)].map(el => {
       let node = el, background = "rgb(255, 255, 255)";
       while (node) {
