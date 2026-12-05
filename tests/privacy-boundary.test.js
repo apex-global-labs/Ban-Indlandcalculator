@@ -23,7 +23,7 @@ test("calculator and public-page runtime do not add network, tracking, or persis
   for (const file of runtimeFiles) {
     const source = await readFile(join(root, file), "utf8");
     for (const [api, pattern] of forbiddenApis) {
-      assert.doesNotMatch(source, pattern, \`\${file} must not use \${api}\`);
+      assert.doesNotMatch(source, pattern, `${file} must not use ${api}`);
     }
   }
 });
@@ -39,7 +39,7 @@ test("runtime script tags stay first-party; external font requests are explicit"
     const html = await readFile(join(root, file), "utf8");
     for (const match of html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)) {
       const source = match[1];
-      if (/^https?:\/\//i.test(source)) externalScriptSources.push(\`\${file}: \${source}\`);
+      if (/^https?:\/\//i.test(source)) externalScriptSources.push(`${file}: ${source}`);
     }
   }
 
