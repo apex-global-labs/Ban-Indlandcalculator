@@ -156,7 +156,7 @@ test("all fourteen bilingual calculator routes validate invalid input and keep r
   const server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
-      const relativePath = pathname.replace(/^\\/+/, "") || "index.html";
+      const relativePath = pathname === "/" ? "index.html" : pathname.slice(1);
       const filePath = normalize(join(root, relativePath));
       const pathFromRoot = relative(root, filePath);
       if (pathFromRoot.startsWith("..") || isAbsolute(pathFromRoot)) throw new Error("Invalid path");
@@ -228,8 +228,8 @@ test("all fourteen bilingual calculator routes validate invalid input and keep r
           assert.equal(await copy.isDisabled(), true, `${route} empty ${name} disables copy`);
           assert.equal(await field.getAttribute("aria-invalid"), "true", `${route} empty ${name} marks the field invalid`);
           assert.equal(await field.getAttribute("aria-describedby"), "form-error");
-          if (language === "bn") assert.match(await error.innerText(), /[\\u0980-\\u09FF]/, `${route} error should be Bengali`);
-          else assert.doesNotMatch(await error.innerText(), /[\\u0980-\\u09FF]/, `${route} error should be English`);
+          if (language === "bn") assert.equal(hasBengali(await error.innerText()), true, `${route} error should be Bengali`);
+          else assert.equal(hasBengali(await error.innerText()), false, `${route} error should be English`);
           await field.fill(validValue);
           assert.equal((await error.innerText()).trim(), "", `${route} editing ${name} clears the old error`);
         }
