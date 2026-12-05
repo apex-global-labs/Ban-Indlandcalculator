@@ -74,3 +74,26 @@ This is a four-route sample, not a full 20-route performance audit. Each value i
 - The tool navigation is the shifted element on mobile; the calculator panel is the shifted element on desktop Plot Perimeter. Exact element-level scores are recorded in section 2.
 - Draft PR #32 changes all public HTML font links to an asynchronous preload/onload stylesheet pattern with display=optional, plus a <noscript> stylesheet fallback. It deliberately leaves src/app.js and calculation modules unsplit because the baseline reports TBT 0 ms.
 - This is a testable remediation hypothesis, not a measured improvement. Re-run the same Lighthouse routes and device profiles on the deployed accepted commit; compare LCP/TBT/CLS and inspect the new layout-shift culprit details before marking QA-009 PASS.
+
+
+## 7. Same-runner Draft comparison — first candidate, 2026-12-05
+
+Workflow: [PR Lighthouse comparison #47517427782](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47517427782), candidate head `05a203fef1f1eb11e54ad4915364850d1149c72f`. Baseline and candidate were built and measured on the same runner with matching route/device profiles.
+
+| Route | Device | Performance | LCP ms | TBT ms | CLS |
+|---|---|---:|---:|---:|---:|
+| Homepage | Mobile | 97 → 96 | 1,589 → 1,653 | 2 → 0 | 0.089 → 0.109 |
+| Homepage | Desktop | 99 → 97 | 763 → 487 | 0 → 0 | 0.036 → 0.105 |
+| Area Converter | Mobile | 95 → 99 | 2,152 → 1,653 | 0 → 0 | 0.088 → 0.044 |
+| Area Converter | Desktop | 95 → 98 | 776 → 445 | 0 → 0 | 0.127 → 0.099 |
+| Polygon Area | Mobile | 94 → 99 | 1,655 → 1,656 | 0 → 0 | 0.137 → 0.044 |
+| Polygon Area | Desktop | 90 → 100 | 773 → 450 | 0 → 0 | 0.187 → 0.000 |
+| Plot Perimeter | Mobile | 92 → 99 | 2,157 → 1,654 | 0 → 0 | 0.127 → 0.044 |
+| Plot Perimeter | Desktop | 95 → 100 | 766 → 444 | 0 → 0 | 0.125 → 0.000 |
+
+Interpretation:
+- The font-loading patch substantially reduced CLS on Area Converter, Polygon Area and Plot Perimeter, and improved LCP on most sampled pages.
+- Homepage CLS regressed on both device profiles. The candidate trace attributes the mobile shift to a web-font load affecting the tool navigation; the desktop shift affects the calculator panel.
+- Therefore the first candidate comparison is **not an overall performance PASS**.
+- Draft commit `50f91c44f3688ff88414345cbd68665bfd3e2b22` adds fixed grid row geometry for the ten calculator tabs, removes the obsolete last-tab full-width mobile row, and reserves tab heights to prevent font changes from moving the panel.
+- A new exact-head same-runner Lighthouse comparison is required after that CSS adjustment. Do not claim a measured homepage CLS improvement until that artifact is inspected.
