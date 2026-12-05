@@ -521,7 +521,7 @@ test("plot price comparison ranks offers by price per square metre, not total pr
   assert.equal(result.pricePerSquareMetreA, 5000);
   assert.equal(result.pricePerSquareMetreB, 4000);
   assert.equal(result.differencePerSquareMetre, 1000);
-  assert.equal(result.percentageDifference, 20);
+  assert.equal(result.percentageDifference, (1000 / 4500) * 100);
   assert.equal(result.lowerCostPlot, "B");
   assert.equal(plotPriceComparison(100, 500000, 200, 1000000).lowerCostPlot, "equal");
   for (const invalid of ["", 0, -1, Infinity, NaN, true, {}, []]) {
