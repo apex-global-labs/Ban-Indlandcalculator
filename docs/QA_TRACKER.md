@@ -480,3 +480,11 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - New automated checks cover interactive SVG semantics (`role=group`), preview rendering and coordinate synchronization, pointer drag, keyboard vertex editing/focus retention, zero-area invalid preview and recovery, stale result/Copy invalidation, and responsive widths 320/360/390/768/1440 without horizontal overflow.
 - Source implementation reuses the existing Polygon form inputs and `polygonArea()`; no new calculation engine or route.
 - Remaining before merge: explicit editor fixtures for concave and 12-vertex plots, touch-device/manual physical QA, focused screen-reader/reduced-motion review and final visual/source review. PR remains Draft; do not merge or award feature progress yet. Deployment and public HTTP verification are not applicable until merge/deploy.
+
+
+## 2D Plot Designer editor fixtures — 2026-12-05
+- PR #9 head `7708e41c157070a06c95e41fc10fc79f5fbe6d24` adds editor-specific concave and 12-vertex SVG preview tests.
+- [Exact-head Run #576](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47489270764): Chromium, Firefox and WebKit all **PASS**; each ran `npm test` and `npm run build`.
+- Earlier exact-head Run #575 also passed all three browser tests/builds on the previous docs-only head.
+- Source review: the PR's app/CSS/test changes introduce no new `fetch()`, localStorage, IndexedDB or sessionStorage use. This is a source-diff review, not a network trace or device QA.
+- Still pending: physical touch-device verification, focused screen-reader/manual accessibility review, visual screenshot review and final PR diff inspection. PR remains Draft; no merge/deployment claim.
