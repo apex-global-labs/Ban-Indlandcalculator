@@ -431,6 +431,11 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   // Flexible polygon form: default four points, add up to twelve, and remove down to three.
   await page.locator('[data-tool="polygon"]').click();
   assert.equal(await page.locator('#calculator-form input[name^="x"]').count(),4);
+  // Every dynamically added coordinate field keeps a full, localized accessible label.
+  await page.locator('[data-action="add-vertex"]').click();
+  assert.equal(await page.locator('label[for="field-x5"]').innerText(),"Vertex 5 X (metres)");
+  assert.equal(await page.locator('label[for="field-y5"]').innerText(),"Vertex 5 Y (metres)");
+  await page.locator('[data-action="remove-vertex"]').click();
   // Existing coordinate values must survive adding and removing vertices.
   await page.locator('#field-x1').fill("1");
   await page.locator('#field-y1').fill("2");
@@ -576,6 +581,10 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   assert.equal(await page.locator(".tool-tab").count(), 7);
   assert.match(await page.locator("#tool-count").innerText(), /৭/);
   await page.locator('[data-tool="polygon"]').click();
+  await page.locator('[data-action="add-vertex"]').click();
+  assert.equal(await page.locator('label[for="field-x5"]').innerText(),"বিন্দু ৫ X (মিটার)");
+  assert.equal(await page.locator('label[for="field-y5"]').innerText(),"বিন্দু ৫ Y (মিটার)");
+  await page.locator('[data-action="remove-vertex"]').click();
   for (const [name,value] of Object.entries({x1:"0",y1:"0",x2:"4",y2:"0",x3:"4",y3:"3",x4:"0",y4:"3"})) await page.locator(`#field-${name}`).fill(value);
   await page.locator("#calculator-form button[type=submit]").click();
   assert.match(await page.locator("#result-value").innerText(), /১২ m²/);
