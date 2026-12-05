@@ -9,7 +9,7 @@ A clean rebuild of the Ban-Ind Land Calculator Pro application. The project is B
 3. Triangle area: base × perpendicular height.
 4. Quadrilateral area: four sides plus an interior diagonal, split into two Heron triangles. The diagonal must lie inside the measured quadrilateral.
 5. Ownership share: total area × numerator / denominator.
-6. Four-vertex polygon area: ordered X/Y coordinates using the Shoelace formula; self-intersections are rejected.
+6. Polygon area: 3–12 ordered X/Y vertices using the Shoelace formula; self-intersections and consecutive duplicate vertices are rejected.
 7. Plot perimeter: sum of four side lengths.
 
 ## Important regional-unit policy
@@ -28,4 +28,4 @@ For the static web app, serve this directory with any local static HTTP server; 
 
 ## Project status
 
-The seven calculator tools are deployed to GitHub Pages with Bengali and English homepages and 14 dedicated bilingual calculator pages. The production build generates canonical/hreflang metadata and a 20-URL sitemap. Deployment succeeded on 2026-12-04 (latest verified GitHub Actions Deploy Run #3: [47398466548](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47398466548)); exact-head Core CI Run #485 also passed all three browsers. Live HTTP checks of the public URL, all routes and sitemap, Search Console processing, physical-device QA, Lighthouse/performance measurements and manual assistive-technology review remain pending. Calculations are preliminary estimates, not legal surveys or title verification.
+The seven calculator tools are deployed to GitHub Pages with Bengali and English homepages and 14 dedicated bilingual calculator pages. The production build generates canonical/hreflang metadata and a 20-URL sitemap. The latest verified application deployment is commit `8bc41306922d202c95e73697d4eb09b7757e6eb4`; post-deploy smoke run [47497759019](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47497759019) passed, checking 20 public routes, five CSS/JS assets, sitemap inventory, canonical metadata and eight Bengali-English hreflang pairs. Main-branch cross-browser CI run [47499245194](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47499245194) also passed Chromium, Firefox and WebKit. Lighthouse reporting is automated after successful deployments and weekly, but no baseline report has yet been collected. Search Console processing, physical-device/touch QA, manual assistive-technology review and final privacy/security/legal review remain pending. Calculations are preliminary estimates, not legal surveys or title verification.
