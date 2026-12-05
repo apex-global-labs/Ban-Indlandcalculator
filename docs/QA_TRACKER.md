@@ -514,3 +514,5 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - The expanded transparent SVG vertex target is 34 SVG units and passes the automated 24 CSS-pixel minimum at the 320px viewport. Decorative targets are marked hidden/non-focusable; keyboard focus is restored to the visible vertex control after redraw.
 - Browser emulation exercises a touch-typed pointer sequence from outside the visible handle into the expanded hit area, verifies coordinate synchronization and stale-result invalidation.
 - This is automated browser emulation only. Physical touch-device behavior, manual NVDA/VoiceOver review and complete WCAG assessment remain NOT VERIFIED. PR #20 remains Draft and must not be merged until manual acceptance is complete.
+
+- Documentation-only reconciliation commit follows the verified code head; rerun the complete workflow on the final PR head before merge.
