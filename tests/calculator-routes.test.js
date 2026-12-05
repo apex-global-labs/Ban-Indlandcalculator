@@ -340,7 +340,7 @@ test("all twenty bilingual calculator routes validate invalid input and keep res
 });
 
 
-test("keyboard, focus, announcements and mobile interaction are accessible on all fourteen calculator routes", async t => {
+test("keyboard, focus, announcements and mobile interaction are accessible on all twenty calculator routes", async t => {
   const server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
