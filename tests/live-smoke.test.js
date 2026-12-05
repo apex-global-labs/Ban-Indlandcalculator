@@ -26,7 +26,7 @@ function fixtureFetch({ missingRoute = null, badCanonical = null, badSitemap = f
     return new Response("not found", { status: 404, headers: { "content-type": "text/plain" } });
   };
 }
-test("live smoke gate verifies all 20 pages, 5 assets and sitemap allowlist", async () => {
+test("live smoke gate verifies all allowlisted pages, 5 assets and sitemap", async () => {
   const result = await runLiveSmokeTest({ baseUrl: base, fetchImpl: fixtureFetch() });
   assert.deepEqual(result, { baseUrl: base, checkedPages: 26, checkedAssets: 5, sitemapUrls: 26 });
 });
