@@ -65,6 +65,8 @@ test("2D Plot Designer: mobile touch-pointer emulation updates canonical coordin
     const beforeY = Number(await page.locator("#field-y1").inputValue());
     const box = await vertex.boundingBox();
     assert.ok(box, "The first vertex should be visible in the mobile viewport");
+    assert.equal(await vertex.getAttribute("aria-hidden"), "true", "The enlarged hit target must not duplicate the keyboard/screen-reader control");
+    assert.equal(await vertex.getAttribute("focusable"), "false");
     const start = { x: box.x + box.width / 2 + 10, y: box.y + box.height / 2 };
     const target = { x: start.x + 18, y: start.y - 12 };
 
