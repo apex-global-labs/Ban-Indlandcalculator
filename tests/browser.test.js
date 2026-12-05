@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import { extname, join, normalize, relative as relativePath, isAbsolute } from "node:path";
 import { chromium, firefox, webkit } from "playwright";
 import { INDEXABLE_ROUTES } from "../scripts/generate-sitemap.js";
@@ -42,6 +42,12 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
       configurable: true,
       value: { writeText: async text => { window.__copiedText = text; } }
     });
+    window.__plotPointerDownRegistrations = 0;
+    const addDocumentListener = document.addEventListener.bind(document);
+    document.addEventListener = (type, ...args) => {
+      if (type === "pointerdown") window.__plotPointerDownRegistrations++;
+      return addDocumentListener(type, ...args);
+    };
   });
   const pageErrors = [];
   page.on("pageerror", error => pageErrors.push(error.message));
@@ -425,6 +431,11 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   // Flexible polygon form: default four points, add up to twelve, and remove down to three.
   await page.locator('[data-tool="polygon"]').click();
   assert.equal(await page.locator('#calculator-form input[name^="x"]').count(),4);
+  // Every dynamically added coordinate field keeps a full, localized accessible label.
+  await page.locator('[data-action="add-vertex"]').click();
+  assert.equal(await page.locator('label[for="field-x5"]').innerText(),"Vertex 5 X (metres)");
+  assert.equal(await page.locator('label[for="field-y5"]').innerText(),"Vertex 5 Y (metres)");
+  await page.locator('[data-action="remove-vertex"]').click();
   // Existing coordinate values must survive adding and removing vertices.
   await page.locator('#field-x1').fill("1");
   await page.locator('#field-y1').fill("2");
@@ -449,13 +460,132 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   await page.locator('#field-x3').fill("0"); await page.locator('#field-y3').fill("3");
   await page.locator('#calculator-form button[type="submit"]').click();
   assert.match(await page.locator('#result-value').innerText(),/6/);
+  const polygonCopyButton = page.locator('#calculator-form [data-action="copy"]');
+  assert.equal(await polygonCopyButton.isDisabled(),false);
 
+  // 2D designer preview is synchronized with coordinate inputs.
+  assert.equal(await page.locator("#plot-canvas").count(),1);
+  assert.equal(await page.locator("#plot-canvas").getAttribute("role"),"group",
+    "Interactive vertex controls must not be nested inside an SVG image role.");
+  assert.equal(await page.locator("#plot-canvas").getAttribute("aria-labelledby"),"plot-designer-title");
+  assert.equal(await page.locator("#plot-status").getAttribute("role"),"status");
+  assert.equal(await page.locator("#plot-status").getAttribute("aria-live"),"polite");
+  const initialVertex=page.locator("#plot-canvas .plot-vertex").first();
+  assert.equal(await initialVertex.getAttribute("role"),"button");
+  assert.equal(await initialVertex.getAttribute("tabindex"),"0");
+  assert.match(await initialVertex.getAttribute("aria-label"),/Vertex 1: X/);
+  assert.equal(await page.locator("#plot-canvas .plot-vertex").count(),3);
+  assert.equal(await page.locator("#plot-status").innerText(),"Plot preview ready — the drawing updates when coordinates change.");
+  assert.equal(await page.evaluate(()=>window.__plotPointerDownRegistrations),1,
+    "The document-level plot pointer listener must be registered once despite repeated polygon renders.");
+  await page.locator("#field-x1").fill("1");
+  assert.equal(await polygonCopyButton.isDisabled(),true,"Editing polygon coordinates must invalidate the previous result.");
+  assert.equal(await page.locator("#result-value").innerText(),"—");
+  assert.equal(await page.locator("#plot-canvas .plot-vertex").count(),3);
+  assert.equal(await page.locator("#plot-status").innerText(),"Plot preview ready — the drawing updates when coordinates change.");
+  // A zero-area shape must be visibly invalid, and restoring a valid triangle must recover.
+  await page.locator("#field-x3").fill("5");
+  await page.locator("#field-y3").fill("0");
+  assert.match(await page.locator("#plot-status").innerText(),/Check the coordinates/);
+  assert.match(await page.locator("#plot-canvas polygon").getAttribute("class"),/plot-shape-invalid/);
+  await page.locator("#field-x3").fill("0");
+  await page.locator("#field-y3").fill("3");
+  assert.match(await page.locator("#plot-status").innerText(),/preview ready/);
+  assert.equal(await page.locator("#plot-canvas polygon").getAttribute("class"),"plot-shape");
+  await page.locator("#plot-canvas").scrollIntoViewIfNeeded();
+  const plotSvgBox=await page.locator("#plot-canvas").boundingBox();
+  const firstVertexBox=await page.locator('#plot-canvas .plot-vertex[data-vertex-index="0"]').boundingBox();
+  await page.mouse.move(firstVertexBox.x+firstVertexBox.width/2,firstVertexBox.y+firstVertexBox.height/2);
+  await page.mouse.down();
+  const dragSvg=page.locator("#plot-canvas");
+  assert.equal(await dragSvg.getAttribute("data-pointer-down"),"received","Document capture did not recognize pointer inside SVG; mouse="+JSON.stringify(await page.evaluate(()=>({x:window.__lastMouseX??null,y:window.__lastMouseY??null})))+"; svgBox="+JSON.stringify(plotSvgBox)+"; vertexBox="+JSON.stringify(firstVertexBox)+"; svgRect="+await dragSvg.evaluate(el=>JSON.stringify(el.getBoundingClientRect().toJSON())));
+  assert.ok(await dragSvg.getAttribute("data-drag-index"),"Pointer down should select a plot vertex; blocked="+await dragSvg.getAttribute("data-drag-blocked")+"; nearest="+await dragSvg.getAttribute("data-nearest-vertex")+"; distance="+await dragSvg.getAttribute("data-nearest-distance")+"; pointer="+await dragSvg.getAttribute("data-pointer-coordinates")+"; rect="+await dragSvg.getAttribute("data-svg-rect")+"; svgBox="+JSON.stringify(plotSvgBox)+"; vertexBox="+JSON.stringify(firstVertexBox));
+  await page.mouse.move(plotSvgBox.x+plotSvgBox.width*0.25,plotSvgBox.y+plotSvgBox.height*0.25,{steps:4});
+  assert.equal(await page.locator("#plot-canvas").getAttribute("data-drag-moved"),"true","Pointer movement should reach the active plot drag");
+  await page.mouse.up();
+  assert.notEqual(await page.locator("#field-x1").inputValue(),"1","Dragging a plotted vertex should update its numeric X field");
+  assert.equal(await polygonCopyButton.isDisabled(),true,"Dragging must not leave a stale result copyable.");
+  assert.equal(await page.locator("#result-value").innerText(),"—");
+  // Vertex handles are keyboard-operable and keep focus after the SVG redraw.
+  const keyboardVertex=page.locator('#plot-canvas .plot-vertex[data-vertex-index="1"]');
+  const beforeKeyboardX=Number(await page.locator("#field-x2").inputValue());
+  await keyboardVertex.focus();
+  await page.keyboard.press("ArrowRight");
+  assert.equal(Number(await page.locator("#field-x2").inputValue()),beforeKeyboardX+1);
+  assert.equal(await page.locator('#plot-canvas .plot-vertex[data-vertex-index="1"]').evaluate(el=>el===document.activeElement),true);
+  assert.match(await page.locator('#plot-canvas .plot-vertex[data-vertex-index="1"]').getAttribute("aria-label"),new RegExp("X "+(beforeKeyboardX+1)+", Y "));
+  const beforeShiftY=Number(await page.locator("#field-y2").inputValue());
+  await page.keyboard.press("Shift+ArrowUp");
+  assert.equal(Number(await page.locator("#field-y2").inputValue()),beforeShiftY+10);
+  assert.match(await page.locator('#plot-canvas .plot-vertex[data-vertex-index="1"]').getAttribute("aria-label"),new RegExp("X "+(beforeKeyboardX+1)+", Y "+(beforeShiftY+10)));
+  assert.match(await page.locator("#plot-status").innerText(),/preview ready/);
+  // Adding/removing vertices preserves the existing shape and refreshes the SVG preview.
+  for(const [name,value] of Object.entries({x1:"0",y1:"0",x2:"4",y2:"0",x3:"4",y3:"3"})) await page.locator(`#field-${name}`).fill(value);
+  await page.locator('[data-action="add-vertex"]').click();
+  await page.locator("#field-x4").fill("0");
+  await page.locator("#field-y4").fill("3");
+  assert.equal(await page.locator("#plot-canvas .plot-vertex").count(),4);
+  assert.equal(await page.locator("#plot-canvas polygon").getAttribute("class"),"plot-shape");
+  await page.locator('[data-action="remove-vertex"]').click();
+  assert.equal(await page.locator("#plot-canvas .plot-vertex").count(),3,
+    "Removing a vertex should redraw the remaining valid polygon.");
+  assert.equal(await page.locator("#plot-canvas polygon").getAttribute("class"),"plot-shape");
+  assert.match(await page.locator("#plot-status").innerText(),/preview ready/);
+  // Editor-specific geometry fixtures: a concave polygon and the 12-vertex limit.
+  for(let i=0;i<2;i++) await page.locator('[data-action="add-vertex"]').click();
+  const concavePoints=[["0","0"],["4","0"],["4","4"],["2","2"],["0","4"]];
+  for(let i=0;i<concavePoints.length;i++){
+    await page.locator(`#field-x${i+1}`).fill(concavePoints[i][0]);
+    await page.locator(`#field-y${i+1}`).fill(concavePoints[i][1]);
+  }
+  assert.equal(await page.locator("#plot-canvas .plot-vertex").count(),5,
+    "The SVG editor should render all five vertices of a concave polygon.");
+  assert.equal(await page.locator("#plot-canvas polygon").getAttribute("class"),"plot-shape",
+    "A valid concave polygon should render as a valid plot shape.");
+  assert.match(await page.locator("#plot-status").innerText(),/preview ready/);
+  const screenshotDir=join(root,"artifacts");
+  await mkdir(screenshotDir,{recursive:true});
+  await page.screenshot({path:join(screenshotDir,"plot-designer-concave-"+(process.env.PLAYWRIGHT_BROWSER||"chromium")+".png"),fullPage:true});
+  for(let i=0;i<7;i++) await page.locator('[data-action="add-vertex"]').click();
+  const twelveVertexPoints=[
+    ["0","0"],["1","0"],["2","0"],["3","0"],["4","0"],
+    ["4","2"],["4","4"],["2","4"],["0","4"],["0","3"],["0","2"],["0","1"]
+  ];
+  for(let i=0;i<twelveVertexPoints.length;i++){
+    await page.locator(`#field-x${i+1}`).fill(twelveVertexPoints[i][0]);
+    await page.locator(`#field-y${i+1}`).fill(twelveVertexPoints[i][1]);
+  }
+  assert.equal(await page.locator('#calculator-form input[name^="x"]').count(),12);
+  assert.equal(await page.locator("#plot-canvas .plot-vertex").count(),12,
+    "The SVG editor should render all twelve permitted vertices.");
+  assert.equal(await page.locator('[data-action="add-vertex"]').isDisabled(),true);
+  assert.equal(await page.locator("#plot-canvas polygon").getAttribute("class"),"plot-shape",
+    "A valid 12-vertex polygon should remain drawable.");
+  assert.match(await page.locator("#plot-status").innerText(),/preview ready/);
+  await page.screenshot({path:join(screenshotDir,"plot-designer-12-vertex-"+(process.env.PLAYWRIGHT_BROWSER||"chromium")+".png"),fullPage:true});
+  // Exercise the designer at the agreed responsive viewport widths.
+  for(const width of [320,360,390,768,1440]){
+    await page.setViewportSize({width,height:844});
+    assert.equal(await page.locator("#plot-canvas").isVisible(),true);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),
+      "Horizontal page overflow at "+width+"px");
+    await page.screenshot({path:join(screenshotDir,"plot-designer-"+width+"px-"+(process.env.PLAYWRIGHT_BROWSER||"chromium")+".png"),fullPage:true});
+  }
+  await page.setViewportSize({width:390,height:844});
+  await page.locator('[data-action="reset"]').click();
+  assert.equal(await page.locator("#plot-canvas .plot-vertex").count(),0,
+    "Reset must clear the rendered polygon preview.");
+  assert.match(await page.locator("#plot-status").innerText(),/Enter X and Y/);
   // Polygon area and perimeter are exercised on Bengali and English homepages.
   await page.goto(baseUrl);
   await page.locator("#tool-title").waitFor();
   assert.equal(await page.locator(".tool-tab").count(), 7);
   assert.match(await page.locator("#tool-count").innerText(), /৭/);
   await page.locator('[data-tool="polygon"]').click();
+  await page.locator('[data-action="add-vertex"]').click();
+  assert.equal(await page.locator('label[for="field-x5"]').innerText(),"বিন্দু ৫ X (মিটার)");
+  assert.equal(await page.locator('label[for="field-y5"]').innerText(),"বিন্দু ৫ Y (মিটার)");
+  await page.locator('[data-action="remove-vertex"]').click();
   for (const [name,value] of Object.entries({x1:"0",y1:"0",x2:"4",y2:"0",x3:"4",y3:"3",x4:"0",y4:"3"})) await page.locator(`#field-${name}`).fill(value);
   await page.locator("#calculator-form button[type=submit]").click();
   assert.match(await page.locator("#result-value").innerText(), /১২ m²/);

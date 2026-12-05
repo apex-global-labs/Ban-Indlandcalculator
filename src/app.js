@@ -16,7 +16,7 @@ const translations = {
     calculate:"হিসাব করুন",reset:"রিসেট",copyResult:"ফলাফল কপি",copied:"ফলাফল কপি হয়েছে।",copyUnavailable:"কপি করা যায়নি; ফলাফল নির্বাচন করে কপি করুন।",from:"যে একক থেকে",to:"যে এককে",amount:"পরিমাণ",length:"দৈর্ঘ্য (মিটার)",width:"প্রস্থ (মিটার)",
     base:"ভূমি (মিটার)",height:"উচ্চতা (মিটার)",a:"প্রথম বাহু AB (মিটার)",b:"দ্বিতীয় বাহু BC (মিটার)",
     c:"তৃতীয় বাহু CD (মিটার)",d:"চতুর্থ বাহু DA (মিটার)",diagonal:"কর্ণ AC (মিটার)",
-    totalArea:"মোট জমির পরিমাণ (m²)",numerator:"আপনার অংশের লব",denominator:"মোট অংশের হর",x1:"বিন্দু ১ X (মিটার)",y1:"বিন্দু ১ Y (মিটার)",x2:"বিন্দু ২ X (মিটার)",y2:"বিন্দু ২ Y (মিটার)",x3:"বিন্দু ৩ X (মিটার)",y3:"বিন্দু ৩ Y (মিটার)",x4:"বিন্দু ৪ X (মিটার)",y4:"বিন্দু ৪ Y (মিটার)",addVertex:"আরও বিন্দু যোগ",removeVertex:"শেষ বিন্দু বাদ",vertexLimit:"সর্বনিম্ন ৩টি ও সর্বোচ্চ ১২টি বিন্দু ব্যবহার করুন।",vertexNumber:"বিন্দু",side1:"বাহু ১ (মিটার)",side2:"বাহু ২ (মিটার)",side3:"বাহু ৩ (মিটার)",side4:"বাহু ৪ (মিটার)",
+    totalArea:"মোট জমির পরিমাণ (m²)",numerator:"আপনার অংশের লব",denominator:"মোট অংশের হর",x1:"বিন্দু ১ X (মিটার)",y1:"বিন্দু ১ Y (মিটার)",x2:"বিন্দু ২ X (মিটার)",y2:"বিন্দু ২ Y (মিটার)",x3:"বিন্দু ৩ X (মিটার)",y3:"বিন্দু ৩ Y (মিটার)",x4:"বিন্দু ৪ X (মিটার)",y4:"বিন্দু ৪ Y (মিটার)",addVertex:"আরও বিন্দু যোগ",removeVertex:"শেষ বিন্দু বাদ",vertexLimit:"সর্বনিম্ন ৩টি ও সর্বোচ্চ ১২টি বিন্দু ব্যবহার করুন।",vertexNumber:"বিন্দু",plotDesigner:"২D জমির নকশা",plotHint:"স্থানাঙ্ক দিলে এখানে জমির আকৃতি দেখা যাবে।",plotKeyboardHint:"বিন্দু নির্বাচন করে Arrow keys দিয়ে সরান; Shift + Arrow keys দিলে ১০ মিটার করে সরবে।",plotEmpty:"প্রথমে প্রতিটি বিন্দুর X ও Y স্থানাঙ্ক লিখুন।",plotReady:"নকশা প্রস্তুত — স্থানাঙ্ক পরিবর্তন করলে নকশাও বদলাবে।",plotInvalid:"নকশা দেখাতে স্থানাঙ্ক ও বহুভুজের সীমানা যাচাই করুন।",plotNotice:"এটি আনুমানিক পরিকল্পনার সহায়ক; জরিপ বা আইনি সীমানা নির্ধারণের জন্য নয়।",side1:"বাহু ১ (মিটার)",side2:"বাহু ২ (মিটার)",side3:"বাহু ৩ (মিটার)",side4:"বাহু ৪ (মিটার)",
     descConverter:"একটি পরিচিত ক্ষেত্রফলকে অন্য আন্তর্জাতিক এককে রূপান্তর করুন।",descRectangle:"দৈর্ঘ্য ও প্রস্থ দিয়ে আয়তাকার জমির ক্ষেত্রফল বের করুন।",
     descTriangle:"ভূমি ও লম্ব উচ্চতা দিয়ে ত্রিভুজের ক্ষেত্রফল বের করুন।",descQuad:"ভেতরের একটি কর্ণ দিয়ে চতুর্ভুজকে দুই ত্রিভুজে ভাগ করে ক্ষেত্রফল বের করুন।",
     descOwnership:"মোট জমি এবং ভগ্নাংশের ভিত্তিতে আপনার অংশের পরিমাণ বের করুন।",descPolygon:"সীমানার ক্রমানুসারে ৩ থেকে ১২টি বিন্দুর স্থানাঙ্ক দিয়ে ক্ষেত্রফল বের করুন।",descPerimeter:"চারটি বাহুর দৈর্ঘ্য যোগ করে জমির পরিসীমা হিসাব করুন।",
@@ -41,7 +41,7 @@ const translations = {
     footerLine:"A supporting land calculation tool for Bangladesh and India.",maintainer:"Ban-Ind Land Calculator Pro",
     calculate:"Calculate",reset:"Reset",copyResult:"Copy result",copied:"Result copied.",copyUnavailable:"Could not copy; select and copy the result manually.",from:"Convert from",to:"Convert to",amount:"Amount",length:"Length (metres)",width:"Width (metres)",
     base:"Base (metres)",height:"Perpendicular height (metres)",a:"Side AB (metres)",b:"Side BC (metres)",c:"Side CD (metres)",d:"Side DA (metres)",
-    diagonal:"Diagonal AC (metres)",totalArea:"Total land area (m²)",numerator:"Your share numerator",denominator:"Total share denominator",x1:"Vertex 1 X (metres)",y1:"Vertex 1 Y (metres)",x2:"Vertex 2 X (metres)",y2:"Vertex 2 Y (metres)",x3:"Vertex 3 X (metres)",y3:"Vertex 3 Y (metres)",x4:"Vertex 4 X (metres)",y4:"Vertex 4 Y (metres)",addVertex:"Add vertex",removeVertex:"Remove last vertex",vertexLimit:"Use between 3 and 12 vertices.",vertexNumber:"Vertex",side1:"Side 1 (metres)",side2:"Side 2 (metres)",side3:"Side 3 (metres)",side4:"Side 4 (metres)",
+    diagonal:"Diagonal AC (metres)",totalArea:"Total land area (m²)",numerator:"Your share numerator",denominator:"Total share denominator",x1:"Vertex 1 X (metres)",y1:"Vertex 1 Y (metres)",x2:"Vertex 2 X (metres)",y2:"Vertex 2 Y (metres)",x3:"Vertex 3 X (metres)",y3:"Vertex 3 Y (metres)",x4:"Vertex 4 X (metres)",y4:"Vertex 4 Y (metres)",addVertex:"Add vertex",removeVertex:"Remove last vertex",vertexLimit:"Use between 3 and 12 vertices.",vertexNumber:"Vertex",plotDesigner:"2D plot designer",plotHint:"Enter coordinates to preview the plot shape.",plotKeyboardHint:"Focus a vertex and use the arrow keys to move it; Shift + Arrow moves 10 metres.",plotEmpty:"Enter X and Y coordinates for every vertex to draw the plot.",plotReady:"Plot preview ready — the drawing updates when coordinates change.",plotInvalid:"Check the coordinates and polygon boundary to preview this shape.",plotNotice:"For approximate planning only; not a survey or legal boundary.",side1:"Side 1 (metres)",side2:"Side 2 (metres)",side3:"Side 3 (metres)",side4:"Side 4 (metres)",
     descConverter:"Convert a known area into another internationally defined unit.",descRectangle:"Calculate rectangular land area from length and width.",
     descTriangle:"Calculate triangle area using its base and perpendicular height.",descQuad:"Split a quadrilateral into two triangles using an interior diagonal and add their areas.",
     descOwnership:"Calculate your portion from the total land area and a fractional share.",descPolygon:"Calculate a polygon area from 3 to 12 coordinates entered in boundary order.",descPerimeter:"Calculate a four-sided plot perimeter by adding its side lengths.",
@@ -95,6 +95,35 @@ const resultValue = document.querySelector("#result-value");
 const resultDetail = document.querySelector("#result-detail");
 let currentResultText = "";
 let polygonVertexCount = 4;
+let polygonEditorVertices = [];
+let polygonPlotTransform = null;
+let polygonDragIndex = null;
+function updatePolygonDrag(event){
+  if(polygonDragIndex===null||!polygonPlotTransform)return;
+  const svg=form.querySelector("#plot-canvas");if(!svg)return;
+  const rect=svg.getBoundingClientRect(),px=(event.clientX-rect.left)*600/rect.width,py=(event.clientY-rect.top)*400/rect.height;
+  const {scale,midX,midY}=polygonPlotTransform,index=polygonDragIndex;
+  svg.dataset.dragMoved="true";
+  const x=form.elements.namedItem("x"+(index+1)),y=form.elements.namedItem("y"+(index+1));if(!x||!y)return;
+  x.value=String(Number((midX+(px-300)/scale).toFixed(4)));y.value=String(Number((midY-(py-200)/scale).toFixed(4)));
+  polygonEditorVertices=readPolygonEditorInputs();
+  const points=polygonEditorVertices.map(point=>({x:300+(point.x-midX)*scale,y:200-(point.y-midY)*scale}));
+  const shape=svg.querySelector("polygon");if(shape)shape.setAttribute("points",points.map(point=>point.x+","+point.y).join(" "));
+  points.forEach((point,i)=>{
+    const circle=svg.querySelector('.plot-vertex[data-vertex-index="'+i+'"]'),label=svg.querySelectorAll(".plot-vertex-label")[i];
+    if(circle){circle.setAttribute("cx",point.x);circle.setAttribute("cy",point.y);circle.setAttribute("aria-label",t("vertexNumber")+" "+(i+1)+": X "+polygonEditorVertices[i].x+", Y "+polygonEditorVertices[i].y);}
+    if(label){label.setAttribute("x",point.x+13);label.setAttribute("y",point.y-13);}
+  });
+  let invalid=false;try{polygonArea(polygonEditorVertices);}catch{invalid=true;}
+  if(shape)shape.setAttribute("class",invalid?"plot-shape plot-shape-invalid":"plot-shape");
+  const status=form.querySelector("#plot-status");if(status)status.textContent=invalid?t("plotInvalid"):t("plotReady");
+  invalidatePolygonResult();
+}
+document.addEventListener("pointermove",updatePolygonDrag,true);
+document.addEventListener("mousemove",updatePolygonDrag,true);
+document.addEventListener("pointerup",()=>{if(polygonDragIndex!==null){polygonDragIndex=null;const svg=form.querySelector("#plot-canvas");if(svg){delete svg.dataset.dragIndex;delete svg.dataset.dragMoved;}drawPolygonEditor();}});
+document.addEventListener("mouseup",()=>{if(polygonDragIndex!==null){polygonDragIndex=null;const svg=form.querySelector("#plot-canvas");if(svg){delete svg.dataset.dragIndex;delete svg.dataset.dragMoved;}drawPolygonEditor();}});
+document.addEventListener("pointercancel",()=>{if(polygonDragIndex!==null){polygonDragIndex=null;drawPolygonEditor();}});
 
 function t(key){return translations[language][key] || key;}
 function unitLabel(key){return AREA_UNITS[key].label;}
@@ -185,7 +214,14 @@ function renderTool(){
   document.querySelectorAll(".tool-tab").forEach(tab => tab.setAttribute("aria-pressed", String(tab.dataset.tool === activeTool)));
   form.innerHTML="";
   const grid=document.createElement("div");grid.className="form-grid";
-  const fields = activeTool === "polygon" ? Array.from({length:polygonVertexCount},(_,i)=>({name:`x${i+1}`,label:`x${i+1}`,type:"number",step:"any"})).flatMap(field=>[field,{...field,name:field.name.replace("x","y"),label:field.label.replace("x","y")}]) : tool.fields;
+  const fields = activeTool === "polygon" ? Array.from({length:polygonVertexCount},(_,i)=>{
+    const number=language==="bn"?String(i+1).replace(/[0-9]/g,digit=>"০১২৩৪৫৬৭৮৯"[Number(digit)]):String(i+1);
+    const vertexLabel=axis=>language==="bn"?`বিন্দু ${number} ${axis} (মিটার)`:`Vertex ${number} ${axis} (metres)`;
+    return [
+      {name:`x${i+1}`,label:vertexLabel("X"),type:"number",step:"any"},
+      {name:`y${i+1}`,label:vertexLabel("Y"),type:"number",step:"any"}
+    ];
+  }).flat() : tool.fields;
   for(const field of fields){
     const wrap=document.createElement("div");wrap.className="field";
     const label=document.createElement("label");label.htmlFor=`field-${field.name}`;label.textContent=t(field.label);wrap.append(label);
@@ -201,6 +237,75 @@ function renderTool(){
   }
   form.append(grid);
   if(activeTool === "polygon"){
+    const designer=document.createElement("section");designer.className="plot-designer";
+    const heading=document.createElement("h3");heading.id="plot-designer-title";heading.textContent=t("plotDesigner");
+    const hint=document.createElement("p");hint.className="plot-designer-hint";hint.textContent=t("plotHint");
+    const keyboardHint=document.createElement("p");keyboardHint.className="plot-keyboard-hint";keyboardHint.textContent=t("plotKeyboardHint");
+    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.id="plot-canvas";svg.setAttribute("viewBox","0 0 600 400");svg.setAttribute("role","group");svg.setAttribute("aria-labelledby","plot-designer-title");
+    const status=document.createElement("p");status.id="plot-status";status.className="plot-status";status.setAttribute("role","status");status.setAttribute("aria-live","polite");
+    const notice=document.createElement("small");notice.className="plot-disclaimer";notice.textContent=t("plotNotice");
+    designer.append(heading,hint,keyboardHint,svg,status,notice);form.append(designer);
+    polygonEditorVertices=readPolygonEditorInputs();drawPolygonEditor();
+    const beginPolygonDrag=(event,activeSvg)=>{
+      activeSvg.dataset.pointerDown="received";
+      if(polygonDragIndex!==null){activeSvg.dataset.dragBlocked="already-dragging";return;}
+      if(!polygonPlotTransform){activeSvg.dataset.dragBlocked="missing-transform";return;}
+      if(polygonEditorVertices.length!==polygonVertexCount){activeSvg.dataset.dragBlocked="vertex-count-mismatch:"+polygonEditorVertices.length+"/"+polygonVertexCount;return;}
+      delete activeSvg.dataset.dragBlocked;
+      const handle=event.target.closest?.(".plot-vertex, .plot-vertex-hit");
+      let nearest=handle?Number(handle.dataset.vertexIndex):-1;
+      if(nearest<0){
+        const rect=activeSvg.getBoundingClientRect(),px=(event.clientX-rect.left)*600/rect.width,py=(event.clientY-rect.top)*400/rect.height;
+        const {scale,midX,midY}=polygonPlotTransform;
+        let nearestDistance=Infinity;
+        polygonEditorVertices.forEach((point,index)=>{
+          const vx=300+(point.x-midX)*scale,vy=200-(point.y-midY)*scale,distance=(vx-px)**2+(vy-py)**2;
+          if(distance<nearestDistance){nearest=index;nearestDistance=distance;}
+        });
+        activeSvg.dataset.nearestDistance=String(Math.sqrt(nearestDistance));
+        activeSvg.dataset.pointerCoordinates=px.toFixed(2)+","+py.toFixed(2);
+        activeSvg.dataset.svgRect=rect.width.toFixed(2)+","+rect.height.toFixed(2);
+        if(nearestDistance>34**2)nearest=-1;
+      }
+      activeSvg.dataset.nearestVertex=String(nearest);
+      if(nearest>=0&&nearest<polygonEditorVertices.length){
+        polygonDragIndex=nearest;
+        activeSvg.dataset.dragIndex=String(nearest);
+        delete activeSvg.dataset.dragMoved;
+        event.preventDefault();
+        if(event.pointerId!==undefined&&activeSvg.setPointerCapture){
+          try{activeSvg.setPointerCapture(event.pointerId);}catch{}
+        }
+      }
+    };
+    // Bind once; resolve the active SVG at event time so rerendering the tool
+    // never retains detached SVG nodes or accumulates document listeners.
+    if(!document.documentElement.dataset.plotPointerDownBound){
+      document.documentElement.dataset.plotPointerDownBound="true";
+      document.addEventListener("pointerdown",event=>{
+        const activeSvg=document.querySelector("#plot-canvas");
+        if(!activeSvg)return;
+        const rect=activeSvg.getBoundingClientRect();
+        if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)return;
+        beginPolygonDrag(event,activeSvg);
+      },true);
+    }
+    svg.addEventListener("keydown",event=>{
+      const target=event.target.closest(".plot-vertex[data-vertex-index]");
+      if(!target||!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(event.key))return;
+      event.preventDefault();
+      const index=Number(target.dataset.vertexIndex),step=event.shiftKey?10:1;
+      const x=form.elements.namedItem("x"+(index+1)),y=form.elements.namedItem("y"+(index+1));
+      if(!x||!y)return;
+      if(event.key==="ArrowLeft")x.value=String(Number(x.value)-step);
+      if(event.key==="ArrowRight")x.value=String(Number(x.value)+step);
+      if(event.key==="ArrowUp")y.value=String(Number(y.value)+step);
+      if(event.key==="ArrowDown")y.value=String(Number(y.value)-step);
+      polygonEditorVertices=readPolygonEditorInputs();drawPolygonEditor();invalidatePolygonResult();
+      svg.querySelector(`.plot-vertex[data-vertex-index="${index}"]`)?.focus();
+    });
+  }
+  if(activeTool === "polygon"){
     const vertexActions=document.createElement("div");vertexActions.className="vertex-actions";
     const add=document.createElement("button");add.type="button";add.className="secondary-button";add.dataset.action="add-vertex";add.textContent=t("addVertex");add.disabled=polygonVertexCount>=12;
     const remove=document.createElement("button");remove.type="button";remove.className="secondary-button";remove.dataset.action="remove-vertex";remove.textContent=t("removeVertex");remove.disabled=polygonVertexCount<=3;
@@ -213,6 +318,50 @@ function renderTool(){
   const copy=document.createElement("button");copy.type="button";copy.className="secondary-button";copy.dataset.action="copy";copy.textContent=t("copyResult");copy.disabled=true;actions.append(copy);
   const error=document.createElement("span");error.className="form-error";error.id="form-error";error.setAttribute("role","alert");actions.append(error);form.append(actions);
   resultValue.textContent="—";resultDetail.textContent=t("resultHint");
+}
+function invalidatePolygonResult(){
+  currentResultText="";
+  resultValue.textContent="—";
+  resultDetail.textContent=t("resultHint");
+  const copyButton=form.querySelector('[data-action="copy"]');
+  if(copyButton)copyButton.disabled=true;
+  const error=form.querySelector("#form-error");
+  if(error)error.textContent="";
+}
+function readPolygonEditorInputs(){
+  const points=[];
+  for(let i=1;i<=polygonVertexCount;i++){
+    const x=form.elements.namedItem("x"+i)?.value??"",y=form.elements.namedItem("y"+i)?.value??"";
+    if(x.trim()===""||y.trim()===""||!Number.isFinite(Number(x))||!Number.isFinite(Number(y)))return [];
+    points.push({x:Number(x),y:Number(y)});
+  }
+  return points;
+}
+function drawPolygonEditor(){
+  const svg=form.querySelector("#plot-canvas"),status=form.querySelector("#plot-status");
+  if(!svg||!status)return;
+  svg.replaceChildren();
+  const ns="http://www.w3.org/2000/svg";
+  const defs=document.createElementNS(ns,"defs"),pattern=document.createElementNS(ns,"pattern");
+  pattern.id="plot-grid";pattern.setAttribute("width","25");pattern.setAttribute("height","25");pattern.setAttribute("patternUnits","userSpaceOnUse");
+  const gridPath=document.createElementNS(ns,"path");gridPath.setAttribute("d","M 25 0 L 0 0 0 25");gridPath.setAttribute("class","plot-grid-line");pattern.append(gridPath);defs.append(pattern);svg.append(defs);
+  const bg=document.createElementNS(ns,"rect");bg.setAttribute("width","600");bg.setAttribute("height","400");bg.setAttribute("fill","url(#plot-grid)");svg.append(bg);
+  if(polygonEditorVertices.length!==polygonVertexCount){polygonPlotTransform=null;status.textContent=t("plotEmpty");return;}
+  let invalid=false;
+  try{polygonArea(polygonEditorVertices);}catch{invalid=true;}
+  const xs=polygonEditorVertices.map(p=>p.x),ys=polygonEditorVertices.map(p=>p.y);
+  const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+  const scale=320/Math.max(maxX-minX,maxY-minY,1),midX=(minX+maxX)/2,midY=(minY+maxY)/2;
+  polygonPlotTransform={scale,midX,midY};
+  const points=polygonEditorVertices.map(p=>({x:300+(p.x-midX)*scale,y:200-(p.y-midY)*scale}));
+  const shape=document.createElementNS(ns,"polygon");shape.setAttribute("points",points.map(p=>p.x+","+p.y).join(" "));shape.setAttribute("class",invalid?"plot-shape plot-shape-invalid":"plot-shape");svg.append(shape);
+  points.forEach((p,i)=>{
+    // Larger transparent target improves touch precision without changing the visible handle.
+    const hit=document.createElementNS(ns,"circle");hit.setAttribute("cx",p.x);hit.setAttribute("cy",p.y);hit.setAttribute("r","34");hit.setAttribute("class","plot-vertex-hit");hit.dataset.vertexIndex=String(i);hit.setAttribute("aria-hidden","true");hit.setAttribute("focusable","false");svg.append(hit);
+    const circle=document.createElementNS(ns,"circle");circle.setAttribute("cx",p.x);circle.setAttribute("cy",p.y);circle.setAttribute("r","10");circle.setAttribute("class","plot-vertex");circle.dataset.vertexIndex=String(i);circle.setAttribute("tabindex","0");circle.setAttribute("role","button");circle.setAttribute("aria-label",`${t("vertexNumber")} ${i+1}: X ${polygonEditorVertices[i].x}, Y ${polygonEditorVertices[i].y}`);svg.append(circle);
+    const label=document.createElementNS(ns,"text");label.setAttribute("x",p.x+13);label.setAttribute("y",p.y-13);label.setAttribute("class","plot-vertex-label");label.textContent=String(i+1);svg.append(label);
+  });
+  status.textContent=invalid?t("plotInvalid"):t("plotReady");
 }
 function read(name){return Number(form.elements.namedItem(name)?.value);}
 function readCoordinate(name){const input=form.elements.namedItem(name);if(!input||input.value.trim()==="")throw new Error(`Coordinate ${name.toUpperCase()} is required.`);return Number(input.value);}
@@ -252,6 +401,7 @@ form.addEventListener("input", event=>{
     event.target.removeAttribute("aria-describedby");
     const copyButton=form.querySelector('[data-action="copy"]');
     if(copyButton) copyButton.disabled=true;
+    if(activeTool==="polygon"){polygonEditorVertices=readPolygonEditorInputs();drawPolygonEditor();}
     currentResultText = "";
     resultValue.textContent="—";
     resultDetail.textContent=t("resultHint");
@@ -265,9 +415,11 @@ form.addEventListener("click",async event=>{
     const previous=Object.fromEntries([...form.querySelectorAll("input[name]")].map(input=>[input.name,input.value]));
     renderTool();
     for(const [name,value] of Object.entries(previous)){const input=form.elements.namedItem(name);if(input)input.value=value;}
+    if(activeTool==="polygon"){polygonEditorVertices=readPolygonEditorInputs();drawPolygonEditor();}
     form.querySelector(`#field-x${polygonVertexCount}`)?.focus();
   }else if(action==="reset"){
     form.reset();
+    if(activeTool==="polygon"){polygonEditorVertices=readPolygonEditorInputs();drawPolygonEditor();}
     form.querySelectorAll("[aria-invalid=true]").forEach(field=>{
       field.removeAttribute("aria-invalid");field.removeAttribute("aria-describedby");
     });

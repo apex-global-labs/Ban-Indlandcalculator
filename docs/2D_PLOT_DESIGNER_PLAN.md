@@ -75,3 +75,12 @@ Provide a simple 2D visual editor so a user can sketch a plot boundary, adjust i
 - Automated screenshot review covered 320, 360, 390, 768 and 1440 CSS-pixel viewports, plus concave and 12-vertex fixtures. These are browser screenshots, not physical-device or touch-hardware validation.
 - Still blocked from merge: physical touch-device validation and manual screen-reader/assistive-technology review (NVDA or VoiceOver). Do not claim complete WCAG conformance from automated checks.
 - The feature remains a candidate and earns no shipped Core Release credit until blockers pass, the PR is merged, and deployment/live smoke are independently verified.
+
+
+## Current-main implementation and exact-head verification — 2026-12-05
+
+- PR #20: https://github.com/apex-global-labs/Ban-Indlandcalculator/pull/20 carries the candidate onto current main so the current Core CI workflow validates the complete implementation.
+- Exact head: `ab49b226354750baa15b875e9c9190798169e41b`; [CI Run #47505045104](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47505045104) passed Chromium, Firefox and WebKit. Each ran 63/63 tests and `npm run build` successfully.
+- The 320px touch-target regression required a 34-unit SVG hit radius to meet the 24 CSS-pixel target-size assertion. Keyboard focus restoration now explicitly targets the visible `.plot-vertex`, never the decorative hit target.
+- Browser touch emulation verifies touch-typed pointer handling and coordinate updates. It is not physical-device testing. Manual NVDA/VoiceOver review and real touch-device testing remain mandatory before merge.
+- No WCAG conformance or production release is claimed. Keep PR #20 Draft until manual gates are closed.

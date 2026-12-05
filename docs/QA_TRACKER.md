@@ -506,3 +506,13 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - Post-merge main CI [Run #47502868903](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47502868903) also completed successfully on the merge commit across Chromium, Firefox and WebKit.
 - QA-011 automated source-guard sub-scope is PASS. Overall QA-011 remains NOT VERIFIED until hosting/provider data handling and privacy/legal review are independently assessed.
 - No Lighthouse artifact is present yet. QA-009 remains NOT VERIFIED; no LCP/TBT/CLS or score is claimed. The currently verified deployed app remains `8bc41306922d202c95e73697d4eb09b7757e6eb4` until a later deployment is evidenced.
+
+
+## 2D Plot Designer current-main touch/accessibility regression — 2026-12-05
+
+- PR #20 exact head `ab49b226354750baa15b875e9c9190798169e41b` passed [Core CI Run #47505045104](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47505045104): Chromium, Firefox and WebKit each passed 63/63 tests and production build.
+- The expanded transparent SVG vertex target is 34 SVG units and passes the automated 24 CSS-pixel minimum at the 320px viewport. Decorative targets are marked hidden/non-focusable; keyboard focus is restored to the visible vertex control after redraw.
+- Browser emulation exercises a touch-typed pointer sequence from outside the visible handle into the expanded hit area, verifies coordinate synchronization and stale-result invalidation.
+- This is automated browser emulation only. Physical touch-device behavior, manual NVDA/VoiceOver review and complete WCAG assessment remain NOT VERIFIED. PR #20 remains Draft and must not be merged until manual acceptance is complete.
+
+- Documentation-only reconciliation commit follows the verified code head; rerun the complete workflow on the final PR head before merge.
