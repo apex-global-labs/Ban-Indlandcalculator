@@ -892,8 +892,8 @@ test("browser smoke: all eight calculators, language, theme and mobile layout", 
 
   // Public trust pages must accurately describe the current tools and browser-only copy behavior.
   const aboutSource = await readFile(join(root, "about.html"), "utf8");
-  assert.ok(aboutSource.includes("চারটি ক্রমানুসারী বিন্দু দিয়ে বহুভুজের ক্ষেত্রফল"));
-  assert.ok(aboutSource.includes("Four-vertex polygon area from ordered coordinates"));
+  assert.ok(aboutSource.includes("৩ থেকে ১২টি ক্রমানুসারী বিন্দু দিয়ে বহুভুজের ক্ষেত্রফল"));
+  assert.ok(aboutSource.includes("Polygon area from 3–12 ordered coordinates"));
   assert.ok(aboutSource.includes("Reset calculator inputs and copy calculated results"));
   const privacySource = await readFile(join(root, "privacy.html"), "utf8");
   assert.ok(privacySource.includes("Clipboard API"));
