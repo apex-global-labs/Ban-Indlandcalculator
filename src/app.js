@@ -240,15 +240,21 @@ function renderTool(){
     designer.append(heading,hint,keyboardHint,svg,status,notice);form.append(designer);
     polygonEditorVertices=readPolygonEditorInputs();drawPolygonEditor();
     const beginPolygonDrag=event=>{
+      svg.dataset.pointerDown="received";
       if(polygonDragIndex!==null||!polygonPlotTransform||polygonEditorVertices.length!==polygonVertexCount)return;
-      const rect=svg.getBoundingClientRect(),px=(event.clientX-rect.left)*600/rect.width,py=(event.clientY-rect.top)*400/rect.height;
-      const {scale,midX,midY}=polygonPlotTransform;
-      let nearest=-1,nearestDistance=Infinity;
-      polygonEditorVertices.forEach((point,index)=>{
-        const vx=300+(point.x-midX)*scale,vy=200-(point.y-midY)*scale,distance=(vx-px)**2+(vy-py)**2;
-        if(distance<nearestDistance){nearest=index;nearestDistance=distance;}
-      });
-      if(nearestDistance<=24**2){
+      const handle=event.target.closest?.(".plot-vertex");
+      let nearest=handle?Number(handle.dataset.vertexIndex):-1;
+      if(nearest<0){
+        const rect=svg.getBoundingClientRect(),px=(event.clientX-rect.left)*600/rect.width,py=(event.clientY-rect.top)*400/rect.height;
+        const {scale,midX,midY}=polygonPlotTransform;
+        let nearestDistance=Infinity;
+        polygonEditorVertices.forEach((point,index)=>{
+          const vx=300+(point.x-midX)*scale,vy=200-(point.y-midY)*scale,distance=(vx-px)**2+(vy-py)**2;
+          if(distance<nearestDistance){nearest=index;nearestDistance=distance;}
+        });
+        if(nearestDistance>24**2)nearest=-1;
+      }
+      if(nearest>=0&&nearest<polygonEditorVertices.length){
         polygonDragIndex=nearest;
         svg.dataset.dragIndex=String(nearest);
         delete svg.dataset.dragMoved;
@@ -259,6 +265,7 @@ function renderTool(){
       }
     };
     svg.addEventListener("pointerdown",beginPolygonDrag);
+    svg.addEventListener("mousedown",beginPolygonDrag);
     svg.addEventListener("keydown",event=>{
       const target=event.target.closest("[data-vertex-index]");
       if(!target||!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(event.key))return;
