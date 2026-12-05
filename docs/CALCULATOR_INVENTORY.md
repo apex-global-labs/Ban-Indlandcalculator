@@ -129,11 +129,11 @@ Do not mark a calculator PASS until the source implementation has been inspected
 - The Polygon Area calculator now accepts **3–12 boundary-ordered vertices**, not only four. The dynamic count controls preserve existing coordinates; see merged PR #5 and exact-head three-browser CI [Run #541](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47412268749).
 - Browser regression was strengthened to assert coordinate preservation when adding vertices in PR #7; exact-head CI is recorded separately in the QA tracker when complete.
 - The existing `polygonArea()` implementation remains the sole geometry engine. It validates finite coordinates, consecutive duplicate points, self-intersections and positive area.
-- The current Polygon input is a coordinate form, **not** a visual plot editor. The separate 2D Plot Designer remains planned and is specified in `docs/2D_PLOT_DESIGNER_PLAN.md`.
+- The current Polygon calculator still owns the coordinate form and geometry engine. A separate 2D Plot Designer SVG visualization candidate is implemented in Draft PR #20; it reuses `polygonArea()` and is not yet shipped.
 
 
 ## Current branch/release distinction — 2026-12-05
 - Main still contains seven Core calculator implementations.
 - CALC-011 Map Scale is implemented only on open Draft PR #10; its exact-head three-browser CI passes, but it is not part of main or production.
 - The regional-unit source register is merged, but no local unit factor is approved for runtime use.
-- 2D Plot Designer in PR #9 is an Advanced visualization draft, not a new calculator formula or a replacement for the existing Polygon Area calculator.
+- 2D Plot Designer in PR #20 is an Advanced visualization draft, not a new calculator formula or a replacement for the existing Polygon Area calculator.

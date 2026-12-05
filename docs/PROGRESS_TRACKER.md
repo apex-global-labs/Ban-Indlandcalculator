@@ -202,3 +202,10 @@ Latest implementation evidence: four public trust/policy pages (About, Contact, 
 - Lighthouse workflow is configured for manual, weekly and successful-deployment triggers, but no report artifact has been collected. QA-009 remains NOT VERIFIED; no performance measurements are asserted.
 - PR #9 2D Plot Designer remains Draft pending physical touch-device and manual NVDA/VoiceOver review. PR #10 Map Scale remains Draft/unmerged and outside Core credit.
 - Weighted implementation progress remains **Core 24.5/60 = 40.83%** and **Full Product Vision 24.5/100 = 24.5%**. PR #17 is QA/docs work and earns no feature implementation points.
+
+
+## 2D Plot Designer current-main candidate QA — 2026-12-05
+
+- PR #20 carries the SVG editor and expanded touch-target implementation onto current main. Exact-head CI [Run #47505045104](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47505045104) passed Chromium, Firefox and WebKit; each browser passed 63/63 tests and build.
+- QA found and fixed keyboard focus returning to the decorative SVG hit target; focus now returns to the visible keyboard-operable vertex handle. Touch target was increased to meet the automated 24 CSS-pixel minimum at 320px.
+- PR #20 remains Draft pending physical-device touch validation and manual NVDA/VoiceOver review. No implementation progress points are awarded before acceptance and merge. Weighted progress remains Core 24.5/60 (40.83%) and Full Vision 24.5/100 (24.5%).
