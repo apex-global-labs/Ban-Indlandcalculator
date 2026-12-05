@@ -594,8 +594,20 @@ test("browser smoke: all ten calculators, language, theme and mobile layout", as
         `${scenario.tool}: Tab should focus field ${index + 1} in DOM order`);
     }
     await page.keyboard.press("Tab");
+    if (scenario.tool === "polygon") {
+      for (let vertex = 0; vertex < 4; vertex++) {
+        const focusedVertex = await page.evaluate(() => document.activeElement?.getAttribute("data-vertex-index"));
+        assert.equal(focusedVertex, String(vertex), "Polygon keyboard order should expose each SVG vertex control");
+        if (vertex < 3) await page.keyboard.press("Tab");
+      }
+      await page.keyboard.press("Tab");
+      assert.equal(await page.evaluate(() => document.activeElement?.dataset.action), "add-vertex");
+      await page.keyboard.press("Tab");
+      assert.equal(await page.evaluate(() => document.activeElement?.dataset.action), "remove-vertex");
+      await page.keyboard.press("Tab");
+    }
     assert.equal(await page.evaluate(() => document.activeElement?.type), "submit",
-      `${scenario.tool}: Tab should move from final field to submit button`);
+      `${scenario.tool}: Tab should move from final interactive control to submit button`);
     await page.keyboard.press("Enter");
     assert.match(await page.locator("#result-value").innerText(), scenario.expected,
       `${scenario.tool}: Enter should submit and update the calculation result`);
