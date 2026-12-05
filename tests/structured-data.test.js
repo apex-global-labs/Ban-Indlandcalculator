@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { INDEXABLE_ROUTES } from "../scripts/generate-sitemap.js";
+import { BILINGUAL_PAIRS } from "../scripts/bilingual-routes.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const appRoutes = INDEXABLE_ROUTES.filter(route =>
@@ -11,7 +12,7 @@ const appRoutes = INDEXABLE_ROUTES.filter(route =>
 );
 
 test("all homepage and calculator routes expose valid localized WebApplication JSON-LD", async () => {
-  assert.equal(appRoutes.length, 20);
+  assert.equal(appRoutes.length, BILINGUAL_PAIRS.length * 2);
 
   for (const route of appRoutes) {
     const file = route === "" ? "index.html" : route.endsWith("/") ? route + "index.html" : route;
