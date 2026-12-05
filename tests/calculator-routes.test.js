@@ -187,6 +187,10 @@ test("all fourteen bilingual calculator routes validate invalid input and keep r
       });
     });
     const pageErrors = [];
+    const hasBengali = value => [...value].some(character => {
+      const code = character.codePointAt(0);
+      return code >= 0x0980 && code <= 0x09FF;
+    });
     page.on("pageerror", error => pageErrors.push(error.message));
 
     for (const fixture of fixtures) {
