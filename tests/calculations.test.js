@@ -258,6 +258,25 @@ test("polygon area rejects blank coordinates and self-intersecting boundaries", 
   assert.throws(() => polygonArea([{x:0,y:0},{x:4,y:3},{x:0,y:3},{x:4,y:0}]), /Self-intersecting/);
 });
 
+test("polygon area rejects adjacent collinear edges that retrace the boundary", () => {
+  // The middle vertex reverses direction along the first edge, overlapping it.
+  assert.throws(() => polygonArea([
+    {x:0,y:0},{x:4,y:0},{x:2,y:0},{x:2,y:3}
+  ]), /Self-intersecting/);
+
+  // The same overlap can occur across the closing edge at the first vertex.
+  assert.throws(() => polygonArea([
+    {x:0,y:0},{x:3,y:0},{x:3,y:2},{x:1,y:2},{x:1,y:0}
+  ]), /Self-intersecting/);
+});
+
+test("polygon area permits adjacent collinear edges that continue without overlap", () => {
+  // A redundant midpoint on a straight boundary is valid and preserves area.
+  assert.equal(polygonArea([
+    {x:0,y:0},{x:2,y:0},{x:4,y:0},{x:4,y:3},{x:0,y:3}
+  ]), 12);
+});
+
 test("polygon area remains accurate when coordinates have a large shared offset", () => {
   const offset = 1_000_000_000_000;
   const translatedRectangle = [
