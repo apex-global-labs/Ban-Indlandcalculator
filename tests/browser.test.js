@@ -496,6 +496,34 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   const beforeShiftY=Number(await page.locator("#field-y2").inputValue());
   await page.keyboard.press("Shift+ArrowUp");
   assert.equal(Number(await page.locator("#field-y2").inputValue()),beforeShiftY+10);
+  // Editor-specific geometry fixtures: a concave polygon and the 12-vertex limit.
+  for(let i=0;i<2;i++) await page.locator('[data-action="add-vertex"]').click();
+  const concavePoints=[["0","0"],["4","0"],["4","4"],["2","2"],["0","4"]];
+  for(let i=0;i<concavePoints.length;i++){
+    await page.locator(`#field-x${i+1}`).fill(concavePoints[i][0]);
+    await page.locator(`#field-y${i+1}`).fill(concavePoints[i][1]);
+  }
+  assert.equal(await page.locator("#plot-canvas .plot-vertex").count(),5,
+    "The SVG editor should render all five vertices of a concave polygon.");
+  assert.equal(await page.locator("#plot-canvas polygon").getAttribute("class"),"plot-shape",
+    "A valid concave polygon should render as a valid plot shape.");
+  assert.match(await page.locator("#plot-status").innerText(),/preview ready/);
+  for(let i=0;i<7;i++) await page.locator('[data-action="add-vertex"]').click();
+  const twelveVertexPoints=[
+    ["0","0"],["1","0"],["2","0"],["3","0"],["4","0"],
+    ["4","2"],["4","4"],["2","4"],["0","4"],["0","3"],["0","2"],["0","1"]
+  ];
+  for(let i=0;i<twelveVertexPoints.length;i++){
+    await page.locator(`#field-x${i+1}`).fill(twelveVertexPoints[i][0]);
+    await page.locator(`#field-y${i+1}`).fill(twelveVertexPoints[i][1]);
+  }
+  assert.equal(await page.locator('#calculator-form input[name^="x"]').count(),12);
+  assert.equal(await page.locator("#plot-canvas .plot-vertex").count(),12,
+    "The SVG editor should render all twelve permitted vertices.");
+  assert.equal(await page.locator('[data-action="add-vertex"]').isDisabled(),true);
+  assert.equal(await page.locator("#plot-canvas polygon").getAttribute("class"),"plot-shape",
+    "A valid 12-vertex polygon should remain drawable.");
+  assert.match(await page.locator("#plot-status").innerText(),/preview ready/);
   // Exercise the designer at the agreed responsive viewport widths.
   for(const width of [320,360,390,768,1440]){
     await page.setViewportSize({width,height:844});
