@@ -402,6 +402,15 @@ test("keyboard, focus, announcements and mobile interaction are accessible on al
         assert.notEqual(await firstField.evaluate(el => getComputedStyle(el).boxShadow), "none",
           `${route} keyboard focus has a visible field indicator`);
         assert.equal(await firstField.evaluate(el => el.labels?.length > 0), true, `${route} first field has a programmatic label`);
+        let reachedInvalidSubmit = false;
+        for (let i = 0; i < 20; i++) {
+          await page.keyboard.press("Tab");
+          if (await page.evaluate(el => document.activeElement === el, await submit.elementHandle())) {
+            reachedInvalidSubmit = true;
+            break;
+          }
+        }
+        assert.equal(reachedInvalidSubmit, true, `${route} keyboard order reaches Calculate with empty fields`);
         await page.keyboard.press("Enter");
         assert.equal(await page.evaluate(() => document.activeElement?.id), firstFieldId,
           `${route} invalid submission returns focus to the first invalid field`);
