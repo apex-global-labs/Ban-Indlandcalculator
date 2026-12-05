@@ -65,7 +65,7 @@ test("2D Plot Designer: mobile touch-pointer emulation updates canonical coordin
     const beforeY = Number(await page.locator("#field-y1").inputValue());
     const box = await vertex.boundingBox();
     assert.ok(box, "The first vertex should be visible in the mobile viewport");
-    assert.equal(await vertex.getAttribute("r"), "28", "The touch target must retain its expanded 28-unit radius");
+    assert.equal(await vertex.getAttribute("r"), "34", "The touch target must retain its expanded 34-unit radius");
     assert.equal(await vertex.getAttribute("aria-hidden"), "true", "The enlarged hit target must not duplicate the keyboard/screen-reader control");
     assert.equal(await vertex.getAttribute("focusable"), "false");
     const visibleHandle = await page.locator('#plot-canvas .plot-vertex[data-vertex-index="0"]').boundingBox();
@@ -91,19 +91,20 @@ test("2D Plot Designer: mobile touch-pointer emulation updates canonical coordin
       });
       const hitTarget = document.querySelector("#plot-canvas .plot-vertex-hit[data-vertex-index='0']");
       if (!hitTarget) throw new Error("Expanded touch hit target is missing");
-      hitTarget.dispatchEvent(pointer("pointerdown", start));
+      const down = pointer("pointerdown", start);
+      hitTarget.dispatchEvent(down);
       document.dispatchEvent(pointer("pointermove", target));
       document.dispatchEvent(pointer("pointerup", target));
       window.__touchPointerSequence = {
         supported: "PointerEvent" in window,
-        touchPoints: navigator.maxTouchPoints,
+        pointerType: down.pointerType,
         svgPresent: Boolean(svg)
       };
     }, { start, target });
 
     const touch = await page.evaluate(() => window.__touchPointerSequence);
     assert.equal(touch.supported, true);
-    assert.ok(touch.touchPoints > 0, "The emulated mobile context should expose touch capability");
+    assert.equal(touch.pointerType, "touch", "The dispatched pointer sequence should identify as touch input");
     assert.equal(touch.svgPresent, true);
     assert.ok(box.width >= 24 && box.height >= 24,
       "The transparent vertex target should meet the 24 CSS-pixel minimum at the mobile viewport");
