@@ -461,7 +461,9 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   const firstVertexBox=await page.locator('#plot-canvas .plot-vertex[data-vertex-index="0"]').boundingBox();
   await page.mouse.move(firstVertexBox.x+firstVertexBox.width/2,firstVertexBox.y+firstVertexBox.height/2);
   await page.mouse.down();
-  assert.ok(await page.locator("#plot-canvas").getAttribute("data-drag-index"),"Pointer down should select a plot vertex");
+  const dragSvg=page.locator("#plot-canvas");
+  assert.equal(await dragSvg.getAttribute("data-pointer-down"),"received","SVG should receive pointer down");
+  assert.ok(await dragSvg.getAttribute("data-drag-index"),"Pointer down should select a plot vertex; blocked reason: "+await dragSvg.getAttribute("data-drag-blocked"));
   await page.mouse.move(plotSvgBox.x+plotSvgBox.width*0.25,plotSvgBox.y+plotSvgBox.height*0.25,{steps:4});
   assert.equal(await page.locator("#plot-canvas").getAttribute("data-drag-moved"),"true","Pointer movement should reach the active plot drag");
   await page.mouse.up();
