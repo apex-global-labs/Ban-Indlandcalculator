@@ -74,6 +74,8 @@ test("2D plot designer synchronizes SVG, keyboard, pointer, dynamic vertices and
 
     // Add/remove keeps coordinates and the preview vertex count synchronized.
     await page.locator('[data-action="add-vertex"]').click();
+    await page.locator("#field-x5").fill("2");
+    await page.locator("#field-y5").fill("8");
     assert.equal(await page.locator("#plot-canvas .plot-vertex").count(), 5);
     assert.equal(await page.locator("#field-x1").inputValue(), "0");
     await page.locator('[data-action="remove-vertex"]').click();
