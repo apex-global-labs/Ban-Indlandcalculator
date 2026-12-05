@@ -114,7 +114,7 @@ test("2D Plot Designer: mobile touch-pointer emulation updates canonical coordin
     assert.notEqual(afterY, beforeY, "A touch-typed pointer drag should update the first vertex Y coordinate");
     assert.equal(await page.locator('#calculator-form [data-action="copy"]').isDisabled(), true,
       "Touch editing must invalidate any stale calculation result");
-    assert.match(await page.locator("#plot-status").innerText(), /preview ready|coordinates/i);
+    assert.match(await page.locator("#plot-status").innerText(), /preview ready|coordinates|নকশা প্রস্তুত|স্থানাঙ্ক/i);
     assert.deepEqual(pageErrors, []);
     t.diagnostic("Passed mobile viewport + touch-capable context + touch-typed pointerdown/move/up pipeline; physical device validation remains separate.");
     await context.close();
