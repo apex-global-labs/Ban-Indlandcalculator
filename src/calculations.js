@@ -205,6 +205,7 @@ export const REGIONAL_AREA_UNIT_PROFILES = Object.freeze({
     jurisdiction: "Assam, India",
     source: "https://docs.apisetu.gov.in/document-central/mdds/Annexure.html",
     units: {
+      ...AREA_UNITS,
       lessa: { label: "Lessa (Assam)", squareMetres: 144 * AREA_UNITS.sqft.squareMetres },
       katha: { label: "Katha (Assam)", squareMetres: 720 * AREA_UNITS.sqft.squareMetres },
       bigha: { label: "Bigha (Assam)", squareMetres: 2880 * AREA_UNITS.sqft.squareMetres }
