@@ -214,7 +214,14 @@ function renderTool(){
   document.querySelectorAll(".tool-tab").forEach(tab => tab.setAttribute("aria-pressed", String(tab.dataset.tool === activeTool)));
   form.innerHTML="";
   const grid=document.createElement("div");grid.className="form-grid";
-  const fields = activeTool === "polygon" ? Array.from({length:polygonVertexCount},(_,i)=>({name:`x${i+1}`,label:`x${i+1}`,type:"number",step:"any"})).flatMap(field=>[field,{...field,name:field.name.replace("x","y"),label:field.label.replace("x","y")}]) : tool.fields;
+  const fields = activeTool === "polygon" ? Array.from({length:polygonVertexCount},(_,i)=>{
+    const number=language==="bn"?String(i+1).replace(/[0-9]/g,digit=>"০১২৩৪৫৬৭৮৯"[Number(digit)]):String(i+1);
+    const vertexLabel=axis=>language==="bn"?`বিন্দু ${number} ${axis} (মিটার)`:`Vertex ${number} ${axis} (metres)`;
+    return [
+      {name:`x${i+1}`,label:vertexLabel("X"),type:"number",step:"any"},
+      {name:`y${i+1}`,label:vertexLabel("Y"),type:"number",step:"any"}
+    ];
+  }).flat() : tool.fields;
   for(const field of fields){
     const wrap=document.createElement("div");wrap.className="field";
     const label=document.createElement("label");label.htmlFor=`field-${field.name}`;label.textContent=t(field.label);wrap.append(label);
