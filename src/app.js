@@ -239,45 +239,50 @@ function renderTool(){
     const notice=document.createElement("small");notice.className="plot-disclaimer";notice.textContent=t("plotNotice");
     designer.append(heading,hint,keyboardHint,svg,status,notice);form.append(designer);
     polygonEditorVertices=readPolygonEditorInputs();drawPolygonEditor();
-    const beginPolygonDrag=event=>{
-      svg.dataset.pointerDown="received";
-      if(polygonDragIndex!==null){svg.dataset.dragBlocked="already-dragging";return;}
-      if(!polygonPlotTransform){svg.dataset.dragBlocked="missing-transform";return;}
-      if(polygonEditorVertices.length!==polygonVertexCount){svg.dataset.dragBlocked="vertex-count-mismatch:"+polygonEditorVertices.length+"/"+polygonVertexCount;return;}
-      delete svg.dataset.dragBlocked;
+    const beginPolygonDrag=(event,activeSvg)=>{
+      activeSvg.dataset.pointerDown="received";
+      if(polygonDragIndex!==null){activeSvg.dataset.dragBlocked="already-dragging";return;}
+      if(!polygonPlotTransform){activeSvg.dataset.dragBlocked="missing-transform";return;}
+      if(polygonEditorVertices.length!==polygonVertexCount){activeSvg.dataset.dragBlocked="vertex-count-mismatch:"+polygonEditorVertices.length+"/"+polygonVertexCount;return;}
+      delete activeSvg.dataset.dragBlocked;
       const handle=event.target.closest?.(".plot-vertex");
       let nearest=handle?Number(handle.dataset.vertexIndex):-1;
       if(nearest<0){
-        const rect=svg.getBoundingClientRect(),px=(event.clientX-rect.left)*600/rect.width,py=(event.clientY-rect.top)*400/rect.height;
+        const rect=activeSvg.getBoundingClientRect(),px=(event.clientX-rect.left)*600/rect.width,py=(event.clientY-rect.top)*400/rect.height;
         const {scale,midX,midY}=polygonPlotTransform;
         let nearestDistance=Infinity;
         polygonEditorVertices.forEach((point,index)=>{
           const vx=300+(point.x-midX)*scale,vy=200-(point.y-midY)*scale,distance=(vx-px)**2+(vy-py)**2;
           if(distance<nearestDistance){nearest=index;nearestDistance=distance;}
         });
-        svg.dataset.nearestDistance=String(Math.sqrt(nearestDistance));
-        svg.dataset.pointerCoordinates=px.toFixed(2)+","+py.toFixed(2);
-        svg.dataset.svgRect=rect.width.toFixed(2)+","+rect.height.toFixed(2);
+        activeSvg.dataset.nearestDistance=String(Math.sqrt(nearestDistance));
+        activeSvg.dataset.pointerCoordinates=px.toFixed(2)+","+py.toFixed(2);
+        activeSvg.dataset.svgRect=rect.width.toFixed(2)+","+rect.height.toFixed(2);
         if(nearestDistance>24**2)nearest=-1;
       }
-      svg.dataset.nearestVertex=String(nearest);
+      activeSvg.dataset.nearestVertex=String(nearest);
       if(nearest>=0&&nearest<polygonEditorVertices.length){
         polygonDragIndex=nearest;
-        svg.dataset.dragIndex=String(nearest);
-        delete svg.dataset.dragMoved;
+        activeSvg.dataset.dragIndex=String(nearest);
+        delete activeSvg.dataset.dragMoved;
         event.preventDefault();
-        if(event.pointerId!==undefined&&svg.setPointerCapture){
-          try{svg.setPointerCapture(event.pointerId);}catch{}
+        if(event.pointerId!==undefined&&activeSvg.setPointerCapture){
+          try{activeSvg.setPointerCapture(event.pointerId);}catch{}
         }
       }
     };
-    // Capture at document level so drag start still works when SVG child hit-testing
-    // is intercepted by a browser overlay or a non-SVG target inside the plot bounds.
-    document.addEventListener("pointerdown",event=>{
-      const rect=svg.getBoundingClientRect();
-      if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)return;
-      beginPolygonDrag(event);
-    },true);
+    // Bind once; resolve the active SVG at event time so rerendering the tool
+    // never retains detached SVG nodes or accumulates document listeners.
+    if(!document.documentElement.dataset.plotPointerDownBound){
+      document.documentElement.dataset.plotPointerDownBound="true";
+      document.addEventListener("pointerdown",event=>{
+        const activeSvg=document.querySelector("#plot-canvas");
+        if(!activeSvg)return;
+        const rect=activeSvg.getBoundingClientRect();
+        if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)return;
+        beginPolygonDrag(event,activeSvg);
+      },true);
+    }
     svg.addEventListener("keydown",event=>{
       const target=event.target.closest("[data-vertex-index]");
       if(!target||!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(event.key))return;
