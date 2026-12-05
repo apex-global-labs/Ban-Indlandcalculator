@@ -42,6 +42,12 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
       configurable: true,
       value: { writeText: async text => { window.__copiedText = text; } }
     });
+    window.__plotPointerDownRegistrations = 0;
+    const addDocumentListener = document.addEventListener.bind(document);
+    document.addEventListener = (type, ...args) => {
+      if (type === "pointerdown") window.__plotPointerDownRegistrations++;
+      return addDocumentListener(type, ...args);
+    };
   });
   const pageErrors = [];
   page.on("pageerror", error => pageErrors.push(error.message));
@@ -465,6 +471,8 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   assert.match(await initialVertex.getAttribute("aria-label"),/Vertex 1: X/);
   assert.equal(await page.locator("#plot-canvas .plot-vertex").count(),3);
   assert.equal(await page.locator("#plot-status").innerText(),"Plot preview ready — the drawing updates when coordinates change.");
+  assert.equal(await page.evaluate(()=>window.__plotPointerDownRegistrations),1,
+    "The document-level plot pointer listener must be registered once despite repeated polygon renders.");
   await page.locator("#field-x1").fill("1");
   assert.equal(await polygonCopyButton.isDisabled(),true,"Editing polygon coordinates must invalidate the previous result.");
   assert.equal(await page.locator("#result-value").innerText(),"—");
