@@ -114,3 +114,9 @@ Provide a simple 2D visual editor so a user can sketch a plot boundary, adjust i
 - Added browser assertions for the fifth vertex's X/Y labels in both Bengali and English locales.
 - Exact tested code head: `5f66a5fbc947af40a5021cf037ea95a8901b02fd`; [Run #589](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47491961362) passed Chromium, Firefox and WebKit tests/builds and uploaded screenshots for all three browsers.
 - Reviewed the new 12-vertex Firefox screenshot: all coordinate labels now display fully and consistently. This visual review covers the captured desktop screenshot only; it is not physical touch or screen-reader QA. PR #9 remains Draft/unmerged/undeployed pending those manual gates.
+
+
+## Responsive screenshot coverage — 2026-12-05
+- Extended Playwright screenshot capture to the full agreed viewport matrix: 320, 360, 390, 768 and 1440 CSS px, in addition to concave and 12-vertex full-page screenshots.
+- Screenshots are uploaded per Chromium, Firefox and WebKit run to support focused visual review. They are review evidence only, not physical-device or touch QA.
+- Exact code head with this addition: `d95a07e67bd7609b0adf33a44dd8dce22807355e`; cross-browser validation is pending on this exact head.

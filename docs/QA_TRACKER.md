@@ -515,3 +515,9 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - Added English and Bengali browser assertions for the fifth vertex X/Y labels.
 - Exact tested head `5f66a5fbc947af40a5021cf037ea95a8901b02fd`; [Run #589](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47491961362) passed Chromium, Firefox and WebKit tests/builds and uploaded all three browser screenshot artifacts.
 - Reviewed the 12-vertex Firefox screenshot and confirmed the labels render consistently. This does not replace physical touch or screen-reader/manual assistive-technology QA. PR #9 remains Draft/unmerged/undeployed.
+
+
+## Responsive Plot Designer screenshot matrix — 2026-12-05
+- Extended browser capture to save full-page Polygon Designer screenshots at 320, 360, 390, 768 and 1440 CSS px for each browser, alongside concave and 12-vertex states.
+- This adds visual-review evidence for the same viewport matrix already checked for visibility and horizontal overflow. It does not substitute for physical device testing.
+- Exact code head `d95a07e67bd7609b0adf33a44dd8dce22807355e`; exact-head cross-browser CI is pending.
