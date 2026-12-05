@@ -146,3 +146,9 @@ Do not mark a calculator PASS until the source implementation has been inspected
 - PR #9 adds browser-level SVG preview assertions for a valid concave five-vertex polygon and a valid 12-vertex polygon, including the maximum-count Add-button state.
 - Exact-head `7708e41c157070a06c95e41fc10fc79f5fbe6d24`; [Run #576](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47489270764) passed Chromium, Firefox and WebKit tests and builds.
 - This remains an open Draft PR, not part of the deployed calculator. Manual touch-device and assistive-technology review, visual review, merge and release verification remain outstanding.
+
+
+## 2D Plot Designer accessibility regression update — 2026-12-05
+- Automated keyboard tests now assert each focused SVG vertex handle's accessible name reflects updated X/Y coordinates after Arrow and Shift+Arrow edits, focus is retained after redraw, and preview status remains ready.
+- Exact-head [Run #580](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47490046035) passed Chromium, Firefox and WebKit tests/builds.
+- These are automated assertions only; manual touch, screen-reader and visual review remain outstanding. PR #9 is still Draft/unmerged and is not deployed.
