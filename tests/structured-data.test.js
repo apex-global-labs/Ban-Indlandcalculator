@@ -12,7 +12,8 @@ const appRoutes = INDEXABLE_ROUTES.filter(route =>
 );
 
 test("all homepage and calculator routes expose valid localized WebApplication JSON-LD", async () => {
-  assert.equal(appRoutes.length, BILINGUAL_PAIRS.length * 2 + 2);
+  assert.equal(appRoutes.length, BILINGUAL_PAIRS.length * 2,
+    "BILINGUAL_PAIRS already includes the Bengali and English homepages; count each pair exactly once");
 
   for (const route of appRoutes) {
     const file = route === "" ? "index.html" : route.endsWith("/") ? route + "index.html" : route;
