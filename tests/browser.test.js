@@ -506,6 +506,18 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   assert.equal(Number(await page.locator("#field-y2").inputValue()),beforeShiftY+10);
   assert.match(await page.locator('#plot-canvas .plot-vertex[data-vertex-index="1"]').getAttribute("aria-label"),new RegExp("X "+(beforeKeyboardX+1)+", Y "+(beforeShiftY+10)));
   assert.match(await page.locator("#plot-status").innerText(),/preview ready/);
+  // Adding/removing vertices preserves the existing shape and refreshes the SVG preview.
+  for(const [name,value] of Object.entries({x1:"0",y1:"0",x2:"4",y2:"0",x3:"4",y3:"3"})) await page.locator(`#field-${name}`).fill(value);
+  await page.locator('[data-action="add-vertex"]').click();
+  await page.locator("#field-x4").fill("0");
+  await page.locator("#field-y4").fill("3");
+  assert.equal(await page.locator("#plot-canvas .plot-vertex").count(),4);
+  assert.equal(await page.locator("#plot-canvas polygon").getAttribute("class"),"plot-shape");
+  await page.locator('[data-action="remove-vertex"]').click();
+  assert.equal(await page.locator("#plot-canvas .plot-vertex").count(),3,
+    "Removing a vertex should redraw the remaining valid polygon.");
+  assert.equal(await page.locator("#plot-canvas polygon").getAttribute("class"),"plot-shape");
+  assert.match(await page.locator("#plot-status").innerText(),/preview ready/);
   // Editor-specific geometry fixtures: a concave polygon and the 12-vertex limit.
   for(let i=0;i<2;i++) await page.locator('[data-action="add-vertex"]').click();
   const concavePoints=[["0","0"],["4","0"],["4","4"],["2","2"],["0","4"]];
@@ -542,6 +554,10 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
       "Horizontal page overflow at "+width+"px");
   }
   await page.setViewportSize({width:390,height:844});
+  await page.locator('[data-action="reset"]').click();
+  assert.equal(await page.locator("#plot-canvas .plot-vertex").count(),0,
+    "Reset must clear the rendered polygon preview.");
+  assert.match(await page.locator("#plot-status").innerText(),/Enter X and Y/);
   // Polygon area and perimeter are exercised on Bengali and English homepages.
   await page.goto(baseUrl);
   await page.locator("#tool-title").waitFor();
