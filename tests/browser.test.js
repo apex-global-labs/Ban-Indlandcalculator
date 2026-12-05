@@ -65,7 +65,7 @@ test("browser smoke: all eight calculators, language, theme and mobile layout", 
   await page.locator("#tool-title").waitFor();
   assert.equal(await page.locator('.footer-links a[href^="./calculators/"]').count(), 8);
   await page.goto(new URL("en/index.html", baseUrl).toString());
-  assert.equal(await page.locator('.footer-links a[href^="./calculators/"]').count(), 7);
+  assert.equal(await page.locator('.footer-links a[href^="./calculators/"]').count(), 8);
   // Every calculator has a dedicated Bengali and English URL with unique metadata,
   // correct active tool, worked example, FAQ and related-tool navigation.
   const staticSeoTitles = new Set();
