@@ -180,4 +180,4 @@ PR #1 has been merged and GitHub Pages deployment Run #1 succeeded. External liv
 - PR #9 (2D Plot Designer) remains open Draft. Exact-head Run #594 passed Chromium, Firefox and WebKit; five Firefox full-page screenshots (320, 360, 390, 768 and 1440 CSS px) were manually reviewed. Physical touch-device and manual NVDA/VoiceOver review remain outstanding.
 - PR #10 (CALC-011 Map Scale) remains open Draft on an independent branch. Exact-head Run #636 passed Chromium, Firefox and WebKit tests/builds. It is not merged or deployed; Advanced work remains gated on Core stability.
 - Do not credit PR #9 or #10 as released or deployed. Do not enable local units without the source-register approval checklist.
-- Main post-merge CI for PR #12, Run #640, was still IN PROGRESS at this snapshot; verify its final result before recording a main-branch PASS.
+- Main post-merge CI for PR #12, [Run #640](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47495735039), completed PASS on merge commit `5c504c2d2c3380b004e7008d963f2f6f7310e093`; Chromium, Firefox and WebKit all passed tests and production build.
