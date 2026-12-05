@@ -84,3 +84,10 @@ Provide a simple 2D visual editor so a user can sketch a plot boundary, adjust i
 - [Run #576](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47489270764) passed Chromium, Firefox and WebKit; each browser completed `npm test` and `npm run build`.
 - Remaining before merge: manual physical touch-device QA, focused screen-reader/accessibility review, visual screenshot review and final diff review. Automated Pointer Events coverage is not a substitute for physical-device testing.
 - PR #9 remains Draft, unmerged and undeployed; weighted progress remains unchanged until all acceptance/release gates are met.
+
+
+## Accessible keyboard-label regression — 2026-12-05
+- Added browser assertions that Arrow-key and Shift+Arrow vertex edits update the focused SVG handle's accessible name with its current X/Y coordinates, preserve focus, and retain a ready preview status.
+- Exact head: `e581aec1850ce99f0ad482b33b1f6736d87207e8`.
+- [Run #580](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47490046035): Chromium, Firefox and WebKit all passed `npm test` and `npm run build`.
+- This is automated DOM/browser accessibility regression coverage only; it does not replace physical touch, screen-reader/manual assistive-technology, reduced-motion user review or visual screenshot QA. PR #9 remains Draft and unmerged.
