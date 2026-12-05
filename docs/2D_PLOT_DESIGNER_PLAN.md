@@ -1,6 +1,6 @@
 # 2D Plot Designer — scoped implementation plan
 
-**Status:** Design/audit baseline only; no production UI or feature-completion credit yet.  
+**Status:** MVP implementation candidate in PR #9 (open, Draft). Exact-head automated CI passes all three browsers; merge/release acceptance remains pending.  
 **Architecture constraint:** Extend the existing static app and reuse `src/calculations.js` `polygonArea()`; do not add a second geometry engine, framework, route registry, backend, or persistence layer.
 
 ## Product intent
@@ -31,7 +31,7 @@ Provide a simple 2D visual editor so a user can sketch a plot boundary, adjust i
 
 - Reuse the current shared `src/app.js` tool renderer and existing polygon calculation module.
 - Use inline SVG for the plot surface; keep rendering and pointer-to-coordinate conversion isolated in a small UI helper within the existing app source unless an independently reusable module is justified by tests.
-- Use one canonical in-memory ordered vertex array for editor state. Numeric inputs and SVG are views of that state; avoid independent divergent copies.
+- The existing ordered X/Y form fields are the canonical editable values in this MVP; `polygonEditorVertices` is a derived in-memory snapshot used to render the SVG. Every edit/drag writes back to the form fields before refreshing the snapshot. Avoid a second geometry/calculation engine.
 - Convert pointer coordinates through the SVG viewBox transform, not raw screen pixels. Keep aspect ratio stable and document the displayed grid scale.
 - Do not add localStorage, IndexedDB, APIs, geolocation, map tiles, or user account features in this MVP.
 - Avoid mutating the shared calculation engine unless a demonstrated calculation defect requires it; the editor should adapt its input to the established `polygonArea()` API.
@@ -65,3 +65,14 @@ Provide a simple 2D visual editor so a user can sketch a plot boundary, adjust i
 4. Add keyboard/touch/accessibility and responsive regression coverage.
 5. Run exact-head cross-browser CI/build; review screenshots and edge cases.
 6. Merge only after gates pass; then verify Pages deployment and live routes separately.
+
+
+## MVP implementation checkpoint — 2026-12-05
+
+- PR #9: https://github.com/apex-global-labs/Ban-Indlandcalculator/pull/9 (open, Draft; not merged or deployed).
+- Branch head: `10b345c402ed33b2f5d0dcdada12961a3374fa88`.
+- Implemented in the existing Polygon page: responsive SVG grid/polygon/vertex preview; Bengali/English instructions and planning-only disclaimer; pointer drag writes coordinates to existing X/Y fields; keyboard arrows move focused vertices (Shift + Arrow = 10 coordinate units); numeric edits redraw the SVG; invalid shapes receive explicit status/style; edits and drags invalidate stale results and Copy.
+- Existing `polygonArea()` remains the sole geometry validation/calculation engine. No new route, framework, persistence, GIS or geometry engine.
+- Automated acceptance evidence: [Run #573](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47481877839), exact head above; Chromium, Firefox and WebKit each passed `npm test` and `npm run build`. Coverage includes pointer drag, keyboard movement/focus, zero-area invalid-state recovery, stale-result invalidation and responsive widths 320/360/390/768/1440.
+- Still open before merge/release: explicit visual-preview fixtures for concave/12-vertex shapes; touch-device/manual physical QA; focused screen-reader/reduced-motion review; visual screenshot review; confirm no unexpected network/persistence changes in final diff. Existing calculation tests for polygon edge cases do not replace these editor-specific checks.
+- Do not mark the MVP complete or award weighted progress until the remaining acceptance items are resolved, PR is merged, post-merge CI and Pages deployment pass. Public HTTP smoke verification remains a separate release gate.
