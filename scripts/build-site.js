@@ -75,7 +75,9 @@ export async function buildSite({ baseUrl, outputDir = resolve(ROOT, "dist") }) 
     await writeFile(file, html, "utf8");
   }
 
-  await applyGlobalMarkup(outputDir, outputDir);\n\n  await writeFile(join(outputDir, "sitemap.xml"), buildSitemapXml(normalizedBase), "utf8");
+  await applyGlobalMarkup(outputDir, outputDir);
+
+  await writeFile(join(outputDir, "sitemap.xml"), buildSitemapXml(normalizedBase), "utf8");
   return { outputDir, routeCount: INDEXABLE_ROUTES.length, baseUrl: normalizedBase };
 }
 
