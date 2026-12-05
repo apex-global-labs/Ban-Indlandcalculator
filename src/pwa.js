@@ -7,3 +7,24 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
     });
   }, { once: true });
 }
+
+
+let deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  const button = document.getElementById("pwa-install");
+  if (button) button.hidden = false;
+});
+document.getElementById("pwa-install")?.addEventListener("click", async () => {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  const button = document.getElementById("pwa-install");
+  if (button) button.hidden = true;
+});
+window.addEventListener("appinstalled", () => {
+  const status = document.getElementById("pwa-status");
+  if (status) status.textContent = document.documentElement.lang === "en" ? "App installed on this device." : "এই ডিভাইসে App Install হয়েছে।";
+});
