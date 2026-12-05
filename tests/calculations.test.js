@@ -437,3 +437,64 @@ test("quadrilateral split accepts skinny valid triangles at large scale", () => 
   assert.ok(Number.isFinite(area) && area > 0);
   assert.ok(Math.abs(area / 1e16 - 1) < 1e-12);
 });
+
+
+test("regional conversion preserves representable results when the factor ratio overflows or underflows", () => {
+  const largeRatio = createRegionalAreaUnitProfile({
+    id: "large-ratio",
+    jurisdiction: "Test",
+    source: "https://example.gov/large-ratio",
+    units: {
+      tiny: { label: "Tiny", squareMetres: 1e-308 },
+      huge: { label: "Huge", squareMetres: 1e308 }
+    }
+  });
+  assert.equal(convertAreaWithProfile(1e-308, "huge", "tiny", largeRatio), 1e308);
+  assert.equal(convertAreaWithProfile(1e308, "tiny", "huge", largeRatio), 1e-308);
+});
+
+test("polygon perimeter uses compensated summation for small sides after large sides", () => {
+  assert.equal(polygonPerimeter([1e16, 1, 1]), 1e16 + 2);
+  assert.equal(polygonPerimeter([1, 1e16, 1]), 1e16 + 2);
+  assert.equal(polygonPerimeter([1, 1, 1e16]), 1e16 + 2);
+});
+
+test("seven calculator input matrix accepts valid decimals and rejects invalid types and boundaries", () => {
+  const valid = [
+    () => convertArea("1.25", "acre", "sqm"),
+    () => rectangleArea("2.5", "4"),
+    () => triangleAreaFromBaseHeight("10", "6"),
+    () => quadrilateralAreaFromDiagonal("4", "3", "4", "3", "5"),
+    () => ownershipArea("120", "1", "4"),
+    () => polygonArea([{x:"0",y:"0"},{x:"4",y:"0"},{x:"4",y:"3"},{x:"0",y:"3"}]),
+    () => polygonPerimeter(["3", "4", "5"])
+  ];
+  for (const calculate of valid) {
+    const result = calculate();
+    if (typeof result === "number") assert.ok(Number.isFinite(result) && result > 0);
+    else assert.ok(Number.isFinite(result.area) && result.area > 0);
+  }
+
+  const invalidValues = ["", " ", 0, -1, Infinity, -Infinity, NaN, "1e309",
+    true, false, [], [2], {}, Symbol("invalid")];
+  for (const invalid of invalidValues) {
+    assert.throws(() => convertArea(invalid, "sqm", "sqft"));
+    assert.throws(() => rectangleArea(invalid, 2));
+    assert.throws(() => triangleAreaFromBaseHeight(invalid, 2));
+    assert.throws(() => quadrilateralAreaFromDiagonal(invalid, 3, 4, 3, 4));
+    assert.throws(() => ownershipArea(100, invalid, 2));
+    assert.throws(() => polygonPerimeter([invalid, 2, 3]));
+    assert.throws(() => polygonArea([
+      {x:invalid,y:0},{x:4,y:0},{x:4,y:3},{x:0,y:3}
+    ]));
+  }
+});
+
+test("ownership fraction precision remains bounded across safe-integer edges", () => {
+  const full = ownershipArea(1e308, Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER);
+  assert.equal(full.area, 1e308);
+  assert.equal(full.percentage, 100);
+  const half = ownershipArea(1e308, Number.MAX_SAFE_INTEGER - 1, Number.MAX_SAFE_INTEGER);
+  assert.ok(Number.isFinite(half.area) && half.area < 1e308);
+  assert.ok(half.percentage > 99.9999999999999 && half.percentage < 100);
+});
