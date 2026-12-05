@@ -37,10 +37,10 @@ Execute on at least:
 
 | ID | Check | Acceptance criteria | Android | iPhone | Evidence / notes |
 |---|---|---|---|---|---|
-| MOB-01 | Real-device route loading | Homepage and all 14 calculator URLs load without broken layout or runtime errors | NOT RUN | NOT RUN | |
+| MOB-01 | Real-device route loading | Homepage and all 20 calculator URLs load without broken layout or runtime errors | NOT RUN | NOT RUN | |
 | MOB-02 | Portrait layout | At 320–390 CSS px where supported, no unintended horizontal page scrolling; labels and controls remain visible | NOT RUN | NOT RUN | |
 | MOB-03 | Landscape layout | Rotate device; calculator controls/results remain reachable and do not overlap irrecoverably | NOT RUN | NOT RUN | |
-| MOB-04 | Touch target | Calculate, Reset, Copy, language/theme controls and Polygon add/remove controls are reliably tappable; adjacent actions are not accidentally activated | NOT RUN | NOT RUN | |
+| MOB-04 | Touch target | Calculate, Reset, Copy, language/theme, Polygon Designer, Workspace, Export and PWA controls are reliably tappable; adjacent actions are not accidentally activated | NOT RUN | NOT RUN | |
 | MOB-05 | Touch operation | Complete a valid calculation and an invalid-input recovery using touch only | NOT RUN | NOT RUN | |
 | MOB-06 | Error recovery | Invalid field is visually identifiable; correcting it clears obsolete error feedback; valid resubmission produces the new result | NOT RUN | NOT RUN | |
 | MOB-07 | Result and Copy | Result is readable; Copy is available only after a valid result and copies the current result | NOT RUN | NOT RUN | |
@@ -51,20 +51,27 @@ Execute on at least:
 | MOB-12 | Locale switching | Bengali and English can be selected; current route/calculator remains usable and labels/errors are localized | NOT RUN | NOT RUN | |
 | MOB-13 | Theme switching | Light/dark theme controls remain reachable and text/controls remain legible | NOT RUN | NOT RUN | |
 | MOB-14 | Orientation and browser chrome | Address-bar collapse/expand and orientation changes do not permanently obscure content | NOT RUN | NOT RUN | |
+| MOB-15 | 2D Plot Designer | On touch, drag a vertex, add/remove a vertex and verify the displayed coordinates and shape stay synchronized | NOT RUN | NOT RUN | |
+| MOB-16 | Local Workspace | Enable Workspace, save a project, use History/Favorites, reopen a project and delete a saved record | NOT RUN | NOT RUN | |
+| MOB-17 | Export and backup | Download CSV and JSON, restore a selected backup, and open Print / Save PDF without losing calculator access | NOT RUN | NOT RUN | |
+| MOB-18 | PWA install/offline | Install from supported browser UI; after first online cache completes, open a precached calculator offline and return online | NOT RUN | NOT RUN | |
 
 ### Mobile route coverage
 
-For each physical platform, record the seven calculator types in both languages. A route counts only when opened and exercised on the real device.
+For each physical platform, record the ten calculator types in both languages. A route counts only when opened and exercised on the real device.
 
 | Calculator | Bengali route | English route | Android evidence | iPhone evidence |
 |---|---|---|---|---|
-| Area Converter | `/Ban-Indlandcalculator/calculators/area-converter.html` | `/en/Ban-Indlandcalculator/calculators/area-converter.html` | NOT RUN | NOT RUN |
-| Rectangle Area | `/Ban-Indlandcalculator/calculators/rectangle-area.html` | `/en/Ban-Indlandcalculator/calculators/rectangle-area.html` | NOT RUN | NOT RUN |
-| Triangle Area | `/Ban-Indlandcalculator/calculators/triangle-area.html` | `/en/Ban-Indlandcalculator/calculators/triangle-area.html` | NOT RUN | NOT RUN |
-| Quadrilateral Area | `/Ban-Indlandcalculator/calculators/quadrilateral-area.html` | `/en/Ban-Indlandcalculator/calculators/quadrilateral-area.html` | NOT RUN | NOT RUN |
-| Ownership Share | `/Ban-Indlandcalculator/calculators/ownership-share.html` | `/en/Ban-Indlandcalculator/calculators/ownership-share.html` | NOT RUN | NOT RUN |
-| Polygon Area | `/Ban-Indlandcalculator/calculators/polygon-area.html` | `/en/Ban-Indlandcalculator/calculators/polygon-area.html` | NOT RUN | NOT RUN |
-| Plot Perimeter | `/Ban-Indlandcalculator/calculators/plot-perimeter.html` | `/en/Ban-Indlandcalculator/calculators/plot-perimeter.html` | NOT RUN | NOT RUN |
+| Area Converter | `/Ban-Indlandcalculator/calculators/area-converter.html` | `/Ban-Indlandcalculator/en/calculators/area-converter.html` | NOT RUN | NOT RUN |
+| Rectangle Area | `/Ban-Indlandcalculator/calculators/rectangle-area.html` | `/Ban-Indlandcalculator/en/calculators/rectangle-area.html` | NOT RUN | NOT RUN |
+| Triangle Area | `/Ban-Indlandcalculator/calculators/triangle-area.html` | `/Ban-Indlandcalculator/en/calculators/triangle-area.html` | NOT RUN | NOT RUN |
+| Quadrilateral Area | `/Ban-Indlandcalculator/calculators/quadrilateral-area.html` | `/Ban-Indlandcalculator/en/calculators/quadrilateral-area.html` | NOT RUN | NOT RUN |
+| Ownership Share | `/Ban-Indlandcalculator/calculators/ownership-share.html` | `/Ban-Indlandcalculator/en/calculators/ownership-share.html` | NOT RUN | NOT RUN |
+| Polygon Area | `/Ban-Indlandcalculator/calculators/polygon-area.html` | `/Ban-Indlandcalculator/en/calculators/polygon-area.html` | NOT RUN | NOT RUN |
+| Plot Perimeter | `/Ban-Indlandcalculator/calculators/plot-perimeter.html` | `/Ban-Indlandcalculator/en/calculators/plot-perimeter.html` | NOT RUN | NOT RUN |
+| Rectangle Perimeter | `/Ban-Indlandcalculator/calculators/rect-perimeter.html` | `/Ban-Indlandcalculator/en/calculators/rect-perimeter.html` | NOT RUN | NOT RUN | |
+| Plot Price Comparison | `/Ban-Indlandcalculator/calculators/plot-price-comparison.html` | `/Ban-Indlandcalculator/en/calculators/plot-price-comparison.html` | NOT RUN | NOT RUN | |
+| Map Scale | `/Ban-Indlandcalculator/calculators/map-scale.html` | `/Ban-Indlandcalculator/en/calculators/map-scale.html` | NOT RUN | NOT RUN | |
 
 If deployed route slugs differ, use the actual links from the live homepage/sitemap and record the exact URL; do not silently mark an unvisited route as tested.
 
@@ -83,7 +90,9 @@ Run at minimum on a physical Windows or macOS computer with a real keyboard. Do 
 | KEY-07 | Error recovery | Correct invalid input and submit again without pointer interaction | NOT RUN | |
 | KEY-08 | Reset | Reset is keyboard-operable and returns fields/result to defaults | NOT RUN | |
 | KEY-09 | Copy | Copy is keyboard-operable when a valid result exists; disabled/unavailable state is understandable otherwise | NOT RUN | |
-| KEY-10 | Polygon editor | Add/remove vertex controls and all coordinate fields can be reached and operated in a predictable order | NOT RUN | |
+| KEY-10 | Polygon editor | Add/remove vertex controls, coordinate fields, SVG vertex focus and Arrow/Shift+Arrow adjustment work in a predictable order | NOT RUN | |
+| KEY-13 | Workspace | Enable, Save, Open, Favorite, Delete and History controls are keyboard reachable with visible focus | NOT RUN | |
+| KEY-14 | Export/PWA | CSV, JSON backup/restore, Print / Save PDF and Install App controls are keyboard operable | NOT RUN | |
 | KEY-11 | No keyboard trap | Tab and Shift+Tab can leave every widget/control region | NOT RUN | |
 | KEY-12 | Zoom/reflow | At 200% and 400% browser zoom, core tasks remain possible without loss of content/functionality (allowing expected scrolling) | NOT RUN | |
 
@@ -112,6 +121,9 @@ Minimum combinations:
 | SR-12 | Dynamic Polygon | Added/removed coordinate fields and their labels are discoverable; focus does not disappear | NOT RUN | NOT RUN | |
 | SR-13 | Language metadata | Bengali/English content is spoken with the appropriate pronunciation/language where supported | NOT RUN | NOT RUN | |
 | SR-14 | Theme/control names | Language and theme controls have meaningful accessible names and states | NOT RUN | NOT RUN | |
+| SR-15 | 2D Plot Designer | SVG vertex controls expose meaningful names/coordinates; keyboard adjustments and dynamic add/remove do not lose focus | NOT RUN | NOT RUN | |
+| SR-16 | Workspace/Export | Workspace actions, project/history/favorite lists, file picker, export controls and status messages are understandable | NOT RUN | NOT RUN | |
+| SR-17 | PWA | Install App control and offline/status messaging have meaningful names and announcements where supported | NOT RUN | NOT RUN | |
 
 ## 5. Test session evidence record
 
