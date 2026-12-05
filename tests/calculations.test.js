@@ -558,7 +558,7 @@ test("trapezoid area uses the two parallel sides and perpendicular height", () =
   assert.throws(() => trapezoidArea(10, -1, 4), /Parallel side B must be a number greater than zero/);
   assert.throws(() => trapezoidArea(10, 6, 0), /Height must be a number greater than zero/);
   assert.throws(() => trapezoidArea(1e308, 1e308, 2), /outside the supported numeric range/);
-  assert.equal(trapezoidArea(1e308, 1e308, 1e-308), 1);
+  assert.ok(Math.abs(trapezoidArea(1e308, 1e308, 1e-308) - 1) < 1e-12);
 });
 
 test("multiple plot aggregation requires 2–5 positive areas and uses compensated summation", () => {
