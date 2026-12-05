@@ -63,13 +63,13 @@ test("opt-in workspace uses browser-local IndexedDB only and does not transmit p
   assert.match(source, /indexedDB\.open\(DB_NAME, DB_VERSION\)/);
   assert.match(source, /if \(!enabled\) return/);
   for (const [api, pattern] of [
-    ["fetch", /\\bfetch\\s*\\(/i],
-    ["XMLHttpRequest", /\\bXMLHttpRequest\\b/],
-    ["WebSocket", /\\bWebSocket\\b/],
-    ["sendBeacon", /\\bsendBeacon\\b/],
-    ["localStorage", /\\blocalStorage\\b/],
-    ["sessionStorage", /\\bsessionStorage\\b/],
-    ["document cookies", /document\\s*\\.\\s*cookie/]
+    ["fetch", /\bfetch\s*\(/i],
+    ["XMLHttpRequest", /\bXMLHttpRequest\b/],
+    ["WebSocket", /\bWebSocket\b/],
+    ["sendBeacon", /\bsendBeacon\b/],
+    ["localStorage", /\blocalStorage\b/],
+    ["sessionStorage", /\bsessionStorage\b/],
+    ["document cookies", /document\s*\.\s*cookie/]
   ]) assert.doesNotMatch(source, pattern, `Workspace must not use ${api}`);
   const privacy = await readFile(join(root, "privacy.html"), "utf8");
   assert.match(privacy, /IndexedDB/);
