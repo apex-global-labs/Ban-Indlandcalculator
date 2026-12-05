@@ -120,6 +120,7 @@ async function renderDashboard() {
   projects.sort((a,b) => (b.updatedAt || 0) - (a.updatedAt || 0));
   history.sort((a,b) => (b.createdAt || 0) - (a.createdAt || 0));
   const favoriteIds = new Set(favorites.map(item => item.projectId));
+  projects.forEach(project => { project.favorite = favoriteIds.has(project.id); });
   const favouriteProjects = projects.filter(project => favoriteIds.has(project.id));
   byId("workspace-project-count").textContent = String(projects.length);
   byId("workspace-history-count").textContent = String(history.length);
@@ -224,6 +225,18 @@ async function enableWorkspace() {
 async function initWorkspace() {
   const root = byId("workspace");
   if (!root) return;
+  window.addEventListener("landcalc:result", async event => {
+    lastResult = event.detail;
+    if (!enabled) return;
+    try {
+      const record = makeRecord(event.detail, safeText(event.detail.title, 120));
+      await put("history", record);
+      const history = await getAll("history");
+      history.sort((a,b) => (b.createdAt || 0) - (a.createdAt || 0));
+      for (const old of history.slice(500)) await remove("history", old.id);
+      await renderDashboard();
+    } catch (error) { setStatus(error.message || "Could not add to local history.", true); }
+  });
   try {
     await openDatabase();
     const setting = await get("settings", "enabled");
@@ -262,18 +275,6 @@ async function initWorkspace() {
     await clear("history");
     await renderDashboard();
     setStatus("Local calculation history cleared.");
-  });
-  window.addEventListener("landcalc:result", async event => {
-    lastResult = event.detail;
-    if (!enabled) return;
-    try {
-      const record = makeRecord(event.detail, safeText(event.detail.title, 120));
-      await put("history", record);
-      const history = await getAll("history");
-      history.sort((a,b) => (b.createdAt || 0) - (a.createdAt || 0));
-      for (const old of history.slice(500)) await remove("history", old.id);
-      await renderDashboard();
-    } catch (error) { setStatus(error.message || "Could not add to local history.", true); }
   });
 }
 
