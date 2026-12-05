@@ -86,3 +86,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[t
 .workspace-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.workspace-file-label{display:inline-flex;align-items:center;cursor:pointer}.workspace-file-label input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}.workspace-message[data-state="error"]{color:var(--danger)}
 @media(max-width:700px){.workspace-section{margin:20px 14px;padding:18px 14px}.workspace-heading h2{font-size:19px}.workspace-grid{grid-template-columns:1fr}.workspace-save-row{align-items:stretch;flex-direction:column}.workspace-save-row input{width:100%}.workspace-stats strong{font-size:19px}}
 @media print{body>*:not(main){display:none!important} .workspace-action{display:none!important}main>*:not(#workspace){display:none!important}#workspace{display:block!important;border:0;margin:0;padding:0}.workspace-tools,.workspace-save-row,#workspace-enable{display:none!important}.workspace-list li{break-inside:avoid}}
+
+
+/* Reserve calculator navigation geometry so font swaps cannot move the panel. */
+.tool-tabs{grid-auto-rows:70px}
+.tool-tab{height:70px;min-height:70px;overflow:hidden}
+.tool-tab b{line-height:1.15;max-height:2.3em;overflow:hidden}
+@media(max-width:700px){
+  .tool-tabs{grid-auto-rows:58px}
+  .tool-tab{height:58px;min-height:58px}
+  .tool-tab:last-child{grid-column:auto}
+}
