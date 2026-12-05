@@ -488,3 +488,9 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - Earlier exact-head Run #575 also passed all three browser tests/builds on the previous docs-only head.
 - Source review: the PR's app/CSS/test changes introduce no new `fetch()`, localStorage, IndexedDB or sessionStorage use. This is a source-diff review, not a network trace or device QA.
 - Still pending: physical touch-device verification, focused screen-reader/manual accessibility review, visual screenshot review and final PR diff inspection. PR remains Draft; no merge/deployment claim.
+
+
+## 2D Plot Designer keyboard accessibility regression — 2026-12-05
+- Added automated checks that keyboard movement updates each focused vertex handle's accessible name to its latest X/Y values; focus remains on the same logical vertex after SVG redraw, and preview status remains ready.
+- Exact head: `e581aec1850ce99f0ad482b33b1f6736d87207e8`; [Run #580](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47490046035) passed Chromium, Firefox and WebKit tests and builds.
+- Scope is automated browser/DOM regression, not a manual screen-reader test or physical touch-device QA. Visual screenshot review and final full-diff review remain open. PR #9 remains Draft, not merged/deployed.
