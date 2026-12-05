@@ -349,6 +349,15 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   await page.locator("#calculator-form button[type=submit]").click();
   assert.match(await page.locator("#result-value").innerText(), /২,৮৮০/);
   assert.match(await page.locator("#result-detail").innerText(), /Assam, India only/);
+  // Saved workspace restoration must apply the jurisdiction profile before unit values.
+  await page.evaluate(() => window.dispatchEvent(new CustomEvent("landcalc:restore", { detail: {
+    tool: "converter", inputs: { profile: "assam-india", amount: "2", from: "katha", to: "lessa" }
+  }})));
+  assert.equal(await page.locator("#field-profile").inputValue(), "assam-india");
+  assert.equal(await page.locator("#field-from").inputValue(), "katha");
+  assert.equal(await page.locator("#field-to").inputValue(), "lessa");
+  await page.locator("#calculator-form button[type=submit]").click();
+  assert.match(await page.locator("#result-value").innerText(), /১০/);
   await page.locator("#field-profile").selectOption("international");
   assert.equal(await page.locator("#field-from option[value=bigha]").count(), 0);
   assert.equal(await page.locator("#field-to option[value=katha]").count(), 0);
