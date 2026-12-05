@@ -534,3 +534,12 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - Exact PR head `b3f1eb7acfdfc74700467de57522a336333dd06e`; [Run #593](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47492368773) completed successfully. Chromium, Firefox and WebKit each passed `npm test`, `npm run build` and screenshot upload.
 - Per-browser artifacts include full-page 320/360/390/768/1440 CSS-pixel captures plus concave and 12-vertex fixtures. Firefox 320px visual review confirms vertically stacked fields/actions, visible plot preview and no apparent horizontal overflow.
 - This remains browser screenshot review only; physical touch-device and manual screen-reader/assistive-technology testing remain outstanding. PR #9 remains Draft, unmerged and undeployed.
+
+
+## 2D Plot Designer Firefox screenshot visual review — 2026-12-05
+- Manually inspected all five full-page Firefox screenshots from [Run #593](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47492368773): 320, 360, 390, 768 and 1440 CSS-pixel widths.
+- At 320/360/390 px, navigation wraps, coordinate fields stack into a single column, the SVG preview remains visible, and the action/result panels remain within the viewport; no apparent horizontal overflow or clipped plot controls was observed.
+- At 768/1440 px, coordinate fields use two columns, the plot preview remains legible and the designer/actions fit within the content panel.
+- The 12-vertex shape and its labels were reviewed in the 1440 px screenshot; the 320/360/390/768 px screenshots show the same 12-vertex input set without obvious layout breakage.
+- This is a manual review of captured Firefox screenshots, not physical-device/touch testing, not a manual screen-reader test, and not proof of actual device rendering.
+- PR #9 remains Draft. Physical touch-device testing and manual assistive-technology review remain open; no merge or release approval is implied.
