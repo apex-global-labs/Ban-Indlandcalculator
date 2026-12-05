@@ -28,7 +28,7 @@ const translations = {
     area:"ক্ষেত্রফল",owned:"আপনার জমির অংশ",percent:"মালিকানার হার",invalid:"ইনপুট যাচাই করুন",
     errorPositive:"মানটি শূন্যের চেয়ে বড় সংখ্যা হতে হবে।",errorUnit:"এই ক্ষেত্রফল এককটি সমর্থিত নয়।",
     errorTriangle:"দেওয়া বাহুগুলো দিয়ে ত্রিভুজ গঠন সম্ভব নয়।",errorCoordinates:"বহুভুজের প্রতিটি বিন্দুর X ও Y স্থানাঙ্ক দিতে হবে।",errorPolygon:"বহুভুজের সীমানা যেন নিজেকে ছেদ না করে, পরপর বিন্দু আলাদা হয় এবং ক্ষেত্রফল শূন্যের বেশি হয়।",errorShareNumerator:"আপনার অংশের লব একটি নিরাপদ পূর্ণসংখ্যা হতে হবে।",errorShareDenominator:"মোট অংশের হর একটি নিরাপদ পূর্ণসংখ্যা হতে হবে.",
-    errorShareRange:"লব হরের চেয়ে বড় হতে পারবে না।",errorResult:"ফলাফল গণনা করা সম্ভব হয়নি."
+    errorShareRange:"লব হরের চেয়ে বড় হতে পারবে না।",errorRange:"ফলাফলটি সমর্থিত সংখ্যার সীমার বাইরে।",errorResult:"ফলাফল গণনা করা সম্ভব হয়নি."
   },
   en: {
     pageTitle:"Ban-Ind Land Calculator Pro | Land Area Calculators",pageDescription:"Calculate land area, convert square metres, square feet, acres and hectares, and estimate ownership shares with clear formulas and limitations.",
@@ -53,7 +53,7 @@ const translations = {
     area:"Area",owned:"Your land share",percent:"Ownership percentage",invalid:"Please check the inputs",
     errorPositive:"Value must be a number greater than zero.",errorUnit:"This area unit is not supported.",
     errorTriangle:"These side lengths cannot form a triangle.",errorCoordinates:"Enter both X and Y coordinates for every polygon vertex.",errorPolygon:"The polygon boundary must not cross itself, consecutive vertices must be distinct, and its area must be greater than zero.",errorShareNumerator:"Share numerator must be a safe whole number.",errorShareDenominator:"Share denominator must be a safe whole number.",
-    errorShareRange:"Share numerator cannot exceed denominator.",errorResult:"The result could not be calculated."
+    errorShareRange:"Share numerator cannot exceed denominator.",errorRange:"The result is outside the supported numeric range.",errorResult:"The result could not be calculated."
   }
 };
 
@@ -194,10 +194,14 @@ function renderTool(){
       input=document.createElement("select");
       for(const key of field.options){const option=document.createElement("option");option.value=key;option.textContent=unitLabel(key);input.append(option);}
       input.value=field.default || field.options[0];
+      for(const option of input.options) option.defaultSelected=option.value===input.value;
     }else{
       input=document.createElement("input");input.type="number";input.min=field.min;input.step=field.step;input.inputMode="decimal";input.placeholder=field.label;input.value=field.default||"";
+      input.defaultValue=field.default||"";
     }
-    input.id=`field-${field.name}`;input.name=field.name;input.required=true;wrap.append(input);grid.append(wrap);
+    input.id=`field-${field.name}`;input.name=field.name;input.required=true;
+      if(field.type==="number" && !field.min && activeTool!=="polygon") input.min="0";
+      wrap.append(input);grid.append(wrap);
   }
   form.append(grid);
   if(activeTool === "polygon"){
@@ -214,7 +218,15 @@ function renderTool(){
   const error=document.createElement("span");error.className="form-error";error.id="form-error";error.setAttribute("role","alert");actions.append(error);form.append(actions);
   resultValue.textContent="—";resultDetail.textContent=t("resultHint");
 }
-function read(name){return Number(form.elements.namedItem(name)?.value);}
+function read(name){
+  const input=form.elements.namedItem(name);
+  const labels={amount:"Area",length:"Length",width:"Width",base:"Base",height:"Height",
+    a:"Side A",b:"Side B",c:"Side C",d:"Side D",diagonal:"Diagonal",
+    totalArea:"Total area",numerator:"Share numerator",denominator:"Share denominator",
+    side1:"Side 1",side2:"Side 2",side3:"Side 3",side4:"Side 4"};
+  if(!input || input.value.trim()==="") throw new Error(`${labels[name]||name} must be a number greater than zero.`);
+  return Number(input.value);
+}
 function readCoordinate(name){const input=form.elements.namedItem(name);if(!input||input.value.trim()==="")throw new Error(`Coordinate ${name.toUpperCase()} is required.`);return Number(input.value);}
 function showResult(value,detail){
   currentResultText = [value,detail].filter(Boolean).join("\n");
@@ -248,6 +260,8 @@ function focusInvalidField(message){
 }
 form.addEventListener("input", event=>{
   if (event.target.matches("input, select")) {
+    const error=document.querySelector("#form-error");
+    if(error) error.textContent="";
     event.target.removeAttribute("aria-invalid");
     event.target.removeAttribute("aria-describedby");
     const copyButton=form.querySelector('[data-action="copy"]');
@@ -292,6 +306,11 @@ form.addEventListener("click",async event=>{
 form.addEventListener("submit",event=>{
   event.preventDefault();
   const error=document.querySelector("#form-error");error.textContent="";
+  currentResultText="";
+  resultValue.textContent="—";
+  resultDetail.textContent=t("resultHint");
+  const copyButton=form.querySelector('[data-action="copy"]');
+  if(copyButton) copyButton.disabled=true;
   form.querySelectorAll("[aria-invalid=true]").forEach(field=>{
     field.removeAttribute("aria-invalid");field.removeAttribute("aria-describedby");
   });
@@ -329,6 +348,7 @@ form.addEventListener("submit",event=>{
     else if(message.includes("Share denominator")) error.textContent=t("errorShareDenominator");
     else if(message.includes("cannot exceed")) error.textContent=t("errorShareRange");
     else if(message.includes("Coordinate") || message.includes("finite x and y")) error.textContent=t("errorCoordinates");
+    else if(message.includes("outside the supported numeric range")) error.textContent=t("errorRange");
     else if(message.includes("Self-intersecting") || message.includes("Polygon area result") || message.includes("Consecutive polygon vertices")) error.textContent=t("errorPolygon");
     else error.textContent=t("errorResult");
     focusInvalidField(message);
