@@ -267,8 +267,13 @@ function renderTool(){
         }
       }
     };
-    svg.addEventListener("pointerdown",beginPolygonDrag);
-    svg.addEventListener("mousedown",beginPolygonDrag);
+    // Capture at document level so drag start still works when SVG child hit-testing
+    // is intercepted by a browser overlay or a non-SVG target inside the plot bounds.
+    document.addEventListener("pointerdown",event=>{
+      const rect=svg.getBoundingClientRect();
+      if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)return;
+      beginPolygonDrag(event);
+    },true);
     svg.addEventListener("keydown",event=>{
       const target=event.target.closest("[data-vertex-index]");
       if(!target||!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(event.key))return;
