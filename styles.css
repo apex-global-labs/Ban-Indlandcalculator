@@ -51,4 +51,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[t
   .form-actions button{min-height:44px}
   .form-actions .form-error{flex-basis:100%}
 }
-\n/* Keep footer links legible and distinguishable on the dark footer surface. */\n.footer-links a{color:#e6eee8}\n
+
+/* Keep footer links legible and distinguishable on the dark footer surface. */
+.footer-links a{color:#e6eee8}
