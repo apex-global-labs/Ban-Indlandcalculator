@@ -184,3 +184,10 @@ Latest implementation evidence: four public trust/policy pages (About, Contact, 
 - [Run #573](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47481877839) passed Chromium, Firefox and WebKit `npm test` + `npm run build`.
 - Remaining editor acceptance: concave/12-vertex visual fixtures, manual touch-device and screen-reader/reduced-motion review, final visual/source review. Merge and weighted progress remain blocked until those gates pass.
 - Weighted implementation progress remains unchanged: **Core 24.5/60 (40.83%)** and **Full Product Vision 24.5/100 (24.5%)**. CI success alone does not award feature-completion points.
+
+
+## 2D Plot Designer QA update — 2026-12-05
+- Added concave five-vertex and maximum 12-vertex SVG editor fixtures in PR #9.
+- Exact-head [Run #576](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47489270764) passed Chromium, Firefox and WebKit tests/builds.
+- Core and Full Product Vision weighted progress remain **24.5/60 (40.83%)** and **24.5/100 (24.5%)**. The PR remains unmerged and the manual/release acceptance gates are not complete; no feature-completion credit is assigned.
+- Outstanding: physical touch QA, screen-reader/manual accessibility review, visual screenshot review, merge, post-merge CI, Pages deployment and public HTTP smoke verification.
