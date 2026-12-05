@@ -54,6 +54,8 @@ jobs:
   deploy:
     if: github.ref == 'refs/heads/main'
     needs: quality
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -74,3 +76,20 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  live-smoke:
+    name: Verify deployed routes, assets and SEO metadata
+    if: github.ref == 'refs/heads/main'
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm install --no-package-lock
+      - name: Run public GitHub Pages smoke checks
+        run: npm run smoke:live
+        env:
+          SITE_BASE_URL: ${{ needs.deploy.outputs.page_url }}
