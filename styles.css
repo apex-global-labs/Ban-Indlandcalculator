@@ -26,3 +26,28 @@ select:focus-visible {
 
 .tool-search{max-width:1120px;margin:0 auto 12px;display:grid;grid-template-columns:1fr;gap:5px}.tool-search label{font-size:13px;font-weight:600;color:var(--ink)}.tool-search input{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);outline:none}.tool-search input:focus{border-color:var(--green);box-shadow:0 0 0 3px #17644320}.tool-search p{min-height:18px;margin:0;color:var(--muted);font-size:12px}.tool-tab[hidden]{display:none!important}@media(max-width:1160px){.tool-search{margin-left:22px;margin-right:22px}}@media(max-width:700px){.tool-search{margin-left:14px;margin-right:14px}}
 .vertex-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px}.vertex-limit{color:var(--muted);font-size:12px}.vertex-actions button:disabled{opacity:.45;cursor:not-allowed}
+
+
+/* Keyboard access: skip navigation, visible focus and reliable touch targets. */
+.skip-link{
+  position:absolute;left:12px;top:8px;z-index:1000;
+  transform:translateY(-160%);padding:10px 14px;
+  border-radius:8px;background:var(--surface);color:var(--ink);
+  border:2px solid var(--focus);font-weight:700;text-decoration:none;
+}
+.skip-link:focus{transform:translateY(0);outline:3px solid var(--focus);outline-offset:3px}
+#main-content:focus{outline:3px solid var(--focus);outline-offset:4px}
+button,.quiet-button,.icon-button,.primary-button,.secondary-button{min-height:44px}
+.icon-button{min-width:44px}
+.footer-links a{display:inline-flex;align-items:center;min-height:44px;padding:4px 6px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[tabindex="-1"]:focus{
+  outline:3px solid var(--focus);outline-offset:3px
+}
+.field input[aria-invalid="true"],.field select[aria-invalid="true"]{
+  border-color:var(--danger);box-shadow:0 0 0 2px color-mix(in srgb,var(--danger) 25%,transparent)
+}
+@media(max-width:700px){
+  .form-actions{align-items:stretch;flex-wrap:wrap}
+  .form-actions button{min-height:44px}
+  .form-actions .form-error{flex-basis:100%}
+}
