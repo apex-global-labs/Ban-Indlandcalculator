@@ -69,9 +69,9 @@ For each physical platform, record the ten calculator types in both languages. A
 | Ownership Share | `/Ban-Indlandcalculator/calculators/ownership-share.html` | `/Ban-Indlandcalculator/en/calculators/ownership-share.html` | NOT RUN | NOT RUN |
 | Polygon Area | `/Ban-Indlandcalculator/calculators/polygon-area.html` | `/Ban-Indlandcalculator/en/calculators/polygon-area.html` | NOT RUN | NOT RUN |
 | Plot Perimeter | `/Ban-Indlandcalculator/calculators/plot-perimeter.html` | `/Ban-Indlandcalculator/en/calculators/plot-perimeter.html` | NOT RUN | NOT RUN |
-| Rectangle Perimeter | `/Ban-Indlandcalculator/calculators/rect-perimeter.html` | `/Ban-Indlandcalculator/en/calculators/rect-perimeter.html` | NOT RUN | NOT RUN | |
-| Plot Price Comparison | `/Ban-Indlandcalculator/calculators/plot-price-comparison.html` | `/Ban-Indlandcalculator/en/calculators/plot-price-comparison.html` | NOT RUN | NOT RUN | |
-| Map Scale | `/Ban-Indlandcalculator/calculators/map-scale.html` | `/Ban-Indlandcalculator/en/calculators/map-scale.html` | NOT RUN | NOT RUN | |
+| Rectangle Perimeter | `/Ban-Indlandcalculator/calculators/rect-perimeter.html` | `/Ban-Indlandcalculator/en/calculators/rect-perimeter.html` | NOT RUN | NOT RUN |
+| Plot Price Comparison | `/Ban-Indlandcalculator/calculators/plot-price-comparison.html` | `/Ban-Indlandcalculator/en/calculators/plot-price-comparison.html` | NOT RUN | NOT RUN |
+| Map Scale | `/Ban-Indlandcalculator/calculators/map-scale.html` | `/Ban-Indlandcalculator/en/calculators/map-scale.html` | NOT RUN | NOT RUN |
 
 If deployed route slugs differ, use the actual links from the live homepage/sitemap and record the exact URL; do not silently mark an unvisited route as tested.
 
