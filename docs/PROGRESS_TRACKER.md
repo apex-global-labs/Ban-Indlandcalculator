@@ -193,3 +193,12 @@ Latest implementation evidence: four public trust/policy pages (About, Contact, 
 - QA-012 (automated live SEO smoke) and QA-013 (automated deployment/smoke) are PASS for their stated scope. Search Console processing, physical-device checks, manual assistive technology, full privacy/security review and performance measurements remain separate outstanding gates.
 - QA-009 remains NOT VERIFIED: the automation is ready, but no Lighthouse report/artifact or measured baseline has been collected. No performance score or LCP/TBT/CLS value is claimed.
 - Weighted implementation progress is unchanged: Core 24.5/60 = 40.83%; Full Product Vision 24.5/100 = 24.5%. Documentation and CI/release automation do not independently earn calculator implementation credit.
+
+
+## PR #17 merge and post-merge verification — 2026-12-05
+- PR #17 privacy-boundary regression and release documentation merged to `main` as `c61188f1f8f5c81a7e040d10a23f67d8d596c281`.
+- Exact PR-head CI [Run #47502689441](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47502689441) passed Chromium, Firefox and WebKit tests/builds. Post-merge main CI [Run #47502868903](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47502868903) also passed all three browser jobs.
+- The merged privacy-boundary test adds source-level regression protection; it does not complete hosting/provider or legal review. QA-011 overall remains NOT VERIFIED.
+- Lighthouse workflow is configured for manual, weekly and successful-deployment triggers, but no report artifact has been collected. QA-009 remains NOT VERIFIED; no performance measurements are asserted.
+- PR #9 2D Plot Designer remains Draft pending physical touch-device and manual NVDA/VoiceOver review. PR #10 Map Scale remains Draft/unmerged and outside Core credit.
+- Weighted implementation progress remains **Core 24.5/60 = 40.83%** and **Full Product Vision 24.5/100 = 24.5%**. PR #17 is QA/docs work and earns no feature implementation points.
