@@ -72,7 +72,7 @@ This is a four-route sample, not a full 20-route performance audit. Each value i
 
 - The baseline JSON's layout-shifts and cls-culprits-insight audits attribute the dominant Area Converter, Polygon Area and Plot Perimeter shifts to the Hind Siliguri web font loading after initial layout.
 - The tool navigation is the shifted element on mobile; the calculator panel is the shifted element on desktop Plot Perimeter. Exact element-level scores are recorded in section 2.
-- Draft PR #32 changes all public HTML font links to an asynchronous preload/onload stylesheet pattern with display=optional, plus a <noscript> stylesheet fallback. It deliberately leaves src/app.js and calculation modules unsplit because the baseline reports TBT 0 ms.
+- Draft PR #32 applies the asynchronous optional Hind Siliguri stylesheet only at mobile widths (max-width: 700px), with a <noscript> fallback. JavaScript-enabled desktop layouts use the system sans-serif fallback to avoid the measured late web-font swaps. It deliberately leaves src/app.js and calculation modules unsplit because the baseline reports TBT 0 ms.
 - This is a testable remediation hypothesis, not a measured improvement. Re-run the same Lighthouse routes and device profiles on the deployed accepted commit; compare LCP/TBT/CLS and inspect the new layout-shift culprit details before marking QA-009 PASS.
 
 
@@ -95,5 +95,12 @@ Interpretation:
 - The font-loading patch substantially reduced CLS on Area Converter, Polygon Area and Plot Perimeter, and improved LCP on most sampled pages.
 - Homepage CLS regressed on both device profiles. The candidate trace attributes the mobile shift to a web-font load affecting the tool navigation; the desktop shift affects the calculator panel.
 - Therefore the first candidate comparison is **not an overall performance PASS**.
-- Draft commit `50f91c44f3688ff88414345cbd68665bfd3e2b22` adds fixed grid row geometry for the ten calculator tabs, removes the obsolete last-tab full-width mobile row, and reserves tab heights to prevent font changes from moving the panel.
+- Draft commit `50f91c4` adds fixed grid row geometry for the ten calculator tabs, removes the obsolete last-tab full-width mobile row, and reserves tab heights. The subsequent mobile-only font media policy prevents the external font from loading on desktop, where system fonts are used instead.
 - A new exact-head same-runner Lighthouse comparison is required after that CSS adjustment. Do not claim a measured homepage CLS improvement until that artifact is inspected.
+
+
+## 8. Desktop font policy adjustment — Draft follow-up
+
+- The fixed-tab same-runner comparison still showed desktop CLS regressions on the calculator panel (notably Polygon Area 0.327) while mobile CLS was 0.000–0.044 and LCP improved strongly.
+- The polygon desktop trace explicitly attributed its layout shift to web-font loads. To avoid desktop font swaps entirely, the latest Draft HTML applies the optional Hind Siliguri preload only when the viewport is at most 700 CSS pixels; desktop uses the existing system-ui/sans-serif fallback. The no-JavaScript stylesheet fallback remains present.
+- This is a deliberate typography/performance trade-off. Verify Bengali glyph rendering on real Windows/macOS desktops and rerun the same-runner Lighthouse comparison on the latest head before accepting the change.
