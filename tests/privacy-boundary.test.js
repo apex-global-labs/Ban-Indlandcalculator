@@ -53,5 +53,6 @@ test("clipboard access is limited to the enabled user-activated copy action", as
   assert.match(source, /form\.addEventListener\("click",async event=>/);
   assert.match(source, /if\(!copyButton\|\|copyButton\.disabled\)return/);
   assert.match(source, /const textToCopy=currentResultText/);
-  assert.ok(source.includes("navigator.clipboard?.writeText(textToCopy)"), "Clipboard write must use the current result payload");
+  assert.match(source, /if\(!navigator\.clipboard\?\.writeText\)throw new Error\("Clipboard API unavailable"\)/, "Clipboard API availability must be checked before writing");
+  assert.match(source, /navigator\.clipboard\.writeText\(textToCopy\)/, "Clipboard write must use the current result payload");
 });
