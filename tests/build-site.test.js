@@ -23,6 +23,10 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
       const canonical = [...html.matchAll(/<link\s+rel="canonical"\s+href="([^"]+)">/g)];
       assert.equal(canonical.length, 1, file + " must have exactly one canonical");
       assert.equal(canonical[0][1], new URL(route, baseUrl).href, file + " canonical must be self-referencing");
+      assert.equal((html.match(/data-critical-css/g) || []).length, 1, file + " must inline exactly one critical CSS block");
+      assert.match(html, /<link rel="preload" as="style" href="[^"]*styles\\.css" onload=/, file + " must preload deferred styles.css");
+      assert.match(html, /<noscript><link rel="stylesheet" href="[^"]*styles\\.css"><\\/noscript>/, file + " must preserve the no-script stylesheet fallback");
+      assert.match(html, /\\.hero h1\\{/, file + " critical CSS must include the LCP heading");
       assert.equal((html.match(/hreflang=/g) || []).length, BILINGUAL_PAIRS.some(pair => pair.bn === route || pair.en === route) ? 2 : 0);
     }
 

@@ -35,11 +35,18 @@ export async function buildSite({ baseUrl, outputDir = resolve(ROOT, "dist") }) 
     await cp(resolve(ROOT, entry), join(outputDir, entry), { recursive: true });
   }
 
+  const criticalCss = await readFile(resolve(ROOT, "critical.css"), "utf8");
+
   for (const route of INDEXABLE_ROUTES) {
     const file = join(outputDir, routeFile(route));
     let html = await readFile(file, "utf8");
     html = html.replace(/\n?\s*<link\s+rel=["']canonical["'][^>]*>/gi, "");
     html = html.replace(/\n?\s*<link\s+rel=["']alternate["'][^>]*hreflang=["'][^"']+["'][^>]*>/gi, "");
+    const stylesheetMatch = html.match(/<link\s+rel=["']stylesheet["']\s+href=["']([^"']*styles\.css)["']\s*>/i);
+    if (!stylesheetMatch) throw new Error("Missing styles.css link in indexable route: " + routeFile(route));
+    const stylesheetHref = stylesheetMatch[1];
+    const criticalStylesheet = '<style data-critical-css>\n' + criticalCss + '\n</style>\n  <link rel="preload" as="style" href="' + stylesheetHref + '" onload="this.onload=null;this.rel=\'stylesheet\'">\n  <noscript><link rel="stylesheet" href="' + stylesheetHref + '"></noscript>';
+    html = html.replace(stylesheetMatch[0], criticalStylesheet);
     const headClose = html.indexOf("</head>");
     if (headClose < 0) throw new Error(`Missing </head> in indexable route: ${routeFile(route)}`);
     const tags = seoHeadLinks(route, normalizedBase);
