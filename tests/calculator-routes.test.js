@@ -402,6 +402,9 @@ test("keyboard, focus, announcements and mobile interaction are accessible on al
         assert.notEqual(await firstField.evaluate(el => getComputedStyle(el).boxShadow), "none",
           `${route} keyboard focus has a visible field indicator`);
         assert.equal(await firstField.evaluate(el => el.labels?.length > 0), true, `${route} first field has a programmatic label`);
+        // Some tools intentionally start with a useful default (e.g. converter amount = 1).
+        // Clear it explicitly so this keyboard flow exercises an invalid submission.
+        await firstField.fill("");
         let reachedInvalidSubmit = false;
         for (let i = 0; i < 20; i++) {
           await page.keyboard.press("Tab");
