@@ -9,7 +9,8 @@
     "test:core": "node --test tests/*.test.js",
     "sitemap:generate": "node scripts/generate-sitemap.js",
     "build": "node scripts/build-site.js",
-    "smoke:live": "node scripts/smoke-test-deployed.js"
+    "smoke:live": "node scripts/smoke-test-deployed.js",
+    "lighthouse:compare": "node scripts/summarize-lighthouse-comparison.js lighthouse-pr-reports"
   },
   "engines": {
     "node": ">=20"
