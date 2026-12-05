@@ -53,10 +53,10 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     await page.locator("#workspace-project-name").fill("=1+1");
     await page.locator("#workspace-save").click();
     await page.waitForFunction(() => document.querySelector("#workspace-project-count")?.textContent === "1");
-    await page.locator("#workspace-projects button").filter({hasText:"☆ Favourite"}).click();
+    await page.locator("#workspace-projects li button").nth(1).click();
     await page.waitForFunction(() => document.querySelector("#workspace-favorite-count")?.textContent === "1");
 
-    await page.locator("#workspace-projects button").filter({hasText:"Open"}).click();
+    await page.locator("#workspace-projects li button").nth(0).click();
     assert.equal(await page.locator("body").getAttribute("data-tool"), null,
       "the homepage stays a shared entry point; the active calculator is controlled by its selected tab");
     assert.equal(await page.locator("#field-length").inputValue(), "20");
