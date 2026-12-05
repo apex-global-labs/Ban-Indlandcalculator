@@ -180,6 +180,17 @@ test("browser smoke: all ten calculators, language, theme and mobile layout", as
   // Bilingual calculator search: localized labels, live filtering, no-results and reset.
   const searchInput = page.locator("#tool-search");
   assert.equal(await searchInput.getAttribute("type"), "search");
+  assert.equal(await searchInput.locator("xpath=..").evaluate(node => node.parentElement.id), "tool-tabs",
+    "Search control should mount inside the pre-sized calculator navigation");
+  const searchLayout = await page.evaluate(() => ({
+    navMarginTop: getComputedStyle(document.querySelector("#tool-tabs")).marginTop,
+    searchPosition: getComputedStyle(document.querySelector(".tool-search")).position,
+    searchBottom: document.querySelector(".tool-search").getBoundingClientRect().bottom,
+    navTop: document.querySelector("#tool-tabs").getBoundingClientRect().top
+  }));
+  assert.equal(searchLayout.navMarginTop, "96px", "Navigation should reserve search height before scripts run");
+  assert.equal(searchLayout.searchPosition, "absolute", "Mounted search should not alter document flow");
+  assert.ok(searchLayout.searchBottom <= searchLayout.navTop, "Search should occupy the reserved space above the tabs");
   assert.ok(await page.locator('label[for="tool-search"]').innerText());
   await searchInput.fill("ত্রিভুজ");
   assert.equal(await page.locator('.tool-tab:not([hidden])').count(), 1);
