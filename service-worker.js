@@ -1,0 +1,67 @@
+const CACHE_NAME = "ban-ind-land-shell-v1";
+const BASE = new URL("./", self.registration.scope);
+const SHELL = [
+  "", "index.html", "en/index.html", "offline.html",
+  "about.html", "contact.html", "privacy.html", "disclaimer.html",
+  "styles.css", "pages.css", "pages.js", "robots.txt",
+  "src/app.js", "src/calculations.js", "src/workspace.js", "src/pwa.js",
+  "manifest.webmanifest", "icons/icon.svg",
+  "calculators/area-converter.html", "calculators/rectangle-area.html",
+  "calculators/triangle-area.html", "calculators/quadrilateral-area.html",
+  "calculators/ownership-share.html", "calculators/polygon-area.html",
+  "calculators/plot-perimeter.html", "calculators/rect-perimeter.html",
+  "calculators/plot-price-comparison.html", "calculators/map-scale.html",
+  "en/calculators/area-converter.html", "en/calculators/rectangle-area.html",
+  "en/calculators/triangle-area.html", "en/calculators/quadrilateral-area.html",
+  "en/calculators/ownership-share.html", "en/calculators/polygon-area.html",
+  "en/calculators/plot-perimeter.html", "en/calculators/rect-perimeter.html",
+  "en/calculators/plot-price-comparison.html", "en/calculators/map-scale.html"
+];
+
+self.addEventListener("install", event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.addAll(SHELL.map(path => new URL(path, BASE).href));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener("activate", event => {
+  event.waitUntil((async () => {
+    const names = await caches.keys();
+    await Promise.all(names.filter(name => name.startsWith("ban-ind-land-shell-") && name !== CACHE_NAME).map(name => caches.delete(name)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener("fetch", event => {
+  const request = event.request;
+  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  const basePath = new URL("./", BASE).pathname;
+  if (url.origin !== self.location.origin || !url.pathname.startsWith(basePath)) return;
+
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    if (request.mode === "navigate") {
+      try {
+        const response = await fetch(request);
+        if (response.ok) await cache.put(request, response.clone());
+        return response;
+      } catch {
+        return await cache.match(request) ||
+          await cache.match(new URL("offline.html", BASE).href) ||
+          await cache.match(new URL("index.html", BASE).href);
+      }
+    }
+    const cached = await cache.match(request);
+    if (cached) return cached;
+    try {
+      const response = await fetch(request);
+      if (response.ok && response.type === "basic") await cache.put(request, response.clone());
+      return response;
+    } catch {
+      return new Response("Offline resource unavailable.", { status: 503, headers: { "content-type": "text/plain; charset=utf-8" } });
+    }
+  })());
+});

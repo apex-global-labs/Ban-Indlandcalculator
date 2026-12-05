@@ -1,0 +1,84 @@
+name: Pull request Lighthouse comparison
+
+on:
+  pull_request:
+    paths:
+      - "index.html"
+      - "calculators/**"
+      - "en/**"
+      - "styles.css"
+      - "src/**"
+      - "service-worker.js"
+      - "manifest.webmanifest"
+      - "offline.html"
+      - "scripts/build-site.js"
+      - "scripts/serve-static.js"
+      - ".github/workflows/lighthouse-pr.yml"
+      - ".github/workflows/core-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    name: Same-runner baseline and candidate Lighthouse comparison
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: baseline
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: candidate
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install baseline and candidate dependencies
+        run: |
+          npm install --prefix baseline
+          npm install --prefix candidate
+      - name: Build baseline and candidate
+        run: |
+          SITEMAP_BASE_URL=https://apex-global-labs.github.io/Ban-Indlandcalculator/ npm --prefix baseline run build
+          SITEMAP_BASE_URL=https://apex-global-labs.github.io/Ban-Indlandcalculator/ npm --prefix candidate run build
+      - name: Start both local production previews
+        shell: bash
+        run: |
+          set -euo pipefail
+          node candidate/scripts/serve-static.js baseline/dist 4173 > /tmp/landcalc-baseline.log 2>&1 &
+          node candidate/scripts/serve-static.js candidate/dist 4174 > /tmp/landcalc-candidate.log 2>&1 &
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null && curl --fail --silent http://127.0.0.1:4174/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/landcalc-baseline.log /tmp/landcalc-candidate.log
+          exit 1
+      - name: Run same-profile Lighthouse on baseline and candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p lighthouse-pr-reports
+          while IFS='|' read -r slug route; do
+            for target in baseline candidate; do
+              if [ "$target" = baseline ]; then port=4173; else port=4174; fi
+              url="http://127.0.0.1:${port}/${route}"
+              npx --yes lighthouse@12.8.2 "$url" --output html --output json --output-path="lighthouse-pr-reports/${target}-${slug}-mobile" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --quiet
+              npx --yes lighthouse@12.8.2 "$url" --preset=desktop --output=html,json --output-path="lighthouse-pr-reports/${target}-${slug}-desktop" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --quiet
+            done
+          done <<'ROUTES'
+          homepage|
+          area-converter|calculators/area-converter.html
+          polygon-area|calculators/polygon-area.html
+          plot-perimeter|calculators/plot-perimeter.html
+          ROUTES
+      - name: Upload same-runner Lighthouse reports
+        uses: actions/upload-artifact@v6
+        with:
+          name: lighthouse-pr-baseline-candidate
+          path: lighthouse-pr-reports/
+          if-no-files-found: error
+          retention-days: 14

@@ -1,6 +1,6 @@
 # Calculator Inventory
 
-**Status:** Seven Core tools are implemented. The merged PR head passed Chromium/Firefox/WebKit; subsequent Node 24 main-branch CI is tracked separately. GitHub Pages deployment succeeded, while live HTTP acceptance, physical-device checks and jurisdiction-specific regional-unit verification remain pending.  
+**Status:** Main currently ships seven Core tools. This Draft batch contains nine additional/expanded calculator candidates (Map Scale plus Rectangular Perimeter and Plot Price Comparison) and must not be counted as shipped until exact-head CI and merge/deployment gates pass. The merged PR head passed Chromium/Firefox/WebKit; subsequent Node 24 main-branch CI is tracked separately. GitHub Pages deployment succeeded, while live HTTP acceptance, physical-device checks and jurisdiction-specific regional-unit verification remain pending.  
 **Source of initial names:** Earlier project scope notes; current implementation evidence is listed below.  
 **Rule:** IMPLEMENTED means code exists, not that the calculator has passed full QA.
 
@@ -14,9 +14,9 @@
 | CALC-006 | Irregular Polygon Area | V3 addition | Advanced | NOT VERIFIED |
 | CALC-007 | Land Partition | V3 addition | Advanced | NOT VERIFIED |
 | CALC-008 | Ownership Fraction | V3 addition | Core basic / Advanced extended | IMPLEMENTED — fraction calculator; unit and cross-browser regression passed |
-| CALC-009 | Rectangular Perimeter | V3 addition | Advanced | NOT VERIFIED |
-| CALC-010 | Plot Price Comparison | V3 addition | Advanced | NOT VERIFIED |
-| CALC-011 | Map Scale Calculator | V3 addition | Advanced | DRAFT IMPLEMENTED in PR #10; exact-head CI PASS, not merged/deployed |\n| CALC-012 | Four-Vertex Polygon Area | New Core addition | Core | IMPLEMENTED — Shoelace formula; blank coordinates and self-intersections rejected; cross-browser CI passed on tested PR head |\n| CALC-013 | Four-Side Plot Perimeter | New Core addition | Core | IMPLEMENTED — sum of four side lengths; cross-browser CI passed on tested PR head |
+| CALC-009 | Rectangular Perimeter | V3 addition | Advanced | IMPLEMENTED IN DRAFT PR #32; exact-head CI pending; not merged/deployed |
+| CALC-010 | Plot Price Comparison | V3 addition | Advanced | IMPLEMENTED IN DRAFT PR #32; exact-head CI pending; not merged/deployed |
+| CALC-011 | Map Scale Calculator | V3 addition | Advanced | SELECTIVELY PORTED into Draft PR #32; exact-head CI pending; not merged/deployed |\n| CALC-012 | Four-Vertex Polygon Area | New Core addition | Core | IMPLEMENTED — Shoelace formula; blank coordinates and self-intersections rejected; cross-browser CI passed on tested PR head |\n| CALC-013 | Four-Side Plot Perimeter | New Core addition | Core | IMPLEMENTED — sum of four side lengths; cross-browser CI passed on tested PR head |
 
 ## Candidate backlog — not confirmed as implemented
 - Circular plot area.
@@ -129,11 +129,30 @@ Do not mark a calculator PASS until the source implementation has been inspected
 - The Polygon Area calculator now accepts **3–12 boundary-ordered vertices**, not only four. The dynamic count controls preserve existing coordinates; see merged PR #5 and exact-head three-browser CI [Run #541](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47412268749).
 - Browser regression was strengthened to assert coordinate preservation when adding vertices in PR #7; exact-head CI is recorded separately in the QA tracker when complete.
 - The existing `polygonArea()` implementation remains the sole geometry engine. It validates finite coordinates, consecutive duplicate points, self-intersections and positive area.
-- The current Polygon input is a coordinate form, **not** a visual plot editor. The separate 2D Plot Designer remains planned and is specified in `docs/2D_PLOT_DESIGNER_PLAN.md`.
+- The Polygon Area calculator still owns the canonical coordinate form and geometry engine. A separate 2D Plot Designer SVG preview/editor is integrated as a Draft candidate in PR #32; it reuses `polygonArea()` and does not add a calculator formula.
 
 
 ## Current branch/release distinction — 2026-12-05
-- Main still contains seven Core calculator implementations.
-- CALC-011 Map Scale is implemented only on open Draft PR #10; its exact-head three-browser CI passes, but it is not part of main or production.
+- Main remains at seven shipped Core calculator implementations until PR #32 is accepted and merged.
+- Draft PR #32 integrates Map Scale, Rectangular Perimeter and Plot Price Comparison with shared runtime, bilingual routes and regression coverage; the branch contains ten calculator experiences in total (seven existing + three candidates).
 - The regional-unit source register is merged, but no local unit factor is approved for runtime use.
-- 2D Plot Designer in PR #9 is an Advanced visualization draft, not a new calculator formula or a replacement for the existing Polygon Area calculator.
+- 2D Plot Designer is integrated as a Draft visualization candidate in PR #32, reusing the existing Polygon geometry engine; physical touch-device and manual NVDA/VoiceOver checks remain open.
+
+
+## Draft implementation batch — 2026-12-05
+
+- PR #32 currently integrates the bilingual Map Scale candidate from PR #10, plus Rectangular Perimeter and Plot Price Comparison.
+- The draft candidate inventory is ten calculator experiences in the shared runtime: seven existing Core calculators, Map Scale, Rectangular Perimeter and Plot Price Comparison. This is a branch-level count only; main remains at seven shipped calculators until acceptance and merge.
+- Dedicated calculator routes: ten calculators × two languages = 20 routes; the sitemap allowlist has 26 total URLs including two homepages and four public pages.
+- 2D Plot Designer is ported into the batch with SVG pointer/keyboard editing and touch-emulation regression; real-device and manual screen-reader acceptance remain outstanding.
+- Optional Workspace now includes IndexedDB-local Saved Projects, History, Favorites, CSV export, JSON backup/restore and Print / Save PDF. It is opt-in and has no account/cloud sync.
+- PWA manifest, service worker, offline fallback and production build inclusion are present in the Draft batch. Exact-head CI and browser offline verification remain pending.
+- Regional units remain disabled pending jurisdiction-specific authoritative evidence.
+
+
+## Draft batch implementation inventory — PR #32
+
+- Branch-level implementation candidates are not shipped until exact-head CI, release checks, merge and deployment verification pass.
+- New calculator candidates: CALC-009 Rectangular Perimeter, CALC-010 Plot Price Comparison, CALC-011 Map Scale. Each has Bengali/English static routes and shared runtime calculation logic.
+- 2D Plot Designer is an Advanced visualization enhancement, not an additional formula calculator.
+- Workspace, Export and PWA are optional product features; local data is opt-in and browser-local only.

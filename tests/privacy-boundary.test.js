@@ -56,3 +56,31 @@ test("clipboard access is limited to the enabled user-activated copy action", as
   assert.match(source, /if\(!navigator\.clipboard\?\.writeText\)throw new Error\("Clipboard API unavailable"\)/, "Clipboard API availability must be checked before writing");
   assert.match(source, /navigator\.clipboard\.writeText\(textToCopy\)/, "Clipboard write must use the current result payload");
 });
+
+
+test("opt-in workspace uses browser-local IndexedDB only and does not transmit project data", async () => {
+  const source = await readFile(join(root, "src/workspace.js"), "utf8");
+  assert.ok(source.includes("indexedDB.open(DB_NAME, DB_VERSION)"));
+  assert.ok(source.includes("if (!enabled) return"));
+  for (const token of ["fetch(", "XMLHttpRequest", "WebSocket", "sendBeacon", "localStorage", "sessionStorage", "document.cookie"]) {
+    assert.equal(source.includes(token), false, `Workspace must not use ${token}`);
+  }
+  const privacy = await readFile(join(root, "privacy.html"), "utf8");
+  assert.ok(privacy.includes("IndexedDB"));
+  assert.ok(privacy.includes("JSON Backup"));
+});
+
+test("PWA caches only same-origin public assets and does not persist calculator inputs", async () => {
+  const worker = await readFile(join(root, "service-worker.js"), "utf8");
+  const registration = await readFile(join(root, "src/pwa.js"), "utf8");
+  assert.ok(registration.includes("navigator.serviceWorker.register"));
+  assert.ok(worker.includes('if (request.method !== "GET") return;'));
+  assert.ok(worker.includes("url.origin !== self.location.origin"));
+  assert.ok(worker.includes("offline.html"));
+  for (const token of ["localStorage", "sessionStorage", "indexedDB", "document.cookie"]) {
+    assert.equal(worker.includes(token), false, `Service worker must not persist ${token}`);
+  }
+  for (const token of ["fetch(", "XMLHttpRequest", "sendBeacon", "localStorage", "sessionStorage"]) {
+    assert.equal(registration.includes(token), false, `Registration module must not use ${token}`);
+  }
+});
