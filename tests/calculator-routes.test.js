@@ -234,21 +234,27 @@ test("all fourteen bilingual calculator routes validate invalid input and keep r
           assert.equal((await error.innerText()).trim(), "", `${route} editing ${name} clears the old error`);
         }
 
-        // Positive-measure inputs reject zero, negative values and numeric overflow.
-        const positiveField = fixture.tool === "ownership" ? "totalArea"
-          : fixture.tool === "polygon" ? null
-          : Object.keys(fixture.inputs)[0];
-        if (positiveField) {
-          const field = page.locator(`#field-${positiveField}`);
-          for (const invalidValue of ["0", "-1", "1e309"]) {
-            await field.fill(invalidValue);
-            await submit.click();
-            assert.ok((await error.innerText()).trim().length > 0,
-              `${route} should reject ${invalidValue} for ${positiveField}`);
-            assert.equal(await result.innerText(), "—");
-            assert.equal(await copy.isDisabled(), true);
-            await field.fill(fixture.inputs[positiveField]);
+        // Every positive-measure field rejects zero, negative values and numeric overflow.
+        if (fixture.tool !== "polygon") {
+          for (const [name, validValue] of Object.entries(fixture.inputs)) {
+            const field = page.locator(`#field-${name}`);
+            for (const invalidValue of ["0", "-1", "1e309"]) {
+              await field.fill(invalidValue);
+              await submit.click();
+              assert.ok((await error.innerText()).trim().length > 0,
+                `${route} should reject ${invalidValue} for ${name}`);
+              assert.equal(await result.innerText(), "—");
+              assert.equal(await copy.isDisabled(), true);
+              await field.fill(validValue);
+            }
           }
+        } else {
+          const coordinate = page.locator("#field-x1");
+          await coordinate.fill("1e309");
+          await submit.click();
+          assert.ok((await error.innerText()).trim().length > 0, `${route} rejects non-finite coordinates`);
+          assert.equal(await result.innerText(), "—");
+          await coordinate.fill(fixture.inputs.x1);
         }
 
         if (fixture.tool === "polygon") {
