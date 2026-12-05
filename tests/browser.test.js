@@ -80,6 +80,7 @@ test("browser smoke: all ten calculators, language, theme and mobile layout", as
     ["plot-perimeter","perimeter","Land Plot Perimeter","জমির পরিসীমা"],
     ["rect-perimeter","rectPerimeter","Rectangle Perimeter Calculator","আয়তাকার জমির পরিসীমা"],
     ["plot-price-comparison","plotPrice","Plot Price Comparison","জমির দাম তুলনা"],
+    ["map-scale","mapScale","Map Scale Calculator","মানচিত্রের স্কেল"],
     ["map-scale","mapScale","Map Scale Calculator","মানচিত্রের স্কেল ক্যালকুলেটর"]
   ];
   for (const [slug,tool,enTitle,bnTitle] of routes) {
@@ -109,6 +110,7 @@ test("browser smoke: all ten calculators, language, theme and mobile layout", as
         "plot-perimeter": lang === "en" ? "total perimeter of 70 metres" : "মোট পরিসীমা ৭০ মিটার",
         "rect-perimeter": lang === "en" ? "60 m" : "৬০ মিটার",
         "plot-price-comparison": lang === "en" ? "5,000 per m²" : "৫,০০০ টাকা/m²",
+        "map-scale": lang === "en" ? "1,000 metres" : "১,০০০ মিটার",
         "map-scale": lang === "en" ? "1,000 metres or 1 kilometre" : "১,০০০ মিটার বা ১ কিলোমিটার"
       };
       assert.ok(sourceHtml.includes(exampleChecks[slug]), lang + " " + slug + " worked example must contain the checked result");
