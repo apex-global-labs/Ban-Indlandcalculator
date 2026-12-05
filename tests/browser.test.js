@@ -183,7 +183,7 @@ test("browser smoke: all eight calculators, language, theme and mobile layout", 
   assert.equal(await page.locator("#tool-title").innerText(), "ত্রিভুজের ক্ষেত্রফল");
   await searchInput.press("Escape");
   assert.equal(await searchInput.inputValue(), "");
-  assert.equal(await page.locator(".tool-tab:not([hidden])").count(), 7,
+  assert.equal(await page.locator(".tool-tab:not([hidden])").count(), 8,
     "Escape should clear the query and restore every calculator");
   await searchInput.fill("এমন কিছু নেই");
   assert.equal(await page.locator('.tool-tab:not([hidden])').count(), 0);
