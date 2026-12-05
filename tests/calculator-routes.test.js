@@ -346,7 +346,7 @@ test("keyboard, focus, announcements and mobile interaction are accessible on al
   let browser;
   try {
     browser = await browserType.launch({ headless: true });
-    const page = await browser.newPage({ viewport: { width: 320, height: 800 } });
+    const page = await browser.newPage({ viewport: { width: 320, height: 800 }, hasTouch: true });
     await page.addInitScript(() => {
       Object.defineProperty(navigator, "clipboard", {
         configurable: true,
