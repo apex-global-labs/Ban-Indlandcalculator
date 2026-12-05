@@ -528,3 +528,9 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - Exact PR workflow [Run #592](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47492202002), head `c07063c3ec2de83e83aa5b2b7add262750365f41` (includes code head `d95a07e67bd7609b0adf33a44dd8dce22807355e)), completed successfully: all three browsers passed `npm test`, `npm run build` and screenshot upload.
 - Reviewed Firefox 320px mobile screenshot: fields and actions stack vertically, SVG preview remains visible, and the page shows no horizontal overflow. Desktop 12-vertex screenshot was also reviewed after dynamic label localization.
 - Screenshot inspection is not equivalent to physical touch-device or manual screen-reader/assistive-technology QA. Those remain merge blockers; PR #9 remains Draft/unmerged/undeployed.
+
+
+## Responsive screenshot exact-head verification — 2026-12-05
+- Exact PR head `b3f1eb7acfdfc74700467de57522a336333dd06e`; [Run #593](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47492368773) completed successfully. Chromium, Firefox and WebKit each passed `npm test`, `npm run build` and screenshot upload.
+- Per-browser artifacts include full-page 320/360/390/768/1440 CSS-pixel captures plus concave and 12-vertex fixtures. Firefox 320px visual review confirms vertically stacked fields/actions, visible plot preview and no apparent horizontal overflow.
+- This remains browser screenshot review only; physical touch-device and manual screen-reader/assistive-technology testing remain outstanding. PR #9 remains Draft, unmerged and undeployed.

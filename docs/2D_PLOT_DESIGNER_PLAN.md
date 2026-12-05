@@ -127,3 +127,10 @@ Provide a simple 2D visual editor so a user can sketch a plot boundary, adjust i
 - Each browser artifact includes full-page screenshots at 320, 360, 390, 768 and 1440 CSS px, plus concave and 12-vertex states.
 - Reviewed the Firefox 320px screenshot: form controls stack vertically, plot preview remains visible, and no horizontal page overflow is apparent. Reviewed desktop 12-vertex screenshot; labels are complete and consistent.
 - This is browser screenshot review, not physical-device/touch verification or manual screen-reader review. PR #9 remains Draft/unmerged/undeployed pending those manual gates.
+
+
+## Responsive screenshot exact-head verification — 2026-12-05
+- Documentation and screenshot matrix are reconciled on branch head `b3f1eb7acfdfc74700467de57522a336333dd06e`.
+- [Run #593](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47492368773) completed successfully for Chromium, Firefox and WebKit. Every browser passed `npm test`, `npm run build` and screenshot artifact upload.
+- Per-browser artifacts contain the 320/360/390/768/1440 CSS-pixel screenshots plus concave and 12-vertex states. The updated Firefox 320px capture was reviewed; no horizontal page overflow is visible, the form stacks vertically and the plot preview remains visible.
+- Screenshot QA is not physical-device/touch or manual screen-reader QA. PR #9 remains Draft/unmerged/undeployed until those manual gates are resolved.

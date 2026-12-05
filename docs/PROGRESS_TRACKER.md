@@ -221,3 +221,9 @@ Latest implementation evidence: four public trust/policy pages (About, Contact, 
 - Extended automated visual evidence to 320, 360, 390, 768 and 1440 CSS px in each of Chromium, Firefox and WebKit, plus concave and 12-vertex states.
 - [Run #592](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47492202002), workflow head `c07063c3ec2de83e83aa5b2b7add262750365f41` including screenshot code head `d95a07e67bd7609b0adf33a44dd8dce22807355e`, passed all three browser tests/builds and artifact uploads.
 - Firefox 320px screenshot review confirmed vertically stacked controls, visible plot preview and no horizontal overflow; desktop 12-vertex screenshot labels were also reviewed. Physical touch and manual screen-reader/assistive-technology review remain outstanding. No weighted feature progress is awarded: Core 24.5/60 (40.83%), Full Product Vision 24.5/100 (24.5%). PR #9 remains Draft/unmerged; deployment and public smoke checks remain future gates.
+
+
+## Responsive screenshot exact-head CI — 2026-12-05
+- Exact PR head `b3f1eb7acfdfc74700467de57522a336333dd06e`; [Run #593](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47492368773) completed successfully: Chromium, Firefox and WebKit passed tests, production build and screenshot artifact upload.
+- Each browser artifact includes full-page captures at 320, 360, 390, 768 and 1440 CSS px, plus concave and 12-vertex cases. Firefox 320px screenshot review confirms stacked controls, visible plot preview and no apparent horizontal overflow.
+- These are browser-based screenshots, not physical-device/touch or manual screen-reader QA. No feature completion points added; Core remains 24.5/60 (40.83%), Full Product Vision 24.5/100 (24.5%). PR #9 remains Draft/unmerged; physical touch and assistive-technology acceptance still block merge.
