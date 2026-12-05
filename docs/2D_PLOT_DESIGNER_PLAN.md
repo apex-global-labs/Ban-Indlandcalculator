@@ -91,3 +91,10 @@ Provide a simple 2D visual editor so a user can sketch a plot boundary, adjust i
 - Exact head: `e581aec1850ce99f0ad482b33b1f6736d87207e8`.
 - [Run #580](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47490046035): Chromium, Firefox and WebKit all passed `npm test` and `npm run build`.
 - This is automated DOM/browser accessibility regression coverage only; it does not replace physical touch, screen-reader/manual assistive-technology, reduced-motion user review or visual screenshot QA. PR #9 remains Draft and unmerged.
+
+## Vertex add/remove/reset preview regression — 2026-12-05
+- Final source review found that adding/removing vertices restored prior coordinate values after a render but did not redraw the SVG from those restored values; Reset also left the previous polygon preview visible.
+- Fixed both paths to rebuild the editor snapshot and redraw the preview after restoring/resetting inputs.
+- Added browser assertions for add/remove preview refresh, valid remaining shape/status, and clearing the SVG vertex preview/status on Reset.
+- Exact tested code head: `39681ee6e3c16a0494abb8dbfad084a3875db163`; [Run #583](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47490655040) passed Chromium, Firefox and WebKit `npm test` + `npm run build`.
+- Manual physical touch, screen-reader/assistive-technology and visual screenshot review remain outstanding; automated tests do not replace these checks. PR #9 remains Draft/unmerged and is not deployed.
