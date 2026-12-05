@@ -11,7 +11,7 @@ let server;
 let browser;
 let baseUrl;
 
-test("browser smoke: all nine calculators, language, theme and mobile layout", async (t) => {
+test("browser smoke: all ten calculators, language, theme and mobile layout", async (t) => {
   server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
@@ -63,9 +63,9 @@ test("browser smoke: all nine calculators, language, theme and mobile layout", a
   assert.equal(await page.locator('.footer-links a[href="../index.html"]').count(), 1);
   await page.goto(baseUrl);
   await page.locator("#tool-title").waitFor();
-  assert.equal(await page.locator('.footer-links a[href^="./calculators/"]').count(), 9);
+  assert.equal(await page.locator('.footer-links a[href^="./calculators/"]').count(), 10);
   await page.goto(new URL("en/index.html", baseUrl).toString());
-  assert.equal(await page.locator('.footer-links a[href^="./calculators/"]').count(), 9);
+  assert.equal(await page.locator('.footer-links a[href^="./calculators/"]').count(), 10);
   // Every calculator has a dedicated Bengali and English URL with unique metadata,
   // correct active tool, worked example, FAQ and related-tool navigation.
   const staticSeoTitles = new Set();
@@ -79,7 +79,8 @@ test("browser smoke: all nine calculators, language, theme and mobile layout", a
     ["polygon-area","polygon","Polygon Area Calculator","বহুভুজের ক্ষেত্রফল ক্যালকুলেটর"],
     ["plot-perimeter","perimeter","Land Plot Perimeter","জমির পরিসীমা"],
     ["rect-perimeter","rectPerimeter","Rectangle Perimeter Calculator","আয়তাকার জমির পরিসীমা"],
-    ["plot-price-comparison","plotPrice","Plot Price Comparison","জমির দাম তুলনা"]
+    ["plot-price-comparison","plotPrice","Plot Price Comparison","জমির দাম তুলনা"],
+    ["map-scale","mapScale","Map Scale Calculator","মানচিত্রের স্কেল ক্যালকুলেটর"]
   ];
   for (const [slug,tool,enTitle,bnTitle] of routes) {
     for (const [lang,pathPrefix,expectedTitle] of [["bn","calculators/",bnTitle],["en","en/calculators/",enTitle]]) {
@@ -107,7 +108,8 @@ test("browser smoke: all nine calculators, language, theme and mobile layout", a
         "polygon-area": lang === "en" ? "produce an area of 12 m²" : "ক্ষেত্রফল ১২ বর্গমিটার",
         "plot-perimeter": lang === "en" ? "total perimeter of 70 metres" : "মোট পরিসীমা ৭০ মিটার",
         "rect-perimeter": lang === "en" ? "60 m" : "৬০ মিটার",
-        "plot-price-comparison": lang === "en" ? "5,000 per m²" : "৫,০০০ টাকা/m²"
+        "plot-price-comparison": lang === "en" ? "5,000 per m²" : "৫,০০০ টাকা/m²",
+        "map-scale": lang === "en" ? "1,000 metres or 1 kilometre" : "১,০০০ মিটার বা ১ কিলোমিটার"
       };
       assert.ok(sourceHtml.includes(exampleChecks[slug]), lang + " " + slug + " worked example must contain the checked result");
       if (slug === "rectangle-area") {
@@ -151,8 +153,8 @@ test("browser smoke: all nine calculators, language, theme and mobile layout", a
       assert.equal(relatedCount, 4);
     }
   }
-  assert.equal(staticSeoTitles.size, 18, "all eighteen calculator routes must have unique static titles");
-  assert.equal(staticSeoDescriptions.size, 18, "all eighteen calculator routes must have unique static meta descriptions");
+  assert.equal(staticSeoTitles.size, 20, "all twenty calculator routes must have unique static titles");
+  assert.equal(staticSeoDescriptions.size, 20, "all twenty calculator routes must have unique static meta descriptions");
   await page.goto(baseUrl);
   await page.locator("#tool-title").waitFor();
   const homeSchema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
@@ -185,13 +187,13 @@ test("browser smoke: all nine calculators, language, theme and mobile layout", a
   assert.equal(await page.locator("#tool-title").innerText(), "ত্রিভুজের ক্ষেত্রফল");
   await searchInput.press("Escape");
   assert.equal(await searchInput.inputValue(), "");
-  assert.equal(await page.locator(".tool-tab:not([hidden])").count(), 9,
+  assert.equal(await page.locator(".tool-tab:not([hidden])").count(), 10,
     "Escape should clear the query and restore every calculator");
   await searchInput.fill("এমন কিছু নেই");
   assert.equal(await page.locator('.tool-tab:not([hidden])').count(), 0);
   assert.match(await page.locator("#tool-search-status").innerText(), /কোনো ক্যালকুলেটর পাওয়া যায়নি/);
   await searchInput.fill("");
-  assert.equal(await page.locator(".tool-tab:not([hidden])").count(), 9);
+  assert.equal(await page.locator(".tool-tab:not([hidden])").count(), 10);
   assert.equal(await page.locator("#tool-search-status").innerText(), "");
 
   await page.goto(new URL("en/index.html", baseUrl).toString());
@@ -206,7 +208,7 @@ test("browser smoke: all nine calculators, language, theme and mobile layout", a
   assert.equal(await page.locator('.tool-tab:not([hidden])').count(), 0);
   assert.equal(await page.locator("#tool-search-status").innerText(), "No calculators found.");
   await englishSearch.fill("");
-  assert.equal(await page.locator(".tool-tab:not([hidden])").count(), 9);
+  assert.equal(await page.locator(".tool-tab:not([hidden])").count(), 10);
 
   // Restore Bengali locale before the existing Bengali-number and calculator checks.
   await page.goto(baseUrl);
@@ -457,7 +459,7 @@ test("browser smoke: all nine calculators, language, theme and mobile layout", a
   // Polygon area and perimeter are exercised on Bengali and English homepages.
   await page.goto(baseUrl);
   await page.locator("#tool-title").waitFor();
-  assert.equal(await page.locator(".tool-tab").count(), 9);
+  assert.equal(await page.locator(".tool-tab").count(), 10);
   assert.match(await page.locator("#tool-count").innerText(), /৭/);
   await page.locator('[data-tool="polygon"]').click();
   for (const [name,value] of Object.entries({x1:"0",y1:"0",x2:"4",y2:"0",x3:"4",y3:"3",x4:"0",y4:"3"})) await page.locator(`#field-${name}`).fill(value);
