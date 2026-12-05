@@ -37,7 +37,7 @@ Execute on at least:
 
 | ID | Check | Acceptance criteria | Android | iPhone | Evidence / notes |
 |---|---|---|---|---|---|
-| MOB-01 | Real-device route loading | Homepage and all 20 calculator URLs load without broken layout or runtime errors | NOT RUN | NOT RUN | |
+| MOB-01 | Real-device route loading | Homepage and all 26 calculator URLs load without broken layout or runtime errors | NOT RUN | NOT RUN | |
 | MOB-02 | Portrait layout | At 320–390 CSS px where supported, no unintended horizontal page scrolling; labels and controls remain visible | NOT RUN | NOT RUN | |
 | MOB-03 | Landscape layout | Rotate device; calculator controls/results remain reachable and do not overlap irrecoverably | NOT RUN | NOT RUN | |
 | MOB-04 | Touch target | Calculate, Reset, Copy, language/theme, Polygon Designer, Workspace, Export and PWA controls are reliably tappable; adjacent actions are not accidentally activated | NOT RUN | NOT RUN | |
@@ -58,7 +58,7 @@ Execute on at least:
 
 ### Mobile route coverage
 
-For each physical platform, record the ten calculator types in both languages. A route counts only when opened and exercised on the real device.
+For each physical platform, record all thirteen calculator types in both languages. A route counts only when opened and exercised on the real device.
 
 | Calculator | Bengali route | English route | Android evidence | iPhone evidence |
 |---|---|---|---|---|
@@ -72,6 +72,9 @@ For each physical platform, record the ten calculator types in both languages. A
 | Rectangle Perimeter | `/Ban-Indlandcalculator/calculators/rect-perimeter.html` | `/Ban-Indlandcalculator/en/calculators/rect-perimeter.html` | NOT RUN | NOT RUN |
 | Plot Price Comparison | `/Ban-Indlandcalculator/calculators/plot-price-comparison.html` | `/Ban-Indlandcalculator/en/calculators/plot-price-comparison.html` | NOT RUN | NOT RUN |
 | Map Scale | `/Ban-Indlandcalculator/calculators/map-scale.html` | `/Ban-Indlandcalculator/en/calculators/map-scale.html` | NOT RUN | NOT RUN |
+| Circle Area | `/Ban-Indlandcalculator/calculators/circle-area.html` | `/Ban-Indlandcalculator/en/calculators/circle-area.html` | NOT RUN | NOT RUN |
+| Trapezoid Area | `/Ban-Indlandcalculator/calculators/trapezoid-area.html` | `/Ban-Indlandcalculator/en/calculators/trapezoid-area.html` | NOT RUN | NOT RUN |
+| Multiple Plot Area | `/Ban-Indlandcalculator/calculators/multi-plot-area.html` | `/Ban-Indlandcalculator/en/calculators/multi-plot-area.html` | NOT RUN | NOT RUN |
 
 If deployed route slugs differ, use the actual links from the live homepage/sitemap and record the exact URL; do not silently mark an unvisited route as tested.
 
