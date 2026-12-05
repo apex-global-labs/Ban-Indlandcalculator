@@ -494,3 +494,9 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - Added automated checks that keyboard movement updates each focused vertex handle's accessible name to its latest X/Y values; focus remains on the same logical vertex after SVG redraw, and preview status remains ready.
 - Exact head: `e581aec1850ce99f0ad482b33b1f6736d87207e8`; [Run #580](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47490046035) passed Chromium, Firefox and WebKit tests and builds.
 - Scope is automated browser/DOM regression, not a manual screen-reader test or physical touch-device QA. Visual screenshot review and final full-diff review remain open. PR #9 remains Draft, not merged/deployed.
+
+## 2D Plot Designer Add/Remove/Reset preview regression — 2026-12-05
+- Source review identified that Add/Remove restored old coordinate values after rerender without redrawing the SVG; Reset cleared inputs but left the previous plotted vertices visible.
+- Fixed both paths to rebuild the editor vertex snapshot and refresh the SVG preview; added browser tests for add/remove state and Reset clearing the preview/status.
+- Exact tested code head `39681ee6e3c16a0494abb8dbfad084a3875db163`; [Run #583](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47490655040): Chromium, Firefox and WebKit each passed `npm test` and `npm run build`.
+- These are automated browser checks, not physical touch or manual screen-reader tests. PR remains Draft/unmerged; manual touch, assistive-technology and visual screenshot review remain release blockers.
