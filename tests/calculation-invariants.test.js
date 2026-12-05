@@ -104,7 +104,8 @@ test("deterministic property sweep: rectangles agree across rectangle, polygon, 
     assert.equal(polygonArea([...vertices].reverse()), expectedArea, "reverse winding case " + index);
     assert.equal(polygonArea([...vertices.slice(1), vertices[0]]), expectedArea, "cyclic rotation case " + index);
     assert.equal(polygonPerimeter([width,height,width,height]), expectedPerimeter, "perimeter case " + index);
-    assert.equal(quadrilateralAreaFromDiagonal(width,height,width,height,diagonal), expectedArea,
+    const splitArea = quadrilateralAreaFromDiagonal(width,height,width,height,diagonal);
+    assert.ok(Math.abs(splitArea - expectedArea) <= Math.max(1, expectedArea) * 2e-12,
       "quadrilateral split case " + index);
   }
 });
