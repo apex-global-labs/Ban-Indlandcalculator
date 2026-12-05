@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#12372a">
-  <meta id="meta-description" name="description" content="Calculate land polygon area from 3 to 12 boundary-ordered X/Y coordinate points.">
+  <meta id="meta-description" name="description" content="Convert a map measurement and 1:N representative scale into ground distance in metres.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ban-Ind Land Calculator Pro">
   <meta property="og:title" content="Map Scale Calculator | Ban-Ind Land Calculator">
-  <meta property="og:description" content="Calculate land polygon area from 3 to 12 boundary-ordered X/Y coordinate points.">
+  <meta property="og:description" content="Convert a map measurement and 1:N representative scale into ground distance in metres.">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Map Scale Calculator | Ban-Ind Land Calculator">
-  <meta name="twitter:description" content="Calculate land polygon area from 3 to 12 boundary-ordered X/Y coordinate points.">
+  <meta name="twitter:description" content="Convert a map measurement and 1:N representative scale into ground distance in metres.">
   <title>Map Scale Calculator | Ban-Ind Land Calculator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,7 @@
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Polygon Area Calculator",
+    "name": "Map Scale Calculator",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any",
     "isAccessibleForFree": true,
@@ -71,17 +71,19 @@
     </section>
 
     <nav class="tool-tabs" aria-label="Calculator tools" id="tool-tabs">
-      <button class="tool-tab" data-tool="converter" type="button"><span>⇄</span><b data-i18n="tabConverter">Area converter</b></button>
+      <button class="tool-tab" data-tool="converter" type="button"><span>⇄</span><b data-i18n="tabConverter">Area unit converter</b></button>
       <button class="tool-tab" data-tool="rectangle" type="button"><span>▱</span><b data-i18n="tabRectangle">Rectangle area</b></button>
       <button class="tool-tab" data-tool="triangle" type="button"><span>△</span><b data-i18n="tabTriangle">Triangle area</b></button>
-      <button class="tool-tab" data-tool="quadrilateral" type="button"><span>◇</span><b data-i18n="tabQuad">Four sides + diagonal</b></button>
+      <button class="tool-tab" data-tool="quadrilateral" type="button"><span>◇</span><b data-i18n="tabQuad">4 sides + diagonal</b></button>
       <button class="tool-tab" data-tool="ownership" type="button"><span>◉</span><b data-i18n="tabOwnership">Ownership share</b></button>
-      <button class="tool-tab active" data-tool="polygon" type="button"><span>⬠</span><b data-i18n="tabPolygon">Map scale</b></button><button class="tool-tab" data-tool="perimeter" type="button"><span>↔</span><b data-i18n="tabPerimeter">Plot perimeter</b></button><button class="tool-tab active" data-tool="mapScale" type="button"><span>⌖</span><b data-i18n="tabMapScale">Map scale</b></button>
+      <button class="tool-tab" data-tool="polygon" type="button"><span>⬠</span><b data-i18n="tabPolygon">Polygon area</b></button>
+      <button class="tool-tab" data-tool="perimeter" type="button"><span>↔</span><b data-i18n="tabPerimeter">Plot perimeter</b></button>
+      <button class="tool-tab active" data-tool="mapScale" type="button"><span>⌖</span><b data-i18n="tabMapScale">Map scale</b></button>
     </nav>
 
     <section class="calculator-panel" aria-live="polite">
       <div class="panel-intro"><div><p class="eyebrow" id="tool-kicker">AREA CONVERTER</p><h2 id="tool-title">Map scale</h2></div><span class="panel-icon" id="tool-icon">⇄</span></div>
-      <p class="tool-description" id="tool-description">Calculate land polygon area from 3 to 12 boundary-ordered X/Y coordinate points.</p>
+      <p class="tool-description" id="tool-description">Convert a map measurement and 1:N representative scale into ground distance in metres.</p>
       <form id="calculator-form" novalidate></form>
       <div id="result" class="result-card" role="status" aria-live="polite">
         <span class="result-label" data-i18n="resultLabel">Calculated result</span>
