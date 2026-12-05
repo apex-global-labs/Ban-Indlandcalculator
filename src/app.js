@@ -183,6 +183,7 @@ function renderTool(){
   document.querySelector("#faq-question").textContent=tool.faq[language][0];
   document.querySelector("#faq-answer").textContent=tool.faq[language][1];
   document.querySelectorAll(".tool-tab").forEach(tab => tab.setAttribute("aria-pressed", String(tab.dataset.tool === activeTool)));
+  form.setAttribute("aria-labelledby","tool-title");
   form.innerHTML="";
   const grid=document.createElement("div");grid.className="form-grid";
   const fields = activeTool === "polygon" ? Array.from({length:polygonVertexCount},(_,i)=>({name:`x${i+1}`,label:`x${i+1}`,type:"number",step:"any"})).flatMap(field=>[field,{...field,name:field.name.replace("x","y"),label:field.label.replace("x","y")}]) : tool.fields;
@@ -215,7 +216,7 @@ function renderTool(){
   const button=document.createElement("button");button.type="submit";button.className="primary-button";button.textContent=t("calculate");actions.append(button);
   const reset=document.createElement("button");reset.type="button";reset.className="secondary-button";reset.dataset.action="reset";reset.textContent=t("reset");actions.append(reset);
   const copy=document.createElement("button");copy.type="button";copy.className="secondary-button";copy.dataset.action="copy";copy.textContent=t("copyResult");copy.disabled=true;actions.append(copy);
-  const error=document.createElement("span");error.className="form-error";error.id="form-error";error.setAttribute("role","alert");actions.append(error);form.append(actions);
+  const error=document.createElement("span");error.className="form-error";error.id="form-error";error.setAttribute("role","alert");error.setAttribute("aria-atomic","true");actions.append(error);form.append(actions);
   resultValue.textContent="—";resultDetail.textContent=t("resultHint");
 }
 function read(name){
