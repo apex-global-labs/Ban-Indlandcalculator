@@ -37,7 +37,7 @@ test("live smoke gate fails on incorrect canonical metadata", async () => {
   await assert.rejects(runLiveSmokeTest({ baseUrl: base, fetchImpl: fixtureFetch({ badCanonical: "en/calculators/area-converter.html" }) }), /canonical mismatch/);
 });
 test("live smoke gate fails when sitemap includes an unapproved URL", async () => {
-  await assert.rejects(runLiveSmokeTest({ baseUrl: base, fetchImpl: fixtureFetch({ badSitemap: true }) }), /do not exactly match/);
+  await assert.rejects(runLiveSmokeTest({ baseUrl: base, fetchImpl: fixtureFetch({ badSitemap: true }) }), /expected 20 URLs, found 21/);
 });
 test("live smoke gate rejects unverified project hosts", async () => {
   await assert.rejects(runLiveSmokeTest({ baseUrl: "https://example.com/", fetchImpl: fixtureFetch() }), /host must be/);
