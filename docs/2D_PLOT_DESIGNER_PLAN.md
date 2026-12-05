@@ -1,6 +1,6 @@
 # 2D Plot Designer — scoped implementation plan
 
-**Status:** Design/audit baseline only; no production UI or feature-completion credit yet.  
+**Status (2026-12-05):** MVP candidate implemented in open Draft PR #9; not merged or deployed. Exact-head automated CI passed all three browsers (Run #47495024271). Manual touch-device and NVDA/VoiceOver review remain release blockers.  
 **Architecture constraint:** Extend the existing static app and reuse `src/calculations.js` `polygonArea()`; do not add a second geometry engine, framework, route registry, backend, or persistence layer.
 
 ## Product intent
@@ -31,7 +31,7 @@ Provide a simple 2D visual editor so a user can sketch a plot boundary, adjust i
 
 - Reuse the current shared `src/app.js` tool renderer and existing polygon calculation module.
 - Use inline SVG for the plot surface; keep rendering and pointer-to-coordinate conversion isolated in a small UI helper within the existing app source unless an independently reusable module is justified by tests.
-- Use one canonical in-memory ordered vertex array for editor state. Numeric inputs and SVG are views of that state; avoid independent divergent copies.
+- In the current PR #9 MVP, existing ordered X/Y form fields are the canonical editable values; the SVG vertex snapshot is derived for rendering. Every edit/drag writes back to the form fields before refresh. Avoid a second geometry/calculation engine.
 - Convert pointer coordinates through the SVG viewBox transform, not raw screen pixels. Keep aspect ratio stable and document the displayed grid scale.
 - Do not add localStorage, IndexedDB, APIs, geolocation, map tiles, or user account features in this MVP.
 - Avoid mutating the shared calculation engine unless a demonstrated calculation defect requires it; the editor should adapt its input to the established `polygonArea()` API.
@@ -65,3 +65,13 @@ Provide a simple 2D visual editor so a user can sketch a plot boundary, adjust i
 4. Add keyboard/touch/accessibility and responsive regression coverage.
 5. Run exact-head cross-browser CI/build; review screenshots and edge cases.
 6. Merge only after gates pass; then verify Pages deployment and live routes separately.
+
+
+## PR #9 implementation and verification checkpoint — 2026-12-05
+
+- Pull request: https://github.com/apex-global-labs/Ban-Indlandcalculator/pull/9 (open, Draft; no production release).
+- Latest recorded branch head: `729a22d9ec6982877ab913ee86b84222227cd711`; exact-head cross-browser CI Run [#47495024271](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47495024271) passed.
+- Implemented candidate scope includes the responsive SVG grid and polygon preview, vertex labels, drag-to-edit with coordinates written back to existing form fields, keyboard editing, Bengali/English guidance, accessible vertex controls/status, add/remove/reset behavior and stale-result invalidation.
+- Automated screenshot review covered 320, 360, 390, 768 and 1440 CSS-pixel viewports, plus concave and 12-vertex fixtures. These are browser screenshots, not physical-device or touch-hardware validation.
+- Still blocked from merge: physical touch-device validation and manual screen-reader/assistive-technology review (NVDA or VoiceOver). Do not claim complete WCAG conformance from automated checks.
+- The feature remains a candidate and earns no shipped Core Release credit until blockers pass, the PR is merged, and deployment/live smoke are independently verified.
