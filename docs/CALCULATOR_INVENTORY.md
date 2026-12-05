@@ -19,9 +19,6 @@
 | CALC-011 | Map Scale Calculator | V3 addition | Advanced | SELECTIVELY PORTED into Draft PR #32; exact-head CI pending; not merged/deployed |\n| CALC-012 | Four-Vertex Polygon Area | New Core addition | Core | IMPLEMENTED — Shoelace formula; blank coordinates and self-intersections rejected; cross-browser CI passed on tested PR head |\n| CALC-013 | Four-Side Plot Perimeter | New Core addition | Core | IMPLEMENTED — sum of four side lengths; cross-browser CI passed on tested PR head |
 
 ## Candidate backlog — not confirmed as implemented
-- Circular plot area.
-- Trapezoid area.
-- Multiple-plot aggregation.
 - Sale/valuation estimator.
 - Registration-cost estimator.
 - Advanced ownership/inheritance distribution.
