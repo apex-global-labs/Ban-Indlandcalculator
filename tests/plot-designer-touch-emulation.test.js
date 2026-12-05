@@ -65,9 +65,14 @@ test("2D Plot Designer: mobile touch-pointer emulation updates canonical coordin
     const beforeY = Number(await page.locator("#field-y1").inputValue());
     const box = await vertex.boundingBox();
     assert.ok(box, "The first vertex should be visible in the mobile viewport");
+    assert.equal(await vertex.getAttribute("r"), "28", "The touch target must retain its expanded 28-unit radius");
     assert.equal(await vertex.getAttribute("aria-hidden"), "true", "The enlarged hit target must not duplicate the keyboard/screen-reader control");
     assert.equal(await vertex.getAttribute("focusable"), "false");
+    const visibleHandle = await page.locator('#plot-canvas .plot-vertex[data-vertex-index="0"]').boundingBox();
+    assert.ok(visibleHandle, "The visible keyboard handle should also be rendered");
     const start = { x: box.x + box.width / 2 + 10, y: box.y + box.height / 2 };
+    assert.ok(start.x > visibleHandle.x + visibleHandle.width / 2,
+      "The test contact point must fall outside the visible handle but inside the expanded hit target");
     const target = { x: start.x + 18, y: start.y - 12 };
 
     // Dispatch a touch-typed PointerEvent sequence in a touch-capable mobile
