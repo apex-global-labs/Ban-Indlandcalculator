@@ -515,3 +515,13 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - LCP element was the hero heading. Render delay accounted for about 75–81% of mobile LCP; Lighthouse flagged the Google Fonts stylesheet as render-blocking. Current evidence does not justify claiming app.js long tasks as the primary cause (TBT 0 ms).
 - Polygon and Plot Perimeter CLS need source-level investigation; no cause is assumed. This is a lab baseline, not field Core Web Vitals or a remediation PASS.
 - Detailed metrics, evidence limits and acceptance criteria are recorded in `docs/PERFORMANCE_BASELINE_2026-12-05.md`.
+
+
+## Integrated Draft batch — PR #32 — 2026-12-05
+
+- **QA-009 Performance:** baseline root-cause details now identify late Hind Siliguri web-font loads as the dominant CLS source in the sampled Area Converter, Polygon Area and Plot Perimeter reports. PR #32 uses asynchronous stylesheet preload and font-display optional with a no-JavaScript fallback. Remediation remains NOT VERIFIED until exact-head CI and same-profile Lighthouse after deployment.
+- **QA-011 Privacy/security:** PR #32 adds an opt-in IndexedDB workspace and a same-origin static-asset service worker. Source-level tests now explicitly guard against network transmission from workspace code and user-data persistence in the service-worker cache. Provider/legal review remains open.
+- **QA-014 Manual accessibility and real-device acceptance:** PR #29 checklist remains the evidence record. Physical Android/iPhone, keyboard-only hardware and NVDA/VoiceOver sessions are NOT RUN / NOT VERIFIED until real tester evidence is supplied.
+- **QA-015 Workspace and export:** Draft implementation includes Saved Projects, History, Favorites, CSV export, JSON backup/restore and browser Print / Save PDF. Browser regression and exact-head CI pending; local-storage/privacy review remains open.
+- **QA-016 PWA/offline:** Draft implementation includes manifest, icon, service-worker shell cache, offline fallback and same-origin cache boundaries. Install/offline browser regression and production-build copy assertions are included; exact-head CI pending. No installability or offline PASS is claimed yet.
+- Branch-level route count is 20 dedicated calculator routes and 26 sitemap URLs; the current deployed/main release inventory remains separate until PR #32 is accepted.
