@@ -8,9 +8,9 @@ const pages = [
   "index.html", "en/index.html", "about.html", "contact.html", "privacy.html", "disclaimer.html",
   "calculators/area-converter.html", "calculators/ownership-share.html", "calculators/plot-perimeter.html",
   "calculators/polygon-area.html", "calculators/quadrilateral-area.html", "calculators/rectangle-area.html",
-  "calculators/triangle-area.html", "en/calculators/area-converter.html", "en/calculators/ownership-share.html",
+  "calculators/triangle-area.html", "calculators/map-scale.html", "en/calculators/area-converter.html", "en/calculators/ownership-share.html",
   "en/calculators/plot-perimeter.html", "en/calculators/polygon-area.html", "en/calculators/quadrilateral-area.html",
-  "en/calculators/rectangle-area.html", "en/calculators/triangle-area.html"
+  "en/calculators/rectangle-area.html", "en/calculators/triangle-area.html", "en/calculators/map-scale.html"
 ];
 
 test("Google Fonts is preloaded asynchronously with a no-JavaScript stylesheet fallback", async () => {
