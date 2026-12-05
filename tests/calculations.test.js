@@ -507,3 +507,25 @@ test("ownership fraction precision remains bounded across safe-integer edges", (
   assert.ok(Number.isFinite(half.area) && half.area > 4.9e307 && half.area < 5.1e307);
   assert.ok(half.percentage > 49.9999999999999 && half.percentage < 50);
 });
+
+
+test("rectangular perimeter uses the standard 2 × (length + width) formula", () => {
+  assert.equal(rectangularPerimeter(20, 30), 100);
+  assert.equal(rectangularPerimeter("2.5", "4"), 13);
+  assert.throws(() => rectangularPerimeter(0, 4), /Length must be a number greater than zero/);
+  assert.throws(() => rectangularPerimeter(2, -4), /Width must be a number greater than zero/);
+});
+
+test("plot price comparison ranks offers by price per square metre, not total price", () => {
+  const result = plotPriceComparison(100, 500000, 200, 800000);
+  assert.equal(result.pricePerSquareMetreA, 5000);
+  assert.equal(result.pricePerSquareMetreB, 4000);
+  assert.equal(result.differencePerSquareMetre, 1000);
+  assert.equal(result.percentageDifference, 20);
+  assert.equal(result.lowerCostPlot, "B");
+  assert.equal(plotPriceComparison(100, 500000, 200, 1000000).lowerCostPlot, "equal");
+  for (const invalid of ["", 0, -1, Infinity, NaN, true, {}, []]) {
+    assert.throws(() => plotPriceComparison(invalid, 10, 20, 30));
+    assert.throws(() => plotPriceComparison(10, invalid, 20, 30));
+  }
+});
