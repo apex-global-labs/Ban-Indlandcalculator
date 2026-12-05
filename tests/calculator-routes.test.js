@@ -132,6 +132,8 @@ test("all seven calculators calculate known answers on every Bengali and English
         assert.equal(normalizedNumber(result), fixture.expected,
           `${route} expected ${fixture.expected} ${fixture.unit}; got "${result}"`);
         assert.ok(result.includes(fixture.unit), `${route} should display ${fixture.unit}`);
+        assert.equal(normalizedNumber(result), fixture.expected,
+          route + " numeric result must be locale-independent");
         assert.equal(await page.locator('#calculator-form [data-action="copy"]').isDisabled(), false,
           `${route} should enable copy only after a successful calculation`);
       }
