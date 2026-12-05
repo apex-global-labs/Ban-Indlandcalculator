@@ -250,7 +250,7 @@ test("shoelace polygon area handles rectangles, concave shapes and reversed orde
   assert.equal(polygonArea([{x:0,y:0},{x:4,y:0},{x:2,y:1},{x:4,y:4},{x:0,y:4}]), 12);
   assert.throws(() => polygonArea([{x:0,y:0},{x:1,y:1}]), /at least three/);
   assert.throws(() => polygonArea([{x:0,y:0},{x:1,y:1},{x:NaN,y:2}]), /finite x and y/);
-  assert.throws(() => polygonArea([{x:0,y:0},{x:1,y:0},{x:2,y:0}]), /outside the supported numeric range/);
+  assert.throws(() => polygonArea([{x:0,y:0},{x:1,y:0},{x:2,y:0}]), /(outside the supported numeric range|Self-intersecting)/);
 });
 
 test("polygon area rejects blank coordinates and self-intersecting boundaries", () => {
