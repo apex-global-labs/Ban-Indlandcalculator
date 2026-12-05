@@ -503,7 +503,18 @@ form.addEventListener("submit",event=>{
       showResult(`${number(value)} m²`,language==="bn"?"ট্রাপিজিয়ামের ক্ষেত্রফল":"Trapezoid area");return;
     }
     if(activeTool==="multiPlotArea"){
-      const areas=[1,2,3,4,5].map(n=>form.elements.namedItem("plotArea"+n)?.value.trim()||"").filter(Boolean);
+      const plotInputs=[...form.querySelectorAll('input[name^="plotArea"]')];
+      const areas=plotInputs.map(input=>input.value.trim()).filter(Boolean);
+      if(areas.length<2){
+        error.textContent=t("errorAggregateCount");
+        const firstEmpty=plotInputs.find(input=>!input.value.trim());
+        if(firstEmpty){
+          firstEmpty.setAttribute("aria-invalid","true");
+          firstEmpty.setAttribute("aria-describedby","form-error");
+          firstEmpty.focus();
+        }
+        return;
+      }
       value=aggregatePlotAreas(areas);
       showResult(`${number(value)} m²`,language==="bn"?`${areas.length}টি প্লটের মোট ক্ষেত্রফল`:`Combined area of ${areas.length} plots`);return;
     }
