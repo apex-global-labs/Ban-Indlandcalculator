@@ -13,6 +13,11 @@ on:
       - "offline.html"
       - "scripts/build-site.js"
       - "scripts/serve-static.js"
+      - "scripts/summarize-lighthouse-comparison.js"
+      - "tests/lighthouse-median.test.js"
+      - "tests/lighthouse-workflow.test.js"
+      - "package.json"
+      - "package-lock.json"
       - ".github/workflows/lighthouse-pr.yml"
       - ".github/workflows/core-tests.yml"
 
@@ -57,17 +62,19 @@ jobs:
           done
           cat /tmp/landcalc-baseline.log /tmp/landcalc-candidate.log
           exit 1
-      - name: Run same-profile Lighthouse on baseline and candidate
+      - name: Run three same-profile Lighthouse samples on baseline and candidate
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p lighthouse-pr-reports
           while IFS='|' read -r slug route; do
-            for target in baseline candidate; do
-              if [ "$target" = baseline ]; then port=4173; else port=4174; fi
-              url="http://127.0.0.1:${port}/${route}"
-              npx --yes lighthouse@12.8.2 "$url" --output html --output json --output-path="lighthouse-pr-reports/${target}-${slug}-mobile" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --quiet
-              npx --yes lighthouse@12.8.2 "$url" --preset=desktop --output=html,json --output-path="lighthouse-pr-reports/${target}-${slug}-desktop" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --quiet
+            for sample in 1 2 3; do
+              for target in baseline candidate; do
+                if [ "$target" = baseline ]; then port=4173; else port=4174; fi
+                url="http://127.0.0.1:${port}/${route}"
+                npx --yes lighthouse@12.8.2 "$url" --output html --output json --output-path="lighthouse-pr-reports/${target}-${slug}-mobile-s${sample}" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --quiet
+                npx --yes lighthouse@12.8.2 "$url" --preset=desktop --output=html,json --output-path="lighthouse-pr-reports/${target}-${slug}-desktop-s${sample}" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --quiet
+              done
             done
           done <<'ROUTES'
           homepage|
@@ -75,6 +82,8 @@ jobs:
           polygon-area|calculators/polygon-area.html
           plot-perimeter|calculators/plot-perimeter.html
           ROUTES
+      - name: Validate report inventory and write three-sample median summary
+        run: node candidate/scripts/summarize-lighthouse-comparison.js lighthouse-pr-reports
       - name: Upload same-runner Lighthouse reports
         uses: actions/upload-artifact@v6
         with:
