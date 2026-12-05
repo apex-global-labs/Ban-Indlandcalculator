@@ -5,9 +5,20 @@ export const AREA_UNITS = Object.freeze({
   hectare: { label: "hectare", squareMetres: 10000 }
 });
 
+function numericInput(value) {
+  if (typeof value === "number") return Number.isFinite(value) ? value : null;
+  if (typeof value !== "string") return null;
+  const normalized = value.trim();
+  // Match ordinary decimal/scientific notation accepted by numeric form fields.
+  // Number() alone also accepts hexadecimal/binary strings and other coercions.
+  if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(normalized)) return null;
+  const number = Number(normalized);
+  return Number.isFinite(number) ? number : null;
+}
+
 function positiveFinite(value, label) {
-  const number = Number(value);
-  if (!Number.isFinite(number) || number <= 0) {
+  const number = numericInput(value);
+  if (number === null || number <= 0) {
     throw new Error(`${label} must be a number greater than zero.`);
   }
   return number;
@@ -174,12 +185,12 @@ export function polygonArea(vertices) {
     throw new Error("A polygon needs at least three vertices.");
   }
   const points = vertices.map((point, index) => {
-    if (!point || point.x == null || point.y == null || (typeof point.x === "string" && point.x.trim() === "") ||
-        (typeof point.y === "string" && point.y.trim() === "") ||
-        !Number.isFinite(Number(point.x)) || !Number.isFinite(Number(point.y))) {
+    const x = point ? numericInput(point.x) : null;
+    const y = point ? numericInput(point.y) : null;
+    if (x === null || y === null) {
       throw new Error(`Vertex ${index + 1} must have finite x and y coordinates.`);
     }
-    return { x: Number(point.x), y: Number(point.y) };
+    return { x, y };
   });
   for (let i = 0; i < points.length; i += 1) {
     const current = points[i];
