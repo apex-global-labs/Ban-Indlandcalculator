@@ -389,3 +389,51 @@ test("all public measurement calculations reject non-decimal coercible values", 
   assert.equal(heronArea("3", "4", "5"), 6);
   assert.equal(convertAreaWithProfile("2", "local_unit", "local_unit", profile), 2);
 });
+
+
+test("polygon topology uses exact orientation at extreme coordinate magnitudes", () => {
+  const bowTie = [
+    {x: -5e199, y: -5e199},
+    {x: 5e199, y: 5e199},
+    {x: -5e199, y: 5e199},
+    {x: 5e199, y: -5e199}
+  ];
+  assert.throws(() => polygonArea(bowTie), /Self-intersecting/);
+});
+
+test("polygon shoelace normalization preserves finite area near the upper numeric range", () => {
+  const side = 1e154;
+  const square = [
+    {x: 0, y: 0}, {x: side, y: 0},
+    {x: side, y: side}, {x: 0, y: side}
+  ];
+  const area = polygonArea(square);
+  assert.ok(Number.isFinite(area));
+  assert.ok(Math.abs(area / 1e308 - 1) < 1e-12);
+  assert.ok(Math.abs(polygonArea([...square].reverse()) / 1e308 - 1) < 1e-12);
+});
+
+test("polygon exact orientation distinguishes a non-zero turn from a collinear turn", () => {
+  const nearlyCollinear = [
+    {x: 0, y: 0},
+    {x: 1e16, y: 1e16},
+    {x: 2e16, y: 2e16 + 4},
+    {x: 0, y: 2e16}
+  ];
+  const area = polygonArea(nearlyCollinear);
+  assert.ok(Number.isFinite(area) && area > 0);
+});
+
+
+test("Heron accepts valid highly skinny triangles without ratio-sum cancellation", () => {
+  const area = heronArea(1e16, 1e16, 1);
+  assert.ok(Number.isFinite(area) && area > 0);
+  assert.ok(Math.abs(area / 5e15 - 1) < 1e-12);
+  assert.throws(() => heronArea(1e16, 1e16 - 2, 1), /cannot form a triangle/);
+});
+
+test("quadrilateral split accepts skinny valid triangles at large scale", () => {
+  const area = quadrilateralAreaFromDiagonal(1e16, 1e16, 1e16, 1e16, 1);
+  assert.ok(Number.isFinite(area) && area > 0);
+  assert.ok(Math.abs(area / 1e16 - 1) < 1e-12);
+});
