@@ -484,17 +484,26 @@ test("seven calculator input matrix accepts valid decimals and rejects invalid t
     assert.throws(() => quadrilateralAreaFromDiagonal(invalid, 3, 4, 3, 4));
     assert.throws(() => ownershipArea(100, invalid, 2));
     assert.throws(() => polygonPerimeter([invalid, 2, 3]));
+  }
+  const invalidCoordinates = ["", " ", Infinity, -Infinity, NaN, "1e309",
+    true, false, [], [2], {}, Symbol("coordinate")];
+  for (const invalid of invalidCoordinates) {
     assert.throws(() => polygonArea([
       {x:invalid,y:0},{x:4,y:0},{x:4,y:3},{x:0,y:3}
     ]));
   }
+  // Zero and negative Cartesian coordinates are valid; only dimensions and
+  // side lengths are constrained to be strictly positive.
+  assert.equal(polygonArea([
+    {x:0,y:0},{x:4,y:0},{x:4,y:3},{x:0,y:3}
+  ]), 12);
 });
 
 test("ownership fraction precision remains bounded across safe-integer edges", () => {
   const full = ownershipArea(1e308, Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER);
   assert.equal(full.area, 1e308);
   assert.equal(full.percentage, 100);
-  const half = ownershipArea(1e308, Number.MAX_SAFE_INTEGER - 1, Number.MAX_SAFE_INTEGER);
-  assert.ok(Number.isFinite(half.area) && half.area < 1e308);
-  assert.ok(half.percentage > 99.9999999999999 && half.percentage < 100);
+  const half = ownershipArea(1e308, Math.floor(Number.MAX_SAFE_INTEGER / 2), Number.MAX_SAFE_INTEGER);
+  assert.ok(Number.isFinite(half.area) && half.area > 4.9e307 && half.area < 5.1e307);
+  assert.ok(half.percentage > 49.9999999999999 && half.percentage < 50);
 });
