@@ -98,9 +98,8 @@ let polygonVertexCount = 4;
 let polygonEditorVertices = [];
 let polygonPlotTransform = null;
 let polygonDragIndex = null;
-let polygonDragPointerId = null;
 function updatePolygonDrag(event){
-  if(polygonDragIndex===null||("pointerId" in event&&event.pointerId!==polygonDragPointerId)||!polygonPlotTransform)return;
+  if(polygonDragIndex===null||!polygonPlotTransform)return;
   const svg=form.querySelector("#plot-canvas");if(!svg)return;
   const rect=svg.getBoundingClientRect(),px=(event.clientX-rect.left)*600/rect.width,py=(event.clientY-rect.top)*400/rect.height;
   const {scale,midX,midY}=polygonPlotTransform,index=polygonDragIndex;
@@ -121,9 +120,9 @@ function updatePolygonDrag(event){
 }
 document.addEventListener("pointermove",updatePolygonDrag);
 document.addEventListener("mousemove",updatePolygonDrag);
-document.addEventListener("pointerup",event=>{if(event.pointerId===polygonDragPointerId){polygonDragIndex=null;polygonDragPointerId=null;drawPolygonEditor();}});
-document.addEventListener("mouseup",()=>{if(polygonDragIndex!==null){polygonDragIndex=null;polygonDragPointerId=null;drawPolygonEditor();}});
-document.addEventListener("pointercancel",event=>{if(event.pointerId===polygonDragPointerId){polygonDragIndex=null;polygonDragPointerId=null;drawPolygonEditor();}});
+document.addEventListener("pointerup",()=>{if(polygonDragIndex!==null){polygonDragIndex=null;drawPolygonEditor();}});
+document.addEventListener("mouseup",()=>{if(polygonDragIndex!==null){polygonDragIndex=null;drawPolygonEditor();}});
+document.addEventListener("pointercancel",()=>{if(polygonDragIndex!==null){polygonDragIndex=null;drawPolygonEditor();}});
 
 function t(key){return translations[language][key] || key;}
 function unitLabel(key){return AREA_UNITS[key].label;}
@@ -248,7 +247,7 @@ function renderTool(){
         const vx=300+(point.x-midX)*scale,vy=200-(point.y-midY)*scale,distance=(vx-px)**2+(vy-py)**2;
         if(distance<nearestDistance){nearest=index;nearestDistance=distance;}
       });
-      if(nearestDistance<=24**2){polygonDragIndex=nearest;polygonDragPointerId=event.pointerId??"mouse";event.preventDefault();}
+      if(nearestDistance<=24**2){polygonDragIndex=nearest;event.preventDefault();}
     };
     svg.addEventListener("pointerdown",beginPolygonDrag);
     svg.addEventListener("mousedown",beginPolygonDrag);
@@ -319,10 +318,6 @@ function drawPolygonEditor(){
   const shape=document.createElementNS(ns,"polygon");shape.setAttribute("points",points.map(p=>p.x+","+p.y).join(" "));shape.setAttribute("class",invalid?"plot-shape plot-shape-invalid":"plot-shape");svg.append(shape);
   points.forEach((p,i)=>{
     const circle=document.createElementNS(ns,"circle");circle.setAttribute("cx",p.x);circle.setAttribute("cy",p.y);circle.setAttribute("r","10");circle.setAttribute("class","plot-vertex");circle.dataset.vertexIndex=String(i);circle.setAttribute("tabindex","0");circle.setAttribute("role","button");circle.setAttribute("aria-label",`${t("vertexNumber")} ${i+1}: X ${polygonEditorVertices[i].x}, Y ${polygonEditorVertices[i].y}`);svg.append(circle);
-    circle.addEventListener("pointerdown",event=>{
-      if(!polygonPlotTransform)return;
-      polygonDragIndex=i;polygonDragPointerId=event.pointerId;event.preventDefault();
-    });
     const label=document.createElementNS(ns,"text");label.setAttribute("x",p.x+13);label.setAttribute("y",p.y-13);label.setAttribute("class","plot-vertex-label");label.textContent=String(i+1);svg.append(label);
   });
   status.textContent=invalid?t("plotInvalid"):t("plotReady");
