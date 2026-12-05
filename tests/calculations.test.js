@@ -423,3 +423,17 @@ test("polygon exact orientation distinguishes a non-zero turn from a collinear t
   const area = polygonArea(nearlyCollinear);
   assert.ok(Number.isFinite(area) && area > 0);
 });
+
+
+test("Heron accepts valid highly skinny triangles without ratio-sum cancellation", () => {
+  const area = heronArea(1e16, 1e16, 1);
+  assert.ok(Number.isFinite(area) && area > 0);
+  assert.ok(Math.abs(area / 5e15 - 1) < 1e-12);
+  assert.throws(() => heronArea(1e16, 1e16, 0.5), /cannot form a triangle/);
+});
+
+test("quadrilateral split accepts skinny valid triangles at large scale", () => {
+  const area = quadrilateralAreaFromDiagonal(1e16, 1e16, 1e16, 1e16, 1);
+  assert.ok(Number.isFinite(area) && area > 0);
+  assert.ok(Math.abs(area / 1e16 - 1) < 1e-12);
+});
