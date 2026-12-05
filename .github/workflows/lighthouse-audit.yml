@@ -1,0 +1,56 @@
+name: Lighthouse performance and quality audit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lighthouse-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    name: Mobile and desktop Lighthouse reports
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Run Lighthouse against deployed project routes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p lighthouse-reports
+          base="https://apex-global-labs.github.io/Ban-Indlandcalculator/"
+          declare -A routes=(
+            [homepage]=""
+            [area-converter]="calculators/area-converter.html"
+            [polygon-area]="calculators/polygon-area.html"
+            [plot-perimeter]="calculators/plot-perimeter.html"
+          )
+          for slug in homepage area-converter polygon-area plot-perimeter; do
+            url="${base}${routes[$slug]}"
+            npx --yes lighthouse@12.8.2 "$url" \
+              --output html --output json \
+              --output-path="lighthouse-reports/${slug}-mobile" \
+              --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+              --quiet
+            npx --yes lighthouse@12.8.2 "$url" \
+              --preset=desktop \
+              --output=html,json \
+              --output-path="lighthouse-reports/${slug}-desktop" \
+              --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+              --quiet
+          done
+      - name: Upload Lighthouse reports
+        uses: actions/upload-artifact@v6
+        with:
+          name: lighthouse-mobile-desktop-reports
+          path: lighthouse-reports/
+          if-no-files-found: error
+          retention-days: 14
