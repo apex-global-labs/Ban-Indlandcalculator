@@ -183,3 +183,13 @@ Latest implementation evidence: four public trust/policy pages (About, Contact, 
 - PR #9 visual screenshot review at five widths is QA evidence only; physical touch and manual screen-reader checks remain open.
 - PR #10 Map Scale exact-head CI passed, but it remains Advanced draft work and is not merged/deployed. No Core or full-vision implementation points are awarded at this checkpoint.
 - Preserve the existing weighted figures until a previously defined work package meets its acceptance criteria; do not inflate progress from documentation or CI alone.
+
+
+## Post-merge performance automation and release-gate reconciliation — 2026-12-05
+
+- PR #15 merged to `main` as `0937c319a5eb81082c34bcbdb594a4d0b320cfc7`. It adds scheduled, post-successful-deployment and manual Lighthouse audit triggers; the workflow remains read-only and does not gate or roll back deployment.
+- Exact post-merge Core CI [Run #47498233649](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47498233649) passed Chromium, Firefox and WebKit tests and production builds.
+- The deployed Pages app remains at commit `8bc41306922d202c95e73697d4eb09b7757e6eb4`; post-deploy workflow [Run #47497759019](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47497759019) passed the 20-route, five-asset, sitemap, canonical and eight-pair hreflang live smoke gate. PR #15 changed only workflow/docs and did not alter deployed application code.
+- QA-012 (automated live SEO smoke) and QA-013 (automated deployment/smoke) are PASS for their stated scope. Search Console processing, physical-device checks, manual assistive technology, full privacy/security review and performance measurements remain separate outstanding gates.
+- QA-009 remains NOT VERIFIED: the automation is ready, but no Lighthouse report/artifact or measured baseline has been collected. No performance score or LCP/TBT/CLS value is claimed.
+- Weighted implementation progress is unchanged: Core 24.5/60 = 40.83%; Full Product Vision 24.5/100 = 24.5%. Documentation and CI/release automation do not independently earn calculator implementation credit.

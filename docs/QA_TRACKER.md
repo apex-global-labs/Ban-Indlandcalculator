@@ -1,6 +1,6 @@
 # QA Tracker
 
-**Status:** Core calculator and 20-route SEO/build automation pass exact-head Chromium/Firefox/WebKit CI. Full release QA remains NOT PASS until GitHub Pages is deployed and live-verified, and performance, complete accessibility, physical-device and final privacy/security reviews are completed.
+**Status (2026-12-05):** Main-branch Core CI passes Chromium/Firefox/WebKit. GitHub Pages deployment and its post-deploy smoke gate PASS on deployed commit `8bc41306922d202c95e73697d4eb09b7757e6eb4` (workflow run `47497759019`), verifying 20 routes, five CSS/JS assets, sitemap URL inventory, canonical and bilingual hreflang. PR #15 adds manual, weekly and successful-deployment-triggered Lighthouse reporting; no Lighthouse artifact/baseline has yet been collected. Full release QA remains NOT PASS while performance, physical-device, complete accessibility and final privacy/security reviews remain open.
 
 ## Gate definitions
 - **PASS:** test executed against a known commit/source version and evidence recorded.
@@ -19,11 +19,11 @@
 | QA-006 | Mobile browser | Core flows usable at small-screen widths and touch input | PASS (responsive automation) | 13 viewport widths from 320 to 1440 CSS px pass in Chromium/Firefox/WebKit; physical-device/touch checks remain unverified |
 | QA-007 | Desktop browser | Core flows work at common desktop widths | IN PROGRESS | Core flows at 1440×900 and responsive bounds at 1024/1280/1440 pass in headless browser CI; physical-device checks remain |
 | QA-008 | Accessibility | Keyboard, focus, labels, contrast, and reduced-motion checks pass | IN PROGRESS | Targeted keyboard, labels, ARIA, reduced-motion, text and selected non-text contrast automation pass; complete WCAG audit and manual NVDA/VoiceOver review remain |
-| QA-009 | Performance | Measured on a known build; major regressions resolved | NOT VERIFIED | No measurements yet |
+| QA-009 | Performance | Measured on a known build; major regressions resolved | NOT VERIFIED (automation ready) | PR #12 added read-only Lighthouse; PR #15 merged automated triggers (manual, weekly Sunday 02:30 UTC, after successful `Deploy GitHub Pages`). No report/artifact or baseline has been collected yet; see `docs/PERFORMANCE_AUDIT_PLAN.md`. |
 | QA-010 | Offline/PWA | Offline behavior and update lifecycle verified, if shipped | NOT VERIFIED | Not in current Core implementation |
 | QA-011 | Privacy/security | Local data, import/export, and data handling reviewed | NOT VERIFIED | No personal land-record storage implemented |
-| QA-012 | SEO | Live routes, canonical, sitemap, robots, metadata, and rendered content checked | PASS (build/source); live NOT VERIFIED | Unique metadata, structured data, 20-route allowlist, canonical/hreflang/sitemap production build and simulated project-path checks pass; live URL/HTTP fetch and Search Console processing remain unverified |
-| QA-013 | Deployment | Exact Git commit and deployed URL match; smoke tests pass | NOT VERIFIED | No deployment performed |
+| QA-012 | SEO | Live routes, canonical, sitemap, robots, metadata, and rendered content checked | PASS (automated release smoke); Search Console NOT VERIFIED | Build/source checks plus post-deploy smoke run `47497759019` verified 20 routes, sitemap URL inventory, canonical metadata and eight Bengali-English hreflang pairs. Search Console submission/indexing remains unverified. |
+| QA-013 | Deployment | Exact Git commit and deployed URL match; smoke tests pass | PASS (automated deploy + smoke) | GitHub Pages post-merge workflow run `47497759019` deployed `8bc41306922d202c95e73697d4eb09b7757e6eb4`; post-deploy smoke verified 20 routes, five CSS/JS assets, sitemap inventory, canonical and hreflang. PR #15 changed workflow/docs only, so it did not require an app redeploy. |
 
 ## Current test evidence
 - [Run #69](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47335571859), commit `b94a6298b2403676bb98b03c7813b66a7d81993e`: `npm test` PASS (17/17); selected key-text contrast assertions pass at >=4.5:1 in both light and dark themes. This is targeted coverage, not a full WCAG audit.
@@ -47,7 +47,7 @@
 - Regional conversion factors not yet approved.
 - Full keyboard/focus/screen-reader accessibility remains unverified. Selected text contrast and a targeted set of non-text component boundaries have automated assertions; this is not a complete WCAG audit.
 - Performance measurements and final privacy/security/legal-copy review remain incomplete. About, Contact, Privacy and Disclaimer pages are implemented, but their content and live behavior still require final review.
-- No production deployment or release gate has been performed.
+- GitHub Pages deployment and the automated post-deploy live smoke gate have since passed on commit `8bc41306922d202c95e73697d4eb09b7757e6eb4` (run `47497759019`). Independent physical-device testing, full manual accessibility, performance baseline and final privacy/security review remain open.
 
 A visual preview or successful ZIP creation is not sufficient evidence for a QA PASS.
 
@@ -478,3 +478,13 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - PR #9 screenshot review: all five Firefox full-page widths (320/360/390/768/1440 CSS px) were inspected from [Run #593](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47492368773). This is screenshot review only, not physical-device or manual assistive-technology testing.
 - PR #10 Map Scale automated acceptance: [Run #636](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47495298908) passed Chromium, Firefox and WebKit tests/builds on exact head `02c2af7c8712904702d00c7dc6324c91190788fb`. PR remains Draft/unmerged.
 - Main post-merge workflow [Run #640](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47495735039) completed PASS on merge commit `5c504c2d2c3380b004e7008d963f2f6f7310e093`; all three browser jobs passed tests and production build.
+
+
+## Release and performance automation reconciliation — 2026-12-05
+
+- PR #14 merged the GitHub Pages live release smoke gate. Post-merge workflow run [#18](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47497759019) completed successfully on deployed commit `8bc41306922d202c95e73697d4eb09b7757e6eb4`.
+- The smoke gate checked 20 public HTML routes, five CSS/JS assets, the 20-URL sitemap inventory, canonical metadata and eight Bengali-English hreflang pairs. QA-012 and QA-013 are therefore PASS for this automated release-gate scope; Search Console processing is separate and remains NOT VERIFIED.
+- PR #15 merged as `0937c319a5eb81082c34bcbdb594a4d0b320cfc7`. It extends the read-only Lighthouse workflow with manual dispatch, weekly Sunday 02:30 UTC schedule, and an automatic trigger after successful completion of the `Deploy GitHub Pages` workflow. Failed deployment/smoke runs do not start the audit.
+- Post-merge main Core CI run [#47498233649](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47498233649) passed Chromium, Firefox and WebKit, including tests and production build.
+- No Lighthouse report or artifact has yet been collected. QA-009 remains NOT VERIFIED (automation ready); do not infer LCP/TBT/CLS values or performance scores.
+- Remaining independent release checks: physical touch-device testing, manual NVDA/VoiceOver review and complete accessibility audit, privacy/security/legal review, and Lighthouse baseline/analysis. Automated responsive/browser tests do not replace these checks.
