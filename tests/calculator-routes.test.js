@@ -75,6 +75,13 @@ const fixtures = [
     inputs: { areaA: "100", priceA: "500000", areaB: "200", priceB: "800000" },
     expected: "5000",
     unit: "/m²"
+  },
+  {
+    slug: "map-scale",
+    tool: "mapScale",
+    inputs: { mapLength: "2", scaleDenominator: "50000" },
+    expected: "1000",
+    unit: "m"
   }
 ];
 
@@ -85,7 +92,7 @@ function normalizedNumber(text) {
   return match?.[0] ?? "";
 }
 
-test("all nine calculators calculate known answers on every Bengali and English dedicated route", async t => {
+test("all ten calculators calculate known answers on every Bengali and English dedicated route", async t => {
   const server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
@@ -166,7 +173,7 @@ test("all nine calculators calculate known answers on every Bengali and English 
 });
 
 
-test("all eighteen bilingual calculator routes validate invalid input and keep result, reset and copy state consistent", async t => {
+test("all twenty bilingual calculator routes validate invalid input and keep result, reset and copy state consistent", async t => {
   const server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
