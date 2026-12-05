@@ -500,3 +500,11 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - Fixed both paths to rebuild the editor vertex snapshot and refresh the SVG preview; added browser tests for add/remove state and Reset clearing the preview/status.
 - Exact tested code head `39681ee6e3c16a0494abb8dbfad084a3875db163`; [Run #583](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47490655040): Chromium, Firefox and WebKit each passed `npm test` and `npm run build`.
 - These are automated browser checks, not physical touch or manual screen-reader tests. PR remains Draft/unmerged; manual touch, assistive-technology and visual screenshot review remain release blockers.
+
+
+## 2D Plot Designer listener lifecycle and screenshot artifact QA — 2026-12-05
+- Fixed repeated document-level `pointerdown` registration across Polygon rerenders; handler now resolves the currently active SVG rather than retaining detached SVG references.
+- Added a regression that instruments `document.addEventListener` and asserts exactly one plot pointerdown listener after the repeated Polygon render flows.
+- Exact tested code head `a207145f3c28c69238eb81ccaa18bc39f22dd876`; [Run #586](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47491510788) passed Chromium, Firefox and WebKit `npm test` + `npm run build`.
+- Added screenshot captures for concave five-vertex and 12-vertex SVG states, plus per-browser GitHub Actions artifact upload. [Run #587](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47491578857), exact head `f86144c98813c0518943dfc061b305c3087fd5d7`, passed all browser tests/builds and produced Chromium, Firefox and WebKit artifacts.
+- Artifacts are available from the Run #587 page. Screenshot capture is not manual visual sign-off; touch-device testing and manual screen-reader/assistive-technology review remain blockers. PR #9 remains Draft, unmerged and undeployed.

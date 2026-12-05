@@ -202,3 +202,10 @@ Latest implementation evidence: four public trust/policy pages (About, Contact, 
 - Source review found and fixed stale SVG preview after vertex Add/Remove and Reset; browser regression coverage was added for both workflows.
 - Exact tested code head `39681ee6e3c16a0494abb8dbfad084a3875db163`; [Run #583](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47490655040) passed Chromium, Firefox and WebKit tests/builds.
 - Automated CI evidence only; physical touch, manual assistive-technology and visual screenshot QA remain open. PR #9 remains Draft/unmerged; no weighted feature progress is awarded. Core remains 24.5/60 (40.83%); Full Product Vision remains 24.5/100 (24.5%).
+
+
+## 2D Plot Designer listener lifecycle and screenshot QA — 2026-12-05
+- Fixed document-level plot pointer listener accumulation across repeated Polygon renders; added an automated registration-count regression.
+- Exact tested code head `a207145f3c28c69238eb81ccaa18bc39f22dd876`; [Run #586](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47491510788) passed Chromium, Firefox and WebKit tests/builds.
+- Added concave and 12-vertex editor screenshots with per-browser CI artifact upload. Exact head `f86144c98813c0518943dfc061b305c3087fd5d7`; [Run #587](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47491578857) passed all three browsers' `npm test` and `npm run build`, and produced three screenshot artifacts.
+- Automated CI and screenshot creation do not satisfy physical touch, manual screen-reader or visual sign-off. No weighted feature progress is awarded; Core remains 24.5/60 (40.83%) and Full Product Vision remains 24.5/100 (24.5%). PR #9 remains Draft/unmerged; post-merge CI, Pages deployment and public HTTP smoke verification remain future gates.

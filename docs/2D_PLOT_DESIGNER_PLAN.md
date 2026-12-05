@@ -98,3 +98,11 @@ Provide a simple 2D visual editor so a user can sketch a plot boundary, adjust i
 - Added browser assertions for add/remove preview refresh, valid remaining shape/status, and clearing the SVG vertex preview/status on Reset.
 - Exact tested code head: `39681ee6e3c16a0494abb8dbfad084a3875db163`; [Run #583](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47490655040) passed Chromium, Firefox and WebKit `npm test` + `npm run build`.
 - Manual physical touch, screen-reader/assistive-technology and visual screenshot review remain outstanding; automated tests do not replace these checks. PR #9 remains Draft/unmerged and is not deployed.
+
+
+## Pointer-listener lifecycle and screenshot evidence — 2026-12-05
+- Source review found that every Polygon tool render registered another document-level `pointerdown` handler, retaining closures over detached SVG nodes.
+- Changed the handler to register once and resolve the active `#plot-canvas` at event time. Added an instrumented browser regression asserting exactly one document-level registration after repeated Polygon renders.
+- Exact tested code head: `a207145f3c28c69238eb81ccaa18bc39f22dd876`; [Run #586](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47491510788) passed Chromium, Firefox and WebKit `npm test` + `npm run build`.
+- Added Playwright screenshots for concave five-vertex and valid 12-vertex editor states, with CI artifact upload per browser. [Run #587](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47491578857), exact head `f86144c98813c0518943dfc061b305c3087fd5d7`, passed all three browser tests/builds and published three browser-specific screenshot artifacts.
+- Screenshot artifacts enable review but do not mean the screenshots were manually approved. Physical touch-device and manual screen-reader/assistive-technology QA remain outstanding; PR #9 remains Draft/unmerged/undeployed.
