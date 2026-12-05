@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import { extname, join, normalize, relative as relativePath, isAbsolute } from "node:path";
 import { chromium, firefox, webkit } from "playwright";
 import { INDEXABLE_ROUTES } from "../scripts/generate-sitemap.js";
@@ -538,6 +538,9 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   assert.equal(await page.locator("#plot-canvas polygon").getAttribute("class"),"plot-shape",
     "A valid concave polygon should render as a valid plot shape.");
   assert.match(await page.locator("#plot-status").innerText(),/preview ready/);
+  const screenshotDir=join(root,"artifacts");
+  await mkdir(screenshotDir,{recursive:true});
+  await page.screenshot({path:join(screenshotDir,"plot-designer-concave-"+(process.env.PLAYWRIGHT_BROWSER||"chromium")+".png"),fullPage:true});
   for(let i=0;i<7;i++) await page.locator('[data-action="add-vertex"]').click();
   const twelveVertexPoints=[
     ["0","0"],["1","0"],["2","0"],["3","0"],["4","0"],
@@ -554,6 +557,7 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   assert.equal(await page.locator("#plot-canvas polygon").getAttribute("class"),"plot-shape",
     "A valid 12-vertex polygon should remain drawable.");
   assert.match(await page.locator("#plot-status").innerText(),/preview ready/);
+  await page.screenshot({path:join(screenshotDir,"plot-designer-12-vertex-"+(process.env.PLAYWRIGHT_BROWSER||"chromium")+".png"),fullPage:true});
   // Exercise the designer at the agreed responsive viewport widths.
   for(const width of [320,360,390,768,1440]){
     await page.setViewportSize({width,height:844});
