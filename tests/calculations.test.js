@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   convertArea, rectangleArea, triangleAreaFromBaseHeight,
   heronArea, quadrilateralAreaFromDiagonal, ownershipArea, formatNumber,
-  createRegionalAreaUnitProfile, convertAreaWithProfile, polygonPerimeter, polygonArea
+  createRegionalAreaUnitProfile, convertAreaWithProfile, polygonPerimeter, polygonArea, mapScaleGroundDistance
 } from "../src/calculations.js";
 
 test("area conversion uses defined square-metre factors",()=>{
@@ -294,4 +294,16 @@ test("polygon area supports triangles and polygons with more than four ordered v
   assert.equal(polygonArea(hexagon), 17);
   assert.equal(polygonArea(twelveVertexRectangle), 12);
   assert.equal(polygonArea([...pentagon].reverse()), 15);
+});
+
+
+test("map scale converts map centimetres to ground metres",()=>{
+  assert.equal(mapScaleGroundDistance(2,50000),1000);
+  assert.equal(mapScaleGroundDistance(1,25000),250);
+  assert.equal(mapScaleGroundDistance(4,10000),400);
+});
+test("map scale rejects invalid lengths and unsafe scale denominators",()=>{
+  for(const value of [0,-1,"",Infinity,NaN,"1e309"]) assert.throws(()=>mapScaleGroundDistance(value,50000));
+  for(const value of [0,-1,1.5,Infinity,Number.MAX_SAFE_INTEGER+1]) assert.throws(()=>mapScaleGroundDistance(2,value));
+  assert.throws(()=>mapScaleGroundDistance(1e308,Number.MAX_SAFE_INTEGER),/numeric range/);
 });
