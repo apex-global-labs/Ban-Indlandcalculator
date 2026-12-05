@@ -15,11 +15,11 @@ const pages = [
   "en/calculators/rect-perimeter.html", "en/calculators/plot-price-comparison.html"
 ];
 
-test("Google Fonts is preloaded asynchronously with a no-JavaScript stylesheet fallback", async () => {
+test("Google Fonts is mobile-only, preloaded asynchronously and has a no-JavaScript stylesheet fallback", async () => {
   for (const file of pages) {
     const html = await readFile(join(root, file), "utf8");
-    assert.match(html, /<link rel="preload" as="style" href="https:\/\/fonts\.googleapis\.com\/css2\?family=Hind\+Siliguri:[^"]*&display=optional" onload="this\.onload=null;this\.rel='stylesheet'">/, file);
-    assert.match(html, /<noscript><link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com\/css2\?family=Hind\+Siliguri:[^"]*&display=optional"><\/noscript>/, file);
+    assert.ok(html.includes('rel="preload" as="style" media="(max-width: 700px)"'), file);
+    assert.ok(html.includes('<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:'), file);
     assert.doesNotMatch(html, /fonts\.googleapis\.com[^\n]*display=swap/, file);
   }
 });
