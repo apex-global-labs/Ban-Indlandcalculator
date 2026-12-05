@@ -26,3 +26,26 @@ select:focus-visible {
 
 .tool-search{max-width:1120px;margin:0 auto 12px;display:grid;grid-template-columns:1fr;gap:5px}.tool-search label{font-size:13px;font-weight:600;color:var(--ink)}.tool-search input{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);outline:none}.tool-search input:focus{border-color:var(--green);box-shadow:0 0 0 3px #17644320}.tool-search p{min-height:18px;margin:0;color:var(--muted);font-size:12px}.tool-tab[hidden]{display:none!important}@media(max-width:1160px){.tool-search{margin-left:22px;margin-right:22px}}@media(max-width:700px){.tool-search{margin-left:14px;margin-right:14px}}
 .vertex-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px}.vertex-limit{color:var(--muted);font-size:12px}.vertex-actions button:disabled{opacity:.45;cursor:not-allowed}
+
+
+/* 2D plot designer preview */
+.plot-designer{margin-top:20px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);min-width:0}
+.plot-designer h3{margin:0;font-size:17px;color:var(--ink)}
+.plot-designer-hint,.plot-status{margin:5px 0 10px;color:var(--muted);font-size:13px}
+#plot-canvas{display:block;width:100%;height:auto;max-height:420px;aspect-ratio:3/2;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.plot-grid-line{fill:none;stroke:var(--line);stroke-opacity:.22;stroke-width:1}
+.plot-shape{fill:var(--green);fill-opacity:.16;stroke:var(--green);stroke-width:3;stroke-linejoin:round}
+.plot-vertex{fill:var(--gold);stroke:var(--green-dark);stroke-width:3}
+.plot-vertex-label{font-size:13px;font-weight:700;fill:var(--ink)}
+.plot-status{min-height:22px;margin:8px 0 2px}
+.plot-disclaimer{display:block;color:var(--muted);font-size:11px}
+@media(max-width:700px){.plot-designer{padding:12px}#plot-canvas{max-height:300px}}
+
+.plot-shape-invalid{fill:var(--danger);fill-opacity:.12;stroke:var(--danger)}
+
+.plot-keyboard-hint{margin:0 0 8px;color:var(--muted);font-size:12px}
+#plot-canvas{touch-action:none}
+.plot-vertex{cursor:grab;outline:none}
+.plot-vertex:focus{stroke:var(--ink);stroke-width:5;filter:drop-shadow(0 0 2px var(--surface))}
+
+.plot-vertex-hit{fill:transparent;stroke:transparent;pointer-events:all}
