@@ -16,7 +16,7 @@
 | CALC-008 | Ownership Fraction | V3 addition | Core basic / Advanced extended | IMPLEMENTED — fraction calculator; unit and cross-browser regression passed |
 | CALC-009 | Rectangular Perimeter | V3 addition | Advanced | NOT VERIFIED |
 | CALC-010 | Plot Price Comparison | V3 addition | Advanced | NOT VERIFIED |
-| CALC-011 | Map Scale Calculator | V3 addition | Advanced | NOT VERIFIED |\n| CALC-012 | Four-Vertex Polygon Area | New Core addition | Core | IMPLEMENTED — Shoelace formula; blank coordinates and self-intersections rejected; cross-browser CI passed on tested PR head |\n| CALC-013 | Four-Side Plot Perimeter | New Core addition | Core | IMPLEMENTED — sum of four side lengths; cross-browser CI passed on tested PR head |
+| CALC-011 | Map Scale Calculator | V3 addition | Advanced | DRAFT IMPLEMENTED in PR #10; exact-head CI PASS, not merged/deployed |\n| CALC-012 | Four-Vertex Polygon Area | New Core addition | Core | IMPLEMENTED — Shoelace formula; blank coordinates and self-intersections rejected; cross-browser CI passed on tested PR head |\n| CALC-013 | Four-Side Plot Perimeter | New Core addition | Core | IMPLEMENTED — sum of four side lengths; cross-browser CI passed on tested PR head |
 
 ## Candidate backlog — not confirmed as implemented
 - Circular plot area.
@@ -130,3 +130,10 @@ Do not mark a calculator PASS until the source implementation has been inspected
 - Browser regression was strengthened to assert coordinate preservation when adding vertices in PR #7; exact-head CI is recorded separately in the QA tracker when complete.
 - The existing `polygonArea()` implementation remains the sole geometry engine. It validates finite coordinates, consecutive duplicate points, self-intersections and positive area.
 - The current Polygon input is a coordinate form, **not** a visual plot editor. The separate 2D Plot Designer remains planned and is specified in `docs/2D_PLOT_DESIGNER_PLAN.md`.
+
+
+## Current branch/release distinction — 2026-12-05
+- Main still contains seven Core calculator implementations.
+- CALC-011 Map Scale is implemented only on open Draft PR #10; its exact-head three-browser CI passes, but it is not part of main or production.
+- The regional-unit source register is merged, but no local unit factor is approved for runtime use.
+- 2D Plot Designer in PR #9 is an Advanced visualization draft, not a new calculator formula or a replacement for the existing Polygon Area calculator.
