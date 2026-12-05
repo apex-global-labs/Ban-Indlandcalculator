@@ -11,7 +11,7 @@ let server;
 let browser;
 let baseUrl;
 
-test("browser smoke: all seven calculators, language, theme and mobile layout", async (t) => {
+test("browser smoke: all eight calculators, language, theme and mobile layout", async (t) => {
   server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
