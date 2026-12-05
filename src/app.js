@@ -249,6 +249,8 @@ function focusInvalidField(message){
     [/^Area/, activeTool === "converter" ? "amount" : "totalArea"],
     [/Length/, "length"], [/Width/, "width"], [/Base/, "base"], [/Height/, "height"],
     [/^Side A/, "a"], [/^Side B/, "b"], [/^Side C/, "c"], [/^Side D/, "d"],
+    [/^Plot A area/, "areaA"], [/^Plot A price/, "priceA"],
+    [/^Plot B area/, "areaB"], [/^Plot B price/, "priceB"],
     [/^Diagonal/, "diagonal"]
   ];
   const match = fieldByMessage.find(([pattern]) => pattern.test(message));
