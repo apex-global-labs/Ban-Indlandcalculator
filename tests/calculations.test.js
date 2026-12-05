@@ -277,6 +277,33 @@ test("polygon area permits adjacent collinear edges that continue without overla
   ]), 12);
 });
 
+test("polygon backtracking rejection is invariant under cyclic vertex rotation", () => {
+  const invalid = [
+    {x:0,y:0},{x:4,y:0},{x:2,y:0},{x:2,y:3},{x:0,y:3}
+  ];
+  for (let offset = 0; offset < invalid.length; offset += 1) {
+    const rotated = [...invalid.slice(offset), ...invalid.slice(0, offset)];
+    assert.throws(() => polygonArea(rotated), /Self-intersecting/,
+      "Backtracking must be rejected after cyclic rotation " + offset);
+  }
+});
+
+test("polygon area preserves topology and area under winding, translation and scaling", () => {
+  const shape = [
+    {x:0,y:0},{x:2,y:0},{x:4,y:0},{x:4,y:3},{x:0,y:3}
+  ];
+  const rotate = points => [...points.slice(2), ...points.slice(0, 2)];
+  assert.equal(polygonArea(shape), 12);
+  assert.equal(polygonArea([...shape].reverse()), 12);
+  assert.equal(polygonArea(rotate(shape)), 12);
+  assert.equal(polygonArea(shape.map(({x,y}) => ({x:x+1e9,y:y-1e9}))), 12);
+  assert.equal(polygonArea(shape.map(({x,y}) => ({x:x*10,y:y*10}))), 1200);
+});
+
+test("polygon perimeter rejects finite side lengths whose sum overflows", () => {
+  assert.throws(() => polygonPerimeter([1e308, 1e308, 1]), /outside the supported numeric range/);
+});
+
 test("polygon area remains accurate when coordinates have a large shared offset", () => {
   const offset = 1_000_000_000_000;
   const translatedRectangle = [
