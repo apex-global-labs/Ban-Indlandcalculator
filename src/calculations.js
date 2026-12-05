@@ -200,6 +200,18 @@ export function polygonArea(vertices) {
     return (abC === 0 && onSegment(a, b, c)) || (abD === 0 && onSegment(a, b, d)) ||
       (cdA === 0 && onSegment(c, d, a)) || (cdB === 0 && onSegment(c, d, b));
   };
+  // Adjacent edges may share their common vertex, but must not retrace
+  // part of one another. The non-adjacent intersection loop below skips
+  // adjacent pairs, so explicitly reject collinear backtracking here.
+  for (let i = 0; i < points.length; i += 1) {
+    const previous = points[(i - 1 + points.length) % points.length];
+    const current = points[i];
+    const next = points[(i + 1) % points.length];
+    if (cross(previous, current, next) === 0 &&
+        (onSegment(previous, current, next) || onSegment(current, next, previous))) {
+      throw new Error("Self-intersecting polygons are not supported.");
+    }
+  }
   for (let i = 0; i < points.length; i += 1) {
     const nextI = (i + 1) % points.length;
     for (let j = i + 1; j < points.length; j += 1) {

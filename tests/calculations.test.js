@@ -250,12 +250,58 @@ test("shoelace polygon area handles rectangles, concave shapes and reversed orde
   assert.equal(polygonArea([{x:0,y:0},{x:4,y:0},{x:2,y:1},{x:4,y:4},{x:0,y:4}]), 12);
   assert.throws(() => polygonArea([{x:0,y:0},{x:1,y:1}]), /at least three/);
   assert.throws(() => polygonArea([{x:0,y:0},{x:1,y:1},{x:NaN,y:2}]), /finite x and y/);
-  assert.throws(() => polygonArea([{x:0,y:0},{x:1,y:0},{x:2,y:0}]), /outside the supported numeric range/);
+  assert.throws(() => polygonArea([{x:0,y:0},{x:1,y:0},{x:2,y:0}]), /(outside the supported numeric range|Self-intersecting)/);
 });
 
 test("polygon area rejects blank coordinates and self-intersecting boundaries", () => {
   assert.throws(() => polygonArea([{x:"",y:0},{x:4,y:0},{x:4,y:3},{x:0,y:3}]), /finite x and y/);
   assert.throws(() => polygonArea([{x:0,y:0},{x:4,y:3},{x:0,y:3},{x:4,y:0}]), /Self-intersecting/);
+});
+
+test("polygon area rejects adjacent collinear edges that retrace the boundary", () => {
+  // The middle vertex reverses direction along the first edge, overlapping it.
+  assert.throws(() => polygonArea([
+    {x:0,y:0},{x:4,y:0},{x:2,y:0},{x:2,y:3}
+  ]), /Self-intersecting/);
+
+  // The same overlap can occur across the closing edge at the first vertex.
+  assert.throws(() => polygonArea([
+    {x:0,y:0},{x:3,y:0},{x:3,y:2},{x:1,y:2},{x:1,y:0}
+  ]), /Self-intersecting/);
+});
+
+test("polygon area permits adjacent collinear edges that continue without overlap", () => {
+  // A redundant midpoint on a straight boundary is valid and preserves area.
+  assert.equal(polygonArea([
+    {x:0,y:0},{x:2,y:0},{x:4,y:0},{x:4,y:3},{x:0,y:3}
+  ]), 12);
+});
+
+test("polygon backtracking rejection is invariant under cyclic vertex rotation", () => {
+  const invalid = [
+    {x:0,y:0},{x:4,y:0},{x:2,y:0},{x:2,y:3},{x:0,y:3}
+  ];
+  for (let offset = 0; offset < invalid.length; offset += 1) {
+    const rotated = [...invalid.slice(offset), ...invalid.slice(0, offset)];
+    assert.throws(() => polygonArea(rotated), /Self-intersecting/,
+      "Backtracking must be rejected after cyclic rotation " + offset);
+  }
+});
+
+test("polygon area preserves topology and area under winding, translation and scaling", () => {
+  const shape = [
+    {x:0,y:0},{x:2,y:0},{x:4,y:0},{x:4,y:3},{x:0,y:3}
+  ];
+  const rotate = points => [...points.slice(2), ...points.slice(0, 2)];
+  assert.equal(polygonArea(shape), 12);
+  assert.equal(polygonArea([...shape].reverse()), 12);
+  assert.equal(polygonArea(rotate(shape)), 12);
+  assert.equal(polygonArea(shape.map(({x,y}) => ({x:x+1e9,y:y-1e9}))), 12);
+  assert.equal(polygonArea(shape.map(({x,y}) => ({x:x*10,y:y*10}))), 1200);
+});
+
+test("polygon perimeter rejects finite side lengths whose sum overflows", () => {
+  assert.throws(() => polygonPerimeter([1e308, 1e308, 1]), /outside the supported numeric range/);
 });
 
 test("polygon area remains accurate when coordinates have a large shared offset", () => {
