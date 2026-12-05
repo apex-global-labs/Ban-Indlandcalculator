@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { polygonArea, polygonPerimeter, heronArea, quadrilateralAreaFromDiagonal } from "../src/calculations.js";
+import { polygonArea, polygonPerimeter, heronArea, quadrilateralAreaFromDiagonal, rectangleArea, triangleAreaFromBaseHeight, ownershipArea, convertArea } from "../src/calculations.js";
 
 // Independent exact-integer oracle: unlike the production implementation,
 // this test computes the shoelace sum with BigInt before converting the final
@@ -78,4 +78,79 @@ test("polygon perimeter sums three-or-more positive side lengths and rejects ove
   assert.equal(polygonPerimeter([3, 4, 5, 6]), 18);
   assert.throws(() => polygonPerimeter([1e308, 1e308, 1]), /outside the supported numeric range/);
   assert.throws(() => polygonPerimeter("3,4,5"), /at least three side lengths/);
+});
+
+
+function seededRandom(seed) {
+  let state = seed >>> 0;
+  return () => {
+    state = (1664525 * state + 1013904223) >>> 0;
+    return state / 0x100000000;
+  };
+}
+
+test("deterministic property sweep: rectangles agree across rectangle, polygon, perimeter and quadrilateral engines", () => {
+  const random = seededRandom(0x1a2b3c4d);
+  for (let index = 0; index < 250; index += 1) {
+    const width = 1 + Math.floor(random() * 10000);
+    const height = 1 + Math.floor(random() * 10000);
+    const x = Math.floor(random() * 200000) - 100000;
+    const y = Math.floor(random() * 200000) - 100000;
+    const diagonal = Math.hypot(width, height);
+    const vertices = [{x,y},{x:x+width,y},{x:x+width,y:y+height},{x,y:y+height}];
+    const expectedArea = width * height;
+    const expectedPerimeter = 2 * (width + height);
+    assert.equal(polygonArea(vertices), expectedArea, "rectangle area case " + index);
+    assert.equal(polygonArea([...vertices].reverse()), expectedArea, "reverse winding case " + index);
+    assert.equal(polygonArea([...vertices.slice(1), vertices[0]]), expectedArea, "cyclic rotation case " + index);
+    assert.equal(polygonPerimeter([width,height,width,height]), expectedPerimeter, "perimeter case " + index);
+    const splitArea = quadrilateralAreaFromDiagonal(width,height,width,height,diagonal);
+    assert.ok(Math.abs(splitArea - expectedArea) <= Math.max(1, expectedArea) * 2e-12,
+      "quadrilateral split case " + index);
+  }
+});
+
+test("deterministic property sweep: Heron and quadrilateral areas scale by the square of the length factor", () => {
+  const random = seededRandom(0x5eed1234);
+  for (let index = 0; index < 150; index += 1) {
+    const a = 3 + Math.floor(random() * 500);
+    const b = 3 + Math.floor(random() * 500);
+    const c = 3 + Math.floor(random() * 500);
+    const largest = Math.max(a,b,c);
+    const smallest = Math.min(a,b,c);
+    const middle = a + b + c - largest - smallest;
+    if (smallest <= largest - middle) continue;
+    const factor = [0.125, 0.5, 2, 8, 16][index % 5];
+    const base = heronArea(a,b,c);
+    const scaled = heronArea(a*factor,b*factor,c*factor);
+    assert.ok(Math.abs(scaled / (base * factor * factor) - 1) < 2e-12,
+      "Heron scale invariance case " + index);
+    const diagonal = Math.hypot(a,b);
+    const quad = quadrilateralAreaFromDiagonal(a,b,a,b,diagonal);
+    const scaledQuad = quadrilateralAreaFromDiagonal(a*factor,b*factor,a*factor,b*factor,diagonal*factor);
+    assert.ok(Math.abs(scaledQuad / (quad * factor * factor) - 1) < 2e-12,
+      "Quadrilateral scale invariance case " + index);
+  }
+});
+
+test("near-degenerate triangle boundary stays consistent across scale factors", () => {
+  for (const factor of [1e-100, 1e-20, 1, 1e20, 1e100]) {
+    const valid = heronArea(1e8*factor, 1e8*factor, 1*factor);
+    assert.ok(Number.isFinite(valid) && valid > 0, "valid skinny triangle factor " + factor);
+    assert.throws(() => heronArea(1e8*factor, (1e8-2)*factor, 1*factor),
+      /cannot form a triangle/, "invalid triangle factor " + factor);
+  }
+});
+
+test("cross-calculator mathematical identities agree within floating-point tolerance", () => {
+  const rect = rectangleArea(4,3);
+  assert.equal(rect, 12);
+  assert.equal(polygonArea([{x:0,y:0},{x:4,y:0},{x:4,y:3},{x:0,y:3}]), rect);
+  assert.equal(quadrilateralAreaFromDiagonal(4,3,4,3,5), rect);
+  assert.equal(triangleAreaFromBaseHeight(3,4), heronArea(3,4,5));
+  assert.equal(heronArea(3,4,5), 6);
+  assert.equal(ownershipArea(rect, 1, 1).area, convertArea(rect, "sqm", "sqm"));
+  assert.equal(quadrilateralAreaFromDiagonal(3,4,3,4,5), 12);
+  assert.equal(polygonPerimeter([4,3,4,3]), 14);
+  assert.equal(polygonPerimeter([5,5,5,5]), 20);
 });
