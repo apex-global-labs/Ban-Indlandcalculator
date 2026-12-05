@@ -194,8 +194,10 @@ function renderTool(){
       input=document.createElement("select");
       for(const key of field.options){const option=document.createElement("option");option.value=key;option.textContent=unitLabel(key);input.append(option);}
       input.value=field.default || field.options[0];
+      for(const option of input.options) option.defaultSelected=option.value===input.value;
     }else{
       input=document.createElement("input");input.type="number";input.min=field.min;input.step=field.step;input.inputMode="decimal";input.placeholder=field.label;input.value=field.default||"";
+      input.defaultValue=field.default||"";
     }
     input.id=`field-${field.name}`;input.name=field.name;input.required=true;
       if(field.type==="number" && !field.min && activeTool!=="polygon") input.min="0";
