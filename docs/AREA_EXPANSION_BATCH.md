@@ -59,3 +59,14 @@
 - A separate research audit was added as `docs/REGIONAL_UNIT_EVIDENCE_AUDIT_2026-12-05.md`. It records government-source discrepancies for Bangladesh Decimal/Katha/Bigha/Kani, West Bengal Katha/Bigha/Chhatak and Assam-specific units. No regional factors were enabled or changed in application code.
 - Documentation-only commit: `dc04ee8ed5a6b708c0543608f61c843ae395bd43`. Application code is unchanged from the exact-head QA candidate above; no workflow was triggered for the documentation-only change.
 - Manual Android/iPhone, physical keyboard, NVDA, VoiceOver, production post-deployment and regional profile approval remain NOT VERIFIED. This PR is still Draft and remains dependent on PR #32.
+
+
+## Regional area-unit profile integration — 2026-12-05
+
+- Added a source-backed, opt-in Assam, India profile to the existing Area Converter.
+- Factors follow the Government of India's API Setu Annexure Tables 1.2–1.3: 1 Lessa = 144 sq ft; 1 Assam Katha = 5 Lessa = 720 sq ft; 1 Assam Bigha = 4 Katha = 2,880 sq ft.
+- International units remain available in both profiles; the Assam profile is explicitly scoped and labelled “Assam, India only”.
+- The selected profile is preserved when the converter is rerendered and is restored before saved from/to units are applied.
+- Calculation and browser tests cover factor relationships, opt-in switching, source attribution, geographic scope and workspace restoration.
+- Bangladesh and West Bengal local factors remain disabled because the evidence audit identified unresolved source discrepancies.
+- Implementation is on PR #33 only. Exact-head CI and Lighthouse are pending; this is not a QA PASS, merge or deployment checkpoint.
