@@ -199,7 +199,32 @@ export function polygonArea(vertices) {
       throw new Error("Consecutive polygon vertices must be distinct.");
     }
   }
-  const cross = (a, b, c) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+  // Exact orientation sign for IEEE-754 inputs. Ordinary determinant arithmetic
+  // can overflow or round a tiny non-zero turn to zero at extreme coordinate scales.
+  const floatParts = value => {
+    const view = new DataView(new ArrayBuffer(8));
+    view.setFloat64(0, value, false);
+    const bits = view.getBigUint64(0, false);
+    const negative = (bits >> 63n) !== 0n;
+    const exponentBits = Number((bits >> 52n) & 0x7ffn);
+    const fraction = bits & ((1n << 52n) - 1n);
+    if (exponentBits === 0 && fraction === 0n) return { mantissa: 0n, exponent: 0 };
+    const mantissa = exponentBits === 0 ? fraction : (1n << 52n) | fraction;
+    return {
+      mantissa: negative ? -mantissa : mantissa,
+      exponent: exponentBits === 0 ? -1074 : exponentBits - 1023 - 52
+    };
+  };
+  const exactOrientation = (a, b, point) => {
+    const values = [a.x, a.y, b.x, b.y, point.x, point.y].map(floatParts);
+    const minExponent = Math.min(...values.filter(part => part.mantissa !== 0n).map(part => part.exponent));
+    const scaled = values.map(part => part.mantissa === 0n ? 0n :
+      part.mantissa << BigInt(part.exponent - minExponent));
+    const [ax, ay, bx, by, px, py] = scaled;
+    const determinant = (bx - ax) * (py - ay) - (by - ay) * (px - ax);
+    return determinant > 0n ? 1 : determinant < 0n ? -1 : 0;
+  };
+  const cross = exactOrientation;
   const onSegment = (a, b, p) =>
     Math.min(a.x, b.x) <= p.x && p.x <= Math.max(a.x, b.x) &&
     Math.min(a.y, b.y) <= p.y && p.y <= Math.max(a.y, b.y);
@@ -244,13 +269,27 @@ export function polygonArea(vertices) {
   if (localPoints.some(point => !Number.isFinite(point.x) || !Number.isFinite(point.y))) {
     throw new Error("Polygon coordinates exceed the supported numeric range.");
   }
-  let twiceArea = 0;
+  const scale = Math.max(...localPoints.flatMap(point => [Math.abs(point.x), Math.abs(point.y)]));
+  if (!Number.isFinite(scale) || scale === 0) {
+    throw new Error("Polygon coordinates exceed the supported numeric range.");
+  }
+  // Normalize before products and accumulation. This avoids overflowing the
+  // shoelace double-area when the final area itself is still representable.
+  let normalizedTwiceArea = 0;
+  let compensation = 0;
   for (let i = 0; i < localPoints.length; i += 1) {
     const current = localPoints[i];
     const next = localPoints[(i + 1) % localPoints.length];
-    twiceArea += current.x * next.y - next.x * current.y;
+    const term = (current.x / scale) * (next.y / scale) -
+      (next.x / scale) * (current.y / scale);
+    const adjusted = term - compensation;
+    const sum = normalizedTwiceArea + adjusted;
+    compensation = (sum - normalizedTwiceArea) - adjusted;
+    normalizedTwiceArea = sum;
   }
-  const area = Math.abs(twiceArea) / 2;
+  const normalizedArea = Math.abs(normalizedTwiceArea) / 2;
+  const rootArea = scale * Math.sqrt(normalizedArea);
+  const area = rootArea * rootArea;
   return positiveFiniteResult(area, "Polygon area");
 }
 
