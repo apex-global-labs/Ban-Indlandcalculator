@@ -317,3 +317,163 @@ test("all fourteen bilingual calculator routes validate invalid input and keep r
     await new Promise(resolve => server.close(resolve));
   }
 });
+
+
+test("keyboard, focus, announcements and mobile interaction are accessible on all fourteen calculator routes", async t => {
+  const server = createServer(async (req, res) => {
+    try {
+      const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+      const relativePath = pathname === "/" ? "index.html" : pathname.slice(1);
+      const filePath = normalize(join(root, relativePath));
+      const pathFromRoot = relative(root, filePath);
+      if (pathFromRoot.startsWith("..") || isAbsolute(pathFromRoot)) throw new Error("Invalid path");
+      const body = await readFile(filePath);
+      const extension = extname(filePath);
+      const mime = extension === ".html" ? "text/html; charset=utf-8" :
+        extension === ".css" ? "text/css; charset=utf-8" :
+        extension === ".js" ? "text/javascript; charset=utf-8" : "application/octet-stream";
+      res.writeHead(200, { "content-type": mime });
+      res.end(body);
+    } catch {
+      res.writeHead(404);
+      res.end("Not found");
+    }
+  });
+  await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
+  const baseUrl = `http://127.0.0.1:${server.address().port}`;
+  const browserType = ({ chromium, firefox, webkit })[process.env.PLAYWRIGHT_BROWSER || "chromium"];
+  if (!browserType) throw new Error(`Unsupported PLAYWRIGHT_BROWSER: ${process.env.PLAYWRIGHT_BROWSER}`);
+  let browser;
+  try {
+    browser = await browserType.launch({ headless: true });
+    const page = await browser.newPage({ viewport: { width: 320, height: 800 } });
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: { writeText: async text => { window.__copiedText = text; } }
+      });
+    });
+    const pageErrors = [];
+    page.on("pageerror", error => pageErrors.push(error.message));
+
+    for (const fixture of fixtures) {
+      for (const language of ["bn", "en"]) {
+        const route = language === "bn"
+          ? `calculators/${fixture.slug}.html`
+          : `en/calculators/${fixture.slug}.html`;
+        await page.goto(`${baseUrl}/${route}`);
+        const skip = page.locator(".skip-link");
+        const main = page.locator("#main-content");
+        const form = page.locator("#calculator-form");
+        const error = page.locator("#form-error");
+        const result = page.locator("#result");
+        const resultValue = page.locator("#result-value");
+        const copy = page.locator('#calculator-form [data-action="copy"]');
+        const reset = page.locator('#calculator-form [data-action="reset"]');
+        const submit = page.locator('#calculator-form button[type="submit"]');
+
+        assert.equal(await skip.count(), 1, `${route} has one skip link`);
+        assert.ok((await skip.innerText()).trim().length > 0, `${route} skip link has a localized name`);
+        assert.equal(await main.getAttribute("tabindex"), "-1", `${route} main landmark is programmatically focusable`);
+        assert.equal(await form.getAttribute("aria-labelledby"), "tool-title", `${route} form has an accessible name`);
+        assert.equal(await result.getAttribute("role"), "status");
+        assert.equal(await result.getAttribute("aria-live"), "polite");
+        assert.equal(await result.getAttribute("aria-atomic"), "true");
+        assert.equal(await error.getAttribute("role"), "alert");
+        assert.equal(await error.getAttribute("aria-atomic"), "true");
+
+        // The first keyboard stop is the skip link; Enter moves focus to main content.
+        await page.keyboard.press("Tab");
+        assert.equal(await page.evaluate(() => document.activeElement?.className), "skip-link", `${route} skip link is first in tab order`);
+        await page.keyboard.press("Enter");
+        assert.equal(await page.evaluate(() => document.activeElement?.id), "main-content", `${route} skip link moves focus to main`);
+
+        const firstFieldName = Object.keys(fixture.inputs)[0];
+        const firstField = page.locator(`#field-${firstFieldName}`);
+        const firstFieldId = `field-${firstFieldName}`;
+        // Reach the first form field through keyboard navigation only.
+        let reachedFirstField = false;
+        for (let i = 0; i < 35; i++) {
+          await page.keyboard.press("Tab");
+          const activeId = await page.evaluate(() => document.activeElement?.id);
+          if (activeId === firstFieldId) { reachedFirstField = true; break; }
+        }
+        assert.equal(reachedFirstField, true, `${route} keyboard order reaches the first field`);
+        assert.equal(await firstField.evaluate(el => el.labels?.length > 0), true, `${route} first field has a programmatic label`);
+        await page.keyboard.press("Enter");
+        assert.equal(await page.evaluate(() => document.activeElement?.id), firstFieldId,
+          `${route} invalid submission returns focus to the first invalid field`);
+        assert.equal(await firstField.getAttribute("aria-invalid"), "true");
+        assert.equal(await firstField.getAttribute("aria-describedby"), "form-error");
+        assert.ok((await error.innerText()).trim().length > 0, `${route} announces validation error`);
+        assert.equal(await resultValue.innerText(), "—");
+
+        // Editing the focused field clears the obsolete error; all inputs remain label-associated.
+        await firstField.fill(fixture.inputs[firstFieldName]);
+        assert.equal((await error.innerText()).trim(), "");
+        assert.equal(await firstField.getAttribute("aria-invalid"), null);
+        for (const [name, value] of Object.entries(fixture.inputs)) {
+          const field = page.locator(`#field-${name}`);
+          assert.equal(await field.evaluate(el => el.labels?.length > 0), true, `${route} ${name} has a label`);
+          await field.fill(value);
+        }
+        for (const [name, value] of Object.entries(fixture.selects || {})) {
+          const field = page.locator(`#field-${name}`);
+          assert.equal(await field.evaluate(el => el.labels?.length > 0), true, `${route} ${name} has a label`);
+          await field.selectOption(value);
+        }
+
+        // Tab from the final input through optional polygon controls to Calculate, then activate with Enter.
+        let reachedSubmit = false;
+        for (let i = 0; i < 6; i++) {
+          await page.keyboard.press("Tab");
+          if (await page.evaluate(el => document.activeElement === el, await submit.elementHandle())) {
+            reachedSubmit = true;
+            break;
+          }
+        }
+        assert.equal(reachedSubmit, true, `${route} keyboard order reaches Calculate`);
+        await page.keyboard.press("Enter");
+        assert.equal(normalizedNumber(await resultValue.innerText()), fixture.expected, `${route} keyboard calculation`);
+        assert.equal(await copy.isDisabled(), false);
+        assert.equal(await result.getAttribute("role"), "status");
+
+        // Copy and reset can both be operated without a pointer.
+        await page.keyboard.press("Tab");
+        assert.equal(await page.evaluate(() => document.activeElement?.dataset?.action), "reset");
+        await page.keyboard.press("Tab");
+        assert.equal(await page.evaluate(() => document.activeElement?.dataset?.action), "copy");
+        await page.keyboard.press("Enter");
+        assert.ok(await page.evaluate(() => window.__copiedText?.length > 0), `${route} keyboard copy works`);
+        await page.keyboard.press("Shift+Tab");
+        await page.keyboard.press("Enter");
+        assert.equal(await resultValue.innerText(), "—");
+        assert.equal(await copy.isDisabled(), true);
+        assert.equal(await page.evaluate(() => document.activeElement?.id), firstFieldId,
+          `${route} reset returns focus to the first field`);
+
+        // Mobile-sized layout: controls keep a 44px minimum target and remain operable.
+        const buttons = page.locator("button:visible");
+        for (let i = 0; i < await buttons.count(); i++) {
+          const box = await buttons.nth(i).boundingBox();
+          assert.ok(box && box.height >= 44, `${route} visible button ${i} meets 44px target height`);
+        }
+        await firstField.fill(fixture.inputs[firstFieldName]);
+        for (const [name, value] of Object.entries(fixture.inputs)) {
+          await page.locator(`#field-${name}`).fill(value);
+        }
+        for (const [name, value] of Object.entries(fixture.selects || {})) {
+          await page.locator(`#field-${name}`).selectOption(value);
+        }
+        await submit.tap();
+        assert.equal(normalizedNumber(await resultValue.innerText()), fixture.expected,
+          `${route} mobile viewport calculation remains operable`);
+      }
+    }
+    assert.deepEqual(pageErrors, [], "Accessibility interaction flows must not create browser exceptions");
+    t.diagnostic(`Validated keyboard navigation, focus recovery, live status, copy/reset and 320px mobile interaction on ${fixtures.length} calculators × 2 languages = ${fixtures.length * 2} routes in ${process.env.PLAYWRIGHT_BROWSER || "chromium"}.`);
+  } finally {
+    await browser?.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});
