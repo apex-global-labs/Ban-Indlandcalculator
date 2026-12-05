@@ -98,8 +98,8 @@
     </section>
 
     <section class="workspace-section" id="workspace" aria-labelledby="workspace-title">
-      <div class="workspace-heading"><div><p class="eyebrow">LOCAL • PRIVATE</p><h2 id="workspace-title">My Land Calculator Workspace</h2></div><span class="workspace-local-badge">This browser only</span></div>
-      <p class="workspace-intro">When enabled, Saved Projects, History and Favorites stay in this browser on this device. No account is required and nothing is uploaded to an app server.</p>
+      <div class="workspace-heading"><div><p class="eyebrow">LOCAL • PRIVATE</p><h2 id="workspace-title">My Land Calculator Workspace</h2></div><div class="workspace-heading-actions"><span class="workspace-local-badge">This browser only</span><button class="secondary-button" id="pwa-install" type="button" hidden>Install app</button></div></div>
+      <p class="workspace-intro">When enabled, Saved Projects, History and Favorites stay in this browser on this device. No account is required and nothing is uploaded to an app server.</p><p id="pwa-status" class="workspace-message" role="status" aria-live="polite"></p>
       <button class="primary-button" id="workspace-enable" type="button">Enable local workspace</button>
       <div id="workspace-panel" hidden>
         <div class="workspace-save-row"><label for="workspace-project-name">Project name</label><input id="workspace-project-name" type="text" maxlength="120" placeholder="e.g. North-side plot"><button class="primary-button" id="workspace-save" type="button">Save current calculation</button></div>
