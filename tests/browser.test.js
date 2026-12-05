@@ -149,8 +149,8 @@ test("browser smoke: all eight calculators, language, theme and mobile layout", 
       assert.equal(relatedCount, 4);
     }
   }
-  assert.equal(staticSeoTitles.size, 14, "all sixteen calculator routes must have unique static titles");
-  assert.equal(staticSeoDescriptions.size, 14, "all fourteen calculator routes must have unique static meta descriptions");
+  assert.equal(staticSeoTitles.size, 16, "all sixteen calculator routes must have unique static titles");
+  assert.equal(staticSeoDescriptions.size, 16, "all sixteen calculator routes must have unique static meta descriptions");
   await page.goto(baseUrl);
   await page.locator("#tool-title").waitFor();
   const homeSchema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
