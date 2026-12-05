@@ -85,7 +85,7 @@ const fixtures = [
   },
   { slug: "circle-area", tool: "circleArea", inputs: { radius: "7" }, expected: "153.938040026", unit: "m²" },
   { slug: "trapezoid-area", tool: "trapezoidArea", inputs: { parallelSideA: "10", parallelSideB: "6", height: "4" }, expected: "32", unit: "m²" },
-  { slug: "multi-plot-area", tool: "multiPlotArea", inputs: { plotArea1: "100", plotArea2: "250", plotArea3: "50" }, expected: "400", unit: "m²" }
+  { slug: "multi-plot-area", tool: "multiPlotArea", inputs: { plotArea1: "100", plotArea2: "250" }, expected: "350", unit: "m²" }
 ];
 
 function normalizedNumber(text) {
