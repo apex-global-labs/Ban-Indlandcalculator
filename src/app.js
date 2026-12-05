@@ -252,7 +252,7 @@ function renderTool(){
       if(!polygonPlotTransform){activeSvg.dataset.dragBlocked="missing-transform";return;}
       if(polygonEditorVertices.length!==polygonVertexCount){activeSvg.dataset.dragBlocked="vertex-count-mismatch:"+polygonEditorVertices.length+"/"+polygonVertexCount;return;}
       delete activeSvg.dataset.dragBlocked;
-      const handle=event.target.closest?.(".plot-vertex");
+      const handle=event.target.closest?.(".plot-vertex, .plot-vertex-hit");
       let nearest=handle?Number(handle.dataset.vertexIndex):-1;
       if(nearest<0){
         const rect=activeSvg.getBoundingClientRect(),px=(event.clientX-rect.left)*600/rect.width,py=(event.clientY-rect.top)*400/rect.height;
@@ -356,7 +356,7 @@ function drawPolygonEditor(){
   const points=polygonEditorVertices.map(p=>({x:300+(p.x-midX)*scale,y:200-(p.y-midY)*scale}));
   const shape=document.createElementNS(ns,"polygon");shape.setAttribute("points",points.map(p=>p.x+","+p.y).join(" "));shape.setAttribute("class",invalid?"plot-shape plot-shape-invalid":"plot-shape");svg.append(shape);
   points.forEach((p,i)=>{
-    const circle=document.createElementNS(ns,"circle");circle.setAttribute("cx",p.x);circle.setAttribute("cy",p.y);circle.setAttribute("r","10");circle.setAttribute("class","plot-vertex");circle.dataset.vertexIndex=String(i);circle.setAttribute("tabindex","0");circle.setAttribute("role","button");circle.setAttribute("aria-label",`${t("vertexNumber")} ${i+1}: X ${polygonEditorVertices[i].x}, Y ${polygonEditorVertices[i].y}`);svg.append(circle);
+    // Larger transparent target improves touch precision without changing the visible handle.\n    const hit=document.createElementNS(ns,"circle");hit.setAttribute("cx",p.x);hit.setAttribute("cy",p.y);hit.setAttribute("r","22");hit.setAttribute("class","plot-vertex-hit");hit.dataset.vertexIndex=String(i);hit.setAttribute("aria-hidden","true");hit.setAttribute("focusable","false");svg.append(hit);\n    const circle=document.createElementNS(ns,"circle");circle.setAttribute("cx",p.x);circle.setAttribute("cy",p.y);circle.setAttribute("r","10");circle.setAttribute("class","plot-vertex");circle.dataset.vertexIndex=String(i);circle.setAttribute("tabindex","0");circle.setAttribute("role","button");circle.setAttribute("aria-label",`${t("vertexNumber")} ${i+1}: X ${polygonEditorVertices[i].x}, Y ${polygonEditorVertices[i].y}`);svg.append(circle);
     const label=document.createElementNS(ns,"text");label.setAttribute("x",p.x+13);label.setAttribute("y",p.y-13);label.setAttribute("class","plot-vertex-label");label.textContent=String(i+1);svg.append(label);
   });
   status.textContent=invalid?t("plotInvalid"):t("plotReady");
