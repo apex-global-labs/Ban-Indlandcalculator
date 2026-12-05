@@ -192,3 +192,25 @@ This acceptance remains open until the evidence is populated and reviewed.
 - PR #28 post-merge Core CI: [Run #47511984142](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47511984142), all three browser jobs PASS.
 - PR #28 Pages deploy and public smoke: [Run #47511984156](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47511984156), deploy and public route/assets/SEO smoke PASS.
 - These records establish automated regression/deployment only. They do not change any NOT VERIFIED status in Sections 2–6.
+
+
+## 6. User-reported live-site session (2026-12-05)
+
+The site owner reported completing a manual session on the currently live GitHub Pages site:
+https://apex-global-labs.github.io/Ban-Indlandcalculator/
+
+| Session | User-reported environment | Reported outcome | Evidence classification |
+|---|---|---|---|
+| Android physical device | Android phone; latest available OS; latest stable Chrome (exact versions not supplied) | PASS reported by site owner | USER-REPORTED; not independently witnessed |
+| iPhone physical device | iPhone 17; latest available iOS; latest Safari (exact versions not supplied) | PASS reported by site owner | USER-REPORTED; not independently witnessed |
+| Hardware keyboard | Latest available OS/browser; exact host device and browser version not supplied | PASS reported by site owner | USER-REPORTED; detailed KEY test IDs not supplied |
+| NVDA | Latest available OS/browser; exact OS, browser and NVDA versions not supplied | PASS reported by site owner | USER-REPORTED; detailed SR test IDs and speech observations not supplied |
+| VoiceOver | Latest available OS/browser; exact OS, Safari and VoiceOver versions not supplied | PASS reported by site owner | USER-REPORTED; detailed SR test IDs and speech observations not supplied |
+
+**Interpretation and release limitation**
+
+- These are recorded as user-reported outcomes, not independently verified test results. No screenshots were supplied; written user reports are retained as the evidence source.
+- The session was performed against the live site before PR #32 and PR #33 were merged. It therefore does not validate the new Draft branch commits.
+- Do not change the per-test NOT RUN cells above to PASS without a test-ID-level observation record. The report supports that a test session was performed, but does not identify which of the 18 mobile checks, 20 routes, keyboard checks or screen-reader announcements were exercised.
+- After PR #32 is deployed, repeat the relevant checks on the deployed commit. Capture exact OS/browser/AT versions when available and record route coverage and actual observed keyboard/speech behavior.
+- This report does not establish WCAG conformance or independently verified accessibility acceptance.
