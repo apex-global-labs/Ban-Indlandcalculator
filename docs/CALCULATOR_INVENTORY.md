@@ -1,6 +1,6 @@
 # Calculator Inventory
 
-**Status:** Seven Core tools are implemented. The merged PR head passed Chromium/Firefox/WebKit; subsequent Node 24 main-branch CI is tracked separately. GitHub Pages deployment succeeded, while live HTTP acceptance, physical-device checks and jurisdiction-specific regional-unit verification remain pending.  
+**Status:** Main currently ships seven Core tools. This Draft batch contains nine additional/expanded calculator candidates (Map Scale plus Rectangular Perimeter and Plot Price Comparison) and must not be counted as shipped until exact-head CI and merge/deployment gates pass. The merged PR head passed Chromium/Firefox/WebKit; subsequent Node 24 main-branch CI is tracked separately. GitHub Pages deployment succeeded, while live HTTP acceptance, physical-device checks and jurisdiction-specific regional-unit verification remain pending.  
 **Source of initial names:** Earlier project scope notes; current implementation evidence is listed below.  
 **Rule:** IMPLEMENTED means code exists, not that the calculator has passed full QA.
 
@@ -137,3 +137,12 @@ Do not mark a calculator PASS until the source implementation has been inspected
 - CALC-011 Map Scale is implemented only on open Draft PR #10; its exact-head three-browser CI passes, but it is not part of main or production.
 - The regional-unit source register is merged, but no local unit factor is approved for runtime use.
 - 2D Plot Designer in PR #9 is an Advanced visualization draft, not a new calculator formula or a replacement for the existing Polygon Area calculator.
+
+
+## Draft implementation batch — 2026-12-05
+
+- PR #32 currently integrates the bilingual Map Scale candidate from PR #10, plus Rectangular Perimeter and Plot Price Comparison.
+- The draft candidate inventory is now ten calculator experiences in the shared runtime: seven existing Core calculators, Map Scale, Rectangular Perimeter and Plot Price Comparison. This is a branch-level count only; main remains at seven shipped calculators until acceptance and merge.
+- Dedicated calculator routes in this batch: ten calculators × two languages = 20 URLs. The sitemap allowlist includes 26 total URLs including homepages and four public pages.
+- Regional units remain disabled pending jurisdiction-specific authoritative evidence.
+- PR #20 2D Plot Designer, Workspace, Export and PWA are not yet integrated into this batch and must not be counted as implemented.
