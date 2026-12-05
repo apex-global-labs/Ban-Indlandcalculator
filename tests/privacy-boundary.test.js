@@ -75,3 +75,15 @@ test("opt-in workspace uses browser-local IndexedDB only and does not transmit p
   assert.match(privacy, /IndexedDB/);
   assert.match(privacy, /JSON Backup/);
 });
+
+
+test("PWA caches only same-origin public assets and does not persist calculator inputs", async () => {
+  const worker = await readFile(join(root, "service-worker.js"), "utf8");
+  const registration = await readFile(join(root, "src/pwa.js"), "utf8");
+  assert.match(registration, /navigator\.serviceWorker\.register/);
+  assert.match(worker, /request\.method !== "GET"/);
+  assert.match(worker, /url\.origin !== self\.location\.origin/);
+  assert.match(worker, /offline\.html/);
+  assert.doesNotMatch(worker, /localStorage|sessionStorage|indexedDB|document\.cookie/i);
+  assert.doesNotMatch(registration, /fetch\s*\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage/i);
+});
