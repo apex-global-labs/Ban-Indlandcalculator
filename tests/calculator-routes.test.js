@@ -283,6 +283,10 @@ test("all fourteen bilingual calculator routes validate invalid input and keep r
           assert.equal(await page.locator(`#field-${name}`).inputValue(), expectedResetValue,
             `${route} reset restores the default for ${name}`);
         }
+        if (fixture.tool === "converter") {
+          assert.equal(await page.locator("#field-from").inputValue(), "acre", `${route} reset restores source unit`);
+          assert.equal(await page.locator("#field-to").inputValue(), "sqft", `${route} reset restores target unit`);
+        }
       }
     }
     assert.deepEqual(pageErrors, [], "Invalid-input flows must not create browser exceptions");
