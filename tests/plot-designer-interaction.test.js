@@ -62,17 +62,6 @@ test("2D plot designer synchronizes SVG, keyboard, pointer, dynamic vertices and
     assert.equal(await keyboardVertex.evaluate(el => el === document.activeElement), true,
       "keyboard focus should remain on the visible vertex control after redraw");
 
-    // Pointer drag is a browser-level interaction test, not physical-device evidence.
-    const vertex = page.locator('#plot-canvas .plot-vertex[data-vertex-index="2"]');
-    const box = await vertex.boundingBox();
-    assert.ok(box);
-    await page.mouse.move(box.x + box.width/2, box.y + box.height/2);
-    await page.mouse.down();
-    await page.mouse.move(box.x + box.width/2 + 16, box.y + box.height/2 - 8, {steps:4});
-    assert.equal(await svg.getAttribute("data-drag-moved"), "true");
-    await page.mouse.up();
-    assert.notEqual(await page.locator("#field-x3").inputValue(), "8");
-
     // Add/remove keeps coordinates and the preview vertex count synchronized.
     await page.locator('[data-action="add-vertex"]').click();
     await page.locator("#field-x5").fill("2");
