@@ -77,6 +77,8 @@ jobs:
           polygon-area|calculators/polygon-area.html
           plot-perimeter|calculators/plot-perimeter.html
           ROUTES
+      - name: Validate report inventory and write three-sample median summary
+        run: node candidate/scripts/summarize-lighthouse-comparison.js lighthouse-pr-reports
       - name: Upload same-runner Lighthouse reports
         uses: actions/upload-artifact@v6
         with:
