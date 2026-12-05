@@ -31,14 +31,37 @@ function positiveFiniteResult(value, label) {
   return value;
 }
 
+function multiplyDividePositive(value, multiplier, divisor, label) {
+  const ratio = multiplier / divisor;
+  if (Number.isFinite(ratio) && ratio > 0) {
+    return positiveFiniteResult(value * ratio, label);
+  }
+  if (ratio === Infinity) {
+    // When the unit ratio overflows, divide the amount first. If that
+    // quotient underflows, multiply first instead; the latter ordering can
+    // still preserve a representable final result.
+    const quotient = value / divisor;
+    const result = quotient > 0 && Number.isFinite(quotient)
+      ? quotient * multiplier
+      : (value * multiplier) / divisor;
+    return positiveFiniteResult(result, label);
+  }
+  if (ratio === 0) {
+    const product = value * multiplier;
+    const result = product > 0 && Number.isFinite(product)
+      ? product / divisor
+      : (value / divisor) * multiplier;
+    return positiveFiniteResult(result, label);
+  }
+  throw new Error(`${label} result is outside the supported numeric range.`);
+}
+
 export function convertArea(value, fromUnit, toUnit) {
   const amount = positiveFinite(value, "Area");
   const from = AREA_UNITS[fromUnit];
   const to = AREA_UNITS[toUnit];
   if (!from || !to) throw new Error("Unsupported area unit.");
-  // Form the unit ratio first so an intermediate square-metre product cannot
-  // overflow when the final converted value is still representable.
-  return positiveFiniteResult(amount * (from.squareMetres / to.squareMetres), "Area conversion");
+  return multiplyDividePositive(amount, from.squareMetres, to.squareMetres, "Area conversion");
 }
 
 export function rectangleArea(length, width) {
@@ -166,7 +189,7 @@ export function convertAreaWithProfile(value, fromUnit, toUnit, profile) {
   const to = profile.units[toUnit];
   if (!from || !to) throw new Error("Unsupported regional area unit for this jurisdiction.");
   const amount = positiveFinite(value, "Area");
-  return positiveFiniteResult(amount * (from.squareMetres / to.squareMetres), "Area conversion");
+  return multiplyDividePositive(amount, from.squareMetres, to.squareMetres, "Area conversion");
 }
 
 /** Perimeter of a polygon from its ordered side lengths. */
@@ -175,8 +198,18 @@ export function polygonPerimeter(sideLengths) {
     throw new Error("A polygon needs at least three side lengths.");
   }
   const sides = sideLengths.map((side, index) => positiveFinite(side, `Side ${index + 1}`));
-  const total = sides.reduce((sum, side) => sum + side, 0);
-  return positiveFiniteResult(total, "Polygon perimeter");
+  // Neumaier compensated summation retains small positive sides that would
+  // otherwise disappear when added after a much larger side.
+  let sum = 0;
+  let compensation = 0;
+  for (const side of sides) {
+    const next = sum + side;
+    compensation += Math.abs(sum) >= Math.abs(side)
+      ? (sum - next) + side
+      : (side - next) + sum;
+    sum = next;
+  }
+  return positiveFiniteResult(sum + compensation, "Polygon perimeter");
 }
 
 /**
