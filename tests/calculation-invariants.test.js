@@ -154,3 +154,98 @@ test("cross-calculator mathematical identities agree within floating-point toler
   assert.equal(polygonPerimeter([4,3,4,3]), 14);
   assert.equal(polygonPerimeter([5,5,5,5]), 20);
 });
+
+
+function convexHull(points) {
+  const sorted = [...new Map(points.map(point => [point.x + "," + point.y, point])).values()]
+    .sort((left, right) => left.x - right.x || left.y - right.y);
+  const turn = (a, b, p) =>
+    (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x);
+  const lower = [];
+  for (const point of sorted) {
+    while (lower.length >= 2 && turn(lower.at(-2), lower.at(-1), point) <= 0) lower.pop();
+    lower.push(point);
+  }
+  const upper = [];
+  for (const point of [...sorted].reverse()) {
+    while (upper.length >= 2 && turn(upper.at(-2), upper.at(-1), point) <= 0) upper.pop();
+    upper.push(point);
+  }
+  return [...lower.slice(0, -1), ...upper.slice(0, -1)];
+}
+
+function distance(a, b) {
+  return Math.hypot(b.x - a.x, b.y - a.y);
+}
+
+function assertClose(actual, expected, label, tolerance = 5e-11) {
+  const scale = Math.max(1, Math.abs(expected));
+  assert.ok(Number.isFinite(actual) && Math.abs(actual - expected) <= scale * tolerance,
+    label + ": expected " + expected + ", got " + actual);
+}
+
+test("seeded convex polygon oracle sweep: area, winding, rotation, translation, scale and perimeter", () => {
+  const random = seededRandom(0x71c0ffee);
+  let accepted = 0;
+  for (let attempt = 0; attempt < 400 && accepted < 300; attempt += 1) {
+    const points = Array.from({ length: 36 }, () => ({
+      x: Math.floor(random() * 40001) - 20000,
+      y: Math.floor(random() * 40001) - 20000
+    }));
+    const hull = convexHull(points);
+    if (hull.length < 3) continue;
+    const expected = exactIntegerPolygonArea(hull);
+    assertClose(polygonArea(hull), expected, "convex polygon area " + accepted, 1e-12);
+    assertClose(polygonArea([...hull].reverse()), expected, "reverse winding " + accepted, 1e-12);
+    const offset = Math.floor(random() * hull.length);
+    assertClose(polygonArea(rotateStart(hull, offset)), expected, "rotated start " + accepted, 1e-12);
+    assertClose(polygonArea(translate(hull, 1e8, -1e8)), expected, "translated polygon " + accepted, 1e-12);
+    assertClose(polygonArea(scale(hull, 3)), expected * 9, "scaled polygon " + accepted, 1e-12);
+    const sides = hull.map((point, index) => distance(point, hull[(index + 1) % hull.length]));
+    const expectedPerimeter = sides.reduce((sum, side) => sum + side, 0);
+    assertClose(polygonPerimeter(sides), expectedPerimeter, "perimeter " + accepted, 1e-14);
+    accepted += 1;
+  }
+  assert.equal(accepted, 300, "the deterministic generator must produce 300 non-degenerate hulls");
+});
+
+test("seeded convex quadrilateral sweep: diagonal Heron split agrees with independent shoelace oracle", () => {
+  const random = seededRandom(0x4a11ce55);
+  let accepted = 0;
+  for (let attempt = 0; attempt < 500 && accepted < 250; attempt += 1) {
+    const points = Array.from({ length: 28 }, () => ({
+      x: Math.floor(random() * 20001) - 10000,
+      y: Math.floor(random() * 20001) - 10000
+    }));
+    const hull = convexHull(points);
+    if (hull.length < 4) continue;
+    const quad = [
+      hull[0],
+      hull[Math.floor(hull.length / 3)],
+      hull[Math.floor((2 * hull.length) / 3)],
+      hull[hull.length - 1]
+    ];
+    const [a, b, c, d] = quad;
+    const expected = exactIntegerPolygonArea(quad);
+    const sides = [
+      distance(a, b), distance(b, c), distance(c, d), distance(d, a)
+    ];
+    const diagonal = distance(a, c);
+    const calculated = quadrilateralAreaFromDiagonal(...sides, diagonal);
+    assertClose(calculated, expected, "quadrilateral Heron/shoelace " + accepted, 2e-10);
+    assertClose(
+      quadrilateralAreaFromDiagonal(...sides.map(side => side * 0.25), diagonal * 0.25),
+      expected * 0.25 * 0.25,
+      "quadrilateral down-scale " + accepted,
+      2e-10
+    );
+    assertClose(
+      quadrilateralAreaFromDiagonal(...sides.map(side => side * 8), diagonal * 8),
+      expected * 64,
+      "quadrilateral up-scale " + accepted,
+      2e-10
+    );
+    accepted += 1;
+  }
+  assert.equal(accepted, 250, "the deterministic generator must produce 250 convex quadrilaterals");
+});
