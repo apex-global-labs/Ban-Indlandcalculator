@@ -265,7 +265,7 @@ function renderTool(){
         activeSvg.dataset.nearestDistance=String(Math.sqrt(nearestDistance));
         activeSvg.dataset.pointerCoordinates=px.toFixed(2)+","+py.toFixed(2);
         activeSvg.dataset.svgRect=rect.width.toFixed(2)+","+rect.height.toFixed(2);
-        if(nearestDistance>24**2)nearest=-1;
+        if(nearestDistance>28**2)nearest=-1;
       }
       activeSvg.dataset.nearestVertex=String(nearest);
       if(nearest>=0&&nearest<polygonEditorVertices.length){
@@ -357,7 +357,7 @@ function drawPolygonEditor(){
   const shape=document.createElementNS(ns,"polygon");shape.setAttribute("points",points.map(p=>p.x+","+p.y).join(" "));shape.setAttribute("class",invalid?"plot-shape plot-shape-invalid":"plot-shape");svg.append(shape);
   points.forEach((p,i)=>{
     // Larger transparent target improves touch precision without changing the visible handle.
-    const hit=document.createElementNS(ns,"circle");hit.setAttribute("cx",p.x);hit.setAttribute("cy",p.y);hit.setAttribute("r","22");hit.setAttribute("class","plot-vertex-hit");hit.dataset.vertexIndex=String(i);hit.setAttribute("aria-hidden","true");hit.setAttribute("focusable","false");svg.append(hit);
+    const hit=document.createElementNS(ns,"circle");hit.setAttribute("cx",p.x);hit.setAttribute("cy",p.y);hit.setAttribute("r","28");hit.setAttribute("class","plot-vertex-hit");hit.dataset.vertexIndex=String(i);hit.setAttribute("aria-hidden","true");hit.setAttribute("focusable","false");svg.append(hit);
     const circle=document.createElementNS(ns,"circle");circle.setAttribute("cx",p.x);circle.setAttribute("cy",p.y);circle.setAttribute("r","10");circle.setAttribute("class","plot-vertex");circle.dataset.vertexIndex=String(i);circle.setAttribute("tabindex","0");circle.setAttribute("role","button");circle.setAttribute("aria-label",`${t("vertexNumber")} ${i+1}: X ${polygonEditorVertices[i].x}, Y ${polygonEditorVertices[i].y}`);svg.append(circle);
     const label=document.createElementNS(ns,"text");label.setAttribute("x",p.x+13);label.setAttribute("y",p.y-13);label.setAttribute("class","plot-vertex-label");label.textContent=String(i+1);svg.append(label);
   });
