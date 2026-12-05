@@ -401,9 +401,11 @@ form.addEventListener("click",async event=>{
     const previous=Object.fromEntries([...form.querySelectorAll("input[name]")].map(input=>[input.name,input.value]));
     renderTool();
     for(const [name,value] of Object.entries(previous)){const input=form.elements.namedItem(name);if(input)input.value=value;}
+    if(activeTool==="polygon"){polygonEditorVertices=readPolygonEditorInputs();drawPolygonEditor();}
     form.querySelector(`#field-x${polygonVertexCount}`)?.focus();
   }else if(action==="reset"){
     form.reset();
+    if(activeTool==="polygon"){polygonEditorVertices=readPolygonEditorInputs();drawPolygonEditor();}
     form.querySelectorAll("[aria-invalid=true]").forEach(field=>{
       field.removeAttribute("aria-invalid");field.removeAttribute("aria-describedby");
     });
