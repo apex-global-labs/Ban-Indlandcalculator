@@ -312,7 +312,9 @@ form.addEventListener("submit",event=>{
       value=quadrilateralAreaFromDiagonal(read("a"),read("b"),read("c"),read("d"),read("diagonal"));detail=`${t("area")}: ${number(value)} m²`;
     }else if(activeTool==="polygon"){
       value=polygonArea(Array.from({length:polygonVertexCount},(_,i)=>i+1).map(n=>({x:readCoordinate("x"+n),y:readCoordinate("y"+n)})));detail=`${t("area")}: ${number(value)} m²`;
-    }else if(activeTool==="mapScale"){\n      const distance=mapScaleGroundDistance(read("mapLength"),read("scaleDenominator"));\n      showResult(`${number(distance)} m`,`${number(distance/1000,6)} km • 1:${number(read("scaleDenominator"),0)}`);return;\n    }else if(activeTool==="perimeter"){
+    }else if(activeTool==="mapScale"){
+      const distance=mapScaleGroundDistance(read("mapLength"),read("scaleDenominator"));\n      showResult(`${number(distance)} m`,`${number(distance/1000,6)} km • 1:${number(read("scaleDenominator"),0)}`);return;
+    }else if(activeTool==="perimeter"){
       value=polygonPerimeter([1,2,3,4].map(n=>read("side"+n)));
       showResult(`${number(value)} m`,language==="bn"?"মোট সীমানার দৈর্ঘ্য":"Total boundary length");return;
     }else{
@@ -328,7 +330,8 @@ form.addEventListener("submit",event=>{
     else if(message.includes("cannot form a triangle")) error.textContent=t("errorTriangle");
     else if(message.includes("Share numerator")) error.textContent=t("errorShareNumerator");
     else if(message.includes("Share denominator")) error.textContent=t("errorShareDenominator");
-    else if(message.includes("cannot exceed")) error.textContent=t("errorShareRange");\n    else if(message.includes("Scale denominator")) error.textContent=t("errorScale");
+    else if(message.includes("cannot exceed")) error.textContent=t("errorShareRange");
+    else if(message.includes("Scale denominator")) error.textContent=t("errorScale");
     else if(message.includes("Coordinate") || message.includes("finite x and y")) error.textContent=t("errorCoordinates");
     else if(message.includes("Self-intersecting") || message.includes("Polygon area result") || message.includes("Consecutive polygon vertices")) error.textContent=t("errorPolygon");
     else error.textContent=t("errorResult");
