@@ -339,6 +339,20 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   await page.locator("#result-value").waitFor();
   assert.match(await page.locator("#result-value").innerText(), /৪,০৪৬\.৮৫৬৪/);
 
+  // Assam profile is opt-in, jurisdiction-labelled, and never leaks into the international list.
+  await page.locator("#field-profile").selectOption("assam-india");
+  assert.equal(await page.locator("#unit-profile-note").innerText().then(text => text.includes("আসাম")), true);
+  assert.equal(await page.locator("#unit-profile-note a").getAttribute("href"), "https://docs.apisetu.gov.in/document-central/mdds/Annexure.html");
+  await page.locator("#field-amount").fill("1");
+  await page.locator("#field-from").selectOption("bigha");
+  await page.locator("#field-to").selectOption("sqft");
+  await page.locator("#calculator-form button[type=submit]").click();
+  assert.match(await page.locator("#result-value").innerText(), /২,৮৮০/);
+  assert.match(await page.locator("#result-detail").innerText(), /Assam, India only/);
+  await page.locator("#field-profile").selectOption("international");
+  assert.equal(await page.locator("#field-from option[value=bigha]").count(), 0);
+  assert.equal(await page.locator("#field-to option[value=katha]").count(), 0);
+
   // Rectangle: 20m x 10m = 200m².
   await page.locator('[data-tool="rectangle"]').click();
   await page.locator("#field-length").fill("20");
