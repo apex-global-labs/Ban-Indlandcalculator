@@ -14,7 +14,7 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
   const outputDir = resolve(tempRoot, "dist");
   try {
     const result = await buildSite({ baseUrl, outputDir });
-    assert.equal(result.routeCount, 20);
+    assert.equal(result.routeCount, 26);
     assert.equal(result.baseUrl, baseUrl);
 
     for (const route of INDEXABLE_ROUTES) {
@@ -44,7 +44,7 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
     }
 
     const sitemap = await readFile(join(outputDir, "sitemap.xml"), "utf8");
-    assert.equal((sitemap.match(/<loc>/g) || []).length, 20);
+    assert.equal((sitemap.match(/<loc>/g) || []).length, 26);
     await access(join(outputDir, "src/app.js"));
     await access(join(outputDir, "calculators/area-converter.html"));
     await access(join(outputDir, "en/calculators/ownership-share.html"));
