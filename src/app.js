@@ -255,8 +255,12 @@ function renderTool(){
           const vx=300+(point.x-midX)*scale,vy=200-(point.y-midY)*scale,distance=(vx-px)**2+(vy-py)**2;
           if(distance<nearestDistance){nearest=index;nearestDistance=distance;}
         });
+        svg.dataset.nearestDistance=String(Math.sqrt(nearestDistance));
+        svg.dataset.pointerCoordinates=px.toFixed(2)+","+py.toFixed(2);
+        svg.dataset.svgRect=rect.width.toFixed(2)+","+rect.height.toFixed(2);
         if(nearestDistance>24**2)nearest=-1;
       }
+      svg.dataset.nearestVertex=String(nearest);
       if(nearest>=0&&nearest<polygonEditorVertices.length){
         polygonDragIndex=nearest;
         svg.dataset.dragIndex=String(nearest);
