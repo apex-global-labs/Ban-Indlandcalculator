@@ -175,3 +175,11 @@ Latest implementation evidence: four public trust/policy pages (About, Contact, 
 - QA now explicitly checks coordinate preservation when increasing vertex count; Polygon structured data metadata was corrected in both languages.
 - QA-only changes do not alter weighted implementation progress: Core 24.5/60 (40.83%), Full Vision 24.5/100 (24.5%). Verified Release Gate remains 0 complete work packages.
 - 2D Plot Designer remains planned; design constraints and acceptance criteria are documented in `docs/2D_PLOT_DESIGNER_PLAN.md`. No implementation progress is claimed for the plan.
+
+
+## December 5 QA and research checkpoints — no new implementation credit
+- PR #11 merged the regional-unit source register; it is research documentation and does not add calculator implementation points.
+- PR #12 merged a manual read-only Lighthouse workflow and audit plan; it adds measurement capability, not performance PASS or implementation points until reports are collected and analyzed.
+- PR #9 visual screenshot review at five widths is QA evidence only; physical touch and manual screen-reader checks remain open.
+- PR #10 Map Scale exact-head CI passed, but it remains Advanced draft work and is not merged/deployed. No Core or full-vision implementation points are awarded at this checkpoint.
+- Preserve the existing weighted figures until a previously defined work package meets its acceptance criteria; do not inflate progress from documentation or CI alone.
