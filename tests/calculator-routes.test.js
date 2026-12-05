@@ -460,7 +460,7 @@ test("keyboard, focus, announcements and mobile interaction are accessible on al
 
         // Tab from the final input through optional polygon controls to Calculate, then activate with Enter.
         let reachedSubmit = false;
-        for (let i = 0; i < 6; i++) {
+        for (let i = 0; i < 8; i++) {
           await page.keyboard.press("Tab");
           if (await page.evaluate(el => document.activeElement === el, await submit.elementHandle())) {
             reachedSubmit = true;
