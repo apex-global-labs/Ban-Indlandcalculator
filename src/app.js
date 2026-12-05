@@ -168,7 +168,7 @@ function mountToolSearch(){
   status.setAttribute("role","status");
   status.setAttribute("aria-live","polite");
   wrapper.append(label,input,status);
-  nav.insertBefore(wrapper,nav.firstChild);
+  nav.parentNode.insertBefore(wrapper,nav);
 }
 function updateToolSearch(){
   const input=document.querySelector("#tool-search");
