@@ -54,12 +54,16 @@ The product must not silently normalize these differences or choose a preferred 
 7. Do not describe calculated area as a legal survey, deed verification, title check or boundary certification.
 8. Do not add Kani/Gonda chains until the locality-specific source conflict is resolved and independently reviewed.
 
-## Next evidence needed before regional-unit implementation
+## Implementation update — Assam profile phase 1
 
-- Written scope decision naming the first supported jurisdictions (recommended initial candidates: Bangladesh Decimal/Shotok; West Bengal Katha/Bigha/Chhatak; Assam Katha/Bigha/Lessa).
-- For each profile, one authoritative primary source that defines all factors in the chosen chain and states geographic applicability.
-- A recorded decision for conflicting/approximate values, including the displayed wording and rounding policy.
-- Independent arithmetic fixtures for every conversion direction and round trip.
-- A clear fallback to SI/international units when no verified profile applies.
+The Government of India's API Setu Annexure provides an Assam-specific chain in Tables 1.2–1.3 (measurement-unit codes and conversion factors): 1 Lessa = 144 sq ft; 1 Katha = 5 Lessa = 720 sq ft; 1 Bigha (Assam) = 4 Katha = 20 Lessa = 2,880 sq ft. See the source at https://docs.apisetu.gov.in/document-central/mdds/Annexure.html.
 
-**Status:** Research findings recorded; no regional factors have been enabled or changed in application code.
+- Added an opt-in **Assam, India** profile to the shared area converter, alongside the existing international profile.
+- The profile carries the source URL and jurisdiction; the result repeats “Assam, India only”.
+- Regional factors are converted through the existing square-metre base and are not applied to Bangladesh or other Indian regions.
+- International units remain available inside the Assam profile, so mixed international/regional conversion can be performed without creating a second conversion engine.
+- Added calculation assertions for Lessa/Katha/Bigha relationships and browser coverage for profile switching, jurisdiction notice, source link, and saved-workspace restoration.
+- No Bangladesh Katha/Bigha/Decimal/Kani or West Bengal regional factors were enabled. Their source conflicts remain unresolved and are intentionally excluded.
+- Exact-head automated CI and Lighthouse results are pending; no QA PASS is claimed until those workflows finish.
+
+**Status:** Assam profile implementation is present on the PR #33 branch only. It is not merged or deployed. The earlier “no regional factors enabled” statement describes the research checkpoint before this implementation and is superseded by this section.
