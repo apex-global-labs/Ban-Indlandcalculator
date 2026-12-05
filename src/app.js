@@ -379,6 +379,8 @@ function readCoordinate(name){const input=form.elements.namedItem(name);if(!inpu
 function showResult(value,detail){
   currentResultText = [value,detail].filter(Boolean).join("\n");
   resultValue.textContent=value;resultDetail.textContent=detail;
+  const inputValues=Object.fromEntries([...form.querySelectorAll("input[name],select[name]")].map(input=>[input.name,input.value]));
+  window.dispatchEvent(new CustomEvent("landcalc:result",{detail:{tool:activeTool,title:document.querySelector("#tool-title")?.textContent||activeTool,inputs:inputValues,result:String(value),detail:String(detail||""),language,createdAt:Date.now()}}));
   const copyButton=form.querySelector('[data-action="copy"]');
   if(copyButton) copyButton.disabled=false;
 }
@@ -452,6 +454,17 @@ form.addEventListener("click",async event=>{
     }catch{
       resultDetail.textContent=t("copyUnavailable");
     }
+  }
+});
+window.addEventListener("landcalc:restore",event=>{
+  const record=event.detail||{};
+  if(!validTools.has(record.tool))return;
+  const tab=document.querySelector(`.tool-tab[data-tool="${record.tool}"]`);
+  if(!tab)return;
+  tab.click();
+  if(record.inputs&&typeof record.inputs==="object"){
+    for(const [name,value] of Object.entries(record.inputs)){const input=form.elements.namedItem(name);if(input)input.value=String(value);}
+    const first=form.querySelector("input,select");if(first)first.dispatchEvent(new Event("input",{bubbles:true}));
   }
 });
 form.addEventListener("submit",event=>{
