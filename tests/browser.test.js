@@ -462,7 +462,7 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   await page.mouse.move(firstVertexBox.x+firstVertexBox.width/2,firstVertexBox.y+firstVertexBox.height/2);
   await page.mouse.down();
   const dragSvg=page.locator("#plot-canvas");
-  assert.equal(await dragSvg.getAttribute("data-pointer-down"),"received","SVG should receive pointer down");
+  assert.equal(await dragSvg.getAttribute("data-pointer-down"),"received","Document capture did not recognize pointer inside SVG; mouse="+JSON.stringify(await page.evaluate(()=>({x:window.__lastMouseX??null,y:window.__lastMouseY??null})))+"; svgBox="+JSON.stringify(plotSvgBox)+"; vertexBox="+JSON.stringify(firstVertexBox)+"; svgRect="+await dragSvg.evaluate(el=>JSON.stringify(el.getBoundingClientRect().toJSON())));
   assert.ok(await dragSvg.getAttribute("data-drag-index"),"Pointer down should select a plot vertex; blocked reason: "+await dragSvg.getAttribute("data-drag-blocked"));
   await page.mouse.move(plotSvgBox.x+plotSvgBox.width*0.25,plotSvgBox.y+plotSvgBox.height*0.25,{steps:4});
   assert.equal(await page.locator("#plot-canvas").getAttribute("data-drag-moved"),"true","Pointer movement should reach the active plot drag");
