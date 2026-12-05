@@ -224,9 +224,9 @@ test("Assam regional profile matches the cited government conversion chain", () 
   assert.equal(profile.jurisdiction, "Assam, India");
   assert.equal(profile.source, "https://docs.apisetu.gov.in/document-central/mdds/Annexure.html");
   assert.equal(convertAreaWithProfile(1, "lessa", "sqft", profile), 144);
-  assert.equal(convertAreaWithProfile(1, "katha", "lessa", profile), 5);
-  assert.equal(convertAreaWithProfile(1, "bigha", "katha", profile), 4);
-  assert.equal(convertAreaWithProfile(1, "bigha", "sqft", profile), 2880);
+  assert.ok(Math.abs(convertAreaWithProfile(1, "katha", "lessa", profile) - 5) < 1e-12);
+  assert.ok(Math.abs(convertAreaWithProfile(1, "bigha", "katha", profile) - 4) < 1e-12);
+  assert.ok(Math.abs(convertAreaWithProfile(1, "bigha", "sqft", profile) - 2880) < 1e-10);
   assert.ok(Object.isFrozen(profile));
   assert.ok(Object.isFrozen(profile.units));
   assert.ok(Object.isFrozen(profile.units.katha));
