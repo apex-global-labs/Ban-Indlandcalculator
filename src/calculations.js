@@ -231,3 +231,12 @@ export function polygonArea(vertices) {
   return positiveFiniteResult(area, "Polygon area");
 }
 
+
+
+/** Convert a map measurement in centimetres to ground distance in metres. */
+export function mapScaleGroundDistance(mapLengthCm, scaleDenominator) {
+  const mapLength = positiveFinite(mapLengthCm, "Map length");
+  const denominator = positiveFinite(scaleDenominator, "Scale denominator");
+  if (!Number.isSafeInteger(denominator)) throw new Error("Scale denominator must be a safe whole number.");
+  return positiveFiniteResult((mapLength / 100) * denominator, "Map scale distance");
+}

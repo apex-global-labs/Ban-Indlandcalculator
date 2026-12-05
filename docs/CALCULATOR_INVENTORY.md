@@ -16,7 +16,9 @@
 | CALC-008 | Ownership Fraction | V3 addition | Core basic / Advanced extended | IMPLEMENTED — fraction calculator; unit and cross-browser regression passed |
 | CALC-009 | Rectangular Perimeter | V3 addition | Advanced | NOT VERIFIED |
 | CALC-010 | Plot Price Comparison | V3 addition | Advanced | NOT VERIFIED |
-| CALC-011 | Map Scale Calculator | V3 addition | Advanced | NOT VERIFIED |\n| CALC-012 | Four-Vertex Polygon Area | New Core addition | Core | IMPLEMENTED — Shoelace formula; blank coordinates and self-intersections rejected; cross-browser CI passed on tested PR head |\n| CALC-013 | Four-Side Plot Perimeter | New Core addition | Core | IMPLEMENTED — sum of four side lengths; cross-browser CI passed on tested PR head |
+| CALC-011 | Map Scale Calculator | V3 addition | Advanced | IMPLEMENTED IN DRAFT PR — representative 1:N scale to ground-distance conversion; exact-head QA pending |
+| CALC-012 | Four-Vertex Polygon Area | New Core addition | Core | IMPLEMENTED — Shoelace formula; blank coordinates and self-intersections rejected; cross-browser CI passed on tested PR head |
+| CALC-013 | Four-Side Plot Perimeter | New Core addition | Core | IMPLEMENTED — sum of four side lengths; cross-browser CI passed on tested PR head |
 
 ## Candidate backlog — not confirmed as implemented
 - Circular plot area.
@@ -130,3 +132,25 @@ Do not mark a calculator PASS until the source implementation has been inspected
 - Browser regression was strengthened to assert coordinate preservation when adding vertices in PR #7; exact-head CI is recorded separately in the QA tracker when complete.
 - The existing `polygonArea()` implementation remains the sole geometry engine. It validates finite coordinates, consecutive duplicate points, self-intersections and positive area.
 - The current Polygon input is a coordinate form, **not** a visual plot editor. The separate 2D Plot Designer remains planned and is specified in `docs/2D_PLOT_DESIGNER_PLAN.md`.
+
+
+## Map Scale Calculator implementation draft — 2026-12-05
+- Added bilingual dedicated routes for original CALC-011 Map Scale and a shared homepage tool tab.
+- Formula: ground distance (m) = map distance (cm) × representative-scale denominator ÷ 100. The denominator must be a positive safe integer; output is linear distance, not area.
+- Explicit limitation: assumes a representative scale and horizontal map measurement; it does not establish parcel area, boundaries, geodetic distance or legal survey facts.
+- Existing calculation module and shared form renderer are reused; no new engine or registry introduced.
+- Exact-head CI and route/sitemap checks pending.
+
+
+## Map Scale route/navigation reconciliation — 2026-12-05
+- CALC-011 is implemented on the independent Draft PR #10 branch, not on main.
+- The eight calculator tools are exposed through the shared homepage navigation and all 16 dedicated Bengali/English calculator routes.
+- The bilingual route registry contains nine bilingual pairs (one homepage pair plus eight dedicated calculator pairs); verify exact counts in the route tests before treating this note as final.
+- Sitemap target is 22 URLs: two homepages plus 16 calculator pages plus four informational pages. Exact build/CI verification is pending.
+- No weighted implementation progress is awarded until exact-head Chromium, Firefox and WebKit CI and all acceptance checks pass.
+
+
+## CALC-011 exact-head CI acceptance — 2026-12-05
+- [Run #629](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47494786115) passed Chromium, Firefox and WebKit on exact head `0df488e56e55e7b6f5291b1cf5f135e040eb0b28`; each browser ran `npm test` and `npm run build` successfully.
+- The preceding code/test head [Run #628](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47494698891) also passed all three browser jobs. Run #629 additionally validates the reconciled inventory documentation head.
+- CALC-011 remains in open Draft PR #10. This CI PASS does not mean merged, deployed, physically device-tested or released.

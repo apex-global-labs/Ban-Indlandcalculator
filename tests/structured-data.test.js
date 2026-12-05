@@ -11,7 +11,7 @@ const appRoutes = INDEXABLE_ROUTES.filter(route =>
 );
 
 test("all homepage and calculator routes expose valid localized WebApplication JSON-LD", async () => {
-  assert.equal(appRoutes.length, 16);
+  assert.equal(appRoutes.length, 18);
 
   for (const route of appRoutes) {
     const file = route === "" ? "index.html" : route.endsWith("/") ? route + "index.html" : route;
