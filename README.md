@@ -9,7 +9,7 @@ A clean rebuild of the Ban-Ind Land Calculator Pro application. The project is B
 3. Triangle area: base × perpendicular height.
 4. Quadrilateral area: four sides plus an interior diagonal, split into two Heron triangles. The diagonal must lie inside the measured quadrilateral.
 5. Ownership share: total area × numerator / denominator.
-6. Four-vertex polygon area: ordered X/Y coordinates using the Shoelace formula; self-intersections are rejected.
+6. Polygon area: 3–12 boundary-ordered X/Y coordinates using the Shoelace formula; self-intersections are rejected.
 7. Plot perimeter: sum of four side lengths.
 
 ## Advanced draft work (not on `main`)
