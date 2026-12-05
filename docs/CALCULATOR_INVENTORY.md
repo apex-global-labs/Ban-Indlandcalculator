@@ -130,3 +130,13 @@ Do not mark a calculator PASS until the source implementation has been inspected
 - Browser regression was strengthened to assert coordinate preservation when adding vertices in PR #7; exact-head CI is recorded separately in the QA tracker when complete.
 - The existing `polygonArea()` implementation remains the sole geometry engine. It validates finite coordinates, consecutive duplicate points, self-intersections and positive area.
 - The current Polygon input is a coordinate form, **not** a visual plot editor. The separate 2D Plot Designer remains planned and is specified in `docs/2D_PLOT_DESIGNER_PLAN.md`.
+
+
+## 2D Plot Designer implementation candidate — 2026-12-05
+
+- PR #9 adds an SVG plot preview to the existing Polygon Area route; it is **not merged or live**.
+- Preview is synchronized with existing ordered X/Y form fields; pointer drag and keyboard arrow editing update those fields.
+- Invalid geometry is styled and announced; edits invalidate stale results and Copy.
+- Existing `polygonArea()` remains the only geometry engine; Polygon input continues to support 3–12 ordered vertices.
+- Exact-head three-browser CI [Run #573](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47481877839) passed tests and builds.
+- Editor-specific concave/12-vertex visual fixtures and manual touch/accessibility checks remain open. Do not describe the designer as deployed until PR merge, Pages deployment and public smoke verification.
