@@ -58,13 +58,13 @@ For each physical platform, record the seven calculator types in both languages.
 
 | Calculator | Bengali route | English route | Android evidence | iPhone evidence |
 |---|---|---|---|---|
-| Area Converter | `/bn/area-converter/` | `/en/area-converter/` | NOT RUN | NOT RUN |
-| Rectangle Area | `/bn/rectangle-area/` | `/en/rectangle-area/` | NOT RUN | NOT RUN |
-| Triangle Area | `/bn/triangle-area/` | `/en/triangle-area/` | NOT RUN | NOT RUN |
-| Quadrilateral Area | `/bn/quadrilateral-area/` | `/en/quadrilateral-area/` | NOT RUN | NOT RUN |
-| Ownership Share | `/bn/ownership-share/` | `/en/ownership-share/` | NOT RUN | NOT RUN |
-| Polygon Area | `/bn/polygon-area/` | `/en/polygon-area/` | NOT RUN | NOT RUN |
-| Plot Perimeter | `/bn/plot-perimeter/` | `/en/plot-perimeter/` | NOT RUN | NOT RUN |
+| Area Converter | `/calculators/area-converter.html` | `/en/calculators/area-converter.html` | NOT RUN | NOT RUN |
+| Rectangle Area | `/calculators/rectangle-area.html` | `/en/calculators/rectangle-area.html` | NOT RUN | NOT RUN |
+| Triangle Area | `/calculators/triangle-area.html` | `/en/calculators/triangle-area.html` | NOT RUN | NOT RUN |
+| Quadrilateral Area | `/calculators/quadrilateral-area.html` | `/en/calculators/quadrilateral-area.html` | NOT RUN | NOT RUN |
+| Ownership Share | `/calculators/ownership-share.html` | `/en/calculators/ownership-share.html` | NOT RUN | NOT RUN |
+| Polygon Area | `/calculators/polygon-area.html` | `/en/calculators/polygon-area.html` | NOT RUN | NOT RUN |
+| Plot Perimeter | `/calculators/plot-perimeter.html` | `/en/calculators/plot-perimeter.html` | NOT RUN | NOT RUN |
 
 If deployed route slugs differ, use the actual links from the live homepage/sitemap and record the exact URL; do not silently mark an unvisited route as tested.
 
