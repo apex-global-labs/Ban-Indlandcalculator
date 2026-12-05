@@ -6,9 +6,13 @@ export const AREA_UNITS = Object.freeze({
 });
 
 function numericInput(value) {
-  if (typeof value !== "number" && typeof value !== "string") return null;
-  if (typeof value === "string" && value.trim() === "") return null;
-  const number = Number(value);
+  if (typeof value === "number") return Number.isFinite(value) ? value : null;
+  if (typeof value !== "string") return null;
+  const normalized = value.trim();
+  // Match ordinary decimal/scientific notation accepted by numeric form fields.
+  // Number() alone also accepts hexadecimal/binary strings and other coercions.
+  if (!/^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?$/.test(normalized)) return null;
+  const number = Number(normalized);
   return Number.isFinite(number) ? number : null;
 }
 
