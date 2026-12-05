@@ -135,6 +135,7 @@ Minimum combinations:
 | SR-15 | 2D Plot Designer | SVG vertex controls expose meaningful names/coordinates; keyboard adjustments and dynamic add/remove do not lose focus | NOT RUN | NOT RUN | |
 | SR-16 | Workspace/Export | Workspace actions, project/history/favorite lists, file picker, export controls and status messages are understandable | NOT RUN | NOT RUN | |
 | SR-17 | PWA | Install App control and offline/status messaging have meaningful names and announcements where supported | NOT RUN | NOT RUN | |
+| SR-18 | Regional area profile | Profile selector announces its jurisdiction; changing profiles exposes only valid units and preserves keyboard focus; source link is understandable | NOT RUN | NOT RUN | |
 
 ## 5. Test session evidence record
 
