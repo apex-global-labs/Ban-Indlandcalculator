@@ -1,0 +1,23 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+
+const root = process.cwd();
+const pages = [
+  "index.html", "en/index.html", "about.html", "contact.html", "privacy.html", "disclaimer.html",
+  "calculators/area-converter.html", "calculators/ownership-share.html", "calculators/plot-perimeter.html",
+  "calculators/polygon-area.html", "calculators/quadrilateral-area.html", "calculators/rectangle-area.html",
+  "calculators/triangle-area.html", "en/calculators/area-converter.html", "en/calculators/ownership-share.html",
+  "en/calculators/plot-perimeter.html", "en/calculators/polygon-area.html", "en/calculators/quadrilateral-area.html",
+  "en/calculators/rectangle-area.html", "en/calculators/triangle-area.html"
+];
+
+test("Google Fonts is preloaded asynchronously with a no-JavaScript stylesheet fallback", async () => {
+  for (const file of pages) {
+    const html = await readFile(join(root, file), "utf8");
+    assert.match(html, /<link rel="preload" as="style" href="https:\/\/fonts\.googleapis\.com\/css2\?family=Hind\+Siliguri:[^"]*&display=optional" onload="this\.onload=null;this\.rel='stylesheet'">/, file);
+    assert.match(html, /<noscript><link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com\/css2\?family=Hind\+Siliguri:[^"]*&display=optional"><\/noscript>/, file);
+    assert.doesNotMatch(html, /fonts\.googleapis\.com[^\n]*display=swap/, file);
+  }
+});
