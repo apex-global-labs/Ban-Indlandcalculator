@@ -20,6 +20,7 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=optional"></noscript>
   <link rel="stylesheet" href="../styles.css">
   <script type="module" src="../src/app.js"></script>
+  <script type="module" src="../src/workspace.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -91,6 +92,25 @@
         <strong id="result-value">—</strong>
         <span id="result-detail" class="result-detail" data-i18n="resultHint">Enter values to calculate</span>
       </div>
+    </section>
+
+    <section class="workspace-section" id="workspace" aria-labelledby="workspace-title">
+      <div class="workspace-heading"><div><p class="eyebrow">LOCAL • PRIVATE</p><h2 id="workspace-title">My Land Calculator Workspace</h2></div><span class="workspace-local-badge">This browser only</span></div>
+      <p class="workspace-intro">When enabled, Saved Projects, History and Favorites stay in this browser on this device. No account is required and nothing is uploaded to an app server.</p>
+      <button class="primary-button" id="workspace-enable" type="button">Enable local workspace</button>
+      <div id="workspace-panel" hidden>
+        <div class="workspace-save-row"><label for="workspace-project-name">Project name</label><input id="workspace-project-name" type="text" maxlength="120" placeholder="e.g. North-side plot"><button class="primary-button" id="workspace-save" type="button">Save current calculation</button></div>
+        <div class="workspace-stats" aria-label="Workspace summary">
+          <div><strong id="workspace-project-count">0</strong><span>Saved Projects</span></div><div><strong id="workspace-history-count">0</strong><span>History</span></div><div><strong id="workspace-favorite-count">0</strong><span>Favorites</span></div>
+        </div>
+        <div class="workspace-grid">
+          <section><h3>Saved Projects</h3><div id="workspace-projects"></div></section>
+          <section><h3>Recent History</h3><div id="workspace-history"></div></section>
+          <section><h3>Favorites</h3><div id="workspace-favorites"></div></section>
+        </div>
+        <div class="workspace-tools"><button class="secondary-button" id="workspace-export-csv" type="button">Export CSV</button><button class="secondary-button" id="workspace-export-json" type="button">JSON backup</button><label class="secondary-button workspace-file-label" for="workspace-import-json">Restore JSON<input id="workspace-import-json" type="file" accept="application/json,.json"></label><button class="secondary-button" id="workspace-print" type="button">Print / Save PDF</button><button class="secondary-button" id="workspace-clear-history" type="button">Clear history</button></div>
+      </div>
+      <p id="workspace-message" class="workspace-message" role="status" aria-live="polite"></p>
     </section>
 
     <section class="how-section">
