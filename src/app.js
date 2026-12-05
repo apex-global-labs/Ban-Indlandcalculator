@@ -228,7 +228,7 @@ function read(name){
   const labels={amount:"Area",length:"Length",width:"Width",base:"Base",height:"Height",
     a:"Side A",b:"Side B",c:"Side C",d:"Side D",diagonal:"Diagonal",
     totalArea:"Total area",numerator:"Share numerator",denominator:"Share denominator",
-    side1:"Side 1",side2:"Side 2",side3:"Side 3",side4:"Side 4",plotAreaA:"Plot A area",plotPriceA:"Plot A price",plotAreaB:"Plot B area",plotPriceB:"Plot B price",mapLength:"Map distance",scaleDenominator:"Scale denominator"};
+    side1:"Side 1",side2:"Side 2",side3:"Side 3",side4:"Side 4",areaA:"Plot A area",priceA:"Plot A price",areaB:"Plot B area",priceB:"Plot B price",mapLength:"Map distance",scaleDenominator:"Scale denominator"};
   if(!input || input.value.trim()==="") throw new Error(`${labels[name]||name} must be a number greater than zero.`);
   return Number(input.value);
 }
