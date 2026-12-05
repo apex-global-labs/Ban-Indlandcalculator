@@ -11,7 +11,7 @@ let server;
 let browser;
 let baseUrl;
 
-test("browser smoke: all ten calculators, language, theme and mobile layout", async (t) => {
+test("browser smoke: all thirteen calculators, language, theme and mobile layout", async (t) => {
   server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
@@ -63,7 +63,7 @@ test("browser smoke: all ten calculators, language, theme and mobile layout", as
   assert.equal(await page.locator('.footer-links a[href="../index.html"]').count(), 1);
   await page.goto(baseUrl);
   await page.locator("#tool-title").waitFor();
-  assert.equal(await page.locator('.footer-links a[href^="./calculators/"]').count(), 10);
+  assert.equal(await page.locator('.footer-links a[href^="./calculators/"]').count(), 13);
   await page.goto(new URL("en/index.html", baseUrl).toString());
   assert.equal(await page.locator('.footer-links a[href^="./calculators/"]').count(), 10);
   // Every calculator has a dedicated Bengali and English URL with unique metadata,
@@ -80,7 +80,10 @@ test("browser smoke: all ten calculators, language, theme and mobile layout", as
     ["plot-perimeter","perimeter","Land Plot Perimeter","জমির পরিসীমা"],
     ["rect-perimeter","rectPerimeter","Rectangle Perimeter Calculator","আয়তাকার জমির পরিসীমা"],
     ["plot-price-comparison","plotPrice","Plot Price per Square Metre Comparison","জমির প্রতি বর্গমিটার দাম তুলনা"],
-    ["map-scale","mapScale","Map Scale Calculator","মানচিত্রের স্কেল ক্যালকুলেটর"]
+    ["map-scale","mapScale","Map Scale Calculator","মানচিত্রের স্কেল ক্যালকুলেটর"],
+    ["circle-area","circleArea","Circle Area Calculator","বৃত্তাকার জমির ক্ষেত্রফল ক্যালকুলেটর"],
+    ["trapezoid-area","trapezoidArea","Trapezoid Area Calculator","ট্রাপিজিয়ামের ক্ষেত্রফল ক্যালকুলেটর"],
+    ["multi-plot-area","multiPlotArea","Multiple Plot Area Aggregator","একাধিক প্লটের মোট ক্ষেত্রফল ক্যালকুলেটর"]
   ];
   for (const [slug,tool,enTitle,bnTitle] of routes) {
     for (const [lang,pathPrefix,expectedTitle] of [["bn","calculators/",bnTitle],["en","en/calculators/",enTitle]]) {
@@ -109,7 +112,10 @@ test("browser smoke: all ten calculators, language, theme and mobile layout", as
         "plot-perimeter": lang === "en" ? "total perimeter of 70 metres" : "মোট পরিসীমা ৭০ মিটার",
         "rect-perimeter": lang === "en" ? "60 m" : "৬০ মিটার",
         "plot-price-comparison": lang === "en" ? "5,000 per m²" : "৫,০০০ টাকা/m²",
-        "map-scale": lang === "en" ? "1,000 metres or 1 kilometre" : "১,০০০ মিটার বা ১ কিলোমিটার"
+        "map-scale": lang === "en" ? "1,000 metres or 1 kilometre" : "১,০০০ মিটার বা ১ কিলোমিটার",
+        "circle-area": lang === "en" ? "153.94 m²" : "১৫৩.৯৪ বর্গমিটার",
+        "trapezoid-area": lang === "en" ? "32 m²" : "৩২ বর্গমিটার",
+        "multi-plot-area": lang === "en" ? "combined area of 400 m²" : "মোট ক্ষেত্রফল = ৪০০ বর্গমিটার"
       };
       assert.ok(sourceHtml.includes(exampleChecks[slug]), lang + " " + slug + " worked example must contain the checked result");
       if (slug === "rectangle-area") {
@@ -153,8 +159,8 @@ test("browser smoke: all ten calculators, language, theme and mobile layout", as
       assert.equal(relatedCount, 4);
     }
   }
-  assert.equal(staticSeoTitles.size, 20, "all twenty calculator routes must have unique static titles");
-  assert.equal(staticSeoDescriptions.size, 20, "all twenty calculator routes must have unique static meta descriptions");
+  assert.equal(staticSeoTitles.size, 26, "all twenty calculator routes must have unique static titles");
+  assert.equal(staticSeoDescriptions.size, 26, "all twenty calculator routes must have unique static meta descriptions");
   await page.goto(baseUrl);
   await page.locator("#tool-title").waitFor();
   const homeSchema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
@@ -901,7 +907,7 @@ test("browser smoke: all ten calculators, language, theme and mobile layout", as
     "Bengali ownership percentage should use Bengali numerals and two decimal places");
 
   // Each calculator must expose a relevant worked example and FAQ in both languages.
-  for (const tool of ["converter","rectangle","triangle","quadrilateral","ownership"]) {
+  for (const tool of ["converter","rectangle","triangle","quadrilateral","ownership","circleArea","trapezoidArea","multiPlotArea"]) {
     await page.locator(`.tool-tab[data-tool="${tool}"]`).click();
     const bnExample = await page.locator("#worked-example").innerText();
     const bnQuestion = await page.locator("#faq-question").innerText();

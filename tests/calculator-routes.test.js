@@ -82,7 +82,10 @@ const fixtures = [
     inputs: { mapLength: "2", scaleDenominator: "50000" },
     expected: "1000",
     unit: "m"
-  }
+  },
+  { slug: "circle-area", tool: "circleArea", inputs: { radius: "7" }, expected: "153.938040026", unit: "m²" },
+  { slug: "trapezoid-area", tool: "trapezoidArea", inputs: { parallelSideA: "10", parallelSideB: "6", height: "4" }, expected: "32", unit: "m²" },
+  { slug: "multi-plot-area", tool: "multiPlotArea", inputs: { plotArea1: "100", plotArea2: "250", plotArea3: "50" }, expected: "400", unit: "m²" }
 ];
 
 function normalizedNumber(text) {
@@ -92,7 +95,7 @@ function normalizedNumber(text) {
   return match?.[0] ?? "";
 }
 
-test("all ten calculators calculate known answers on every Bengali and English dedicated route", async t => {
+test("all thirteen calculators calculate known answers on every Bengali and English dedicated route", async t => {
   const server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
@@ -173,7 +176,7 @@ test("all ten calculators calculate known answers on every Bengali and English d
 });
 
 
-test("all twenty bilingual calculator routes validate invalid input and keep result, reset and copy state consistent", async t => {
+test("all twenty-six bilingual calculator routes validate invalid input and keep result, reset and copy state consistent", async t => {
   const server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);

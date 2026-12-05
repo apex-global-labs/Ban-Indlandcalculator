@@ -156,3 +156,12 @@ Do not mark a calculator PASS until the source implementation has been inspected
 - New calculator candidates: CALC-009 Rectangular Perimeter, CALC-010 Plot Price Comparison, CALC-011 Map Scale. Each has Bengali/English static routes and shared runtime calculation logic.
 - 2D Plot Designer is an Advanced visualization enhancement, not an additional formula calculator.
 - Workspace, Export and PWA are optional product features; local data is opt-in and browser-local only.
+
+
+## Area expansion batch — stacked PR #33, 2026-12-05
+
+- CALC-014 Circle Area: `πr²`; radius input; preliminary approximation for non-circular parcels.
+- CALC-015 Trapezoid Area: `(a+b)h/2`; two parallel sides and perpendicular height required.
+- CALC-016 Multiple Plot Area Aggregator: compensated sum of 2–5 separately supplied areas in m²; does not detect overlaps or verify boundaries.
+- Six Bengali/English dedicated route candidates reuse the shared calculation module and bilingual route registry.
+- Stacked on PR #32 pending manual device and assistive-technology acceptance. Not shipped; no release credit until dependency and exact-head acceptance pass.

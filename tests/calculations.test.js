@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import {
   convertArea, rectangleArea, rectangularPerimeter, plotPriceComparison, mapScaleGroundDistance, triangleAreaFromBaseHeight,
   heronArea, quadrilateralAreaFromDiagonal, ownershipArea, formatNumber,
-  createRegionalAreaUnitProfile, convertAreaWithProfile, polygonPerimeter, polygonArea
+  createRegionalAreaUnitProfile, convertAreaWithProfile, polygonPerimeter, polygonArea,
+  circleArea, trapezoidArea, aggregatePlotAreas
 } from "../src/calculations.js";
 
 test("area conversion uses defined square-metre factors",()=>{
@@ -537,4 +538,37 @@ test("map scale converts map centimetres to representative ground metres", () =>
   assert.throws(() => mapScaleGroundDistance(2, 0), /Scale denominator must be a number greater than zero/);
   assert.throws(() => mapScaleGroundDistance(2, 50000.5), /safe whole number/);
   assert.throws(() => mapScaleGroundDistance(0, 50000), /Map length must be a number greater than zero/);
+});
+
+
+test("circle area uses pi times radius squared and rejects invalid radii", () => {
+  assert.ok(Math.abs(circleArea(2) - 4 * Math.PI) < 1e-14);
+  assert.ok(Math.abs(circleArea("0.5") - Math.PI / 4) < 1e-14);
+  assert.throws(() => circleArea(0), /Radius must be a number greater than zero/);
+  assert.throws(() => circleArea(-1), /Radius must be a number greater than zero/);
+  assert.throws(() => circleArea(""), /Radius must be a number greater than zero/);
+  assert.throws(() => circleArea(Infinity), /Radius must be a number greater than zero/);
+  assert.throws(() => circleArea(1e200), /outside the supported numeric range/);
+});
+
+test("trapezoid area uses the two parallel sides and perpendicular height", () => {
+  assert.equal(trapezoidArea(10, 6, 4), 32);
+  assert.equal(trapezoidArea("2.5", "1.5", "3"), 6);
+  assert.throws(() => trapezoidArea(0, 6, 4), /Parallel side A must be a number greater than zero/);
+  assert.throws(() => trapezoidArea(10, -1, 4), /Parallel side B must be a number greater than zero/);
+  assert.throws(() => trapezoidArea(10, 6, 0), /Height must be a number greater than zero/);
+  assert.throws(() => trapezoidArea(1e308, 1e308, 2), /outside the supported numeric range/);
+  assert.equal(trapezoidArea(1e308, 1e308, 1e-308), 1);
+});
+
+test("multiple plot aggregation requires 2–5 positive areas and uses compensated summation", () => {
+  assert.equal(aggregatePlotAreas([100, 250]), 350);
+  assert.equal(aggregatePlotAreas(["100", "250", "50"]), 400);
+  assert.equal(aggregatePlotAreas([1e16, 1, 1]), 1e16 + 2);
+  assert.throws(() => aggregatePlotAreas([]), /between two and five/);
+  assert.throws(() => aggregatePlotAreas([100]), /between two and five/);
+  assert.throws(() => aggregatePlotAreas([1, 2, 3, 4, 5, 6]), /between two and five/);
+  assert.throws(() => aggregatePlotAreas([100, 0]), /Plot area 2 must be a number greater than zero/);
+  assert.throws(() => aggregatePlotAreas([100, -2]), /Plot area 2 must be a number greater than zero/);
+  assert.throws(() => aggregatePlotAreas([1e308, 1e308]), /outside the supported numeric range/);
 });

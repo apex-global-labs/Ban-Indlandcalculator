@@ -384,3 +384,43 @@ export function mapScaleGroundDistance(mapLengthCm, scaleDenominator) {
   }
   return multiplyDividePositive(mapLength, denominator, 100, "Map scale distance");
 }
+
+
+/** Area of a circle from its radius, in the same linear unit squared. */
+export function circleArea(radius) {
+  const r = positiveFinite(radius, "Radius");
+  return positiveFiniteResult((r * Math.PI) * r, "Circle area");
+}
+
+/**
+ * Area of a trapezoid from its two parallel sides and perpendicular height.
+ * All three measurements must use the same linear unit.
+ */
+export function trapezoidArea(parallelSideA, parallelSideB, height) {
+  const a = positiveFinite(parallelSideA, "Parallel side A");
+  const b = positiveFinite(parallelSideB, "Parallel side B");
+  const h = positiveFinite(height, "Height");
+  const area = (a / 2 + b / 2) * h;
+  return positiveFiniteResult(area, "Trapezoid area");
+}
+
+/**
+ * Sum 2–5 separately measured plot areas. Inputs must all be square metres.
+ * Compensated summation retains small plots beside much larger plots.
+ */
+export function aggregatePlotAreas(plotAreas) {
+  if (!Array.isArray(plotAreas) || plotAreas.length < 2 || plotAreas.length > 5) {
+    throw new Error("Enter between two and five plot areas.");
+  }
+  const areas = plotAreas.map((area, index) => positiveFinite(area, `Plot area ${index + 1}`));
+  let sum = 0;
+  let compensation = 0;
+  for (const area of areas) {
+    const next = sum + area;
+    compensation += Math.abs(sum) >= Math.abs(area)
+      ? (sum - next) + area
+      : (area - next) + sum;
+    sum = next;
+  }
+  return positiveFiniteResult(sum + compensation, "Combined plot area");
+}

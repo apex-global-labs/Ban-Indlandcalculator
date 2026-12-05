@@ -14,7 +14,7 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
   const outputDir = resolve(tempRoot, "dist");
   try {
     const result = await buildSite({ baseUrl, outputDir });
-    assert.equal(result.routeCount, 26);
+    assert.equal(result.routeCount, 32);
     assert.equal(result.baseUrl, baseUrl);
 
     for (const route of INDEXABLE_ROUTES) {
@@ -44,7 +44,7 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
     }
 
     const sitemap = await readFile(join(outputDir, "sitemap.xml"), "utf8");
-    assert.equal((sitemap.match(/<loc>/g) || []).length, 26);
+    assert.equal((sitemap.match(/<loc>/g) || []).length, 32);
     await access(join(outputDir, "src/app.js"));
     await access(join(outputDir, "src/workspace.js"));
     await access(join(outputDir, "src/pwa.js"));
@@ -64,6 +64,12 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
     await access(join(outputDir, "en/calculators/plot-price-comparison.html"));
     await access(join(outputDir, "calculators/map-scale.html"));
     await access(join(outputDir, "en/calculators/map-scale.html"));
+    await access(join(outputDir, "calculators/circle-area.html"));
+    await access(join(outputDir, "en/calculators/circle-area.html"));
+    await access(join(outputDir, "calculators/trapezoid-area.html"));
+    await access(join(outputDir, "en/calculators/trapezoid-area.html"));
+    await access(join(outputDir, "calculators/multi-plot-area.html"));
+    await access(join(outputDir, "en/calculators/multi-plot-area.html"));
     await access(join(outputDir, "privacy.html"));
     await assert.rejects(access(join(outputDir, "docs")), /ENOENT/);
     await assert.rejects(access(join(outputDir, "tests")), /ENOENT/);
