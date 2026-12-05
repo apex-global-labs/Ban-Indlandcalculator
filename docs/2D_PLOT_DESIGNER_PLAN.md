@@ -134,3 +134,9 @@ Provide a simple 2D visual editor so a user can sketch a plot boundary, adjust i
 - [Run #593](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47492368773) completed successfully for Chromium, Firefox and WebKit. Every browser passed `npm test`, `npm run build` and screenshot artifact upload.
 - Per-browser artifacts contain the 320/360/390/768/1440 CSS-pixel screenshots plus concave and 12-vertex states. The updated Firefox 320px capture was reviewed; no horizontal page overflow is visible, the form stacks vertically and the plot preview remains visible.
 - Screenshot QA is not physical-device/touch or manual screen-reader QA. PR #9 remains Draft/unmerged/undeployed until those manual gates are resolved.
+
+
+## Mobile touch-pointer regression expansion — 2026-12-05
+- Added a transparent, non-focusable 22-unit SVG hit target behind each visible vertex handle. The pointer handler recognizes both the visible handle and expanded target; keyboard semantics remain on the visible handle only.
+- Added `tests/plot-designer-touch-emulation.test.js` using a 390×844 mobile viewport, `isMobile`, `hasTouch`, a touch-typed PointerEvent sequence and a contact point outside the visible handle but inside the expanded hit target. It asserts canonical X/Y inputs update, stale Copy is disabled and the target meets the 24 CSS-pixel minimum in the emulated viewport.
+- This is browser touch emulation only. It does not replace physical-device testing, real OS gesture behavior, screen-reader review or manual accessibility acceptance. Exact-head CI is pending; PR #9 remains Draft until the separate manual gates are resolved.
