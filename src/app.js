@@ -491,7 +491,16 @@ window.addEventListener("landcalc:restore",event=>{
   if(!tab)return;
   tab.click();
   if(record.inputs&&typeof record.inputs==="object"){
-    for(const [name,value] of Object.entries(record.inputs)){const input=form.elements.namedItem(name);if(input)input.value=String(value);}
+    // Restore the profile first so its unit options exist before restoring from/to.
+    if(record.inputs.profile && form.elements.namedItem("profile")){
+      const profile=form.elements.namedItem("profile");
+      profile.value=String(record.inputs.profile);
+      profile.dispatchEvent(new Event("change",{bubbles:true}));
+    }
+    for(const [name,value] of Object.entries(record.inputs)){
+      if(name==="profile")continue;
+      const input=form.elements.namedItem(name);if(input)input.value=String(value);
+    }
     const first=form.querySelector("input,select");if(first)first.dispatchEvent(new Event("input",{bubbles:true}));
   }
 });
