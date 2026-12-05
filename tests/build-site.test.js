@@ -46,6 +46,10 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
     const sitemap = await readFile(join(outputDir, "sitemap.xml"), "utf8");
     assert.equal((sitemap.match(/<loc>/g) || []).length, 26);
     await access(join(outputDir, "src/app.js"));
+    await access(join(outputDir, "manifest.webmanifest"));
+    await access(join(outputDir, "service-worker.js"));
+    await access(join(outputDir, "offline.html"));
+    await access(join(outputDir, "icons/icon.svg"));
     await access(join(outputDir, "calculators/area-converter.html"));
     await access(join(outputDir, "en/calculators/ownership-share.html"));
     await access(join(outputDir, "calculators/polygon-area.html"));
