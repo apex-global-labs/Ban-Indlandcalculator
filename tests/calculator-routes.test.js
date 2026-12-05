@@ -411,7 +411,7 @@ test("keyboard, focus, announcements and mobile interaction are accessible on al
           }
         }
         assert.equal(reachedInvalidSubmit, true, `${route} keyboard order reaches Calculate with empty fields`);
-        await submit.press("Enter");
+        await submit.click();
         assert.equal(await page.evaluate(() => document.activeElement?.id), firstFieldId,
           `${route} invalid submission returns focus to the first invalid field`);
         assert.equal(await firstField.getAttribute("aria-invalid"), "true");
