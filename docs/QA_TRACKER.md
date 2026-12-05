@@ -21,7 +21,7 @@
 | QA-008 | Accessibility | Keyboard, focus, labels, contrast, and reduced-motion checks pass | IN PROGRESS | Targeted keyboard, labels, ARIA, reduced-motion, text and selected non-text contrast automation pass; complete WCAG audit and manual NVDA/VoiceOver review remain |
 | QA-009 | Performance | Measured on a known build; major regressions resolved | NOT VERIFIED (automation ready) | PR #12 added read-only Lighthouse; PR #15 merged automated triggers (manual, weekly Sunday 02:30 UTC, after successful `Deploy GitHub Pages`). No report/artifact or baseline has been collected yet; see `docs/PERFORMANCE_AUDIT_PLAN.md`. |
 | QA-010 | Offline/PWA | Offline behavior and update lifecycle verified, if shipped | NOT VERIFIED | Not in current Core implementation |
-| QA-011 | Privacy/security | Local data, import/export, and data handling reviewed | NOT VERIFIED | No personal land-record storage implemented |
+| QA-011 | Privacy/security | Local data, import/export, and data handling reviewed | NOT VERIFIED (automated guard pending CI) | Runtime source review found no app fetch/XHR/WebSocket/sendBeacon, persistent browser storage, service worker, geolocation or cookie API; calculator results are copied only through the enabled user-activated Clipboard API. New `tests/privacy-boundary.test.js` adds regression guards for these boundaries and first-party script loading. Google Fonts remains an explicit third-party stylesheet request. Hosting/provider logging and final legal/privacy review remain open. |
 | QA-012 | SEO | Live routes, canonical, sitemap, robots, metadata, and rendered content checked | PASS (automated release smoke); Search Console NOT VERIFIED | Build/source checks plus post-deploy smoke run `47497759019` verified 20 routes, sitemap URL inventory, canonical metadata and eight Bengali-English hreflang pairs. Search Console submission/indexing remains unverified. |
 | QA-013 | Deployment | Exact Git commit and deployed URL match; smoke tests pass | PASS (automated deploy + smoke) | GitHub Pages post-merge workflow run `47497759019` deployed `8bc41306922d202c95e73697d4eb09b7757e6eb4`; post-deploy smoke verified 20 routes, five CSS/JS assets, sitemap inventory, canonical and hreflang. PR #15 changed workflow/docs only, so it did not require an app redeploy. |
 
@@ -488,3 +488,12 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - Post-merge main Core CI run [#47498233649](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47498233649) passed Chromium, Firefox and WebKit, including tests and production build.
 - No Lighthouse report or artifact has yet been collected. QA-009 remains NOT VERIFIED (automation ready); do not infer LCP/TBT/CLS values or performance scores.
 - Remaining independent release checks: physical touch-device testing, manual NVDA/VoiceOver review and complete accessibility audit, privacy/security/legal review, and Lighthouse baseline/analysis. Automated responsive/browser tests do not replace these checks.
+
+
+## Privacy boundary regression work — 2026-12-05
+
+- Added `tests/privacy-boundary.test.js` in PR #17 to guard the current static-app privacy contract.
+- The test rejects new runtime use of fetch/XHR/WebSocket/sendBeacon, local/session storage, IndexedDB, service workers, geolocation and document cookies in `src/app.js` and `pages.js`.
+- It asserts public-page executable script tags remain first-party and the Google Fonts stylesheet remains an explicit third-party request.
+- It verifies Clipboard API use remains behind the enabled copy-result action and uses the current calculated result only after user activation.
+- These are source-level regression controls, not proof about GitHub Pages/Google Fonts provider logs, browser extensions, network infrastructure, or a substitute for legal review. QA-011 remains NOT VERIFIED pending exact-head CI and the separate provider/legal review.
