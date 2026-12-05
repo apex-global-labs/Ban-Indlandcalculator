@@ -271,6 +271,27 @@ test("all fourteen bilingual calculator routes validate invalid input and keep r
           await fillValid();
         }
 
+        if (fixture.tool === "rectangle") {
+          await page.locator("#field-length").fill("1e-200");
+          await page.locator("#field-width").fill("1e-200");
+          await submit.click();
+          assert.ok((await error.innerText()).trim().length > 0, `${route} rejects an underflowed area result`);
+          assert.equal(await result.innerText(), "—");
+          await page.locator("#field-length").fill(fixture.inputs.length);
+          await page.locator("#field-width").fill(fixture.inputs.width);
+        }
+        if (fixture.tool === "converter") {
+          await page.locator("#field-amount").fill("1e-320");
+          await page.locator("#field-from").selectOption("sqft");
+          await page.locator("#field-to").selectOption("acre");
+          await submit.click();
+          assert.ok((await error.innerText()).trim().length > 0, `${route} rejects an underflowed conversion result`);
+          assert.equal(await result.innerText(), "—");
+          await page.locator("#field-amount").fill(fixture.inputs.amount);
+          await page.locator("#field-from").selectOption("acre");
+          await page.locator("#field-to").selectOption("sqft");
+        }
+
         await submit.click();
         assert.equal(normalizedNumber(await result.innerText()), fixture.expected,
           `${route} recovers after valid values are restored`);
