@@ -11,7 +11,7 @@ function numericInput(value) {
   const normalized = value.trim();
   // Match ordinary decimal/scientific notation accepted by numeric form fields.
   // Number() alone also accepts hexadecimal/binary strings and other coercions.
-  if (!/^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?$/.test(normalized)) return null;
+  if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(normalized)) return null;
   const number = Number(normalized);
   return Number.isFinite(number) ? number : null;
 }
