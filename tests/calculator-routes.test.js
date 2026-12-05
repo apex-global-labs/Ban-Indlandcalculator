@@ -269,7 +269,9 @@ test("all fourteen bilingual calculator routes validate invalid input and keep r
         assert.equal(await copy.isDisabled(), true, `${route} reset disables copy`);
         assert.equal((await error.innerText()).trim(), "", `${route} reset clears validation feedback`);
         for (const name of Object.keys(fixture.inputs)) {
-          assert.equal(await page.locator(`#field-${name}`).inputValue(), "", `${route} reset clears ${name}`);
+          const expectedResetValue = fixture.tool === "converter" && name === "amount" ? "1" : "";
+          assert.equal(await page.locator(`#field-${name}`).inputValue(), expectedResetValue,
+            `${route} reset restores the default for ${name}`);
         }
       }
     }
