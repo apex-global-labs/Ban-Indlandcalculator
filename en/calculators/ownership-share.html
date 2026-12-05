@@ -33,6 +33,7 @@
   </script>
 </head>
 <body data-tool="ownership">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <a class="brand" href="../../en/index.html" aria-label="Ban-Ind Land Calculator Pro home">
       <span class="brand-mark" aria-hidden="true">ভূ</span>
@@ -47,7 +48,7 @@
       <ol><li><a href="../../en/index.html">Home</a></li><li aria-current="page">Ownership share calculator</li></ol>
     </nav>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="hero">
       <div class="hero-copy">
         <p class="eyebrow" data-i18n="eyebrow">BANGLADESH & INDIA • LAND TOOLS</p>
@@ -78,11 +79,11 @@
       <button class="tool-tab active" data-tool="ownership" type="button"><span>◉</span><b data-i18n="tabOwnership">Ownership share</b></button>
     </nav>
 
-    <section class="calculator-panel" aria-live="polite">
+    <section class="calculator-panel">
       <div class="panel-intro"><div><p class="eyebrow" id="tool-kicker">AREA CONVERTER</p><h2 id="tool-title">Ownership share calculator</h2></div><span class="panel-icon" id="tool-icon">⇄</span></div>
       <p class="tool-description" id="tool-description">Calculate your portion from the total land area and a fractional share.</p>
       <form id="calculator-form" novalidate></form>
-      <div id="result" class="result-card" role="status" aria-live="polite">
+      <div id="result" class="result-card" role="status" aria-live="polite" aria-atomic="true">
         <span class="result-label" data-i18n="resultLabel">Calculated result</span>
         <strong id="result-value">—</strong>
         <span id="result-detail" class="result-detail" data-i18n="resultHint">Enter values to calculate</span>
