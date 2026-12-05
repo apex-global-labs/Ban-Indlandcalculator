@@ -24,7 +24,6 @@ export const INDEXABLE_ROUTES = Object.freeze([
   "en/calculators/rect-perimeter.html",
   "en/calculators/plot-price-comparison.html",
   "en/calculators/map-scale.html",
-  "en/calculators/map-scale.html",
   "about.html",
   "contact.html",
   "privacy.html",
