@@ -2,7 +2,7 @@
 
 **Branch:** `feat/area-expansion-circular-trapezoid-aggregator`  
 **Dependency:** PR #32 (`feat/full-implementation-batch-2026-12-05`)  
-**Status:** Implementation committed; automated acceptance pending. This branch is stacked on PR #32 and is not released.
+**Status:** Implementation committed; exact-head automated acceptance PASS on application-code head `469129cf1493f81c5f2f6c5605d33256111b82f4`. A subsequent documentation-only regional-unit evidence audit is recorded on head `dc04ee8ed5a6b708c0543608f61c843ae395bd43`. This branch is stacked on PR #32 and is not released.
 
 ## CALC-014 — Circle Area
 
@@ -47,3 +47,15 @@
 - The LCP element remains the Bengali hero H1 on the two mobile routes with the higher candidate LCP. Candidate TBT is 27–32 ms, script evaluation about 31–32 ms, and CLS is zero. This does not establish a material JavaScript execution regression; the LCP phase breakdown points to render delay, and one Lighthouse sample is insufficient to distinguish repeatable regression from run variance.
 - Candidate `src/app.js` payload in the uncompressed local preview is 78.6 KB versus 66.7 KB baseline (+17.8%); `src/calculations.js` is 18.3 KB versus 16.8 KB (+8.7%). The shared CSS is about 15.7 KB in both builds and is render-blocking in both. These are investigation signals, not proof of a production regression.
 - **Disposition:** automated browser/build and Lighthouse workflows PASS; no code change is justified solely by this single noisy LCP comparison. Repeat the same-profile Lighthouse comparison before declaring mobile LCP regression-free. Manual Android/iPhone, keyboard-only, NVDA and VoiceOver gates remain NOT VERIFIED.
+
+
+## Exact-head rerun and regional-unit evidence audit — 2026-12-05
+
+- Application-code head: `469129cf1493f81c5f2f6c5605d33256111b82f4`.
+- Core CI Run [#47540692116](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47540692116): Chromium, Firefox and WebKit browser regression and production build all PASS.
+- Lighthouse comparison Run [#47540692067](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47540692067): PASS; artifact `lighthouse-pr-baseline-candidate`, ID `15941805468`, 16 reports (four routes × two viewports × baseline/candidate).
+- Candidate metrics (LCP/TBT/CLS): homepage desktop 485/0/0; homepage mobile 1955/0/0; Area Converter desktop 404/0/0; Area Converter mobile 1655/0/0; Plot Perimeter desktop 445/0/0; Plot Perimeter mobile 1654/0/0; Polygon Area desktop 483/0/0; Polygon Area mobile 1953/14/0. Performance scores were 0.98–1.00.
+- Same-runner mobile LCP candidate minus baseline: homepage +150 ms; Area Converter -1 ms; Plot Perimeter -2 ms; Polygon Area +151 ms. Desktop changes were +38 ms homepage, -1 ms Area Converter, +40 ms Plot Perimeter and +39 ms Polygon Area. These single-run lab comparisons are noisy; candidate CLS is zero in all eight reports and TBT is 0–14 ms. The two elevated mobile LCP routes remain a monitoring item; no speculative app.js/CSS refactor is justified from these measurements alone.
+- A separate research audit was added as `docs/REGIONAL_UNIT_EVIDENCE_AUDIT_2026-12-05.md`. It records government-source discrepancies for Bangladesh Decimal/Katha/Bigha/Kani, West Bengal Katha/Bigha/Chhatak and Assam-specific units. No regional factors were enabled or changed in application code.
+- Documentation-only commit: `dc04ee8ed5a6b708c0543608f61c843ae395bd43`. Application code is unchanged from the exact-head QA candidate above; no workflow was triggered for the documentation-only change.
+- Manual Android/iPhone, physical keyboard, NVDA, VoiceOver, production post-deployment and regional profile approval remain NOT VERIFIED. This PR is still Draft and remains dependent on PR #32.
