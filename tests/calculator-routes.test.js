@@ -103,6 +103,10 @@ test("all seven calculators calculate known answers on every Bengali and English
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
+    const hasBengali = value => [...value].some(character => {
+      const code = character.codePointAt(0);
+      return code >= 0x0980 && code <= 0x09FF;
+    });
 
     for (const fixture of fixtures) {
       for (const language of ["bn", "en"]) {
