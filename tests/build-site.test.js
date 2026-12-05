@@ -25,7 +25,7 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
       assert.equal(canonical[0][1], new URL(route, baseUrl).href, file + " canonical must be self-referencing");
       assert.equal((html.match(/data-critical-css/g) || []).length, 1, file + " must inline exactly one critical CSS block");
       assert.ok(html.includes('<link rel="preload" as="style" href="') && html.includes('styles.css" onload='), file + " must preload deferred styles.css");
-      assert.ok(html.includes("<noscript><link rel=\\"stylesheet\\" href=") && html.includes('styles.css"></noscript>'), file + " must preserve the no-script stylesheet fallback");
+      assert.ok(html.includes('<noscript><link rel="stylesheet" href=') && html.includes('styles.css"></noscript>'), file + " must preserve the no-script stylesheet fallback");
       assert.ok(html.includes(".hero h1{"), file + " critical CSS must include the LCP heading");
       assert.equal((html.match(/hreflang=/g) || []).length, BILINGUAL_PAIRS.some(pair => pair.bn === route || pair.en === route) ? 2 : 0);
     }
