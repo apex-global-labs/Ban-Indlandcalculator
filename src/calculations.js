@@ -364,8 +364,8 @@ export function plotPriceComparison(areaA, priceA, areaB, priceB) {
   const rateA = positiveFiniteResult(aPrice / aArea, "Plot A unit price");
   const rateB = positiveFiniteResult(bPrice / bArea, "Plot B unit price");
   const difference = Math.abs(rateA - rateB);
-  const higher = Math.max(rateA, rateB);
-  const percentageDifference = higher === 0 ? 0 : (difference / higher) * 100;
+  const averageUnitPrice = (rateA + rateB) / 2;
+  const percentageDifference = (difference / averageUnitPrice) * 100;
   return Object.freeze({
     pricePerSquareMetreA: rateA,
     pricePerSquareMetreB: rateB,
