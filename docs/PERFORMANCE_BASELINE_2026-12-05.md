@@ -34,7 +34,9 @@ This is a four-route sample, not a full 20-route performance audit. Each value i
 
 - Mobile CLS is highest on Plot Perimeter (**0.1803**) and Polygon Area (**0.1190**) in this sample.
 - Desktop Plot Perimeter CLS is **0.1938**, also the highest desktop value.
-- These values require a separate layout-shift source investigation. The current report does not establish that fonts alone cause the route-specific shifts; do not attribute them without a trace/element-level finding.
+- The report JSON layout-shifts and cls-culprits-insight details identify late Hind Siliguri web-font loads as the direct cause for the sampled Area Converter, Polygon Area and Plot Perimeter shifts. The shifted elements are the tool navigation (nav#tool-tabs) on mobile and the calculator panel on desktop Plot Perimeter.
+- Element-level scores: Area Converter mobile navigation 0.02727 + 0.01991; Polygon Area mobile navigation 0.06929 + 0.02766 + 0.02204; Plot Perimeter mobile navigation 0.10387 + 0.04445 + 0.03065 plus a 0.00129 label shift; Plot Perimeter desktop calculator panel 0.17086 + 0.01352 + 0.00947. The homepage mobile report also shows a 0.04763 navigation shift without a recorded cause and a 0.00672 hero-heading shift attributed to web-font loading.
+- This is sufficient evidence to prioritize font-display and non-blocking font CSS as the minimal fix. It does not prove every layout shift on every route is font-related; post-patch traces must verify the outcome.
 
 ### Desktop
 
@@ -43,14 +45,14 @@ This is a four-route sample, not a full 20-route performance audit. Each value i
 
 ## 3. Prioritized remediation batch
 
-1. **Render-blocking font stylesheet:** test a non-blocking loading strategy for the existing Google Fonts stylesheet while preserving the current Bengali/English font stack, readable fallback, and no-JavaScript behavior. Compare visual rendering and layout shift; do not remove Bengali typography without review.
+1. **Render-blocking font stylesheet (implemented in Draft PR #32):** preload the existing Google Fonts stylesheet asynchronously, use ` + "`display=optional`" + `, and retain a `<noscript>` stylesheet fallback. This is designed to prevent late font swaps from moving the navigation and calculator panel while preserving the existing Bengali/English font stack and readable system fallback. Exact-head CI and post-deployment Lighthouse comparison remain pending.
 2. **CLS investigation:** collect layout-shift element/source details for Polygon Area and Plot Perimeter at mobile and desktop widths. Fix only the measured cause (for example, late-inserted content or dimensions changing after load); do not guess at a CSS change.
 3. **Initial app execution:** keep the existing native ES module behavior unless a trace demonstrates a real blocking task. TBT is 0 ms and the report does not currently justify a rewrite or splitting the 43 KB source module.
 4. **Repeat exact comparison:** rerun the same four routes, device profiles, Lighthouse settings and workflow on the patched deployed commit. Compare LCP/TBT/CLS and scores to this baseline. A single improved lab run is not sufficient to claim a stable field improvement.
 
 ## 4. Acceptance criteria for the follow-up patch
 
-- No regression to calculator output, all 14 bilingual calculator routes, or the 20-URL release inventory.
+- No regression to calculator output, all 20 bilingual calculator routes, or the 26-URL release inventory.
 - Chromium, Firefox and WebKit tests and production builds pass on the exact patch head.
 - Font loading remains usable with JavaScript disabled and when Google Fonts is unavailable; Bengali and English typography remains legible.
 - Mobile LCP improves against the baseline on the same four routes; report exact before/after values and run conditions.
@@ -64,3 +66,11 @@ This is a four-route sample, not a full 20-route performance audit. Each value i
 - Lighthouse Accessibility 96 is a lab audit score, not a complete accessibility acceptance or WCAG conformance statement.
 - Search Console, CrUX/field data, physical-device performance, and manual screen-reader testing are outside this artifact.
 - Artifact expires according to GitHub Actions retention; preserve this committed summary as the durable baseline record.
+
+
+## 6. CLS root-cause evidence and Draft remediation — 2026-12-05
+
+- The baseline JSON's layout-shifts and cls-culprits-insight audits attribute the dominant Area Converter, Polygon Area and Plot Perimeter shifts to the Hind Siliguri web font loading after initial layout.
+- The tool navigation is the shifted element on mobile; the calculator panel is the shifted element on desktop Plot Perimeter. Exact element-level scores are recorded in section 2.
+- Draft PR #32 changes all public HTML font links to an asynchronous preload/onload stylesheet pattern with display=optional, plus a <noscript> stylesheet fallback. It deliberately leaves src/app.js and calculation modules unsplit because the baseline reports TBT 0 ms.
+- This is a testable remediation hypothesis, not a measured improvement. Re-run the same Lighthouse routes and device profiles on the deployed accepted commit; compare LCP/TBT/CLS and inspect the new layout-shift culprit details before marking QA-009 PASS.
