@@ -305,7 +305,7 @@ test("all fourteen bilingual calculator routes validate invalid input and keep r
             `${route} reset restores the default for ${name}`);
         }
         if (fixture.tool === "converter") {
-          assert.equal(await page.locator("#field-from").inputValue(), "acre", `${route} reset restores source unit`);
+          assert.equal(await page.locator("#field-from").inputValue(), "sqm", `${route} reset restores source unit`);
           assert.equal(await page.locator("#field-to").inputValue(), "sqft", `${route} reset restores target unit`);
         }
       }
