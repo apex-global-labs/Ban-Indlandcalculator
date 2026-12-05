@@ -152,3 +152,9 @@ Do not mark a calculator PASS until the source implementation has been inspected
 - Automated keyboard tests now assert each focused SVG vertex handle's accessible name reflects updated X/Y coordinates after Arrow and Shift+Arrow edits, focus is retained after redraw, and preview status remains ready.
 - Exact-head [Run #580](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47490046035) passed Chromium, Firefox and WebKit tests/builds.
 - These are automated assertions only; manual touch, screen-reader and visual review remain outstanding. PR #9 is still Draft/unmerged and is not deployed.
+
+## 2D Plot Designer preview refresh QA — 2026-12-05
+- PR #9 fixes stale SVG preview after Add/Remove vertex restores existing coordinate values and after Reset.
+- Browser tests assert add/remove preview refresh, valid remaining shape, and Reset clears all plotted vertices and returns the empty-input status.
+- Exact tested code head `39681ee6e3c16a0494abb8dbfad084a3875db163`; [Run #583](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47490655040) passed all three browser tests/builds.
+- This candidate remains Draft/unmerged and is not part of the deployed calculator. Manual touch, screen-reader and visual QA remain outstanding.
