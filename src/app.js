@@ -247,10 +247,15 @@ function renderTool(){
         const vx=300+(point.x-midX)*scale,vy=200-(point.y-midY)*scale,distance=(vx-px)**2+(vy-py)**2;
         if(distance<nearestDistance){nearest=index;nearestDistance=distance;}
       });
-      if(nearestDistance<=24**2){polygonDragIndex=nearest;event.preventDefault();}
+      if(nearestDistance<=24**2){
+        polygonDragIndex=nearest;
+        event.preventDefault();
+        if(event.pointerId!==undefined&&svg.setPointerCapture){
+          try{svg.setPointerCapture(event.pointerId);}catch{}
+        }
+      }
     };
     svg.addEventListener("pointerdown",beginPolygonDrag);
-    svg.addEventListener("mousedown",beginPolygonDrag);
     svg.addEventListener("keydown",event=>{
       const target=event.target.closest("[data-vertex-index]");
       if(!target||!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(event.key))return;
@@ -318,9 +323,6 @@ function drawPolygonEditor(){
   const shape=document.createElementNS(ns,"polygon");shape.setAttribute("points",points.map(p=>p.x+","+p.y).join(" "));shape.setAttribute("class",invalid?"plot-shape plot-shape-invalid":"plot-shape");svg.append(shape);
   points.forEach((p,i)=>{
     const circle=document.createElementNS(ns,"circle");circle.setAttribute("cx",p.x);circle.setAttribute("cy",p.y);circle.setAttribute("r","10");circle.setAttribute("class","plot-vertex");circle.dataset.vertexIndex=String(i);circle.setAttribute("tabindex","0");circle.setAttribute("role","button");circle.setAttribute("aria-label",`${t("vertexNumber")} ${i+1}: X ${polygonEditorVertices[i].x}, Y ${polygonEditorVertices[i].y}`);svg.append(circle);
-    const startVertexDrag=event=>{if(!polygonPlotTransform||polygonDragIndex!==null)return;polygonDragIndex=i;event.preventDefault();};
-    circle.addEventListener("pointerdown",startVertexDrag);
-    circle.addEventListener("mousedown",startVertexDrag);
     const label=document.createElementNS(ns,"text");label.setAttribute("x",p.x+13);label.setAttribute("y",p.y-13);label.setAttribute("class","plot-vertex-label");label.textContent=String(i+1);svg.append(label);
   });
   status.textContent=invalid?t("plotInvalid"):t("plotReady");
