@@ -11,7 +11,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
   const server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
-      const relativePath = pathname.replace(/^\/+/, "") || "index.html";
+      const relativePath = pathname.startsWith("/") ? pathname.slice(1) : pathname || "index.html";
       const filePath = normalize(join(root, relativePath));
       const pathFromRoot = relative(root, filePath);
       if (pathFromRoot.startsWith("..") || isAbsolute(pathFromRoot)) throw new Error("Invalid path");
