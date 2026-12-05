@@ -19,7 +19,7 @@ test("Google Fonts is mobile-only, preloaded asynchronously and has a no-JavaScr
   for (const file of pages) {
     const html = await readFile(join(root, file), "utf8");
     assert.ok(html.includes('rel="preload" as="style" media="(max-width: 700px)"'), file);
-    assert.ok(html.includes('display=optional" onload="this.onload=null;this.rel=\'stylesheet\'">), file);
+    assert.ok(html.includes("display=optional\" onload=\"this.onload=null;this.rel='stylesheet'\">"), file);
     assert.ok(html.includes('<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:'), file);
     assert.ok(html.includes('display=optional"></noscript>'), file);
     assert.doesNotMatch(html, /fonts\.googleapis\.com[^\n]*display=swap/, file);
