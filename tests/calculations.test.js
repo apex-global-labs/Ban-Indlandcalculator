@@ -341,3 +341,27 @@ test("polygon area supports triangles and polygons with more than four ordered v
   assert.equal(polygonArea(twelveVertexRectangle), 12);
   assert.equal(polygonArea([...pentagon].reverse()), 15);
 });
+
+
+test("numeric calculators reject booleans, arrays, objects and symbols as measurements", () => {
+  const invalidValues = [true, false, [], [2], {}, Symbol("measurement")];
+  for (const invalid of invalidValues) {
+    assert.throws(() => rectangleArea(invalid, 2), /must be a number greater than zero/);
+    assert.throws(() => convertArea(invalid, "sqm", "sqft"), /must be a number greater than zero/);
+    assert.throws(() => polygonPerimeter([invalid, 2, 3]), /must be a number greater than zero/);
+  }
+  assert.equal(rectangleArea("2.5", "4"), 10);
+  assert.equal(convertArea("1", "hectare", "sqm"), 10000);
+});
+
+test("polygon coordinates accept finite numeric strings but reject non-numeric data types", () => {
+  assert.equal(polygonArea([
+    {x: "0", y: "0"}, {x: "4", y: "0"},
+    {x: "4", y: "3"}, {x: "0", y: "3"}
+  ]), 12);
+  for (const invalid of [true, false, [], [1], {}, Symbol("coordinate")]) {
+    assert.throws(() => polygonArea([
+      {x: invalid, y: 0}, {x: 4, y: 0}, {x: 4, y: 3}, {x: 0, y: 3}
+    ]), /finite x and y coordinates/);
+  }
+});
