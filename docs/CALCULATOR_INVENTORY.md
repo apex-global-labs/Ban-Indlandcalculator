@@ -14,9 +14,9 @@
 | CALC-006 | Irregular Polygon Area | V3 addition | Advanced | NOT VERIFIED |
 | CALC-007 | Land Partition | V3 addition | Advanced | NOT VERIFIED |
 | CALC-008 | Ownership Fraction | V3 addition | Core basic / Advanced extended | IMPLEMENTED — fraction calculator; unit and cross-browser regression passed |
-| CALC-009 | Rectangular Perimeter | V3 addition | Advanced | NOT VERIFIED |
-| CALC-010 | Plot Price Comparison | V3 addition | Advanced | NOT VERIFIED |
-| CALC-011 | Map Scale Calculator | V3 addition | Advanced | DRAFT IMPLEMENTED in PR #10; exact-head CI PASS, not merged/deployed |\n| CALC-012 | Four-Vertex Polygon Area | New Core addition | Core | IMPLEMENTED — Shoelace formula; blank coordinates and self-intersections rejected; cross-browser CI passed on tested PR head |\n| CALC-013 | Four-Side Plot Perimeter | New Core addition | Core | IMPLEMENTED — sum of four side lengths; cross-browser CI passed on tested PR head |
+| CALC-009 | Rectangular Perimeter | V3 addition | Advanced | IMPLEMENTED IN DRAFT PR #32; exact-head CI pending; not merged/deployed |
+| CALC-010 | Plot Price Comparison | V3 addition | Advanced | IMPLEMENTED IN DRAFT PR #32; exact-head CI pending; not merged/deployed |
+| CALC-011 | Map Scale Calculator | V3 addition | Advanced | SELECTIVELY PORTED into Draft PR #32; exact-head CI pending; not merged/deployed |\n| CALC-012 | Four-Vertex Polygon Area | New Core addition | Core | IMPLEMENTED — Shoelace formula; blank coordinates and self-intersections rejected; cross-browser CI passed on tested PR head |\n| CALC-013 | Four-Side Plot Perimeter | New Core addition | Core | IMPLEMENTED — sum of four side lengths; cross-browser CI passed on tested PR head |
 
 ## Candidate backlog — not confirmed as implemented
 - Circular plot area.
