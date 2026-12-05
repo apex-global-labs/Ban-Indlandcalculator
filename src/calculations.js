@@ -65,7 +65,11 @@ export function heronArea(sideA, sideB, sideC, labels = ["Side A", "Side B", "Si
   const x = 1;
   const y = middle / largest;
   const z = smallest / largest;
-  if (y + z <= x) {
+  // Avoid y + z: when y is 1 and z is tiny, the addition can round
+  // back to 1 and incorrectly reject a mathematically valid skinny triangle.
+  // For a valid sorted triangle, middle >= largest / 2, so Sterbenz's lemma
+  // makes largest - middle exact in binary floating-point.
+  if (smallest <= largest - middle) {
     const invalidLabel = a >= b && a >= c ? labels[0] : b >= a && b >= c ? labels[1] : labels[2];
     throw new Error(`${invalidLabel} cannot form a triangle with the other two sides.`);
   }
