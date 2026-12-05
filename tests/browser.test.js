@@ -500,9 +500,12 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   await page.keyboard.press("ArrowRight");
   assert.equal(Number(await page.locator("#field-x2").inputValue()),beforeKeyboardX+1);
   assert.equal(await page.locator('#plot-canvas .plot-vertex[data-vertex-index="1"]').evaluate(el=>el===document.activeElement),true);
+  assert.match(await page.locator('#plot-canvas .plot-vertex[data-vertex-index="1"]').getAttribute("aria-label"),new RegExp("X "+(beforeKeyboardX+1)+", Y "));
   const beforeShiftY=Number(await page.locator("#field-y2").inputValue());
   await page.keyboard.press("Shift+ArrowUp");
   assert.equal(Number(await page.locator("#field-y2").inputValue()),beforeShiftY+10);
+  assert.match(await page.locator('#plot-canvas .plot-vertex[data-vertex-index="1"]').getAttribute("aria-label"),new RegExp("X "+(beforeKeyboardX+1)+", Y "+(beforeShiftY+10)));
+  assert.match(await page.locator("#plot-status").innerText(),/preview ready/);
   // Editor-specific geometry fixtures: a concave polygon and the 12-vertex limit.
   for(let i=0;i<2;i++) await page.locator('[data-action="add-vertex"]').click();
   const concavePoints=[["0","0"],["4","0"],["4","4"],["2","2"],["0","4"]];
