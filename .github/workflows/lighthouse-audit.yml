@@ -36,7 +36,7 @@ jobs:
           for slug in homepage area-converter polygon-area plot-perimeter; do
             url="${base}${routes[$slug]}"
             npx --yes lighthouse@12.8.2 "$url" \
-              --output=html,json \
+              --output html --output json \
               --output-path="lighthouse-reports/${slug}-mobile" \
               --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
               --quiet
