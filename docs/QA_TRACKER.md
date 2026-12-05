@@ -470,3 +470,13 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - Added browser assertions that existing X/Y coordinate values remain unchanged when adding a vertex.
 - Corrected Polygon page WebApplication JSON-LD: English description now identifies Polygon Area rather than Ownership Share; Bengali description now accurately states the 3–12 coordinate scope.
 - This is regression/metadata QA evidence; no additional weighted implementation points are assigned. Public Pages deployment and live HTTP verification remain separate acceptance items.
+
+
+## 2D Plot Designer MVP candidate — 2026-12-05
+
+- PR #9: https://github.com/apex-global-labs/Ban-Indlandcalculator/pull/9; open and Draft, not merged/deployed.
+- Exact head: `10b345c402ed33b2f5d0dcdada12961a3374fa88`.
+- [Run #573](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47481877839): Chromium, Firefox and WebKit each passed `npm test` and `npm run build`.
+- New automated checks cover interactive SVG semantics (`role=group`), preview rendering and coordinate synchronization, pointer drag, keyboard vertex editing/focus retention, zero-area invalid preview and recovery, stale result/Copy invalidation, and responsive widths 320/360/390/768/1440 without horizontal overflow.
+- Source implementation reuses the existing Polygon form inputs and `polygonArea()`; no new calculation engine or route.
+- Remaining before merge: explicit editor fixtures for concave and 12-vertex plots, touch-device/manual physical QA, focused screen-reader/reduced-motion review and final visual/source review. PR remains Draft; do not merge or award feature progress yet. Deployment and public HTTP verification are not applicable until merge/deploy.
