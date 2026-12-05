@@ -240,7 +240,7 @@ function renderTool(){
       input=document.createElement("select");
       const options = field.name === "profile" ? field.options : (field.name === "from" || field.name === "to") ? Object.keys(currentAreaUnits()) : field.options;
       for(const key of options){const option=document.createElement("option");option.value=key;option.textContent=field.name === "profile" ? profileLabel(key) : unitLabel(key);input.append(option);}
-      input.value=field.default || field.options[0];
+      input.value=field.name === "profile" ? selectedAreaProfile : field.default || field.options[0];
       for(const option of input.options) option.defaultSelected=option.value===input.value;
     }else{
       input=document.createElement("input");input.type="number";input.min=field.min;input.step=field.step;input.inputMode="decimal";input.placeholder=field.label;input.value=field.default||"";
@@ -268,7 +268,7 @@ function renderTool(){
       }
       refreshProfileNote();
     };
-    profileSelect.addEventListener("change",()=>{selectedAreaProfile=profileSelect.value;refreshUnitOptions();});
+    profileSelect.addEventListener("change",()=>{selectedAreaProfile=profileSelect.value;for(const option of profileSelect.options)option.defaultSelected=option.value===selectedAreaProfile;refreshUnitOptions();});
     refreshProfileNote();form.append(sourceNote);
   }
   if(activeTool === "polygon"){
