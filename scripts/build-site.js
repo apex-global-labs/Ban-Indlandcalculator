@@ -7,7 +7,7 @@ import { BILINGUAL_PAIRS } from "./bilingual-routes.js";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC_FILES = [
   "index.html", "about.html", "contact.html", "privacy.html", "disclaimer.html",
-  "styles.css", "pages.css", "pages.js", "robots.txt", "src", "calculators", "en"
+  "styles.css", "pages.css", "pages.js", "robots.txt", "src", "calculators", "en", "manifest.webmanifest", "service-worker.js", "offline.html", "icons"
 ];
 
 function routeFile(route) {
