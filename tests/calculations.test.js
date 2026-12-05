@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   convertArea, rectangleArea, rectangularPerimeter, plotPriceComparison, mapScaleGroundDistance, triangleAreaFromBaseHeight,
   heronArea, quadrilateralAreaFromDiagonal, ownershipArea, formatNumber,
-  createRegionalAreaUnitProfile, convertAreaWithProfile, polygonPerimeter, polygonArea,
+  createRegionalAreaUnitProfile, convertAreaWithProfile, REGIONAL_AREA_UNIT_PROFILES, polygonPerimeter, polygonArea,
   circleArea, trapezoidArea, aggregatePlotAreas
 } from "../src/calculations.js";
 
@@ -217,6 +217,25 @@ test("number formatting handles rounding boundaries and locale-specific grouping
   assert.equal(formatNumber(1234567.895,2,"en-IN"),"12,34,567.9");
   assert.equal(formatNumber(1.005,2,"bn-BD"),"১.০১");
   assert.equal(formatNumber(999.995,2,"bn-BD"),"১,০০০");
+});
+
+test("Assam regional profile matches the cited government conversion chain", () => {
+  const profile = REGIONAL_AREA_UNIT_PROFILES["assam-india"];
+  assert.equal(profile.jurisdiction, "Assam, India");
+  assert.equal(profile.source, "https://docs.apisetu.gov.in/document-central/mdds/Annexure.html");
+  assert.equal(convertAreaWithProfile(1, "lessa", "sqft", {
+    units: { lessa: { label: "Lessa", squareMetres: 144 * AREA_UNITS.sqft.squareMetres },
+      sqft: AREA_UNITS.sqft }
+  }), 144);
+  assert.equal(convertAreaWithProfile(1, "katha", "lessa", profile), 5);
+  assert.equal(convertAreaWithProfile(1, "bigha", "katha", profile), 4);
+  assert.equal(convertAreaWithProfile(1, "bigha", "sqft", {
+    units: { bigha: profile.units.bigha, sqft: AREA_UNITS.sqft }
+  }), 2880);
+  assert.ok(Object.isFrozen(profile));
+  assert.ok(Object.isFrozen(profile.units));
+  assert.ok(Object.isFrozen(profile.units.katha));
+  assert.throws(() => convertAreaWithProfile(1, "katha", "katha", null), /profile is required/);
 });
 
 test("regional unit profiles require jurisdiction and traceable factors", () => {
