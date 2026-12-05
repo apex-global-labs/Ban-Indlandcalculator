@@ -171,3 +171,13 @@ PR #1 has been merged and GitHub Pages deployment Run #1 succeeded. External liv
 - Duplicate consecutive polygon vertices (including a repeated closing point) are rejected; localized error messaging and browser regression passed in [Run #47402704478](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47402704478), all three browsers and production build.
 - Follow-up robustness fix stores the original result text separately so repeated copy attempts do not copy the “copied” status message. Commit df00b5913b53468cfe75393c9b630ec1a9baae4e; repeated-copy regression test added in ba9b1f092e677972254c284141b92868a94f7db3. Exact-head Core CI [Run #47403215767](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47403215767) passed Chromium, Firefox and WebKit, including npm test and production build. GitHub Pages deployment remains pending.
 - Public HTTPS verification of the homepage, all 20 routes, assets and sitemap remains NOT VERIFIED; no claim of new production deployment is made here.
+
+
+## Current project snapshot — 2026-12-05
+- Main contains seven Core calculator tools and the existing bilingual homepage plus 14 dedicated calculator routes. The public GitHub Pages deployment has previously succeeded, but direct public HTTP acceptance remains NOT VERIFIED.
+- PR #11 merged as `5c1c12cc8acbcf7b304d6b04bb093814e3127d4e`: `docs/REGIONAL_UNIT_SOURCE_REGISTER.md` records official/secondary sources and contradictions. No regional conversion factors were enabled.
+- PR #12 merged as `5c504c2d2c3380b004e7008d963f2f6f7310e093`: manual, read-only Lighthouse workflow and performance audit plan are available. No Lighthouse measurements have been collected yet.
+- PR #9 (2D Plot Designer) remains open Draft. Exact-head Run #594 passed Chromium, Firefox and WebKit; five Firefox full-page screenshots (320, 360, 390, 768 and 1440 CSS px) were manually reviewed. Physical touch-device and manual NVDA/VoiceOver review remain outstanding.
+- PR #10 (CALC-011 Map Scale) remains open Draft on an independent branch. Exact-head Run #636 passed Chromium, Firefox and WebKit tests/builds. It is not merged or deployed; Advanced work remains gated on Core stability.
+- Do not credit PR #9 or #10 as released or deployed. Do not enable local units without the source-register approval checklist.
+- Main post-merge CI for PR #12, [Run #640](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47495735039), completed PASS on merge commit `5c504c2d2c3380b004e7008d963f2f6f7310e093`; Chromium, Firefox and WebKit all passed tests and production build.

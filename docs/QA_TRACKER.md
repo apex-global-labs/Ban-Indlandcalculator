@@ -470,3 +470,11 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - Added browser assertions that existing X/Y coordinate values remain unchanged when adding a vertex.
 - Corrected Polygon page WebApplication JSON-LD: English description now identifies Polygon Area rather than Ownership Share; Bengali description now accurately states the 3–12 coordinate scope.
 - This is regression/metadata QA evidence; no additional weighted implementation points are assigned. Public Pages deployment and live HTTP verification remain separate acceptance items.
+
+
+## December 5 follow-up — regional sources, visual review and performance tooling
+- Regional source research was merged in PR #11; [Run #637](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47495401173) passed Chromium, Firefox and WebKit tests/builds. The source register documents conflicting official Bangladesh values and state/district-specific Indian units. Runtime regional factors remain disabled.
+- Read-only Lighthouse workflow was merged in PR #12. Its PR validation [Run #639](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47495598520) passed all three browsers and builds. The workflow has not yet been manually dispatched; QA-009 remains NOT VERIFIED until reports are collected and reviewed.
+- PR #9 screenshot review: all five Firefox full-page widths (320/360/390/768/1440 CSS px) were inspected from [Run #593](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47492368773). This is screenshot review only, not physical-device or manual assistive-technology testing.
+- PR #10 Map Scale automated acceptance: [Run #636](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47495298908) passed Chromium, Firefox and WebKit tests/builds on exact head `02c2af7c8712904702d00c7dc6324c91190788fb`. PR remains Draft/unmerged.
+- Main post-merge workflow [Run #640](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47495735039) completed PASS on merge commit `5c504c2d2c3380b004e7008d963f2f6f7310e093`; all three browser jobs passed tests and production build.
