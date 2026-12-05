@@ -400,7 +400,10 @@ function focusInvalidField(message){
     : numberedSide ? `side${numberedSide[1]}`
     : vertex ? `x${vertex[1]}`
     : match ? match[1] : null;
-  const field = fieldName ? form.querySelector(`#field-${fieldName}`) : form.querySelector("input, select");
+  const firstEmptyPlotField = activeTool === "multiPlotArea" && message.includes("between two and five")
+    ? [...form.querySelectorAll('input[name^="plotArea"]')].find(input => !input.value.trim())
+    : null;
+  const field = firstEmptyPlotField || (fieldName ? form.querySelector(`#field-${fieldName}`) : form.querySelector("input, select"));
   if (!field || typeof field.focus !== "function") return;
   field.setAttribute("aria-invalid", "true");
   field.setAttribute("aria-describedby", "form-error");
