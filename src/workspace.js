@@ -6,6 +6,7 @@ let enabled = false;
 let lastResult = null;
 
 const byId = id => document.getElementById(id);
+const tr = (bn, en) => document.documentElement.lang === "bn" ? bn : en;
 const id = () => globalThis.crypto?.randomUUID?.() || `local-${Date.now()}-${Math.random().toString(16).slice(2)}`;
 const safeText = (value, max = 10000) => typeof value === "string" ? value.slice(0, max) : "";
 const plainObject = value => value && typeof value === "object" && !Array.isArray(value) && Object.getPrototypeOf(value) === Object.prototype;
@@ -71,8 +72,8 @@ function renderRows(container, records, kind) {
   if (!records.length) {
     const empty = document.createElement("p");
     empty.className = "workspace-empty";
-    empty.textContent = kind === "projects" ? "No saved projects yet." :
-      kind === "history" ? "No recent calculations yet." : "No favourites yet.";
+    empty.textContent = kind === "projects" ? tr("এখনো কোনো Saved Project নেই।","No saved projects yet.") :
+      kind === "history" ? tr("এখনো কোনো History নেই।","No recent calculations yet.") : tr("এখনো কোনো Favorite নেই।","No favourites yet.");
     container.append(empty);
     return;
   }
@@ -83,15 +84,15 @@ function renderRows(container, records, kind) {
     const copy = document.createElement("div");
     copy.className = "workspace-record";
     const title = document.createElement("strong");
-    title.textContent = safeText(record.name || record.title || record.tool, 120) || "Saved calculation";
+    title.textContent = safeText(record.name || record.title || record.tool, 120) || tr("সংরক্ষিত হিসাব","Saved calculation");
     const detail = document.createElement("small");
     detail.textContent = [safeText(record.result, 200), new Date(record.updatedAt || record.createdAt || Date.now()).toLocaleString()].filter(Boolean).join(" · ");
     copy.append(title, detail);
     item.append(copy);
     if (kind === "projects") {
       item.append(
-        makeButton("Open", () => window.dispatchEvent(new CustomEvent("landcalc:restore", { detail: record }))),
-        makeButton(record.favorite ? "★ Favourite" : "☆ Favourite", async () => {
+        makeButton(tr("খুলুন","Open"), () => window.dispatchEvent(new CustomEvent("landcalc:restore", { detail: record }))),
+        makeButton(record.favorite ? tr("★ পছন্দের","★ Favourite") : tr("☆ পছন্দে যোগ","☆ Favourite"), async () => {
           record.favorite = !record.favorite;
           record.updatedAt = Date.now();
           await put("projects", record);
@@ -99,16 +100,16 @@ function renderRows(container, records, kind) {
           else await remove("favorites", record.id);
           await renderDashboard();
         }),
-        makeButton("Delete", async () => {
-          if (!window.confirm("Delete this saved project from this browser?")) return;
+        makeButton(tr("মুছুন","Delete"), async () => {
+          if (!window.confirm(tr("এই ব্রাউজার থেকে Saved Project মুছে ফেলবেন?","Delete this saved project from this browser?"))) return;
           await remove("projects", record.id);
           await remove("favorites", record.id);
           await renderDashboard();
-          setStatus("Saved project deleted from this browser.");
+          setStatus(tr("Saved Project এই ব্রাউজার থেকে মুছে ফেলা হয়েছে।","Saved project deleted from this browser."));
         })
       );
     } else {
-      item.append(makeButton("Reuse", () => window.dispatchEvent(new CustomEvent("landcalc:restore", { detail: record }))));
+      item.append(makeButton(tr("আবার ব্যবহার","Reuse"), () => window.dispatchEvent(new CustomEvent("landcalc:restore", { detail: record }))));
     }
     list.append(item);
   }
@@ -134,7 +135,7 @@ function makeRecord(detail, name = "") {
   const inputs = plainObject(detail.inputs) ? detail.inputs : {};
   return {
     id: id(),
-    name: safeText(name, 120) || safeText(detail.title, 120) || "Land calculation",
+    name: safeText(name, 120) || safeText(detail.title, 120) || tr("জমির হিসাব","Land calculation"),
     title: safeText(detail.title, 120),
     tool: ALLOWED_TOOLS.has(detail.tool) ? detail.tool : "converter",
     inputs: Object.fromEntries(Object.entries(inputs).filter(([key,value]) =>
@@ -172,23 +173,23 @@ async function exportCsv() {
   for (const item of projects) rows.push(["Project",item.name,item.tool,item.inputs,item.result,new Date(item.createdAt).toISOString()]);
   for (const item of history) rows.push(["History",item.title,item.tool,item.inputs,item.result,new Date(item.createdAt).toISOString()]);
   downloadFile("ban-ind-land-workspace.csv", rows.map(row => row.map(csvCell).join(",")).join("\r\n"), "text/csv;charset=utf-8");
-  setStatus("CSV export prepared.");
+  setStatus(tr("CSV ফাইল তৈরি হয়েছে।","CSV export prepared."));
 }
 
 async function exportJson() {
   const [projects, history, favorites] = await Promise.all([getAll("projects"), getAll("history"), getAll("favorites")]);
   const backup = { schemaVersion: 1, exportedAt: new Date().toISOString(), projects, history, favorites };
   downloadFile("ban-ind-land-workspace-backup.json", JSON.stringify(backup, null, 2), "application/json");
-  setStatus("JSON backup downloaded. Keep it somewhere safe.");
+  setStatus(tr("JSON Backup ডাউনলোড হয়েছে। নিরাপদ স্থানে রাখুন।","JSON backup downloaded. Keep it somewhere safe."));
 }
 
 async function restoreJson(file) {
   const parsed = JSON.parse(await file.text());
   if (!parsed || parsed.schemaVersion !== 1 || !Array.isArray(parsed.projects) || !Array.isArray(parsed.history) || !Array.isArray(parsed.favorites)) {
-    throw new Error("This is not a supported Ban-Ind Land Calculator backup.");
+    throw new Error(tr("এটি সমর্থিত Ban-Ind Land Calculator Backup নয়।","This is not a supported Ban-Ind Land Calculator backup."));
   }
   if (parsed.projects.length > 2000 || parsed.history.length > 5000 || parsed.favorites.length > 2000) {
-    throw new Error("The backup contains more records than this workspace accepts.");
+    throw new Error(tr("Backup-এ অনুমোদিত সীমার চেয়ে বেশি রেকর্ড আছে।","The backup contains more records than this workspace accepts."));
   }
   const idMap = new Map();
   for (const source of parsed.projects) {
@@ -210,7 +211,7 @@ async function restoreJson(file) {
     if (mapped) await put("favorites", { id: mapped, projectId: mapped, createdAt: Date.now() });
   }
   await renderDashboard();
-  setStatus("Backup restored into this browser. Existing records were kept.");
+  setStatus(tr("Backup এই ব্রাউজারে Restore হয়েছে। আগের রেকর্ড রাখা হয়েছে।","Backup restored into this browser. Existing records were kept."));
 }
 
 async function enableWorkspace() {
@@ -219,7 +220,7 @@ async function enableWorkspace() {
   byId("workspace-enable").hidden = true;
   byId("workspace-panel").hidden = false;
   await renderDashboard();
-  setStatus("Local workspace enabled. Data stays in this browser profile.");
+  setStatus(tr("Local Workspace চালু হয়েছে। তথ্য এই ব্রাউজারেই থাকবে।","Local workspace enabled. Data stays in this browser profile."));
 }
 
 async function initWorkspace() {
@@ -253,12 +254,12 @@ async function initWorkspace() {
 
   byId("workspace-enable").addEventListener("click", () => enableWorkspace().catch(error => setStatus(error.message, true)));
   byId("workspace-save").addEventListener("click", async () => {
-    if (!enabled || !lastResult) return setStatus("Calculate a result first, then save it as a project.", true);
+    if (!enabled || !lastResult) return setStatus(tr("প্রথমে একটি হিসাব করুন, তারপর Project হিসেবে Save করুন।","Calculate a result first, then save it as a project."), true);
     const record = makeRecord(lastResult, byId("workspace-project-name").value.trim());
     await put("projects", record);
     byId("workspace-project-name").value = "";
     await renderDashboard();
-    setStatus("Project saved locally in this browser.");
+    setStatus(tr("Project এই ব্রাউজারে সংরক্ষণ করা হয়েছে।","Project saved locally in this browser."));
   });
   byId("workspace-export-csv").addEventListener("click", () => exportCsv().catch(error => setStatus(error.message, true)));
   byId("workspace-export-json").addEventListener("click", () => exportJson().catch(error => setStatus(error.message, true)));
@@ -271,10 +272,10 @@ async function initWorkspace() {
   });
   byId("workspace-print").addEventListener("click", () => window.print());
   byId("workspace-clear-history").addEventListener("click", async () => {
-    if (!window.confirm("Clear calculation history stored in this browser? Saved projects will remain.")) return;
+    if (!window.confirm(tr("এই ব্রাউজারে সংরক্ষিত History মুছবেন? Saved Projects থাকবে।","Clear calculation history stored in this browser? Saved projects will remain."))) return;
     await clear("history");
     await renderDashboard();
-    setStatus("Local calculation history cleared.");
+    setStatus(tr("স্থানীয় History মুছে ফেলা হয়েছে।","Local calculation history cleared."));
   });
 }
 
