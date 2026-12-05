@@ -240,20 +240,6 @@ async function initWorkspace() {
       await renderDashboard();
     } catch (error) { setStatus(error.message || "Could not add to local history.", true); }
   });
-  try {
-    await openDatabase();
-    const setting = await get("settings", "enabled");
-    enabled = setting?.value === true;
-    if (enabled) {
-      byId("workspace-enable").hidden = true;
-      byId("workspace-panel").hidden = false;
-      await renderDashboard();
-    }
-  } catch (error) {
-    byId("workspace-enable").disabled = true;
-    setStatus(error.message || "Local workspace is unavailable.", true);
-  }
-
   byId("workspace-enable").addEventListener("click", () => enableWorkspace().catch(error => setStatus(error.message, true)));
   byId("workspace-save").addEventListener("click", async () => {
     if (!enabled || !lastResult) return setStatus(tr("প্রথমে একটি হিসাব করুন, তারপর Project হিসেবে Save করুন।","Calculate a result first, then save it as a project."), true);
@@ -279,6 +265,21 @@ async function initWorkspace() {
     await renderDashboard();
     setStatus(tr("স্থানীয় History মুছে ফেলা হয়েছে।","Local calculation history cleared."));
   });
+  try {
+    await openDatabase();
+    const setting = await get("settings", "enabled");
+    enabled = setting?.value === true;
+    if (enabled) {
+      byId("workspace-enable").hidden = true;
+      byId("workspace-panel").hidden = false;
+      await renderDashboard();
+    }
+  } catch (error) {
+    byId("workspace-enable").disabled = true;
+    setStatus(error.message || "Local workspace is unavailable.", true);
+  }
+
+
 }
 
 initWorkspace();
