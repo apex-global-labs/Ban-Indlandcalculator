@@ -103,6 +103,7 @@ function updatePolygonDrag(event){
   const svg=form.querySelector("#plot-canvas");if(!svg)return;
   const rect=svg.getBoundingClientRect(),px=(event.clientX-rect.left)*600/rect.width,py=(event.clientY-rect.top)*400/rect.height;
   const {scale,midX,midY}=polygonPlotTransform,index=polygonDragIndex;
+  svg.dataset.dragMoved="true";
   const x=form.elements.namedItem("x"+(index+1)),y=form.elements.namedItem("y"+(index+1));if(!x||!y)return;
   x.value=String(Number((midX+(px-300)/scale).toFixed(4)));y.value=String(Number((midY-(py-200)/scale).toFixed(4)));
   polygonEditorVertices=readPolygonEditorInputs();
@@ -120,8 +121,8 @@ function updatePolygonDrag(event){
 }
 document.addEventListener("pointermove",updatePolygonDrag,true);
 document.addEventListener("mousemove",updatePolygonDrag,true);
-document.addEventListener("pointerup",()=>{if(polygonDragIndex!==null){polygonDragIndex=null;drawPolygonEditor();}});
-document.addEventListener("mouseup",()=>{if(polygonDragIndex!==null){polygonDragIndex=null;drawPolygonEditor();}});
+document.addEventListener("pointerup",()=>{if(polygonDragIndex!==null){polygonDragIndex=null;const svg=form.querySelector("#plot-canvas");if(svg){delete svg.dataset.dragIndex;delete svg.dataset.dragMoved;}drawPolygonEditor();}});
+document.addEventListener("mouseup",()=>{if(polygonDragIndex!==null){polygonDragIndex=null;const svg=form.querySelector("#plot-canvas");if(svg){delete svg.dataset.dragIndex;delete svg.dataset.dragMoved;}drawPolygonEditor();}});
 document.addEventListener("pointercancel",()=>{if(polygonDragIndex!==null){polygonDragIndex=null;drawPolygonEditor();}});
 
 function t(key){return translations[language][key] || key;}
@@ -249,6 +250,8 @@ function renderTool(){
       });
       if(nearestDistance<=24**2){
         polygonDragIndex=nearest;
+        svg.dataset.dragIndex=String(nearest);
+        delete svg.dataset.dragMoved;
         event.preventDefault();
         if(event.pointerId!==undefined&&svg.setPointerCapture){
           try{svg.setPointerCapture(event.pointerId);}catch{}
