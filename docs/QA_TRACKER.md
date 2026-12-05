@@ -521,3 +521,10 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - Extended browser capture to save full-page Polygon Designer screenshots at 320, 360, 390, 768 and 1440 CSS px for each browser, alongside concave and 12-vertex states.
 - This adds visual-review evidence for the same viewport matrix already checked for visibility and horizontal overflow. It does not substitute for physical device testing.
 - Exact code head `d95a07e67bd7609b0adf33a44dd8dce22807355e`; exact-head cross-browser CI is pending.
+
+
+## Responsive Plot Designer screenshot QA — 2026-12-05
+- Added full-page screenshot capture at all required viewport widths: 320, 360, 390, 768 and 1440 CSS px; captures are uploaded for Chromium, Firefox and WebKit alongside concave and 12-vertex fixture screenshots.
+- Exact PR workflow [Run #592](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47492202002), head `c07063c3ec2de83e83aa5b2b7add262750365f41` (includes code head `d95a07e67bd7609b0adf33a44dd8dce22807355e)), completed successfully: all three browsers passed `npm test`, `npm run build` and screenshot upload.
+- Reviewed Firefox 320px mobile screenshot: fields and actions stack vertically, SVG preview remains visible, and the page shows no horizontal overflow. Desktop 12-vertex screenshot was also reviewed after dynamic label localization.
+- Screenshot inspection is not equivalent to physical touch-device or manual screen-reader/assistive-technology QA. Those remain merge blockers; PR #9 remains Draft/unmerged/undeployed.

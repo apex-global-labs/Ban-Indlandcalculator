@@ -215,3 +215,9 @@ Latest implementation evidence: four public trust/policy pages (About, Contact, 
 - Cross-browser screenshot review found that dynamically added coordinate fields 5–12 had raw `xN`/`yN` labels. Corrected all dynamic labels for Bengali and English and added explicit locale assertions.
 - Exact tested code head `5f66a5fbc947af40a5021cf037ea95a8901b02fd`; [Run #589](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47491961362) passed all Chromium, Firefox and WebKit tests/builds and produced browser screenshot artifacts.
 - Reviewed the updated Firefox 12-vertex screenshot; the coordinate labels are now consistent. Physical touch and manual screen-reader/assistive-technology QA remain outstanding; no weighted feature progress is awarded. Core remains 24.5/60 (40.83%) and Full Product Vision 24.5/100 (24.5%). PR #9 remains Draft/unmerged; deployment and public verification remain future gates.
+
+
+## Responsive Plot Designer screenshot validation — 2026-12-05
+- Extended automated visual evidence to 320, 360, 390, 768 and 1440 CSS px in each of Chromium, Firefox and WebKit, plus concave and 12-vertex states.
+- [Run #592](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47492202002), workflow head `c07063c3ec2de83e83aa5b2b7add262750365f41` including screenshot code head `d95a07e67bd7609b0adf33a44dd8dce22807355e`, passed all three browser tests/builds and artifact uploads.
+- Firefox 320px screenshot review confirmed vertically stacked controls, visible plot preview and no horizontal overflow; desktop 12-vertex screenshot labels were also reviewed. Physical touch and manual screen-reader/assistive-technology review remain outstanding. No weighted feature progress is awarded: Core 24.5/60 (40.83%), Full Product Vision 24.5/100 (24.5%). PR #9 remains Draft/unmerged; deployment and public smoke checks remain future gates.

@@ -120,3 +120,10 @@ Provide a simple 2D visual editor so a user can sketch a plot boundary, adjust i
 - Extended Playwright screenshot capture to the full agreed viewport matrix: 320, 360, 390, 768 and 1440 CSS px, in addition to concave and 12-vertex full-page screenshots.
 - Screenshots are uploaded per Chromium, Firefox and WebKit run to support focused visual review. They are review evidence only, not physical-device or touch QA.
 - Exact code head with this addition: `d95a07e67bd7609b0adf33a44dd8dce22807355e`; cross-browser validation is pending on this exact head.
+
+
+## Responsive screenshot matrix CI and mobile visual review — 2026-12-05
+- Exact PR validation [Run #592](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47492202002), event head `c07063c3ec2de83e83aa5b2b7add262750365f41` (includes screenshot test code head `d95a07e67bd7609b0adf33a44dd8dce22807355e`), passed Chromium, Firefox and WebKit `npm test`, `npm run build` and screenshot artifact upload.
+- Each browser artifact includes full-page screenshots at 320, 360, 390, 768 and 1440 CSS px, plus concave and 12-vertex states.
+- Reviewed the Firefox 320px screenshot: form controls stack vertically, plot preview remains visible, and no horizontal page overflow is apparent. Reviewed desktop 12-vertex screenshot; labels are complete and consistent.
+- This is browser screenshot review, not physical-device/touch verification or manual screen-reader review. PR #9 remains Draft/unmerged/undeployed pending those manual gates.
