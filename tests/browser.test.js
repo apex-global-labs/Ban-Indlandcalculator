@@ -63,7 +63,7 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   assert.equal(await page.locator('.footer-links a[href="../index.html"]').count(), 1);
   await page.goto(baseUrl);
   await page.locator("#tool-title").waitFor();
-  assert.equal(await page.locator('.footer-links a[href^="./calculators/"]').count(), 7);
+  assert.equal(await page.locator('.footer-links a[href^="./calculators/"]').count(), 8);
   await page.goto(new URL("en/index.html", baseUrl).toString());
   assert.equal(await page.locator('.footer-links a[href^="./calculators/"]').count(), 7);
   // Every calculator has a dedicated Bengali and English URL with unique metadata,
