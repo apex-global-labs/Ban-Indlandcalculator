@@ -146,3 +146,133 @@ test("all seven calculators calculate known answers on every Bengali and English
     await new Promise(resolve => server.close(resolve));
   }
 });
+
+
+test("all fourteen bilingual calculator routes validate invalid input and keep result, reset and copy state consistent", async t => {
+  const server = createServer(async (req, res) => {
+    try {
+      const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+      const relativePath = pathname.replace(/^\\/+/, "") || "index.html";
+      const filePath = normalize(join(root, relativePath));
+      const pathFromRoot = relative(root, filePath);
+      if (pathFromRoot.startsWith("..") || isAbsolute(pathFromRoot)) throw new Error("Invalid path");
+      const body = await readFile(filePath);
+      const extension = extname(filePath);
+      const mime = extension === ".html" ? "text/html; charset=utf-8" :
+        extension === ".css" ? "text/css; charset=utf-8" :
+        extension === ".js" ? "text/javascript; charset=utf-8" : "application/octet-stream";
+      res.writeHead(200, { "content-type": mime });
+      res.end(body);
+    } catch {
+      res.writeHead(404);
+      res.end("Not found");
+    }
+  });
+  await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
+  const baseUrl = `http://127.0.0.1:${server.address().port}`;
+  const browserType = ({ chromium, firefox, webkit })[process.env.PLAYWRIGHT_BROWSER || "chromium"];
+  if (!browserType) throw new Error(`Unsupported PLAYWRIGHT_BROWSER: ${process.env.PLAYWRIGHT_BROWSER}`);
+  let browser;
+  try {
+    browser = await browserType.launch({ headless: true });
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: { writeText: async text => { window.__copiedText = text; } }
+      });
+    });
+    const pageErrors = [];
+    page.on("pageerror", error => pageErrors.push(error.message));
+
+    for (const fixture of fixtures) {
+      for (const language of ["bn", "en"]) {
+        const route = language === "bn"
+          ? `calculators/${fixture.slug}.html`
+          : `en/calculators/${fixture.slug}.html`;
+        await page.goto(`${baseUrl}/${route}`);
+        assert.equal(await page.locator("html").getAttribute("lang"), language, route);
+        const error = page.locator("#form-error");
+        const result = page.locator("#result-value");
+        const copy = page.locator('#calculator-form [data-action="copy"]');
+        const submit = page.locator('#calculator-form button[type="submit"]');
+
+        const fillValid = async () => {
+          for (const [name, value] of Object.entries(fixture.inputs)) {
+            await page.locator(`#field-${name}`).fill(value);
+          }
+          for (const [name, value] of Object.entries(fixture.selects || {})) {
+            await page.locator(`#field-${name}`).selectOption(value);
+          }
+        };
+        await fillValid();
+        await submit.click();
+        assert.equal(normalizedNumber(await result.innerText()), fixture.expected, `${route} valid baseline`);
+        assert.equal(await copy.isDisabled(), false, `${route} copy enables only after success`);
+        assert.equal(await page.locator("#result").getAttribute("aria-live"), "polite");
+        assert.equal(await page.locator("#result").getAttribute("role"), "status");
+        await page.locator('#calculator-form [data-action="copy"]').click();
+        assert.ok(await page.evaluate(() => window.__copiedText?.length > 0), `${route} copies the current result`);
+
+        // Every numeric field is independently required; no earlier result may survive an invalid submission.
+        for (const [name, validValue] of Object.entries(fixture.inputs)) {
+          const field = page.locator(`#field-${name}`);
+          await field.fill("");
+          await submit.click();
+          assert.ok((await error.innerText()).trim().length > 0, `${route} empty ${name} should show a localized error`);
+          assert.equal(await result.innerText(), "—", `${route} empty ${name} clears the old result`);
+          assert.equal(await copy.isDisabled(), true, `${route} empty ${name} disables copy`);
+          assert.equal(await field.getAttribute("aria-invalid"), "true", `${route} empty ${name} marks the field invalid`);
+          assert.equal(await field.getAttribute("aria-describedby"), "form-error");
+          if (language === "bn") assert.match(await error.innerText(), /[\\u0980-\\u09FF]/, `${route} error should be Bengali`);
+          else assert.doesNotMatch(await error.innerText(), /[\\u0980-\\u09FF]/, `${route} error should be English`);
+          await field.fill(validValue);
+          assert.equal((await error.innerText()).trim(), "", `${route} editing ${name} clears the old error`);
+        }
+
+        // Positive-measure inputs reject zero, negative values and numeric overflow.
+        const positiveField = fixture.tool === "ownership" ? "totalArea"
+          : fixture.tool === "polygon" ? null
+          : Object.keys(fixture.inputs)[0];
+        if (positiveField) {
+          const field = page.locator(`#field-${positiveField}`);
+          for (const invalidValue of ["0", "-1", "1e309"]) {
+            await field.fill(invalidValue);
+            await submit.click();
+            assert.ok((await error.innerText()).trim().length > 0,
+              `${route} should reject ${invalidValue} for ${positiveField}`);
+            assert.equal(await result.innerText(), "—");
+            assert.equal(await copy.isDisabled(), true);
+            await field.fill(fixture.inputs[positiveField]);
+          }
+        }
+
+        if (fixture.tool === "polygon") {
+          // A repeated adjacent vertex is invalid geometry; negative coordinates themselves remain valid.
+          await page.locator("#field-x4").fill("4");
+          await page.locator("#field-y4").fill("3");
+          await submit.click();
+          assert.ok((await error.innerText()).trim().length > 0, `${route} rejects a repeated adjacent vertex`);
+          assert.equal(await result.innerText(), "—");
+          await fillValid();
+        }
+
+        await submit.click();
+        assert.equal(normalizedNumber(await result.innerText()), fixture.expected,
+          `${route} recovers after valid values are restored`);
+        await page.locator('#calculator-form [data-action="reset"]').click();
+        assert.equal(await result.innerText(), "—", `${route} reset clears result`);
+        assert.equal(await copy.isDisabled(), true, `${route} reset disables copy`);
+        assert.equal((await error.innerText()).trim(), "", `${route} reset clears validation feedback`);
+        for (const name of Object.keys(fixture.inputs)) {
+          assert.equal(await page.locator(`#field-${name}`).inputValue(), "", `${route} reset clears ${name}`);
+        }
+      }
+    }
+    assert.deepEqual(pageErrors, [], "Invalid-input flows must not create browser exceptions");
+    t.diagnostic(`Validated invalid-input, result-state, reset and copy behavior on ${fixtures.length} calculators × 2 languages = ${fixtures.length * 2} routes in ${process.env.PLAYWRIGHT_BROWSER || "chromium"}.`);
+  } finally {
+    await browser?.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});
