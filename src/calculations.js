@@ -192,6 +192,26 @@ export function convertAreaWithProfile(value, fromUnit, toUnit, profile) {
   return multiplyDividePositive(amount, from.squareMetres, to.squareMetres, "Area conversion");
 }
 
+/**
+ * Source-backed profiles are deliberately locality-scoped. Assam values below
+ * are derived from the Government of India's Assam-specific unit table:
+ * 1 Lessa = 144 ft²; 1 Katha = 5 Lessa = 720 ft²;
+ * 1 Assam Bigha = 4 Katha = 2,880 ft².
+ * The exact international square-foot factor is 0.09290304 m².
+ */
+export const REGIONAL_AREA_UNIT_PROFILES = Object.freeze({
+  "assam-india": createRegionalAreaUnitProfile({
+    id: "assam-india",
+    jurisdiction: "Assam, India",
+    source: "https://docs.apisetu.gov.in/document-central/mdds/Annexure.html",
+    units: {
+      lessa: { label: "Lessa (Assam)", squareMetres: 144 * AREA_UNITS.sqft.squareMetres },
+      katha: { label: "Katha (Assam)", squareMetres: 720 * AREA_UNITS.sqft.squareMetres },
+      bigha: { label: "Bigha (Assam)", squareMetres: 2880 * AREA_UNITS.sqft.squareMetres }
+    }
+  })
+});
+
 /** Perimeter of a polygon from its ordered side lengths. */
 export function polygonPerimeter(sideLengths) {
   if (!Array.isArray(sideLengths) || sideLengths.length < 3) {
