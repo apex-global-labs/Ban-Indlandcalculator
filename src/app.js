@@ -281,26 +281,10 @@ function renderTool(){
         }
       }
     };
-    // Bind once; resolve the active SVG at event time so rerendering the tool
-    // never retains detached SVG nodes or accumulates document listeners.
-    if(!document.documentElement.dataset.plotPointerDownBound){
-      document.documentElement.dataset.plotPointerDownBound="true";
-      document.addEventListener("pointerdown",event=>{
-        const activeSvg=document.querySelector("#plot-canvas");
-        if(!activeSvg)return;
-        const rect=activeSvg.getBoundingClientRect();
-        if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)return;
-        beginPolygonDrag(event,activeSvg);
-      },true);
-      document.addEventListener("mousedown",event=>{
-        if(polygonDragIndex!==null)return;
-        const activeSvg=document.querySelector("#plot-canvas");
-        if(!activeSvg)return;
-        const rect=activeSvg.getBoundingClientRect();
-        if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)return;
-        beginPolygonDrag(event,activeSvg);
-      },true);
-    }
+    // Bind drag start directly to the current SVG; document-level move/up handlers
+    // continue to track the pointer after it leaves the visible vertex handle.
+    svg.addEventListener("pointerdown",event=>beginPolygonDrag(event,svg));
+    svg.addEventListener("mousedown",event=>{if(polygonDragIndex===null)beginPolygonDrag(event,svg);});
     svg.addEventListener("keydown",event=>{
       const target=event.target.closest(".plot-vertex[data-vertex-index]");
       if(!target||!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(event.key))return;
