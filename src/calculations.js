@@ -273,6 +273,21 @@ export function polygonArea(vertices) {
   if (localPoints.some(point => !Number.isFinite(point.x) || !Number.isFinite(point.y))) {
     throw new Error("Polygon coordinates exceed the supported numeric range.");
   }
+  // Preserve the original shoelace result for ordinary coordinate ranges;
+  // this avoids adding normalization rounding to common exact integer plots.
+  let twiceArea = 0;
+  let directIsFinite = true;
+  for (let i = 0; i < localPoints.length; i += 1) {
+    const current = localPoints[i];
+    const next = localPoints[(i + 1) % localPoints.length];
+    const term = current.x * next.y - next.x * current.y;
+    twiceArea += term;
+    if (!Number.isFinite(term) || !Number.isFinite(twiceArea)) directIsFinite = false;
+  }
+  if (directIsFinite && twiceArea !== 0) {
+    return positiveFiniteResult(Math.abs(twiceArea) / 2, "Polygon area");
+  }
+
   const scale = Math.max(...localPoints.flatMap(point => [Math.abs(point.x), Math.abs(point.y)]));
   if (!Number.isFinite(scale) || scale === 0) {
     throw new Error("Polygon coordinates exceed the supported numeric range.");
