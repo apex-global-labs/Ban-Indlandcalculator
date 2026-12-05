@@ -96,6 +96,14 @@ Run at minimum on a physical Windows or macOS computer with a real keyboard. Do 
 | KEY-11 | No keyboard trap | Tab and Shift+Tab can leave every widget/control region | NOT RUN | |
 | KEY-12 | Zoom/reflow | At 200% and 400% browser zoom, core tasks remain possible without loss of content/functionality (allowing expected scrolling) | NOT RUN | |
 
+## 3.1 Desktop typography and system-font fallback
+
+The Draft performance patch uses the system font stack on JavaScript-enabled desktop viewports and reserves Hind Siliguri for mobile viewports. Verify Bengali glyph coverage and layout on real desktop operating systems.
+
+| ID | Check | Acceptance criteria | Windows | macOS | Evidence / notes |
+|---|---|---|---|---|---|
+| DESK-01 | Bengali/English fallback typography | Homepage, all calculator headings, tool tabs, field labels, errors, results and footer render with complete Bengali/English glyphs; no tofu, clipping, overlap or unexpected wrapping at 100%, 200% and 400% zoom | NOT RUN | NOT RUN | |
+
 ## 4. Manual screen-reader acceptance
 
 Automated ARIA assertions are not a substitute for this section. Test with the actual assistive technology and record the speech/output, not just the element's DOM attributes.
