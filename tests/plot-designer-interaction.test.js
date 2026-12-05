@@ -7,7 +7,7 @@ import { chromium, firefox, webkit } from "playwright";
 
 const root = process.cwd();
 
-test("2D plot designer synchronizes SVG, keyboard, pointer, dynamic vertices and stale-result state", async t => {
+test("2D plot designer synchronizes SVG, keyboard, dynamic vertices and stale-result state", async t => {
   const server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
