@@ -449,14 +449,29 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   await page.locator('#field-x3').fill("0"); await page.locator('#field-y3').fill("3");
   await page.locator('#calculator-form button[type="submit"]').click();
   assert.match(await page.locator('#result-value').innerText(),/6/);
+  const polygonCopyButton = page.locator('#calculator-form [data-action="copy"]');
+  assert.equal(await polygonCopyButton.isDisabled(),false);
 
   // 2D designer preview is synchronized with coordinate inputs.
   assert.equal(await page.locator("#plot-canvas").count(),1);
+  assert.equal(await page.locator("#plot-canvas").getAttribute("role"),"group",
+    "Interactive vertex controls must not be nested inside an SVG image role.");
   assert.equal(await page.locator("#plot-canvas .plot-vertex").count(),3);
   assert.equal(await page.locator("#plot-status").innerText(),"Plot preview ready — the drawing updates when coordinates change.");
   await page.locator("#field-x1").fill("1");
+  assert.equal(await polygonCopyButton.isDisabled(),true,"Editing polygon coordinates must invalidate the previous result.");
+  assert.equal(await page.locator("#result-value").innerText(),"—");
   assert.equal(await page.locator("#plot-canvas .plot-vertex").count(),3);
   assert.equal(await page.locator("#plot-status").innerText(),"Plot preview ready — the drawing updates when coordinates change.");
+  // A zero-area shape must be visibly invalid, and restoring a valid triangle must recover.
+  await page.locator("#field-x3").fill("5");
+  await page.locator("#field-y3").fill("0");
+  assert.match(await page.locator("#plot-status").innerText(),/Check the coordinates/);
+  assert.match(await page.locator("#plot-canvas polygon").getAttribute("class"),/plot-shape-invalid/);
+  await page.locator("#field-x3").fill("0");
+  await page.locator("#field-y3").fill("3");
+  assert.match(await page.locator("#plot-status").innerText(),/preview ready/);
+  assert.equal(await page.locator("#plot-canvas polygon").getAttribute("class"),"plot-shape");
   await page.locator("#plot-canvas").scrollIntoViewIfNeeded();
   const plotSvgBox=await page.locator("#plot-canvas").boundingBox();
   const firstVertexBox=await page.locator('#plot-canvas .plot-vertex[data-vertex-index="0"]').boundingBox();
@@ -469,6 +484,8 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   assert.equal(await page.locator("#plot-canvas").getAttribute("data-drag-moved"),"true","Pointer movement should reach the active plot drag");
   await page.mouse.up();
   assert.notEqual(await page.locator("#field-x1").inputValue(),"1","Dragging a plotted vertex should update its numeric X field");
+  assert.equal(await polygonCopyButton.isDisabled(),true,"Dragging must not leave a stale result copyable.");
+  assert.equal(await page.locator("#result-value").innerText(),"—");
   // Vertex handles are keyboard-operable and keep focus after the SVG redraw.
   const keyboardVertex=page.locator('#plot-canvas .plot-vertex[data-vertex-index="1"]');
   const beforeKeyboardX=Number(await page.locator("#field-x2").inputValue());
