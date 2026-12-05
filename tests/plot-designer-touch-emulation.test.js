@@ -37,7 +37,7 @@ test("2D Plot Designer: mobile touch-pointer emulation updates canonical coordin
   try {
     browser = await browserType.launch({ headless: true });
     const context = await browser.newContext({
-      viewport: { width: 390, height: 844 },
+      viewport: { width: 320, height: 844 },
       isMobile: true,
       hasTouch: true,
       deviceScaleFactor: 2
