@@ -399,6 +399,8 @@ test("keyboard, focus, announcements and mobile interaction are accessible on al
           if (activeId === firstFieldId) { reachedFirstField = true; break; }
         }
         assert.equal(reachedFirstField, true, `${route} keyboard order reaches the first field`);
+        assert.notEqual(await firstField.evaluate(el => getComputedStyle(el).boxShadow), "none",
+          `${route} keyboard focus has a visible field indicator`);
         assert.equal(await firstField.evaluate(el => el.labels?.length > 0), true, `${route} first field has a programmatic label`);
         await page.keyboard.press("Enter");
         assert.equal(await page.evaluate(() => document.activeElement?.id), firstFieldId,
