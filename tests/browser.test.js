@@ -569,6 +569,7 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
     assert.equal(await page.locator("#plot-canvas").isVisible(),true);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),
       "Horizontal page overflow at "+width+"px");
+    await page.screenshot({path:join(screenshotDir,"plot-designer-"+width+"px-"+(process.env.PLAYWRIGHT_BROWSER||"chromium")+".png"),fullPage:true});
   }
   await page.setViewportSize({width:390,height:844});
   await page.locator('[data-action="reset"]').click();
