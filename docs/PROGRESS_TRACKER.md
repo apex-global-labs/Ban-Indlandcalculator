@@ -175,3 +175,9 @@ Latest implementation evidence: four public trust/policy pages (About, Contact, 
 - QA now explicitly checks coordinate preservation when increasing vertex count; Polygon structured data metadata was corrected in both languages.
 - QA-only changes do not alter weighted implementation progress: Core 24.5/60 (40.83%), Full Vision 24.5/100 (24.5%). Verified Release Gate remains 0 complete work packages.
 - 2D Plot Designer remains planned; design constraints and acceptance criteria are documented in `docs/2D_PLOT_DESIGNER_PLAN.md`. No implementation progress is claimed for the plan.
+
+
+## Map Scale Calculator implementation draft — 2026-12-05
+- Started CALC-011 Map Scale on an independent feature branch from main, adding bilingual UI, calculation core, two SEO routes, sitemap/route registry entries and automated tests.
+- Formula is linear-distance conversion only; it does not estimate area or legal boundaries. No weighted progress is credited until exact-head CI and PR acceptance pass.
+- Existing 2D Plot Designer PR #9 remains independent; this feature branch does not depend on or merge that draft.
