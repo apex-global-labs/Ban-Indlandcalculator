@@ -75,3 +75,10 @@ Provide a simple 2D visual editor so a user can sketch a plot boundary, adjust i
 - Automated screenshot review covered 320, 360, 390, 768 and 1440 CSS-pixel viewports, plus concave and 12-vertex fixtures. These are browser screenshots, not physical-device or touch-hardware validation.
 - Still blocked from merge: physical touch-device validation and manual screen-reader/assistive-technology review (NVDA or VoiceOver). Do not claim complete WCAG conformance from automated checks.
 - The feature remains a candidate and earns no shipped Core Release credit until blockers pass, the PR is merged, and deployment/live smoke are independently verified.
+
+
+## PR #32 integrated Draft implementation — 2026-12-05
+
+- The SVG preview/editor, pointer dragging, keyboard arrow editing, coordinate synchronization and expanded decorative touch hit areas are selectively ported into the integrated batch branch using the existing polygon form and `polygonArea()` engine.
+- Added dedicated interaction and mobile touch-emulation regression files. Browser emulation is not physical touch-device evidence.
+- PR #32 remains Draft pending exact-head three-browser tests/builds, route regression, post-deployment checks and manual physical-device/NVDA/VoiceOver acceptance. Do not award shipped progress while these gates remain open.
