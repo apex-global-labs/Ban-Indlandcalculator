@@ -11,7 +11,7 @@ test("2D plot designer synchronizes SVG, keyboard, pointer, dynamic vertices and
   const server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
-      const relativePath = pathname.replace(/^\\/+/, "") || "index.html";
+      const relativePath = pathname.replace(/^\/+/, "") || "index.html";
       const filePath = normalize(join(root, relativePath));
       const pathFromRoot = relative(root, filePath);
       if (pathFromRoot.startsWith("..") || isAbsolute(pathFromRoot)) throw new Error("Invalid path");
