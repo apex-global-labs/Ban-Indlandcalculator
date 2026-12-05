@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  convertArea, rectangleArea, rectangularPerimeter, plotPriceComparison, triangleAreaFromBaseHeight,
+  convertArea, rectangleArea, rectangularPerimeter, plotPriceComparison, mapScaleGroundDistance, triangleAreaFromBaseHeight,
   heronArea, quadrilateralAreaFromDiagonal, ownershipArea, formatNumber,
   createRegionalAreaUnitProfile, convertAreaWithProfile, polygonPerimeter, polygonArea
 } from "../src/calculations.js";
@@ -528,4 +528,13 @@ test("plot price comparison ranks offers by price per square metre, not total pr
     assert.throws(() => plotPriceComparison(invalid, 10, 20, 30));
     assert.throws(() => plotPriceComparison(10, invalid, 20, 30));
   }
+});
+
+
+test("map scale converts map centimetres to representative ground metres", () => {
+  assert.equal(mapScaleGroundDistance(2, 50000), 1000);
+  assert.equal(mapScaleGroundDistance("1.5", "100000"), 1500);
+  assert.throws(() => mapScaleGroundDistance(2, 0), /Scale denominator must be a number greater than zero/);
+  assert.throws(() => mapScaleGroundDistance(2, 50000.5), /safe whole number/);
+  assert.throws(() => mapScaleGroundDistance(0, 50000), /Map length must be a number greater than zero/);
 });
