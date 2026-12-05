@@ -2,6 +2,11 @@ name: Lighthouse performance and quality audit
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "30 2 * * 0"
+  workflow_run:
+    workflows: ["Deploy GitHub Pages"]
+    types: [completed]
 
 permissions:
   contents: read
@@ -12,6 +17,7 @@ concurrency:
 
 jobs:
   audit:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     name: Mobile and desktop Lighthouse reports
     runs-on: ubuntu-latest
     timeout-minutes: 30
