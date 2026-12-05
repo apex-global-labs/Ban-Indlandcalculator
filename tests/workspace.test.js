@@ -68,7 +68,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     assert.equal(csvDownload.suggestedFilename(), "ban-ind-land-workspace.csv");
     assert.equal(await csvDownload.failure(), null);
     const csvPath = await csvDownload.path();
-    assert.match(await readFile(csvPath, "utf8"), /\'=1\\+1/, "CSV text cells must be protected from spreadsheet formula injection");
+    assert.ok((await readFile(csvPath, "utf8")).includes("'=1+1"), "CSV text cells must be protected from spreadsheet formula injection");
 
     const jsonPromise = page.waitForEvent("download");
     await page.locator("#workspace-export-json").click();
