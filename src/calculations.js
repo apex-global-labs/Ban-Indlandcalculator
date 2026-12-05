@@ -374,3 +374,13 @@ export function plotPriceComparison(areaA, priceA, areaB, priceB) {
     lowerCostPlot: rateA < rateB ? "A" : rateB < rateA ? "B" : "equal"
   });
 }
+
+/** Convert a map measurement in centimetres to ground distance in metres. */
+export function mapScaleGroundDistance(mapLengthCm, scaleDenominator) {
+  const mapLength = positiveFinite(mapLengthCm, "Map length");
+  const denominator = positiveFinite(scaleDenominator, "Scale denominator");
+  if (!Number.isSafeInteger(denominator)) {
+    throw new Error("Scale denominator must be a safe whole number.");
+  }
+  return multiplyDividePositive(mapLength, denominator, 100, "Map scale distance");
+}
