@@ -185,7 +185,7 @@ function renderTool(){
   document.querySelector("#worked-example").textContent=tool.example[language];
   document.querySelector("#faq-question").textContent=tool.faq[language][0];
   document.querySelector("#faq-answer").textContent=tool.faq[language][1];
-  document.querySelectorAll(".tool-tab").forEach(tab => tab.setAttribute("aria-pressed", String(tab.dataset.tool === activeTool)));
+  document.querySelectorAll(".tool-tab").forEach(tab => { const selected = tab.dataset.tool === activeTool; tab.setAttribute("aria-pressed", String(selected)); tab.classList.toggle("active", selected); });
   form.setAttribute("aria-labelledby","tool-title");
   form.innerHTML="";
   const grid=document.createElement("div");grid.className="form-grid";
