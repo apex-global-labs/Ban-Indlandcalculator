@@ -189,7 +189,7 @@ test("browser smoke: all eight calculators, language, theme and mobile layout", 
   assert.equal(await page.locator('.tool-tab:not([hidden])').count(), 0);
   assert.match(await page.locator("#tool-search-status").innerText(), /কোনো ক্যালকুলেটর পাওয়া যায়নি/);
   await searchInput.fill("");
-  assert.equal(await page.locator(".tool-tab:not([hidden])").count(), 7);
+  assert.equal(await page.locator(".tool-tab:not([hidden])").count(), 8);
   assert.equal(await page.locator("#tool-search-status").innerText(), "");
 
   await page.goto(new URL("en/index.html", baseUrl).toString());
@@ -455,8 +455,8 @@ test("browser smoke: all eight calculators, language, theme and mobile layout", 
   // Polygon area and perimeter are exercised on Bengali and English homepages.
   await page.goto(baseUrl);
   await page.locator("#tool-title").waitFor();
-  assert.equal(await page.locator(".tool-tab").count(), 7);
-  assert.match(await page.locator("#tool-count").innerText(), /৭/);
+  assert.equal(await page.locator(".tool-tab").count(), 8);
+  assert.match(await page.locator("#tool-count").innerText(), /৮/);
   await page.locator('[data-tool="polygon"]').click();
   for (const [name,value] of Object.entries({x1:"0",y1:"0",x2:"4",y2:"0",x3:"4",y3:"3",x4:"0",y4:"3"})) await page.locator(`#field-${name}`).fill(value);
   await page.locator("#calculator-form button[type=submit]").click();
