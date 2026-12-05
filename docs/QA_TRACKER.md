@@ -470,3 +470,10 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - Added browser assertions that existing X/Y coordinate values remain unchanged when adding a vertex.
 - Corrected Polygon page WebApplication JSON-LD: English description now identifies Polygon Area rather than Ownership Share; Bengali description now accurately states the 3–12 coordinate scope.
 - This is regression/metadata QA evidence; no additional weighted implementation points are assigned. Public Pages deployment and live HTTP verification remain separate acceptance items.
+
+
+## Map Scale Calculator draft implementation — 2026-12-05
+- Added core calculation and bilingual UI, dedicated routes, sitemap/route registry entries and automated tests.
+- Fixtures: 2 cm at 1:50,000 = 1,000 m; 1 cm at 1:25,000 = 250 m; 4 cm at 1:10,000 = 400 m.
+- Validation rejects non-positive map lengths, non-positive/non-integer/unsafe denominators and results outside finite numeric range.
+- Exact-head cross-browser CI is pending; this is not a PASS.
