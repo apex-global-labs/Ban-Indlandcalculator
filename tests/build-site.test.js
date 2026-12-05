@@ -52,6 +52,12 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
     await access(join(outputDir, "calculators/plot-perimeter.html"));
     await access(join(outputDir, "en/calculators/polygon-area.html"));
     await access(join(outputDir, "en/calculators/plot-perimeter.html"));
+    await access(join(outputDir, "calculators/rect-perimeter.html"));
+    await access(join(outputDir, "en/calculators/rect-perimeter.html"));
+    await access(join(outputDir, "calculators/plot-price-comparison.html"));
+    await access(join(outputDir, "en/calculators/plot-price-comparison.html"));
+    await access(join(outputDir, "calculators/map-scale.html"));
+    await access(join(outputDir, "en/calculators/map-scale.html"));
     await access(join(outputDir, "privacy.html"));
     await assert.rejects(access(join(outputDir, "docs")), /ENOENT/);
     await assert.rejects(access(join(outputDir, "tests")), /ENOENT/);
