@@ -163,7 +163,8 @@ function downloadFile(filename, content, type) {
 }
 
 function csvCell(value) {
-  const text = typeof value === "string" ? value : JSON.stringify(value ?? "");
+  let text = typeof value === "string" ? value : JSON.stringify(value ?? "");
+  if (/^[\\s]*[=+@-]/.test(text)) text = "'" + text;
   return '"' + text.replace(/"/g, '""') + '"';
 }
 
@@ -184,6 +185,7 @@ async function exportJson() {
 }
 
 async function restoreJson(file) {
+  if (file.size > 5 * 1024 * 1024) throw new Error(tr("Backup ফাইল ৫ MB-এর বেশি হতে পারবে না।","Backup file must be 5 MB or smaller."));
   const parsed = JSON.parse(await file.text());
   if (!parsed || parsed.schemaVersion !== 1 || !Array.isArray(parsed.projects) || !Array.isArray(parsed.history) || !Array.isArray(parsed.favorites)) {
     throw new Error(tr("এটি সমর্থিত Ban-Ind Land Calculator Backup নয়।","This is not a supported Ban-Ind Land Calculator backup."));
