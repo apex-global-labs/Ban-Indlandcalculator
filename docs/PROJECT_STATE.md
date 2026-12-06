@@ -1,3 +1,20 @@
+## Latest authoritative checkpoint — post PR #55 (2026-12-06)
+
+**Current main SHA:** 2ad4f3f76fab477b46b20e86322822418e4c21bc (PR #55).  
+**Production URL:** https://apex-global-labs.github.io/Ban-Indlandcalculator/
+
+- PR #53 3D preview merged as e2f91e3d8a387d52e445bb7462924624a0b9eb30; exact-head three-browser CI and 48-report Lighthouse comparison passed; post-merge Pages deploy and live smoke [47630132920](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47630132920) passed.
+- PR #54 docs reconciliation merged as 051fd3ce22f16cd8297760e2fd1f6bc097ba29d5; exact-head Core CI [47629648971](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47629648971) passed.
+- PR #55 local land-record dashboard merged as current main SHA. It adds bilingual land records, ownership fractions, total/owned area summaries, search, deletion, IndexedDB persistence and CSV/JSON v2 backup/restore with v1 compatibility. Editing existing records remains a known gap.
+- Post-PR55 Core CI [47631613195](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47631613195) PASS. Pages deployment and live smoke [47631613107](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47631613107) PASS: 32 routes, 5 assets, 32 sitemap URLs.
+- Post-deploy three-sample Lighthouse [47631929587](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47631929587) PASS; 24 JSON + 24 HTML reports. All eight page/viewport medians report Performance, Accessibility, Best Practices and SEO = 100; median CLS/TBT = 0. Mobile LCP medians range 1526.7–1538.5 ms; desktop 280.9–282.7 ms. These are lab results, not field CWV.
+- Current weighted score: Core 29.5/60 = 49.17%; Advanced 26/30 = 86.67%; Full Product Vision 55.5/100 = 55.50%; Future 0/10. Three complete weighted packages: Extended calculator suite, Interactive 3D preview, Reports & exports. Dashboard 4.5/5; existing-record editing remains.
+- Remaining blockers: additional language beyond Bengali/English, regional source validation beyond Assam-only profile, detailed current-build manual accessibility evidence, independent infrastructure/security and qualified legal/privacy reviews, Search Console indexing evidence, PWA update/install acceptance, and Future scope.
+
+This checkpoint supersedes the older PR #48/PR #47 snapshots below; those entries are retained as history.
+
+---
+
 ## Latest authoritative weighted and release checkpoint — 2026-12-06
 
 **Main SHA after PR #48:** 717b3b5647155890a65092db853dc4d3ec926472 (PR #48 documentation reconciliation).  
