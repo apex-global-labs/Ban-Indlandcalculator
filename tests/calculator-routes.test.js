@@ -133,10 +133,10 @@ test("all thirteen calculators calculate known answers on every Bengali and Engl
     });
 
     for (const fixture of fixtures) {
-      for (const language of ["bn", "en"]) {
+      for (const language of ["bn", "en", "hi"]) {
         const route = language === "bn"
           ? `calculators/${fixture.slug}.html`
-          : `en/calculators/${fixture.slug}.html`;
+          : `${language}/calculators/${fixture.slug}.html`;
         const response = await page.goto(`${baseUrl}/${route}`);
         assert.equal(response?.status(), 200, `${route} should load`);
         assert.equal(await page.locator("html").getAttribute("lang"), language, `${route} language`);
@@ -168,7 +168,7 @@ test("all thirteen calculators calculate known answers on every Bengali and Engl
     }
 
     assert.deepEqual(pageErrors, [], "No dedicated calculator route should produce a browser page error");
-    t.diagnostic(`Validated ${fixtures.length} calculators × 2 languages = ${fixtures.length * 2} live form/calculation flows in ${process.env.PLAYWRIGHT_BROWSER || "chromium"}.`);
+    t.diagnostic(`Validated ${fixtures.length} calculators × 3 languages = ${fixtures.length * 3} live form/calculation flows in ${process.env.PLAYWRIGHT_BROWSER || "chromium"}.`);
   } finally {
     await browser?.close();
     await new Promise(resolve => server.close(resolve));
@@ -176,7 +176,7 @@ test("all thirteen calculators calculate known answers on every Bengali and Engl
 });
 
 
-test("all twenty-six bilingual calculator routes validate invalid input and keep result, reset and copy state consistent", async t => {
+test("all thirty-nine trilingual calculator routes validate invalid input and keep result, reset and copy state consistent", async t => {
   const server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
@@ -221,7 +221,7 @@ test("all twenty-six bilingual calculator routes validate invalid input and keep
       for (const language of ["bn", "en"]) {
         const route = language === "bn"
           ? `calculators/${fixture.slug}.html`
-          : `en/calculators/${fixture.slug}.html`;
+          : `${language}/calculators/${fixture.slug}.html`;
         await page.goto(`${baseUrl}/${route}`);
         assert.equal(await page.locator("html").getAttribute("lang"), language, route);
         const error = page.locator("#form-error");
@@ -257,6 +257,7 @@ test("all twenty-six bilingual calculator routes validate invalid input and keep
           assert.equal(await field.getAttribute("aria-invalid"), "true", `${route} empty ${name} marks the field invalid`);
           assert.equal(await field.getAttribute("aria-describedby"), "form-error");
           if (language === "bn") assert.equal(hasBengali(await error.innerText()), true, `${route} error should be Bengali`);
+          if (language === "hi") assert.equal(/[\\u0900-\\u097F]/.test(await error.innerText()), true, `${route} error should be Hindi`);
           else assert.equal(hasBengali(await error.innerText()), false, `${route} error should be English`);
           await field.fill(validValue);
           assert.equal((await error.innerText()).trim(), "", `${route} editing ${name} clears the old error`);
@@ -335,7 +336,7 @@ test("all twenty-six bilingual calculator routes validate invalid input and keep
       }
     }
     assert.deepEqual(pageErrors, [], "Invalid-input flows must not create browser exceptions");
-    t.diagnostic(`Validated invalid-input, result-state, reset and copy behavior on ${fixtures.length} calculators × 2 languages = ${fixtures.length * 2} routes in ${process.env.PLAYWRIGHT_BROWSER || "chromium"}.`);
+    t.diagnostic(`Validated invalid-input, result-state, reset and copy behavior on ${fixtures.length} calculators × 3 languages = ${fixtures.length * 3} routes in ${process.env.PLAYWRIGHT_BROWSER || "chromium"}.`);
   } finally {
     await browser?.close();
     await new Promise(resolve => server.close(resolve));
@@ -509,7 +510,7 @@ test("keyboard, focus, announcements and mobile interaction are accessible on al
       }
     }
     assert.deepEqual(pageErrors, [], "Accessibility interaction flows must not create browser exceptions");
-    t.diagnostic(`Validated keyboard navigation, focus recovery, live status, copy/reset and 320px mobile interaction on ${fixtures.length} calculators × 2 languages = ${fixtures.length * 2} routes in ${process.env.PLAYWRIGHT_BROWSER || "chromium"}.`);
+    t.diagnostic(`Validated keyboard navigation, focus recovery, live status, copy/reset and 320px mobile interaction on ${fixtures.length} calculators × 3 languages = ${fixtures.length * 3} routes in ${process.env.PLAYWRIGHT_BROWSER || "chromium"}.`);
   } finally {
     await browser?.close();
     await new Promise(resolve => server.close(resolve));
