@@ -1,0 +1,50 @@
+# Regional land-unit source audit — 2026-12-06
+
+## Scope and decision
+
+Regional factors must remain opt-in, jurisdiction-labelled, source-linked, tested and excluded from the international unit list. No district-specific or family/deed-specific convention is inferred from a national or neighbouring-region table.
+
+### Bangladesh — limited national-table profile
+
+Primary source: Bangladesh Ministry of Land, “বাংলাদেশ ভূমি পরিমাপের আদর্শ এককসমূহ”  
+https://minland.gov.bd/pages/static-pages/694032ae35ce18e1c0560717
+
+The Ministry page lists:
+- 1 Decimal / Shotok = 435.6 ft² (approximately)
+- 1 Katha = 720 ft² (approximately)
+- 20 Katha = 1 Bigha
+- 1 Bigha = 14,400 ft² in its Bigha/Kattah section
+
+The Public Works Department Schedule of Rates appendix independently lists 1 Katha = 16 Chattak = 720 ft², 1 Bigha = 20 Katha = 33 Decimal, and 1 Acre = 43,560 ft² / 100 Decimal:
+https://ss.pwd.gov.bd/document/sor/Subhead-21%20Miscellaneous%20Fan%2C%20IPS%2C%20Dehumidifier%2C%20Geyser%2C%20Energy%20Meter%2C%20UPS%20.pdf
+
+Implementation decision:
+- Add only Decimal, Katha and Bigha to the explicit “Bangladesh standard” profile.
+- Keep the profile opt-in; international remains the default.
+- Display the Ministry source and state that the user must check the deed/local record.
+- Do not add Kani, Gonda, Kora, Kranti or district variants. The Ministry page itself contains multiple Kani/Gonda conversion chains (including 40-Decimal and other square-foot/square-metre figures) and inconsistent secondary arithmetic elsewhere on the page. Those cannot safely be collapsed into one nationwide factor.
+- The values are conversion conventions, not proof of ownership, survey boundary or legal area.
+
+Automated evidence:
+- exact Ministry URL and jurisdiction assertion;
+- 1 Decimal = 435.6 ft²;
+- 1 Katha = 720 ft²;
+- 1 Bigha = 14,400 ft²;
+- 20 Katha = 1 Bigha;
+- Kani/Gonda are absent;
+- browser test verifies opt-in selector, source link, output and no leakage into International profile.
+
+### Assam, India
+
+Existing profile remains scoped to Assam only and references the Government of India MDDS annex:
+https://docs.apisetu.gov.in/document-central/mdds/Annexure.html
+
+It includes the documented Lessa/Katha/Bigha chain and is not generalized to Bangladesh, West Bengal or other Indian states.
+
+### West Bengal and other local conventions
+
+No new West Bengal profile is approved in this change. Before adding one, require a current primary state-government / survey / settlement source that clearly identifies the jurisdiction, unit spelling, exact factor and whether the factor is statutory, survey-specific or customary. Cross-check with a second authoritative source and a district-level applicability note. Until then, keep such units disabled.
+
+## Release rule
+
+A regional profile is not “verified” merely because its arithmetic tests pass. The source, jurisdiction, unit definitions, applicability caveats, UI label, route language and tests must all agree. Never silently override a user's manually entered area or an existing record.
