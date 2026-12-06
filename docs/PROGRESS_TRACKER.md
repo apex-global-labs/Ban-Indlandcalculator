@@ -1,12 +1,32 @@
-# Latest weighted progress recalculation — 2026-12-06
+# Latest weighted progress recalculation — 2026-12-06 (post PR #55)
 
-This is the current authoritative score. It corrects a tracker gap: merged PR #32/#33 features were deployed and verified but Advanced rows were still marked 0 / PLANNED. Credit below is limited to explicitly listed shipped subcriteria; unfinished scope remains uncredited.
+This is the current authoritative snapshot and supersedes the earlier PR #54 checkpoint below. Scores use implementation and release evidence; partial credit remains explicit and no unverified scope is counted.
 
 - **Core Release Work:** 29.5 / 60 = **49.17%**
-- **Full Product Vision:** 50.0 / 100 = **50.00%**
-- **Advanced:** 20.5 / 30 = **68.33%**
-- **Verified complete work packages:** **1** — Extended calculator suite (6/6 points; six tools shipped, automated tests/builds passed, and production route/sitemap smoke passed).
-- **Overall release disposition:** NOT VERIFIED / NOT 100%. Regional source approval, complete manual accessibility records, independent security/legal review, 3D preview, additional languages and Future scope remain open.
+- **Advanced:** 26.0 / 30 = **86.67%**
+- **Full Product Vision:** 55.5 / 100 = **55.50%**
+- **Future:** 0 / 10
+- **Verified complete weighted work packages:** **3** — Extended calculator suite (6/6), Interactive 3D preview (4/4), Reports & exports (3/3). Dashboard is 4.5/5 because editing existing land records is not yet implemented.
+- **Overall release disposition:** NOT VERIFIED / NOT 100%. Regional source approval, detailed manual accessibility records, independent security/legal review, additional languages and Future scope remain open.
+
+## Latest merged and deployed evidence
+- PR #53 3D preview merged as e2f91e3; exact-head Core CI [47629120162](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47629120162) and Lighthouse comparison [47629120182](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47629120182) PASS. The artifact contains 48 JSON + 48 HTML reports. Accessibility, Best Practices and SEO medians were 100; mobile Performance medians 98–99 and desktop 100. Mobile homepage LCP median changed 1955.65→1956.02 ms, TBT 0→10.5 ms, CLS stayed 0; this is a small lab variation, not a claimed improvement.
+- PR #54 documentation merged as 051fd3c; exact-head Core CI [47629648971](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47629648971) PASS.
+- PR #55 bilingual local land-record dashboard merged as 2ad4f3f; Core CI [47631613195](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47631613195), Pages deployment and public smoke [47631613107](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47631613107), and post-deploy Lighthouse [47631929587](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47631929587) PASS.
+- Live smoke on https://apex-global-labs.github.io/Ban-Indlandcalculator/: **32 routes, 5 assets, 32 sitemap URLs** PASS.
+- Latest deployed Lighthouse artifact: 24 JSON + 24 HTML reports (4 pages × 2 viewports × 3 samples). All eight page/viewport medians have Performance, Accessibility, Best Practices and SEO = 100; CLS/TBT medians = 0. Mobile LCP medians: homepage 1527.6 ms, area converter 1528.8 ms, polygon area 1538.5 ms, plot perimeter 1526.7 ms. Desktop LCP medians: 282.7, 280.9, 281.5 and 280.9 ms respectively. Lab data only; not field Core Web Vitals.
+
+## Current Advanced score: 26 / 30
+- Extended calculator suite: **6 / 6** — complete.
+- My Land Dashboard and local storage: **4.5 / 5** — bilingual local records, area and fractional ownership, total/owned-area aggregates, search, delete, local IndexedDB and CSV/JSON v2 backup/restore with v1 compatibility are shipped and browser-tested. Existing-record editing remains open.
+- 2D Plot Designer: **3 / 4** — existing partial score; designer-specific physical-device/AT evidence and full partition workflow remain.
+- Interactive 3D preview: **4 / 4** — lazy-loaded, interactive preview; cross-browser CI, Lighthouse comparison, Pages deployment and live smoke pass. Preview is explicitly approximate, not a survey/legal boundary.
+- Reports & exports: **3 / 3** — CSV, JSON backup/restore, Print/Save PDF and standalone bilingual HTML report; deployment and live smoke now pass.
+- PWA/offline: **1.5 / 2** — physical install/offline acceptance and update UX remain.
+- Additional languages: **0 / 2** — Bengali and English only; no third language shipped.
+- Expanded SEO: **4 / 4** — current 32-route public smoke passes; Search Console indexing remains unverified.
+
+The older dated checkpoints and ledger entries below are historical and must not override this snapshot.
 
 ## Criteria-based earned-point breakdown
 
@@ -16,7 +36,7 @@ This is the current authoritative score. It corrects a tracker gap: merged PR #3
 - 1.0 — Three-sample Lighthouse and baseline/candidate evidence: 48 JSON + 48 HTML reports inspected; post-release lab evidence recorded.
 - 0 — Full detailed physical-device/AT checklist on the current deployed build with versions, routes, checklist IDs and defects/retests is not documented. Field CWV and full independent WCAG audit are also not established.
 
-### Advanced: 20.5 / 30
+### Advanced: 26.0 / 30
 - Extended calculator suite: **6 / 6** — Map Scale, Rectangular Perimeter, Plot Price Comparison (PR #32), Circle Area, Trapezoid Area and Multiple Plot Area (PR #33); calculation/browser tests, three-browser CI, bilingual routes, and live sitemap/route verification passed.
 - My Land Dashboard and local storage: **3 / 5** — opt-in IndexedDB Workspace, saved projects, History and Favorites are implemented and browser-tested. Full land-record dashboard, ownership details/totals and richer dashboard search are not implemented.
 - 2D Plot Designer: **3 / 4** — 3–12 vertex SVG editor, drag/keyboard editing, coordinate synchronization and existing polygonArea reuse are implemented and cross-browser tested. Designer-specific physical-device/AT session evidence and full partition workflow are not fully documented.
@@ -52,16 +72,19 @@ The full evidence mapping and limitations are in docs/ADVANCED_SCOPE_EVIDENCE_AU
 **Branch:** main (PR #1 merged; feature branch retained for traceability)  
 **Measurement:** Partial points are awarded only against explicitly listed, evidence-backed subcriteria. These are implementation-work percentages, not release approval.
 
-## Current authoritative progress snapshot — 2026-12-06
+## Current authoritative progress snapshot — post PR #55 (2026-12-06)
 
-This snapshot supersedes older dated progress statements later in the chronological evidence ledger. Older figures are retained as historical checkpoints only.
+This snapshot supersedes older dated progress statements later in the chronological evidence ledger. Older figures are historical checkpoints only.
 
 - Core Release Work: **29.5 / 60 = 49.17%**
-- Full Product Vision: **50.0 / 100 = 50.00%**
-- Verified complete work packages: **1** (Extended calculator suite)
-- PR #32–#48 implementation, QA, deployment and documentation evidence is recorded in the current QA/release documents. It does not independently satisfy every weighted package subcriterion.
-- Physical-device and assistive-technology acceptance is USER-REPORTED VERIFIED PASS; it does not automatically complete the weighted accessibility package.
-- The three-sample Lighthouse audit and 32-route live smoke are complete for their stated scopes; they do not establish field CWV, Search Console indexing or legal/provider review. A scoped source-based privacy/security review and public provider-documentation assessment are documented; PR #44 bilingual Privacy page disclosures are deployed. Repository-side dependency reproducibility/SCA controls are now implemented and audited; independent infrastructure/security assessment and qualified legal review remain open, so the overall gate remains NOT VERIFIED.
+- Advanced: **26.0 / 30 = 86.67%**
+- Full Product Vision: **55.5 / 100 = 55.50%**
+- Future: **0 / 10**
+- Verified complete work packages: **3** (Extended calculator suite, Interactive 3D preview, Reports & exports).
+- Current main SHA: **2ad4f3f76fab477b46b20e86322822418e4c21bc**. PR #53, #54 and #55 are merged; PR #55 deployment, three-browser release checks and live 32-route smoke all pass.
+- Physical-device and assistive-technology acceptance remains USER-REPORTED VERIFIED PASS; exact versions, routes and checklist IDs are incomplete.
+- Latest deployed Lighthouse: 24 JSON + 24 HTML reports; all eight page/viewport medians have Performance, Accessibility, Best Practices and SEO 100; median TBT/CLS 0. This is lab data, not field CWV.
+- Independent infrastructure/security assessment, qualified legal/privacy review, broader regional-unit evidence, Search Console indexing and a third language remain open. Overall readiness remains NOT VERIFIED / NOT 100%.
 
 ## Progress views
 
@@ -90,14 +113,14 @@ This snapshot supersedes older dated progress statements later in the chronologi
 | Package | Weight | Earned now | Status |
 |---|---:|---:|---|
 | Extended calculator suite | 6 | 6 | PASS — six tools shipped, three-browser CI/build, bilingual routes and production smoke verified |
-| My Land Dashboard and local storage | 5 | 3 | PARTIAL — opt-in IndexedDB Workspace, saved projects, History and Favorites shipped/tested; full land-record dashboard/totals/search remain |
+| My Land Dashboard and local storage | 5 | 4.5 | PARTIAL — bilingual land records, fractional ownership, total/owned-area summaries, search, delete, IndexedDB and CSV/JSON v2 backup/restore shipped and cross-browser tested; editing existing records remains |
 | 2D Plot Designer | 4 | 3 | PARTIAL — SVG 3–12 vertex editor, drag/keyboard, coordinate sync and polygonArea reuse tested; detailed physical/manual and full partition workflow remain |
-| Interactive 3D preview | 4 | 0 | PLANNED — not implemented |
-| Reports and exports | 3 | 3 | PASS — CSV, versioned JSON backup/restore, browser Print/Save PDF and standalone bilingual calculation report with inputs, result, formula/method, worked example, FAQ and disclaimer; exact-head CI and Lighthouse comparison passed. Latest Pages deployment attempt failed at GitHub's deployment-status step; fresh live smoke remains pending. |
+| Interactive 3D preview | 4 | 4 | PASS — lazy-loaded interactive SVG preview; three-browser CI, Lighthouse, Pages deployment and live smoke pass; approximate-only, not survey/legal evidence |
+| Reports and exports | 3 | 3 | PASS — CSV, versioned JSON backup/restore, Print/Save PDF and standalone bilingual HTML report; production deployment and live 32-route smoke now pass |
 | PWA and expanded offline features | 2 | 1.5 | PARTIAL — manifest, service worker, shell cache, offline fallback and automated tests pass; update UX and physical-device install/offline evidence remain |
 | Additional language support | 2 | 0 | PLANNED — Bengali/English shipped; no additional language yet |
 | Expanded SEO content and coverage | 4 | 4 | PASS — 12 additional bilingual landing pages for six Advanced tools, unique metadata/formula/example/FAQ, structured data and 32-URL live smoke verified; Search Console indexing remains separate |
-| **Advanced subtotal** | **30** | **20.5** | **68.33%** |
+| **Advanced subtotal** | **30** | **26** | **86.67%** |
 
 ## Future — 10 points
 
@@ -113,8 +136,8 @@ This snapshot supersedes older dated progress statements later in the chronologi
 ## Current calculation
 
 - **Core Release Work Progress:** 29.5 / 60 = **49.17%**.
-- **Full Product Vision Work Progress:** 50.0 / 100 = **50.00%**.
-- **Verified complete work packages:** 1 (Extended calculator suite). Overall release disposition remains NOT VERIFIED; no whole-product release PASS claimed.
+- **Full Product Vision Work Progress:** 55.5 / 100 = **55.50%**.
+- **Verified complete work packages:** 3 (Extended calculator suite, Interactive 3D preview, Reports & exports). Overall release disposition remains NOT VERIFIED; no whole-product release PASS claimed.
 - **Documentation Foundation:** 8 / 8 planning documents previously read back = **100% documentation verification** only.
 
 Latest QA evidence: Run #73 (`47336050964`, commit `2bbb96fbbe832173b6280cc084af57749c6e1ad8`) passed 17/17 tests including reduced-motion emulation; Run #74 (`47336223534`, commit `3678ed7b29251ed7e005d17e0d3187deb8bb8171`) passed 17/17 tests including calculator tab accessible-name/`aria-pressed`, result `role=status`, and validation `role=alert` checks. Run #69 (`47335571859`) remains evidence for selected text contrast >=4.5:1 in both themes; Run #56 remains evidence for corrected keyboard focus sequence. Automated Chromium/Firefox/WebKit matrix passed in Run #78 (`47337168423`, commit `a5f207d70eba3ee5c8d960ff241e69bc8d7f6895`), with 17/17 tests per browser and 0 failures. Manual screen-reader, broader keyboard, untested contrast states/components and real-device checks remain pending; targeted non-text component boundary contrast passed in Run #102. Progress is now 22.5/60 (37.5%) Core and 22.5/100 (22.5%) Full Vision after the four public trust/policy pages were implemented and browser-verified. QA-only improvements do not independently increase implementation progress. another weighted product feature. The legacy ZIP-recovery path was replaced by the user's clean-rebuild decision.

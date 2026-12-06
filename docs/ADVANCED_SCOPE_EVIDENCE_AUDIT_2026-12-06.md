@@ -1,3 +1,38 @@
+# Post-PR55 Advanced Evidence Reconciliation — 2026-12-06
+
+**Audited main SHA:** 2ad4f3f76fab477b46b20e86322822418e4c21bc. This update supersedes the PR #54 score table below; prior audit evidence remains historical.
+
+## Current weighted totals
+- Core: **29.5 / 60 = 49.17%** (unchanged).
+- Advanced: **26 / 30 = 86.67%**.
+- Full Product Vision: **55.5 / 100 = 55.50%**.
+- Future: **0 / 10**.
+- Complete weighted packages: **3** — Extended calculator suite (6/6), Interactive 3D preview (4/4), Reports & exports (3/3).
+
+## Newly verified work
+- **PR #53 — Interactive 3D preview:** merged e2f91e3; exact-head Core CI [47629120162](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47629120162), Lighthouse [47629120182](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47629120182), post-merge Pages release/smoke [47630132920](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47630132920) passed. Artifact inventory: 48 JSON + 48 HTML. The visualization remains explicitly approximate and not a survey/legal boundary.
+- **PR #55 — My Land Dashboard:** merged current main 2ad4f3f; Core CI [47631613195](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47631613195), deployment/smoke [47631613107](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47631613107), and Lighthouse [47631929587](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47631929587) passed. Bilingual land records, area, fractional ownership, total and owned-share aggregates, search, delete, local IndexedDB, CSV and JSON schema v2 backup/restore (including v1 compatibility) are shipped. Award **4.5/5**; editing existing records remains unimplemented.
+- **Reports & exports:** PR #52 report feature is now included in a successful post-PR55 Pages deploy and live 32-route smoke, so its **3/3** package is fully release-verified.
+- **Latest deployed Lighthouse:** 24 JSON + 24 HTML reports; all eight page/viewport medians have all four category scores at 100; median TBT and CLS are 0. Mobile LCP medians 1526.7–1538.5 ms; desktop 280.9–282.7 ms. Lab measurements only, not field CWV.
+
+## Updated Advanced breakdown
+| Package | Weight | Earned | Current evidence / remaining scope |
+|---|---:|---:|---|
+| Extended calculator suite | 6 | 6 | Complete; prior source/test/deployment evidence remains valid |
+| My Land Dashboard and local storage | 5 | 4.5 | PR #55 adds bilingual land records, ownership and area totals, search, delete, local storage and backup/restore; editing existing records remains |
+| 2D Plot Designer | 4 | 3 | Existing partial score; detailed device/AT and full partition workflow remain |
+| Interactive 3D preview | 4 | 4 | PR #53 deployed; lazy-load and interaction tested; approximate-only disclaimer retained |
+| Reports and exports | 3 | 3 | Production deploy and live smoke now pass |
+| PWA/offline | 2 | 1.5 | Update UX and physical-device acceptance remain |
+| Additional languages | 2 | 0 | Bengali and English only; third language not yet shipped |
+| Expanded SEO | 4 | 4 | 32-route smoke passes; Search Console indexing remains separate |
+| **Total** | **30** | **26** | **86.67%** |
+
+## Open gates (no credit added)
+Regional-unit approval beyond Assam, detailed current-build physical-device/assistive-technology records, independent infrastructure/security assessment, qualified privacy/legal review, Search Console indexing, third language and Future scope remain open. The project is not 100% complete or fully release-approved.
+
+---
+
 # Advanced Scope Evidence Audit — 2026-12-06
 
 **Audited base:** main after PR #48 documentation reconciliation.  
