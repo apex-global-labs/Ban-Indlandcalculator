@@ -6,6 +6,7 @@ import { join, resolve } from "node:path";
 import { buildSite } from "../scripts/build-site.js";
 import { BILINGUAL_PAIRS, POLICY_PAGE_PAIRS } from "../scripts/bilingual-routes.js";
 import { INDEXABLE_ROUTES } from "../scripts/generate-sitemap.js";
+import { HINDI_UI, HINDI_TOOL_CONTENT } from "../src/hindi-content.js";
 
 const baseUrl = "https://apex-global-labs.github.io/Ban-Indlandcalculator/";
 
@@ -99,6 +100,38 @@ test("production build refuses unverified or invalid Pages base URLs", async () 
   try {
     await assert.rejects(buildSite({ baseUrl: "https://example.com/" }), /host must be/);
     await assert.rejects(buildSite({ baseUrl: "" }), /required/);
+  } finally {
+    await rm(tempRoot, { recursive: true, force: true });
+  }
+});
+
+
+test("production build emits complete Hindi calculator content in raw HTML and metadata", async () => {
+  const tempRoot = await mkdtemp(join(tmpdir(), "ban-ind-hindi-static-"));
+  const outputDir = resolve(tempRoot, "dist");
+  try {
+    await buildSite({ baseUrl, outputDir });
+    for (const pair of BILINGUAL_PAIRS.filter(item => item.tool)) {
+      const file = pair.hi;
+      const html = await readFile(join(outputDir, file), "utf8");
+      const content = HINDI_TOOL_CONTENT[pair.tool];
+      const suffix = pair.tool[0].toUpperCase() + pair.tool.slice(1);
+      const expected = [
+        content.title,
+        content.seoTitle,
+        content.seoDescription,
+        HINDI_UI["desc" + suffix],
+        HINDI_UI["formula" + suffix],
+        content.example,
+        content.faq[0],
+        content.faq[1]
+      ];
+      for (const value of expected) assert.ok(html.includes(value), file + " must contain raw Hindi text: " + value);
+      assert.ok(html.includes('lang="hi"'), file + " must declare Hindi");
+      assert.ok(!html.includes("Compare two land offers using price per square metre."), file + " must not ship the generic English fallback");
+    }
+    const quadrilateral = await readFile(join(outputDir, "hi/calculators/quadrilateral-area.html"), "utf8");
+    assert.ok(quadrilateral.includes("किसी भी दो भुजाओं का योग तीसरी भुजा से बड़ा होना चाहिए"), "Hindi quadrilateral formula must disclose triangle inequalities");
   } finally {
     await rm(tempRoot, { recursive: true, force: true });
   }
