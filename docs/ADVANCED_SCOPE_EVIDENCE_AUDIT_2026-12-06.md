@@ -44,8 +44,12 @@ The Core regression/performance/release-QA package previously had 0 points becau
 - Complete weighted work packages: **1** (Extended calculator suite).
 - Overall release readiness: **NOT VERIFIED**. The product is not 100% complete.
 
+## Additional Core regional-unit evidence
+- Assam, India profile: 2/10 partial credit in the Core regional-unit package. The Government of India MDDS Annexure Table 1.3 supports Lessa 144 sq ft, Katha 5 Lessa/720 sq ft and Assam Bigha 4 Katha/2,880 sq ft. Current source and unit tests verify these relationships; browser tests confirm opt-in jurisdiction labeling, Workspace persistence and isolation from the international list. Official source: https://docs.apisetu.gov.in/document-central/mdds/Annexure.html
+- This credit applies only to Assam. Bangladesh/West Bengal/Kani conflicts and other locality-specific factors remain disabled/unapproved.
+
 ## No-credit / open areas
-- Regional units: Core regional evidence remains 0/10 pending a locality-specific review of the Assam profile and source/test chain; Bangladesh/West Bengal/Kani conflicts remain disabled.
+- Regional units: remaining 8/10 points require additional jurisdiction-specific source resolution, independent review and test vectors; Bangladesh/West Bengal/Kani conflicts remain disabled.
 - Privacy/security: lockfile and repository-side npm audit are complete for this checkpoint, but independent infrastructure/security assessment and qualified legal/privacy review remain open.
 - Search Console: property ownership, sitemap submission and actual indexing are not evidenced.
 - Manual acceptance: broad Android/iPhone/keyboard/NVDA/VoiceOver results remain USER-REPORTED VERIFIED PASS; versions, route-by-route checklist IDs and exact feature flows are incomplete.
