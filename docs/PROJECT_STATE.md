@@ -9,7 +9,7 @@
 
 - Main SHA used as reconciliation base: 2b9b13af902b13635e93d409ac0ff266834c66d0 (PR #41, documentation-only); this file is updated in PR #42.
 - Production URL: https://apex-global-labs.github.io/Ban-Indlandcalculator/
-- Application implementation SHA: ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d (PR #35). Latest deployment workflow head: 02d6c4dcac2a91bc1956a89ab0ebc99162525016 (PR #39). Later workflow/docs PRs did not change calculator runtime.
+- Application implementation SHA: ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d (PR #35). Latest deployment workflow head: 02d6c4dcac2a91bc1956a89ab0ebc99162525016 (PR #39). PR #39 changed workflow automation and PR #41 was documentation-only; PR #40 was closed as superseded without merging. None changed calculator runtime.
 - Product inventory: 13 calculator types, 26 dedicated bilingual calculator pages, 32 indexable routes including home/policy pages; 2D Plot Designer, opt-in browser-local workspace, CSV/JSON export, Print/Save PDF and PWA shell/offline fallback.
 - Core CI: PR #41 exact-head [47618722814](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47618722814) passed Chromium, Firefox and WebKit tests/builds.
 - Pages deploy/live smoke: [47616585362](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616585362) passed deployment and 32-route smoke.
