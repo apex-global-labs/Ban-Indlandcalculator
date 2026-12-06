@@ -157,7 +157,8 @@ test("all thirteen calculators calculate known answers on every Bengali and Engl
         const result = await page.locator("#result-value").innerText();
         assert.equal(normalizedNumber(result), fixture.expected,
           `${route} expected ${fixture.expected} ${fixture.unit}; got "${result}"`);
-        assert.ok(result.includes(fixture.unit), `${route} should display ${fixture.unit}`);
+        const expectedUnit = language === "hi" && fixture.slug === "area-converter" ? "वर्ग फुट" : fixture.unit;
+        assert.ok(result.includes(expectedUnit), `${route} should display ${expectedUnit}`);
         assert.equal(normalizedNumber(result), fixture.expected,
           route + " numeric result must be locale-independent");
         assert.equal(await page.locator('#calculator-form [data-action="copy"]').isDisabled(), false,
@@ -332,7 +333,7 @@ test("all twenty-six bilingual calculator routes validate invalid input and keep
       }
     }
     assert.deepEqual(pageErrors, [], "Invalid-input flows must not create browser exceptions");
-    t.diagnostic(`Validated invalid-input, result-state, reset and copy behavior on ${fixtures.length} calculators × 2 languages = ${fixtures.length * 2} routes in ${process.env.PLAYWRIGHT_BROWSER || "chromium"}.`);
+    t.diagnostic(`Validated invalid-input, result-state, reset and copy behavior on ${fixtures.length} calculators × 3 languages = ${fixtures.length * 3} routes in ${process.env.PLAYWRIGHT_BROWSER || "chromium"}.`);
   } finally {
     await browser?.close();
     await new Promise(resolve => server.close(resolve));

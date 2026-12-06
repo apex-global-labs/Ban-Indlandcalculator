@@ -11,7 +11,7 @@ test("Hindi UI dictionary covers every existing English UI key", async () => {
   const end = app.indexOf("\n  }\n};", start);
   assert.ok(start >= 0 && end > start, "English UI dictionary must be locatable");
   const englishBlock = app.slice(start + 7, end);
-  const englishKeys = [...new Set([...englishBlock.matchAll(/(?:^|[,{\n])\s*([A-Za-z][A-Za-z0-9]*)\s*:/g)].map(match => match[1])];
+  const englishKeys = [...new Set([...englishBlock.matchAll(/(?:^|[,{\\n])\\s*([A-Za-z][A-Za-z0-9]*)\\s*:/g)].map(match => match[1]))];
   const missing = englishKeys.filter(key => !Object.hasOwn(HINDI_UI, key));
   assert.deepEqual(missing, [], "Hindi must not silently fall back to English UI labels");
   for (const key of englishKeys) {
