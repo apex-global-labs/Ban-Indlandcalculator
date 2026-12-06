@@ -19,7 +19,7 @@ function extractTitle(html) {
   return start >= 0 && end > start ? html.slice(start + 7, end).trim() : "";
 }
 
-test("all bilingual SEO mapping pairs resolve to existing pages with correct language", async () => {
+test("all trilingual SEO mapping pairs resolve to existing pages with correct language", async () => {
   const allTitles = new Set();
 
   for (const pair of BILINGUAL_PAIRS) {
@@ -51,6 +51,7 @@ test("all bilingual SEO mapping pairs resolve to existing pages with correct lan
     if (pair.tool) {
       assert.match(bnHtml, new RegExp('data-tool="' + pair.tool + '"'), pair.name + " Bengali page must identify the expected calculator");
       assert.match(enHtml, new RegExp('data-tool="' + pair.tool + '"'), pair.name + " English page must identify the expected calculator");
+      assert.match(hiHtml, new RegExp('data-tool="' + pair.tool + '"'), pair.name + " Hindi page must identify the expected calculator");
     }
   }
 
@@ -63,10 +64,11 @@ test("all bilingual SEO mapping pairs resolve to existing pages with correct lan
     const enRoute = pair.en === "en/index.html" ? "en/" : pair.en;
     assert.equal(INDEXABLE_ROUTES.filter(route => route === bnRoute).length, 1, pair.name + " Bengali route must appear exactly once in sitemap allowlist");
     assert.equal(INDEXABLE_ROUTES.filter(route => route === enRoute).length, 1, pair.name + " English route must appear exactly once in sitemap allowlist");
+    assert.equal(INDEXABLE_ROUTES.filter(route => route === pair.hi).length, 1, pair.name + " Hindi route must appear exactly once in sitemap allowlist");
   }
 });
 
-test("bilingual route mapping excludes query-string language variants", () => {
+test("trilingual route mapping excludes query-string language variants", () => {
   for (const pair of BILINGUAL_PAIRS) {
     assert.ok(!pair.bn.includes("?") && !pair.en.includes("?") && !pair.hi.includes("?"), pair.name + " mapping must use dedicated static routes");
     assert.ok(!pair.bn.includes("#") && !pair.en.includes("#") && !pair.hi.includes("#"), pair.name + " mapping must not contain fragments");
