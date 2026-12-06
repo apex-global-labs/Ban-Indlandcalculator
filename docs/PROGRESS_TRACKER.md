@@ -3,8 +3,8 @@
 This is the current authoritative score. It corrects a tracker gap: merged PR #32/#33 features were deployed and verified but Advanced rows were still marked 0 / PLANNED. Credit below is limited to explicitly listed shipped subcriteria; unfinished scope remains uncredited.
 
 - **Core Release Work:** 29.5 / 60 = **49.17%**
-- **Full Product Vision:** 49.0 / 100 = **49.00%**
-- **Advanced:** 19.5 / 30 = **65.00%**
+- **Full Product Vision:** 50.0 / 100 = **50.00%**
+- **Advanced:** 20.5 / 30 = **68.33%**
 - **Verified complete work packages:** **1** — Extended calculator suite (6/6 points; six tools shipped, automated tests/builds passed, and production route/sitemap smoke passed).
 - **Overall release disposition:** NOT VERIFIED / NOT 100%. Regional source approval, complete manual accessibility records, independent security/legal review, 3D preview, additional languages and Future scope remain open.
 
@@ -93,7 +93,7 @@ This snapshot supersedes older dated progress statements later in the chronologi
 | My Land Dashboard and local storage | 5 | 3 | PARTIAL — opt-in IndexedDB Workspace, saved projects, History and Favorites shipped/tested; full land-record dashboard/totals/search remain |
 | 2D Plot Designer | 4 | 3 | PARTIAL — SVG 3–12 vertex editor, drag/keyboard, coordinate sync and polygonArea reuse tested; detailed physical/manual and full partition workflow remain |
 | Interactive 3D preview | 4 | 0 | PLANNED — not implemented |
-| Reports and exports | 3 | 2 | PARTIAL — CSV, versioned JSON backup/restore and Print/Save PDF shipped; complete standalone calculation report remains |
+| Reports and exports | 3 | 3 | PASS — CSV, versioned JSON backup/restore, browser Print/Save PDF and standalone bilingual calculation report with inputs, result, formula/method, worked example, FAQ and disclaimer; exact-head CI and Lighthouse comparison passed. Latest Pages deployment attempt failed at GitHub's deployment-status step; fresh live smoke remains pending. |
 | PWA and expanded offline features | 2 | 1.5 | PARTIAL — manifest, service worker, shell cache, offline fallback and automated tests pass; update UX and physical-device install/offline evidence remain |
 | Additional language support | 2 | 0 | PLANNED — Bengali/English shipped; no additional language yet |
 | Expanded SEO content and coverage | 4 | 4 | PASS — 12 additional bilingual landing pages for six Advanced tools, unique metadata/formula/example/FAQ, structured data and 32-URL live smoke verified; Search Console indexing remains separate |
@@ -300,3 +300,14 @@ Latest implementation evidence: four public trust/policy pages (About, Contact, 
 - Android, iPhone 17, hardware keyboard, NVDA and VoiceOver are USER-REPORTED VERIFIED PASS; OS/browser/AT versions and detailed checklist logs remain missing.
 - Three-sample Lighthouse and 32-route deployment/live smoke are complete for their stated scopes. They do not automatically satisfy implementation package criteria.
 - **No weighted progress change:** Core 24.5/60 = 40.83%; Full Product Vision 24.5/100 = 24.5%; Verified Release Gate 0 complete packages.
+
+
+## PR #52 — standalone calculation report implementation (2026-12-06)
+
+- PR #52 merged to main as `1e168d3122d5e3bdf01db09d966b839c73f7271f`.
+- Exact-head Core CI [47627161027](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47627161027): Chromium, Firefox and WebKit each passed 109/109 tests and production build.
+- Exact-head Lighthouse comparison [47627161043](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47627161043): PASS; artifact 15977928318 contains 48 JSON + 48 HTML reports. The median comparison shows mobile TBT deltas of +24 ms Homepage, +25.5 ms Area Converter, +53 ms Polygon Area; LCP deltas are within roughly 1.6 ms on mobile, CLS remains 0. This is lab evidence only and not field Core Web Vitals.
+- The report is a standalone bilingual HTML export containing the selected calculator, timestamp, all inputs, result/detail, formula/method, worked example, FAQ and disclaimer; text is escaped before document generation. The user can open it and print/save as PDF.
+- Post-merge Core CI [47628293041](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47628293041): PASS, all three browsers.
+- Pages deployment [47628293054](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47628293054): browser release jobs PASS and Pages artifact uploaded, but GitHub Pages deployment status returned `Deployment failed, try again later`; live smoke was skipped. A retry also failed at the deployment step. Production deployment/live smoke is NOT VERIFIED and will be retried with the next successful main release.
+- Reports & exports increases from 2/3 to 3/3; Advanced becomes 20.5/30 = 68.33%; Full Product Vision becomes 50.0/100 = 50.00%. Core remains 29.5/60 = 49.17%. Verified complete weighted packages remain 1; this feature package is not counted as live-release verified until Pages deployment and smoke pass.
