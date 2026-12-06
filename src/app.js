@@ -215,9 +215,30 @@ function updateToolSearch(){
 function applyLanguage(){
   document.documentElement.lang = language;
   const activeDefinition = tools[activeTool];
-  document.title = document.body.dataset.tool ? activeDefinition.seoTitle[language] : t("pageTitle");
+  const localizedTitle = document.body.dataset.tool ? activeDefinition.seoTitle[language] : t("pageTitle");
+  const localizedDescription = document.body.dataset.tool ? activeDefinition.seoDescription[language] : t("pageDescription");
+  document.title = localizedTitle;
   const metaDescription = document.querySelector("#meta-description");
-  if(metaDescription) metaDescription.content = document.body.dataset.tool ? activeDefinition.seoDescription[language] : t("pageDescription");
+  if(metaDescription) metaDescription.content = localizedDescription;
+  const ogTitle = document.querySelector('meta[property="og:title"]');
+  if(ogTitle) ogTitle.content = localizedTitle;
+  const ogDescription = document.querySelector('meta[property="og:description"]');
+  if(ogDescription) ogDescription.content = localizedDescription;
+  const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+  if(twitterTitle) twitterTitle.content = localizedTitle;
+  const twitterDescription = document.querySelector('meta[name="twitter:description"]');
+  if(twitterDescription) twitterDescription.content = localizedDescription;
+  const ogLocale = document.querySelector('meta[property="og:locale"]');
+  if(ogLocale) ogLocale.content = language === "bn" ? "bn_BD" : language === "hi" ? "hi_IN" : "en_US";
+  const schemaScript = document.querySelector('script[type="application/ld+json"]');
+  if(schemaScript) {
+    try {
+      const schema = JSON.parse(schemaScript.textContent);
+      schema.inLanguage = language;
+      schema.description = localizedDescription;
+      schemaScript.textContent = JSON.stringify(schema, null, 2);
+    } catch { /* Keep the original structured data if parsing fails. */ }
+  }
   document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n);});
   document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{el.placeholder=t(el.dataset.i18nPlaceholder);});
   document.querySelectorAll("[data-i18n-aria-label]").forEach(el=>{el.setAttribute("aria-label",t(el.dataset.i18nAriaLabel));});
