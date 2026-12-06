@@ -61,7 +61,14 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
     for (const route of ["hi/about.html", "hi/contact.html", "hi/privacy.html", "hi/disclaimer.html"]) await access(join(outputDir, route));
     await access(join(outputDir, "src/app.js"));
     await access(join(outputDir, "src/workspace.js"));
+    await access(join(outputDir, "src/workspace-loader.js"));
     await access(join(outputDir, "src/hindi-content.js"));
+    for (const route of ["", ...BILINGUAL_PAIRS.map(pair => pair.hi), ...POLICY_PAGE_PAIRS.map(pair => pair.hi)]) {
+      const routeFile = route === "" ? "index.html" : route.endsWith("/") ? route + "index.html" : route;
+      const html = await readFile(join(outputDir, routeFile), "utf8");
+      assert.match(html, /src="[^"]*workspace-loader\.js"/, `lazy workspace loader must be present in ${routeFile}`);
+      assert.doesNotMatch(html, /src="[^"]*workspace\.js"/, `workspace module must not be eagerly loaded in ${routeFile}`);
+    }
     await access(join(outputDir, "src/pwa.js"));
     await access(join(outputDir, "manifest.webmanifest"));
     await access(join(outputDir, "service-worker.js"));
