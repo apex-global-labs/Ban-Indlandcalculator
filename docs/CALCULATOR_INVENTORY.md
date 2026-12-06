@@ -6,7 +6,7 @@
 
 | ID | Calculator / feature | Known from prior archive notes | Tier proposal | Current verification |
 |---|---|---|---|---|
-| CALC-001 | Land Unit Converter | V2 | Core | IMPLEMENTED — international units only; regional units pending sources |
+| CALC-001 | Land Unit Converter | V2 | Core | SHIPPED — international units plus opt-in Assam, India profile (Lessa/Katha/Bigha); Bangladesh/West Bengal/Kani profiles remain disabled pending source resolution |
 | CALC-002 | Length × Width Area | V2 | Core | IMPLEMENTED — unit and cross-browser regression covered; physical-device QA pending |
 | CALC-003 | Four Sides + Diagonal | V2 | Core, subject to geometry validation | IMPLEMENTED — Heron split; diagonal must be interior; automated regression passed |
 | CALC-004 | Triangle Area Calculator | V2 | Core | IMPLEMENTED — base/perpendicular height; unit and cross-browser regression passed |

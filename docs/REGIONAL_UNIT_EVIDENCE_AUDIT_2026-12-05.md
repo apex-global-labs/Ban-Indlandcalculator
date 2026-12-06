@@ -1,3 +1,16 @@
+## Current implementation and test status — 2026-12-06
+
+The earlier source-audit disposition remains valid for unsupported jurisdictions, but its final implementation note saying the Assam profile exists only on a PR #33 branch is superseded: the current main source contains an opt-in, jurisdiction-labelled Assam, India profile.
+
+- Government of India MDDS Annexure Table 1.3 lists 1 Lessa = 144 sq ft; 1 Katha = 5 Lessa = 720 sq ft; 1 Bigha (Assam) = 4 Katha = 20 Lessa = 2,880 sq ft. Official source: https://docs.apisetu.gov.in/document-central/mdds/Annexure.html
+- Current implementation: src/calculations.js, profile ID assam-india, explicit jurisdiction and source URL, square-metre base factors.
+- Calculation tests verify 144 sq ft/Lessa, 5 Lessa/Katha, 4 Katha/Bigha and 2,880 sq ft/Bigha, plus profile immutability and missing-profile rejection.
+- Browser tests verify the profile is opt-in, displays “Assam, India only”, persists through Workspace restore, and does not leak Assam-only units into the international unit list.
+- Official-source lookup and the existing calculation/browser regression evidence support **2/10 partial Core regional-unit credit** for this single profile only.
+- Do not generalize these values to other Indian states or Bangladesh. Bangladesh/West Bengal/Kani conflicts remain disabled; additional regional profiles require their own source, independent review, test vectors and explicit jurisdiction UI.
+
+---
+
 # Regional Land-Unit Evidence Audit — 2026-12-05
 
 **Purpose:** Establish which Bangladesh/India regional land-area conversion factors are sufficiently supported to implement, which are approximate, and which must remain disabled. This is a source audit, not legal advice or a certification of cadastral records.
