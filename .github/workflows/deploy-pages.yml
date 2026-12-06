@@ -9,6 +9,12 @@ on:
       - "scripts/**"
       - "public/**"
       - "*.html"
+      - "**/*.css"
+      - "**/*.js"
+      - "**/*.webmanifest"
+      - "**/*.json"
+      - "**/*.txt"
+      - "**/*.svg"
       - "package.json"
       - "package-lock.json"
   workflow_dispatch:

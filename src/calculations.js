@@ -345,3 +345,42 @@ export function polygonArea(vertices) {
   return positiveFiniteResult(area, "Polygon area");
 }
 
+/** Calculate the perimeter of a rectangle from two perpendicular side lengths. */
+export function rectangularPerimeter(length, width) {
+  const l = positiveFinite(length, "Length");
+  const w = positiveFinite(width, "Width");
+  return positiveFiniteResult(2 * (l + w), "Rectangle perimeter");
+}
+
+/**
+ * Compare two plot offers using total price divided by measured area.
+ * Prices are expressed in the same currency and areas in square metres.
+ */
+export function plotPriceComparison(areaA, priceA, areaB, priceB) {
+  const aArea = positiveFinite(areaA, "Plot A area");
+  const aPrice = positiveFinite(priceA, "Plot A price");
+  const bArea = positiveFinite(areaB, "Plot B area");
+  const bPrice = positiveFinite(priceB, "Plot B price");
+  const rateA = positiveFiniteResult(aPrice / aArea, "Plot A unit price");
+  const rateB = positiveFiniteResult(bPrice / bArea, "Plot B unit price");
+  const difference = Math.abs(rateA - rateB);
+  const averageUnitPrice = (rateA + rateB) / 2;
+  const percentageDifference = (difference / averageUnitPrice) * 100;
+  return Object.freeze({
+    pricePerSquareMetreA: rateA,
+    pricePerSquareMetreB: rateB,
+    differencePerSquareMetre: difference,
+    percentageDifference,
+    lowerCostPlot: rateA < rateB ? "A" : rateB < rateA ? "B" : "equal"
+  });
+}
+
+/** Convert a map measurement in centimetres to ground distance in metres. */
+export function mapScaleGroundDistance(mapLengthCm, scaleDenominator) {
+  const mapLength = positiveFinite(mapLengthCm, "Map length");
+  const denominator = positiveFinite(scaleDenominator, "Scale denominator");
+  if (!Number.isSafeInteger(denominator)) {
+    throw new Error("Scale denominator must be a safe whole number.");
+  }
+  return multiplyDividePositive(mapLength, denominator, 100, "Map scale distance");
+}

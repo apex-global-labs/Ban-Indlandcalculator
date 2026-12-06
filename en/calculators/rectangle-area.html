@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#12372a">
+  <link rel="manifest" href="../../manifest.webmanifest">
   <meta id="meta-description" name="description" content="Calculate rectangular land area from length and width.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ban-Ind Land Calculator Pro">
@@ -16,7 +17,8 @@
   <title>Rectangle land area | Ban-Ind Land Calculator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" media="(max-width: 700px)" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=optional"></noscript>
   <link rel="stylesheet" href="../../styles.css">
   <script type="module" src="../../src/app.js"></script>
   <script type="application/ld+json">
@@ -115,5 +117,6 @@
     </div>
     <p class="footer-meta">© <span id="year"></span> <span data-i18n="maintainer">Ban-Ind Land Calculator Pro</span></p>
   </footer>
+  <script type="module" src="../../src/pwa.js"></script>
 </body>
 </html>

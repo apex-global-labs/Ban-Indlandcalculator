@@ -61,6 +61,27 @@ const fixtures = [
     inputs: { side1: "20", side2: "15", side3: "20", side4: "15" },
     expected: "70",
     unit: "m"
+  },
+  {
+    slug: "rect-perimeter",
+    tool: "rectPerimeter",
+    inputs: { length: "20", width: "10" },
+    expected: "60",
+    unit: "m"
+  },
+  {
+    slug: "plot-price-comparison",
+    tool: "plotPrice",
+    inputs: { areaA: "100", priceA: "500000", areaB: "200", priceB: "800000" },
+    expected: "5000",
+    unit: "/m²"
+  },
+  {
+    slug: "map-scale",
+    tool: "mapScale",
+    inputs: { mapLength: "2", scaleDenominator: "50000" },
+    expected: "1000",
+    unit: "m"
   }
 ];
 
@@ -71,7 +92,7 @@ function normalizedNumber(text) {
   return match?.[0] ?? "";
 }
 
-test("all seven calculators calculate known answers on every Bengali and English dedicated route", async t => {
+test("all ten calculators calculate known answers on every Bengali and English dedicated route", async t => {
   const server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
@@ -152,7 +173,7 @@ test("all seven calculators calculate known answers on every Bengali and English
 });
 
 
-test("all fourteen bilingual calculator routes validate invalid input and keep result, reset and copy state consistent", async t => {
+test("all twenty bilingual calculator routes validate invalid input and keep result, reset and copy state consistent", async t => {
   const server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
@@ -319,7 +340,7 @@ test("all fourteen bilingual calculator routes validate invalid input and keep r
 });
 
 
-test("keyboard, focus, announcements and mobile interaction are accessible on all fourteen calculator routes", async t => {
+test("keyboard, focus, announcements and mobile interaction are accessible on all twenty calculator routes", async t => {
   const server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
@@ -439,7 +460,7 @@ test("keyboard, focus, announcements and mobile interaction are accessible on al
 
         // Tab from the final input through optional polygon controls to Calculate, then activate with Enter.
         let reachedSubmit = false;
-        for (let i = 0; i < 6; i++) {
+        for (let i = 0; i < 8; i++) {
           await page.keyboard.press("Tab");
           if (await page.evaluate(el => document.activeElement === el, await submit.elementHandle())) {
             reachedSubmit = true;

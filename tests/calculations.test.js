@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  convertArea, rectangleArea, triangleAreaFromBaseHeight,
+  convertArea, rectangleArea, rectangularPerimeter, plotPriceComparison, mapScaleGroundDistance, triangleAreaFromBaseHeight,
   heronArea, quadrilateralAreaFromDiagonal, ownershipArea, formatNumber,
   createRegionalAreaUnitProfile, convertAreaWithProfile, polygonPerimeter, polygonArea
 } from "../src/calculations.js";
@@ -506,4 +506,35 @@ test("ownership fraction precision remains bounded across safe-integer edges", (
   const half = ownershipArea(1e308, Math.floor(Number.MAX_SAFE_INTEGER / 2), Number.MAX_SAFE_INTEGER);
   assert.ok(Number.isFinite(half.area) && half.area > 4.9e307 && half.area < 5.1e307);
   assert.ok(half.percentage > 49.9999999999999 && half.percentage < 50);
+});
+
+
+test("rectangular perimeter uses the standard 2 × (length + width) formula", () => {
+  assert.equal(rectangularPerimeter(20, 30), 100);
+  assert.equal(rectangularPerimeter("2.5", "4"), 13);
+  assert.throws(() => rectangularPerimeter(0, 4), /Length must be a number greater than zero/);
+  assert.throws(() => rectangularPerimeter(2, -4), /Width must be a number greater than zero/);
+});
+
+test("plot price comparison ranks offers by price per square metre, not total price", () => {
+  const result = plotPriceComparison(100, 500000, 200, 800000);
+  assert.equal(result.pricePerSquareMetreA, 5000);
+  assert.equal(result.pricePerSquareMetreB, 4000);
+  assert.equal(result.differencePerSquareMetre, 1000);
+  assert.equal(result.percentageDifference, (1000 / 4500) * 100);
+  assert.equal(result.lowerCostPlot, "B");
+  assert.equal(plotPriceComparison(100, 500000, 200, 1000000).lowerCostPlot, "equal");
+  for (const invalid of ["", 0, -1, Infinity, NaN, true, {}, []]) {
+    assert.throws(() => plotPriceComparison(invalid, 10, 20, 30));
+    assert.throws(() => plotPriceComparison(10, invalid, 20, 30));
+  }
+});
+
+
+test("map scale converts map centimetres to representative ground metres", () => {
+  assert.equal(mapScaleGroundDistance(2, 50000), 1000);
+  assert.equal(mapScaleGroundDistance("1.5", "100000"), 1500);
+  assert.throws(() => mapScaleGroundDistance(2, 0), /Scale denominator must be a number greater than zero/);
+  assert.throws(() => mapScaleGroundDistance(2, 50000.5), /safe whole number/);
+  assert.throws(() => mapScaleGroundDistance(0, 50000), /Map length must be a number greater than zero/);
 });

@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#12372a">
+  <link rel="manifest" href="../manifest.webmanifest">
   <meta id="meta-description" name="description" content="সীমানার ক্রমানুসারে ৩ থেকে ১২টি বিন্দুর X/Y স্থানাঙ্ক দিয়ে জমির ক্ষেত্রফল হিসাব করুন।">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ban-Ind Land Calculator Pro">
@@ -16,7 +17,8 @@
   <title>বহুভুজের ক্ষেত্রফল ক্যালকুলেটর | Ban-Ind Land Calculator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" media="(max-width: 700px)" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=optional"></noscript>
   <link rel="stylesheet" href="../styles.css">
   <script type="module" src="../src/app.js"></script>
   <script type="application/ld+json">
@@ -83,7 +85,37 @@
     <section class="calculator-panel">
       <div class="panel-intro"><div><p class="eyebrow" id="tool-kicker">AREA CONVERTER</p><h2 id="tool-title">বহুভুজের ক্ষেত্রফল</h2></div><span class="panel-icon" id="tool-icon">⇄</span></div>
       <p class="tool-description" id="tool-description">সীমানার ক্রমানুসারে ৩ থেকে ১২টি বিন্দুর X/Y স্থানাঙ্ক দিয়ে জমির ক্ষেত্রফল হিসাব করুন।</p>
-      <form id="calculator-form" novalidate></form>
+      <form id="calculator-form" novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="field-x1">বিন্দু ১ X (মিটার)</label><input id="field-x1" name="x1" type="number" step="any" inputmode="decimal" placeholder="x1" required></div>
+          <div class="field"><label for="field-y1">বিন্দু ১ Y (মিটার)</label><input id="field-y1" name="y1" type="number" step="any" inputmode="decimal" placeholder="y1" required></div>
+          <div class="field"><label for="field-x2">বিন্দু ২ X (মিটার)</label><input id="field-x2" name="x2" type="number" step="any" inputmode="decimal" placeholder="x2" required></div>
+          <div class="field"><label for="field-y2">বিন্দু ২ Y (মিটার)</label><input id="field-y2" name="y2" type="number" step="any" inputmode="decimal" placeholder="y2" required></div>
+          <div class="field"><label for="field-x3">বিন্দু ৩ X (মিটার)</label><input id="field-x3" name="x3" type="number" step="any" inputmode="decimal" placeholder="x3" required></div>
+          <div class="field"><label for="field-y3">বিন্দু ৩ Y (মিটার)</label><input id="field-y3" name="y3" type="number" step="any" inputmode="decimal" placeholder="y3" required></div>
+          <div class="field"><label for="field-x4">বিন্দু ৪ X (মিটার)</label><input id="field-x4" name="x4" type="number" step="any" inputmode="decimal" placeholder="x4" required></div>
+          <div class="field"><label for="field-y4">বিন্দু ৪ Y (মিটার)</label><input id="field-y4" name="y4" type="number" step="any" inputmode="decimal" placeholder="y4" required></div>
+        </div>
+        <section class="plot-designer">
+          <h3 id="plot-designer-title">২D জমির নকশা</h3>
+          <p class="plot-designer-hint">স্থানাঙ্ক দিলে এখানে জমির আকৃতি দেখা যাবে।</p>
+          <p class="plot-keyboard-hint">বিন্দু নির্বাচন করে Arrow keys দিয়ে সরান; Shift + Arrow keys দিলে ১০ মিটার করে সরবে।</p>
+          <svg id="plot-canvas" viewBox="0 0 600 400" role="group" aria-labelledby="plot-designer-title"></svg>
+          <p id="plot-status" class="plot-status" role="status" aria-live="polite">প্রথমে প্রতিটি বিন্দুর X ও Y স্থানাঙ্ক লিখুন।</p>
+          <small class="plot-disclaimer">এটি আনুমানিক পরিকল্পনার সহায়ক; জরিপ বা আইনি সীমানা নির্ধারণের জন্য নয়.</small>
+        </section>
+        <div class="vertex-actions">
+          <button type="button" class="secondary-button" data-action="add-vertex">আরও বিন্দু যোগ</button>
+          <button type="button" class="secondary-button" data-action="remove-vertex">শেষ বিন্দু বাদ</button>
+          <small class="vertex-limit">সর্বনিম্ন ৩টি ও সর্বোচ্চ ১২টি বিন্দু ব্যবহার করুন। 4/12</small>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="primary-button">হিসাব করুন</button>
+          <button type="button" class="secondary-button" data-action="reset">রিসেট</button>
+          <button type="button" class="secondary-button" data-action="copy" disabled>ফলাফল কপি</button>
+          <span class="form-error" id="form-error" role="alert" aria-atomic="true"></span>
+        </div>
+      </form>
       <div id="result" class="result-card" role="status" aria-live="polite" aria-atomic="true">
         <span class="result-label" data-i18n="resultLabel">হিসাবের ফলাফল</span>
         <strong id="result-value">—</strong>
@@ -116,5 +148,6 @@
     </div>
     <p class="footer-meta">© <span id="year"></span> <span data-i18n="maintainer">Ban-Ind Land Calculator Pro</span></p>
   </footer>
+  <script type="module" src="../src/pwa.js"></script>
 </body>
 </html>

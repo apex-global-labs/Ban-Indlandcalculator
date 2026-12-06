@@ -34,6 +34,12 @@ test("sitemap contains only the unique approved Bengali and English static route
   assert.ok(locs.includes(validBase + "calculators/plot-perimeter.html"));
   assert.ok(locs.includes(validBase + "en/calculators/polygon-area.html"));
   assert.ok(locs.includes(validBase + "en/calculators/plot-perimeter.html"));
+  assert.ok(locs.includes(validBase + "calculators/rect-perimeter.html"));
+  assert.ok(locs.includes(validBase + "calculators/plot-price-comparison.html"));
+  assert.ok(locs.includes(validBase + "calculators/map-scale.html"));
+  assert.ok(locs.includes(validBase + "en/calculators/rect-perimeter.html"));
+  assert.ok(locs.includes(validBase + "en/calculators/plot-price-comparison.html"));
+  assert.ok(locs.includes(validBase + "en/calculators/map-scale.html"));
   assert.ok(locs.includes(validBase + "privacy.html"));
   for (const loc of locs) {
     const url = new URL(loc);
