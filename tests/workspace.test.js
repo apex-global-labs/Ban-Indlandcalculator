@@ -188,6 +188,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     assert.ok(reportHtml.includes("does not establish legal boundaries") || reportHtml.includes("আইনি/দলিলগত সীমানা"));
 
     await page.reload();
+    await page.locator("#workspace").scrollIntoViewIfNeeded();
     await page.locator("#workspace-panel").waitFor({state:"visible"});
     await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "1",
       { timeout: 5000 });
