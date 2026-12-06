@@ -62,7 +62,9 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
           if (installingWorker.state === "installed") showPwaUpdate(registration);
         });
       });
-      registration.update().catch(() => {
+      registration.update().then(() => {
+        showPwaUpdate(registration);
+      }).catch(() => {
         // Update checks are best-effort; the current offline shell remains available.
       });
     }).catch(() => {
