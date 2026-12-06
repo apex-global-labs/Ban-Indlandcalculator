@@ -54,6 +54,7 @@ test("3D plot preview is lazy, interactive, bilingual and derived from valid pol
     assert.equal(await page.locator("#plot-3d-host .plot-3d-side").count(), 4);
     assert.equal(await page.locator("#plot-3d-host .plot-3d-top").count(), 1);
     assert.equal(await page.locator("#plot-3d-host .plot-3d-part-a").count(), 1);
+    assert.equal(await page.locator("#plot-3d-host .plot-3d-part-b").count(), 1);
     assert.equal(await page.locator("#plot-3d-host [type=range]").count(), 3);
     assert.equal(await page.locator("#plot-3d-host input[type=checkbox]").isChecked(), true);
 
@@ -81,6 +82,14 @@ test("3D plot preview is lazy, interactive, bilingual and derived from valid pol
     await page.setViewportSize({width:320,height:844});
     const box = await page.locator("#plot-3d-host svg").boundingBox();
     assert.ok(box && box.width <= 320 && box.width > 0, "3D preview should fit narrow mobile viewport");
+
+    // Self-crossing boundaries are rejected using the existing polygon validator.
+    await page.locator("#field-x2").fill("8");
+    await page.locator("#field-y2").fill("6");
+    await page.locator("#field-x3").fill("8");
+    await page.locator("#field-y3").fill("0");
+    assert.equal(await page.locator("#plot-3d-host svg").count(), 0);
+    assert.match(await page.locator("#plot-3d-host .plot-3d-status").innerText(), /valid, non-crossing polygon|বৈধ, পরস্পর না-কাটা/i);
     assert.deepEqual(pageErrors, []);
   } finally {
     await browser?.close();
