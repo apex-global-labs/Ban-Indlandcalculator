@@ -209,10 +209,8 @@ test("all twenty-six bilingual calculator routes validate invalid input and keep
       });
     });
     const pageErrors = [];
-    const hasBengali = value => [...value].some(character => {
-      const code = character.codePointAt(0);
-      return code >= 0x0980 && code <= 0x09FF;
-    });
+    const hasBengali = value => [...value].some(character => character.codePointAt(0) >= 0x0980 && character.codePointAt(0) <= 0x09FF);
+    const hasHindi = value => [...value].some(character => character.codePointAt(0) >= 0x0900 && character.codePointAt(0) <= 0x097F);
     page.on("pageerror", error => pageErrors.push(error.message));
 
     for (const fixture of fixtures) {
@@ -380,10 +378,10 @@ test("keyboard, focus, announcements and mobile interaction are accessible on al
     page.on("pageerror", error => pageErrors.push(error.message));
 
     for (const fixture of fixtures) {
-      for (const language of ["bn", "en"]) {
+      for (const language of ["bn", "en", "hi"]) {
         const route = language === "bn"
           ? `calculators/${fixture.slug}.html`
-          : `en/calculators/${fixture.slug}.html`;
+          : language === "en" ? `en/calculators/${fixture.slug}.html` : `hi/calculators/${fixture.slug}.html`;
         await page.goto(`${baseUrl}/${route}`);
         const skip = page.locator(".skip-link");
         const main = page.locator("#main-content");
