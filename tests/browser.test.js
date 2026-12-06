@@ -5,6 +5,7 @@ import { readFile } from "node:fs/promises";
 import { extname, join, normalize, relative as relativePath, isAbsolute } from "node:path";
 import { chromium, firefox, webkit } from "playwright";
 import { INDEXABLE_ROUTES } from "../scripts/generate-sitemap.js";
+import { HINDI_TOOL_CONTENT } from "../src/hindi-content.js";
 
 const root = process.cwd();
 let server;
@@ -86,7 +87,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     ["multi-plot-area","multiPlotArea","Multiple Plot Area Aggregator","একাধিক প্লটের মোট ক্ষেত্রফল ক্যালকুলেটর"]
   ];
   for (const [slug,tool,enTitle,bnTitle] of routes) {
-    for (const [lang,pathPrefix,expectedTitle] of [["bn","calculators/",bnTitle],["en","en/calculators/",enTitle]]) {
+    for (const [lang,pathPrefix,expectedTitle] of [["bn","calculators/",bnTitle],["en","en/calculators/",enTitle],["hi","hi/calculators/",HINDI_TOOL_CONTENT[tool].seoTitle]]) {
       const sourceHtml = await readFile(join(root, pathPrefix + slug + ".html"), "utf8");
       assert.ok(sourceHtml.toLowerCase().includes(expectedTitle.toLowerCase()), lang + " " + slug + " static title should contain " + expectedTitle);
       assert.ok(sourceHtml.includes('property="og:type" content="website"'), lang + " " + slug + " should declare Open Graph website type");
@@ -94,7 +95,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
       const pageTitle = sourceHtml.match(/<title>([\s\S]*?)<\/title>/i)?.[1];
       assert.ok(pageTitle && sourceHtml.includes('property="og:title" content="' + pageTitle + '"'), lang + " " + slug + " Open Graph title should match page title");
       assert.ok(sourceHtml.includes('property="og:description" content="'), lang + " " + slug + " should have an Open Graph description");
-      assert.ok(sourceHtml.includes('property="og:locale" content="' + (lang === "en" ? "en_US" : "bn_BD") + '"'));
+      assert.ok(sourceHtml.includes('property="og:locale" content="' + (lang === "en" ? "en_US" : lang === "hi" ? "hi_IN" : "bn_BD") + '"'));
       assert.ok(sourceHtml.includes('name="twitter:card" content="summary"'), lang + " " + slug + " should declare a social card type");
       assert.ok(sourceHtml.includes('name="twitter:title" content="' + pageTitle + '"'), lang + " " + slug + " social title should match page title");
       assert.ok(sourceHtml.includes('name="twitter:description" content="'), lang + " " + slug + " should have a social description");
@@ -117,8 +118,8 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
         "trapezoid-area": lang === "en" ? "32 m²" : "৩২ বর্গমিটার",
         "multi-plot-area": lang === "en" ? "combined area of 400 m²" : "মোট ক্ষেত্রফল = ৪০০ বর্গমিটার"
       };
-      assert.ok(sourceHtml.includes(exampleChecks[slug]), lang + " " + slug + " worked example must contain the checked result");
-      if (slug === "rectangle-area") {
+      assert.ok(sourceHtml.includes(lang === "hi" ? HINDI_TOOL_CONTENT[tool].example : exampleChecks[slug]), lang + " " + slug + " worked example must contain the checked result");
+      if (slug === "rectangle-area" && lang !== "hi") {
         assert.ok(sourceHtml.includes(lang === "en" ? "Convert each length measurement to metres" : "দৈর্ঘ্যের একককে মিটারে রূপান্তর করুন"));
         assert.ok(!sourceHtml.includes(lang === "en" ? "area or length units" : "ক্ষেত্রফল একক রূপান্তর টুল"));
       }
