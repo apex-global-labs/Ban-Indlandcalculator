@@ -86,7 +86,8 @@ export function mountPlot3D(container, getPoints, getAreaText, getLanguage, form
     reset.textContent = t.reset;
     const points = getPoints();
     if (!Array.isArray(points) || points.length < 3 || points.length > 12 ||
-        points.some(point => !Number.isFinite(point.x) || !Number.isFinite(point.y))) {
+        points.some(point => !Number.isFinite(point.x) || !Number.isFinite(point.y)) ||
+        (typeof validatePoints === "function" && !validatePoints(points))) {
       stage.replaceChildren();
       status.textContent = t.empty;
       return;
