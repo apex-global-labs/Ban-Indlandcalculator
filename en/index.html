@@ -109,6 +109,26 @@
         <div class="workspace-stats" aria-label="Workspace summary">
           <div><strong id="workspace-project-count">0</strong><span>Saved Projects</span></div><div><strong id="workspace-history-count">0</strong><span>History</span></div><div><strong id="workspace-favorite-count">0</strong><span>Favorites</span></div>
         </div>
+        <section class="workspace-land-dashboard" aria-labelledby="workspace-land-title">
+          <h3 id="workspace-land-title">My land records</h3>
+          <p class="workspace-intro">Save a record label, location, area and your fractional share. All information stays in this browser; this does not verify deeds or legal ownership.</p>
+          <div class="workspace-land-form">
+            <label for="workspace-land-name">Record name<input id="workspace-land-name" maxlength="120" required></label>
+            <label for="workspace-land-location">Area / location<input id="workspace-land-location" maxlength="160"></label>
+            <label for="workspace-land-area">Total area (m²)<input id="workspace-land-area" type="number" min="0.000001" max="1000000000000" step="any" required></label>
+            <label for="workspace-land-numerator">Your share numerator<input id="workspace-land-numerator" type="number" min="0" max="1000000000" step="1" value="1" required></label>
+            <label for="workspace-land-denominator">Total share denominator<input id="workspace-land-denominator" type="number" min="1" max="1000000000" step="1" value="1" required></label>
+            <label for="workspace-land-notes">Notes (optional)<input id="workspace-land-notes" maxlength="500"></label>
+            <button class="primary-button" id="workspace-land-save" type="button">Save land record</button>
+          </div>
+          <div class="workspace-land-stats" aria-label="Land record totals">
+            <div><strong id="workspace-land-count">0</strong><span>Records</span></div>
+            <div><strong id="workspace-land-total">0 m²</strong><span>Total area</span></div>
+            <div><strong id="workspace-owned-total">0 m²</strong><span>Total owned share area</span></div>
+          </div>
+          <label class="workspace-land-search" for="workspace-land-search">Search records<input id="workspace-land-search" type="search" maxlength="120" placeholder="Name, location or notes"></label>
+          <div id="workspace-land-records"></div>
+        </section>
         <div class="workspace-grid">
           <section><h3>Saved Projects</h3><div id="workspace-projects"></div></section>
           <section><h3>Recent History</h3><div id="workspace-history"></div></section>

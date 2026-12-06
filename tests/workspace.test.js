@@ -56,6 +56,26 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     await page.locator("#workspace-projects li button").nth(1).click();
     await page.waitForFunction(() => document.querySelector("#workspace-favorite-count")?.textContent === "1");
 
+    await page.locator("#workspace-land-name").fill("North <script>alert(1)</script>");
+    await page.locator("#workspace-land-location").fill("Ward 4");
+    await page.locator("#workspace-land-area").fill("1200");
+    await page.locator("#workspace-land-numerator").fill("5");
+    await page.locator("#workspace-land-denominator").fill("4");
+    await page.locator("#workspace-land-save").click();
+    assert.match(await page.locator("#workspace-message").textContent(), /লব হরের বেশি|numerator cannot exceed/i);
+    await page.locator("#workspace-land-numerator").fill("1");
+    await page.locator("#workspace-land-denominator").fill("4");
+    await page.locator("#workspace-land-notes").fill("Field A");
+    await page.locator("#workspace-land-save").click();
+    await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "1");
+    assert.match(await page.locator("#workspace-owned-total").textContent(), /m²/);
+    assert.equal(await page.locator("#workspace-land-records script").count(), 0, "land record labels must be rendered as text, not HTML");
+    await page.locator("#workspace-land-search").fill("North");
+    await page.waitForFunction(() => document.querySelectorAll("#workspace-land-records li").length === 1);
+    await page.locator("#workspace-land-search").fill("no-match");
+    await page.waitForFunction(() => document.querySelectorAll("#workspace-land-records li").length === 0);
+    await page.locator("#workspace-land-search").fill("");
+
     await page.locator("#workspace-projects li button").nth(0).click();
     assert.equal(await page.locator("body").getAttribute("data-tool"), null,
       "the homepage stays a shared entry point; the active calculator is controlled by its selected tab");
@@ -76,7 +96,11 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     assert.equal(jsonDownload.suggestedFilename(), "ban-ind-land-workspace-backup.json");
     const backupPath = await jsonDownload.path();
     const backup = JSON.parse(await readFile(backupPath, "utf8"));
-    assert.equal(backup.schemaVersion, 1);
+    assert.equal(backup.schemaVersion, 2);
+    assert.equal(backup.landRecords.length, 1);
+    assert.equal(backup.landRecords[0].areaM2, 1200);
+    assert.equal(backup.landRecords[0].shareNumerator, 1);
+    assert.equal(backup.landRecords[0].shareDenominator, 4);
     assert.equal(backup.projects.length, 1);
     assert.equal(backup.history.length, 1);
     assert.equal(backup.favorites.length, 1);
@@ -95,6 +119,11 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     assert.match(reportHtml, /10/);
     assert.ok(reportHtml.includes("does not establish legal boundaries") || reportHtml.includes("আইনি/দলিলগত সীমানা"));
 
+    await page.reload();
+    await page.locator("#workspace-panel").waitFor({state:"visible"});
+    await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "1",
+      { timeout: 5000 });
+
     await page.locator("#workspace-clear-history").click();
     await page.waitForFunction(() => document.querySelector("#workspace-history-count")?.textContent === "0");
     await page.locator("#workspace-import-json").setInputFiles({
@@ -105,6 +134,16 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     await page.waitForFunction(() => document.querySelector("#workspace-project-count")?.textContent === "2");
     await page.waitForFunction(() => document.querySelector("#workspace-history-count")?.textContent === "1");
     await page.waitForFunction(() => document.querySelector("#workspace-favorite-count")?.textContent === "2");
+    await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "2");
+
+    await page.locator("#workspace-import-json").setInputFiles({
+      name: "legacy-workspace-v1.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify({ schemaVersion: 1, projects: [], history: [], favorites: [] }))
+    });
+    await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "2",
+      { timeout: 5000 });
+    assert.match(await page.locator("#workspace-message").textContent(), /Restore|restored/i);
 
     await page.evaluate(() => { window.__printInvoked = false; window.print = () => { window.__printInvoked = true; }; });
     await page.locator("#workspace-print").click();
