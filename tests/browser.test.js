@@ -979,7 +979,14 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     assert.ok(englishTitle.startsWith(["About","Contact","Privacy","Terms"][["about.html","contact.html","privacy.html","disclaimer.html"].indexOf(path)]), `${path} should expose an English title`);
     const englishDescription = await page.locator('meta[name="description"]').getAttribute("content");
     assert.ok(englishDescription && englishDescription.length >= 50 && !/[\u0980-\u09FF]/.test(englishDescription), `${path} should expose an English meta description`);
-    await page.locator("[data-language-toggle]").click();
+    const switchedBackToBengali = page.waitForURL(url =>
+      url.pathname.endsWith(`/${path}`) && url.searchParams.get("lang") === "bn"
+    );
+    await Promise.all([
+      switchedBackToBengali,
+      page.locator("[data-language-toggle]").click()
+    ]);
+    await page.locator('html[lang="bn"]').waitFor();
     assert.equal(new URL(page.url()).searchParams.get("lang"), "bn", `${path} language control should switch back to Bengali`);
     assert.equal(await page.locator("html").getAttribute("lang"), "bn");
   }
