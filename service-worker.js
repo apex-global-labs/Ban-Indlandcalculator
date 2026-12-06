@@ -24,7 +24,6 @@ self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
     await cache.addAll(SHELL.map(path => new URL(path, BASE).href));
-    await self.skipWaiting();
   })());
 });
 
@@ -66,4 +65,10 @@ self.addEventListener("fetch", event => {
       return new Response("Offline resource unavailable.", { status: 503, headers: { "content-type": "text/plain; charset=utf-8" } });
     }
   })());
+});
+
+self.addEventListener("message", event => {
+  if (event.data?.type === "SKIP_WAITING") {
+    event.waitUntil(self.skipWaiting());
+  }
 });
