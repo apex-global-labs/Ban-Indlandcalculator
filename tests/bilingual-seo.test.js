@@ -58,7 +58,7 @@ test("all trilingual SEO mapping pairs resolve to existing pages with correct la
   assert.equal(BILINGUAL_PAIRS.length, 14);
   assert.equal(allTitles.size, 42);
 
-  // Sitemap allowlist is the canonical indexable-route inventory: every bilingual page pair must be included exactly once.
+  // Sitemap allowlist is the canonical indexable-route inventory: every three-language page set must be included exactly once.
   for (const pair of BILINGUAL_PAIRS) {
     const bnRoute = pair.bn === "index.html" ? "" : pair.bn;
     const enRoute = pair.en === "en/index.html" ? "en/" : pair.en;
