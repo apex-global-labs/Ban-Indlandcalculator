@@ -113,7 +113,7 @@ This snapshot supersedes older dated progress statements later in the chronologi
 ## Current calculation
 
 - **Core Release Work Progress:** 29.5 / 60 = **49.17%**.
-- **Full Product Vision Work Progress:** 47.0 / 100 = **47.00%**.
+- **Full Product Vision Work Progress:** 49.0 / 100 = **49.00%**.
 - **Verified complete work packages:** 1 (Extended calculator suite). Overall release disposition remains NOT VERIFIED; no whole-product release PASS claimed.
 - **Documentation Foundation:** 8 / 8 planning documents previously read back = **100% documentation verification** only.
 
