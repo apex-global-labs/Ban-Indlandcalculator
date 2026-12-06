@@ -6,7 +6,7 @@ A Bengali-first, mobile-first land calculation web app for Bangladesh and India.
 
 ## Current release
 
-Latest verified main commit: `92530ed70516c7ba0db7313242abafbb6a02e7bc`.
+Latest verified main/deployed commit: `ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d` (PR #35 merged).
 
 The app currently has 13 calculator types with dedicated Bengali and English pages:
 
@@ -28,10 +28,11 @@ The app also includes the 2D Plot Designer, opt-in browser-local workspace, proj
 
 ## Release evidence
 
-The dated [Post-Merge Release Acceptance Report](docs/RELEASE_ACCEPTANCE_2026-12-06.md) records the exact-head evidence for PR #32 and PR #33.
+The dated [PR #35 Post-Release Verification](docs/PR35_POST_RELEASE_ACCEPTANCE_2026-12-06.md) records the current exact-head release evidence, Lighthouse results and outstanding manual acceptance gates. The [earlier PR #32/#33 release report](docs/RELEASE_ACCEPTANCE_2026-12-06.md) remains as historical release evidence.
 
-- [GitHub Pages deployment and public live smoke](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47610637336) — PASS on the latest main commit.
-- [Cross-browser regression](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47610637253) — Chromium, Firefox and WebKit PASS on the same commit.
+- [GitHub Pages deployment and public live smoke](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613301846) — PASS on the current main commit.
+- [Cross-browser regression](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613301890) — Chromium, Firefox and WebKit PASS on the same commit.
+- [Fresh live Lighthouse audit](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613580748) — 8/8 JSON and 8/8 HTML reports inspected; Accessibility, Best Practices and SEO 100 in all eight. Mobile Homepage/Plot Perimeter performance score 93; see report for LCP/TBT details.
 - Live smoke checks the 32-URL sitemap allowlist, route responses, canonical URLs, bilingual hreflang pairs and required CSS/JavaScript assets.
 - Physical Android/iPhone, hardware-keyboard, NVDA and VoiceOver acceptance remains a separate manual gate; automated browser tests do not replace it.
 
@@ -64,7 +65,7 @@ For a local static preview, serve the project with an HTTP server; do not open E
 - [Project state](docs/PROJECT_STATE.md)
 - [Progress tracker](docs/PROGRESS_TRACKER.md)
 - [QA tracker](docs/QA_TRACKER.md)
-- [Manual accessibility and real-device acceptance](docs/MANUAL_ACCESSIBILITY_ACCEPTANCE.md)
+- [Manual accessibility and real-device acceptance](docs/MANUAL_ACCESSIBILITY_ACCEPTANCE.md) — still NOT VERIFIED on current production commit.
 - [Architecture](docs/ARCHITECTURE.md)
 - [Calculator inventory](docs/CALCULATOR_INVENTORY.md)
 - [Performance baseline](docs/PERFORMANCE_BASELINE_2026-12-05.md)
