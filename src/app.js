@@ -552,7 +552,7 @@ form.addEventListener("submit",event=>{
       const from=form.elements.from.value,to=form.elements.to.value;
       const profile=REGIONAL_AREA_UNIT_PROFILES[selectedAreaProfile] || null;
       value=profile ? convertAreaWithProfile(read("amount"),from,to,profile) : convertArea(read("amount"),from,to);
-      const scope=profile ? ` • ${profile.jurisdiction} only` : "";
+      const scope=profile ? (language==="hi" ? ` • केवल ${profile.jurisdiction}` : ` • ${profile.jurisdiction} only`) : "";
       showResult(`${number(value)} ${unitLabel(to)}`,`${number(read("amount"))} ${unitLabel(from)} = ${number(value)} ${unitLabel(to)}${scope}`);
       return;
     }
@@ -562,7 +562,7 @@ form.addEventListener("submit",event=>{
     }
     if(activeTool==="mapScale"){
       const distance=mapScaleGroundDistance(read("mapLength"),read("scaleDenominator"));
-      showResult(`${number(distance)} m`,`${number(distance/1000,6)} km • 1:${number(read("scaleDenominator"),0)}`);return;
+      showResult(`${number(distance)} m`,language==="hi"?`ज़मीनी दूरी: ${number(distance/1000,6)} km • पैमाना 1:${number(read("scaleDenominator"),0)}`:`${number(distance/1000,6)} km • 1:${number(read("scaleDenominator"),0)}`);return;
     }
     if(activeTool==="circleArea"){
       value=circleArea(read("radius"));
@@ -586,7 +586,7 @@ form.addEventListener("submit",event=>{
         return;
       }
       value=aggregatePlotAreas(areas);
-      showResult(`${number(value)} m²`,language==="bn"?`${areas.length}টি প্লটের মোট ক্ষেত্রফল`:`Combined area of ${areas.length} plots`);return;
+      showResult(`${number(value)} m²`,language==="hi"?`${areas.length} ${t("resultMultiPlot")}`:language==="bn"?`${areas.length}টি প্লটের মোট ক্ষেত্রফল`:`Combined area of ${areas.length} plots`);return;
     }
     if(activeTool==="plotPrice"){
       const comparison=plotPriceComparison(read("areaA"),read("priceA"),read("areaB"),read("priceB"));
