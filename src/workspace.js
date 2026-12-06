@@ -150,6 +150,41 @@ function makeRecord(detail, name = "") {
   };
 }
 
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[character]);
+}
+
+function exportCalculationReport() {
+  if (!lastResult) {
+    setStatus(tr("প্রথমে একটি হিসাব করুন, তারপর রিপোর্ট তৈরি করুন।","Calculate something first, then create a report."), true);
+    return;
+  }
+  const record = lastResult;
+  const language = record.language === "en" ? "en" : "bn";
+  const labels = language === "bn"
+    ? {title:"জমির হিসাবের রিপোর্ট",tool:"ক্যালকুলেটর",date:"তৈরির সময়",inputs:"ব্যবহৃত ইনপুট",field:"ইনপুট",value:"মান",result:"হিসাবের ফলাফল",formula:"সূত্র ও পদ্ধতি",example:"উদাহরণ",faq:"সাধারণ প্রশ্ন",disclaimer:"গুরুত্বপূর্ণ সীমাবদ্ধতা",footer:"এই রিপোর্টটি প্রদত্ত ইনপুট ও ক্যালকুলেটরের প্রদর্শিত সূত্রের ভিত্তিতে তৈরি। আইনি/দলিলগত সীমানা বা মালিকানা প্রমাণ করে না।"}
+    : {title:"Land Calculation Report",tool:"Calculator",date:"Generated",inputs:"Inputs used",field:"Input",value:"Value",result:"Calculation result",formula:"Formula and method",example:"Worked example",faq:"Frequently asked question",disclaimer:"Important limitation",footer:"This report is generated from the supplied inputs and the calculator's displayed method. It does not establish legal boundaries or ownership."};
+  const inputRows = Object.entries(record.inputs || {}).map(([key,value]) =>
+    "<tr><th>" + escapeHtml(key) + "</th><td>" + escapeHtml(value) + "</td></tr>"
+  ).join("");
+  const generated = new Date(record.createdAt || Date.now()).toLocaleString(language === "bn" ? "bn-BD" : "en-IN");
+  const sections = [
+    [labels.formula, record.formula],
+    [labels.example, record.example],
+    [labels.faq, [record.faqQuestion,record.faqAnswer].filter(Boolean).join("\n")],
+    [labels.disclaimer, record.disclaimer]
+  ].filter(([,value]) => value);
+  const sectionHtml = sections.map(([heading,body]) =>
+    "<section><h2>" + escapeHtml(heading) + "</h2><p>" + escapeHtml(body).replace(/\n/g,"<br>") + "</p></section>"
+  ).join("");
+  const documentHtml = "<!doctype html><html lang=\"" + language + "\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>" + escapeHtml(labels.title) + "</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:850px;margin:36px auto;padding:0 20px;color:#17251d}h1{color:#174b35}h2{font-size:1.1rem;border-bottom:1px solid #ccd8cf;padding-bottom:6px}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;border:1px solid #d5ded8;overflow-wrap:anywhere}th{width:35%;background:#f2f6f3}.result{padding:16px;background:#edf5ef;border-left:4px solid #28734c;font-size:1.2rem;font-weight:700}footer{margin-top:28px;padding-top:12px;border-top:1px solid #ccd8cf;color:#526258;font-size:.9rem}@media print{body{margin:0;max-width:none}}</style></head><body><h1>" + escapeHtml(labels.title) + "</h1><p><strong>" + escapeHtml(labels.tool) + ":</strong> " + escapeHtml(record.title || record.tool) + "</p><p><strong>" + escapeHtml(labels.date) + ":</strong> " + escapeHtml(generated) + "</p><section><h2>" + escapeHtml(labels.inputs) + "</h2><table><thead><tr><th>" + escapeHtml(labels.field) + "</th><th>" + escapeHtml(labels.value) + "</th></tr></thead><tbody>" + inputRows + "</tbody></table></section><section><h2>" + escapeHtml(labels.result) + "</h2><p class=\"result\">" + escapeHtml(record.result) + "</p><p>" + escapeHtml(record.detail || "") + "</p></section>" + sectionHtml + "<footer>" + escapeHtml(labels.footer) + "</footer></body></html>";
+  const filename = "ban-ind-land-calculation-report-" + new Date(record.createdAt || Date.now()).toISOString().slice(0,10) + ".html";
+  downloadFile(filename, documentHtml, "text/html;charset=utf-8");
+  setStatus(tr("সম্পূর্ণ Calculation Report HTML তৈরি হয়েছে; খুলে Print / Save PDF করতে পারবেন।","Standalone calculation report created as HTML; open it to print or save as PDF."));
+}
+
 function downloadFile(filename, content, type) {
   const blob = new Blob([content], { type });
   const url = URL.createObjectURL(blob);
@@ -230,6 +265,8 @@ async function initWorkspace() {
   if (!root) return;
   window.addEventListener("landcalc:result", async event => {
     lastResult = event.detail;
+    const reportButton = byId("workspace-export-report");
+    if (reportButton) reportButton.disabled = false;
     if (!enabled) return;
     try {
       const record = makeRecord(event.detail, safeText(event.detail.title, 120));
@@ -258,6 +295,7 @@ async function initWorkspace() {
     catch (error) { setStatus(error.message || "Could not restore this backup.", true); }
     finally { event.target.value = ""; }
   });
+  byId("workspace-export-report").addEventListener("click", exportCalculationReport);
   byId("workspace-print").addEventListener("click", () => window.print());
   byId("workspace-clear-history").addEventListener("click", async () => {
     if (!window.confirm(tr("এই ব্রাউজারে সংরক্ষিত History মুছবেন? Saved Projects থাকবে।","Clear calculation history stored in this browser? Saved projects will remain."))) return;
