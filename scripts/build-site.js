@@ -22,14 +22,14 @@ function escapeHtml(value) {
   return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 }
 function replaceElementText(html, id, value) {
-  const pattern = new RegExp('(<[^>]+\\\\bid="' + id + '"[^>]*>)[\\\\s\\\\S]*?(</[^>]+>)', "i");
+  const pattern = new RegExp('(<[^>]+\\bid="' + id + '"[^>]*>)[\\s\\S]*?(</[^>]+>)', "i");
   if (!pattern.test(html)) throw new Error("Missing #" + id + " in Hindi static route");
   return html.replace(pattern, "$1" + escapeHtml(value) + "$2");
 }
 function replaceMetaContent(html, attribute, key, value) {
-  const pattern = new RegExp('<meta\\\\b(?=[^>]*\\\\b' + attribute + '="' + key + '")[^>]*>', "i");
+  const pattern = new RegExp('<meta\\b(?=[^>]*\\b' + attribute + '="' + key + '")[^>]*>', "i");
   if (!pattern.test(html)) return html;
-  return html.replace(pattern, tag => tag.replace(/\\\\bcontent="[^"]*"/i, 'content="' + escapeHtml(value) + '"'));
+  return html.replace(pattern, tag => tag.replace(/\bcontent="[^"]*"/i, 'content="' + escapeHtml(value) + '"'));
 }
 function localizeHindiCalculatorHtml(html, tool) {
   const content = HINDI_TOOL_CONTENT[tool];
@@ -38,7 +38,7 @@ function localizeHindiCalculatorHtml(html, tool) {
   const description = HINDI_UI["desc" + suffix];
   const formula = HINDI_UI["formula" + suffix];
   if (!description || !formula) throw new Error("Missing Hindi description or formula for " + tool);
-  html = html.replace(/<title>[\\s\\S]*?<\\/title>/i, "<title>" + escapeHtml(content.seoTitle) + "</title>");
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>" + escapeHtml(content.seoTitle) + "</title>");
   html = replaceMetaContent(html, "name", "description", content.seoDescription);
   html = replaceMetaContent(html, "property", "og:title", content.seoTitle);
   html = replaceMetaContent(html, "property", "og:description", content.seoDescription);
