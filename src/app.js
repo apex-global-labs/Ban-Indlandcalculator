@@ -108,6 +108,7 @@ let polygonVertexCount = 4;
 let polygonEditorVertices = [];
 let polygonPlotTransform = null;
 let polygonDragIndex = null;
+let plot3DUnmount = null;
 function updatePolygonDrag(event){
   if(polygonDragIndex===null||!polygonPlotTransform)return;
   const svg=form.querySelector("#plot-canvas");if(!svg)return;
@@ -128,6 +129,7 @@ function updatePolygonDrag(event){
   if(shape)shape.setAttribute("class",invalid?"plot-shape plot-shape-invalid":"plot-shape");
   const status=form.querySelector("#plot-status");if(status)status.textContent=invalid?t("plotInvalid"):t("plotReady");
   invalidatePolygonResult();
+  window.dispatchEvent(new Event("landcalc:polygonchange"));
 }
 document.addEventListener("pointermove",updatePolygonDrag,true);
 document.addEventListener("mousemove",updatePolygonDrag,true);
@@ -220,6 +222,7 @@ function applyLanguage(){
   updateToolSearch();
 }
 function renderTool(){
+  if(plot3DUnmount){plot3DUnmount();plot3DUnmount=null;}
   currentResultText = "";
   const tool=tools[activeTool];
   document.querySelector("#tool-title").textContent=tool.title[language];
@@ -282,7 +285,21 @@ function renderTool(){
     const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.id="plot-canvas";svg.setAttribute("viewBox","0 0 600 400");svg.setAttribute("role","group");svg.setAttribute("aria-labelledby","plot-designer-title");
     const status=document.createElement("p");status.id="plot-status";status.className="plot-status";status.setAttribute("role","status");status.setAttribute("aria-live","polite");
     const notice=document.createElement("small");notice.className="plot-disclaimer";notice.textContent=t("plotNotice");
-    designer.append(heading,hint,keyboardHint,svg,status,notice);form.append(designer);
+    designer.append(heading,hint,keyboardHint,svg,status,notice);
+    const previewButton=document.createElement("button");previewButton.type="button";previewButton.className="secondary-button plot-3d-open";previewButton.textContent=language==="en"?"Load interactive 3D preview":"ইন্টারঅ্যাকটিভ 3D preview চালু করুন";
+    const previewHost=document.createElement("div");previewHost.className="plot-3d-host";previewHost.id="plot-3d-host";
+    previewButton.addEventListener("click",async()=>{
+      previewButton.disabled=true;
+      try{
+        const module=await import("./plot-3d.js");
+        plot3DUnmount=module.mountPlot3D(previewHost,()=>readPolygonEditorInputs(),()=>resultValue.textContent,()=>language,form,points=>{try{polygonArea(points);return true;}catch{return false;}});
+        previewButton.hidden=true;
+      }catch(error){
+        previewButton.disabled=false;
+        const failure=document.createElement("p");failure.className="plot-3d-status";failure.setAttribute("role","alert");failure.textContent=language==="en"?"The 3D preview could not be loaded. Please retry.":"3D preview চালু হয়নি। আবার চেষ্টা করুন।";previewHost.replaceChildren(failure);
+      }
+    });
+    designer.append(previewButton,previewHost);form.append(designer);
     polygonEditorVertices=readPolygonEditorInputs();drawPolygonEditor();
     const beginPolygonDrag=(event,activeSvg)=>{
       activeSvg.dataset.pointerDown="received";
@@ -392,6 +409,7 @@ function drawPolygonEditor(){
     const label=document.createElementNS(ns,"text");label.setAttribute("x",p.x+13);label.setAttribute("y",p.y-13);label.setAttribute("class","plot-vertex-label");label.textContent=String(i+1);svg.append(label);
   });
   status.textContent=invalid?t("plotInvalid"):t("plotReady");
+  window.dispatchEvent(new Event("landcalc:polygonchange"));
 }
 function read(name){
   const input=form.elements.namedItem(name);

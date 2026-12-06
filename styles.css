@@ -119,3 +119,29 @@ body.dark .workspace-heading .eyebrow{color:#f1d58b}
 
 /* Keep plot-designer helper/status text above WCAG AA contrast on surface-2. */
 .plot-designer-hint,.plot-keyboard-hint,.plot-status,.plot-disclaimer{color:#606f66}
+
+
+/* Lazy-loaded interactive 3D plot preview */
+.plot-3d-open { margin-top: 12px; }
+.plot-3d-preview { margin-top: 14px; padding: 14px; border: 1px solid var(--border, #cbd5ce); border-radius: 14px; background: var(--surface, #fff); }
+.plot-3d-preview h4 { margin: 0 0 6px; }
+.plot-3d-hint, .plot-3d-status { font-size: .9rem; line-height: 1.5; }
+.plot-3d-controls { display: grid; grid-template-columns: repeat(auto-fit,minmax(170px,1fr)); gap: 12px; align-items: end; margin: 12px 0; }
+.plot-3d-control { display: grid; gap: 6px; font-size: .88rem; }
+.plot-3d-control input { width: 100%; min-height: 36px; }
+.plot-3d-toggle { display: flex; gap: 8px; align-items: center; min-height: 36px; }
+.plot-3d-stage { width: 100%; overflow: hidden; border-radius: 10px; background: linear-gradient(180deg,#f4f8f5,#e8f0eb); }
+.plot-3d-stage svg { display: block; width: 100%; height: auto; min-height: 190px; }
+.plot-3d-shadow { fill: #173a2b; opacity: .12; }
+.plot-3d-bottom { fill: #9aab9f; stroke: #52685b; stroke-width: 1.5; }
+.plot-3d-side { fill: #7c9b87; stroke: #385b46; stroke-width: 1.5; }
+.plot-3d-top { fill: #cce4d2; stroke: #24543a; stroke-width: 2; }
+.plot-3d-part-a { fill: #e8b85e; opacity: .48; }
+.plot-3d-part-b { fill: #6fa8d8; opacity: .42; }
+.plot-3d-part-c { fill: #b18acb; opacity: .4; }
+.plot-3d-part-d { fill: #e58b79; opacity: .4; }
+.plot-3d-vertex { fill: #17452d; stroke: #fff; stroke-width: 2; }
+.plot-3d-label { fill: #163b2a; font: 700 12px system-ui,sans-serif; }
+.plot-3d-area-label { fill: #173a2b; font: 700 15px system-ui,sans-serif; }
+@media (prefers-reduced-motion: reduce) { .plot-3d-preview * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+@media (max-width: 420px) { .plot-3d-preview { padding: 10px; } .plot-3d-stage svg { min-height: 150px; } }
