@@ -21,7 +21,7 @@ test("sitemap base URL rejects missing, insecure, wrong-host and wrong-path valu
   assert.throws(() => normalizeSitemapBaseUrl(validBase + "?preview=1"), /query parameters/);
 });
 
-test("sitemap contains only the unique approved Bengali, English and Hindi static routes", () => {
+test("sitemap contains only the unique approved Bengali, English, Hindi calculator and policy routes", () => {
   const xml = buildSitemapXml(validBase);
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
   assert.equal(locs.length, INDEXABLE_ROUTES.length);
@@ -49,6 +49,7 @@ test("sitemap contains only the unique approved Bengali, English and Hindi stati
     assert.ok(locs.includes(validBase + "hi/calculators/" + slug));
   }
   assert.ok(locs.includes(validBase + "privacy.html"));
+  for (const slug of ["about.html", "contact.html", "privacy.html", "disclaimer.html"]) assert.ok(locs.includes(validBase + "hi/" + slug));
   for (const loc of locs) {
     const url = new URL(loc);
     assert.equal(url.protocol, "https:");

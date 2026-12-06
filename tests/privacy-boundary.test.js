@@ -31,7 +31,7 @@ test("calculator and public-page runtime do not add network, tracking, or persis
 test("runtime script tags stay first-party; external font requests are explicit", async () => {
   const htmlFiles = [
     "index.html", "en/index.html",
-    "about.html", "contact.html", "privacy.html", "disclaimer.html"
+    "about.html", "contact.html", "privacy.html", "disclaimer.html", "hi/about.html", "hi/contact.html", "hi/privacy.html", "hi/disclaimer.html"
   ];
   const externalScriptSources = [];
 
@@ -99,4 +99,8 @@ test("privacy policy discloses GitHub Pages IP logging and Google Fonts requests
   assert.match(privacy, /তৃতীয় পক্ষের ফন্ট সেবা/);
   assert.match(privacy, /Hosting and server logs/);
   assert.match(privacy, /Third-party font service/);
+  const hindiPrivacy = await readFile(join(root, "hi/privacy.html"), "utf8");
+  for (const phrase of ["गोपनीयता नीति", "IndexedDB", "GitHub Pages", "IP पता", "Google Fonts", "Google की गोपनीयता नीति", "ऑफ़लाइन", "एनालिटिक्स"]) assert.ok(hindiPrivacy.includes(phrase), `Hindi privacy policy must disclose ${phrase}`);
+  assert.match(hindiPrivacy, /docs\\.github\\.com\\/en\\/pages\\/getting-started-with-github-pages\\/what-is-github-pages/);
+  assert.match(hindiPrivacy, /developers\\.google\\.com\\/fonts\\/faq/);
 });
