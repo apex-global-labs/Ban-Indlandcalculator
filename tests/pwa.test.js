@@ -90,14 +90,14 @@ test("PWA installs, preserves offline routes, and applies updates only after use
     assert.equal(await page.evaluate(() => Boolean(navigator.serviceWorker.controller)), true);
     await page.getByRole("button", { name: "Reload now" }).click();
     await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller?.scriptURL), { timeout: 30000 });
-    await page.waitForFunction(async () => (await caches.keys()).includes("ban-ind-land-shell-v2"), { timeout: 30000 });
+    await page.waitForFunction(async () => (await caches.keys()).includes("ban-ind-land-shell-v2"), undefined, { timeout: 30000 });
     assert.equal(await page.locator("[data-pwa-update]").count(), 0);
     assert.deepEqual(errors, []);
   } finally {
     await context?.close();
     await browser?.close();
-    server.close();
+    const serverClosed = new Promise(resolve => server.close(resolve));
     server.closeAllConnections?.();
-    await new Promise(resolve => server.close(resolve));
+    await serverClosed;
   }
 });
