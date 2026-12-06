@@ -15,7 +15,7 @@ const translations = {
     tabConverter:"একক রূপান্তর",tabRectangle:"আয়তাকার জমি",tabTriangle:"ত্রিভুজের ক্ষেত্রফল",tabQuad:"চার বাহু + কর্ণ",tabOwnership:"মালিকানার অংশ",tabPolygon:"বহুভুজের ক্ষেত্রফল",tabPerimeter:"জমির পরিসীমা",tabRectPerimeter:"আয়তক্ষেত্রের পরিসীমা",tabPlotPrice:"প্লটের দাম তুলনা",tabMapScale:"মানচিত্রের স্কেল",tabCircleArea:"বৃত্তাকার জমির ক্ষেত্রফল",tabTrapezoidArea:"ট্রাপিজিয়ামের ক্ষেত্রফল",tabMultiPlotArea:"একাধিক প্লটের মোট ক্ষেত্রফল",
     resultLabel:"হিসাবের ফলাফল",resultHint:"তথ্য দিয়ে হিসাব শুরু করুন",howTitle:"হিসাব সম্পর্কে জানুন",exampleTitle:"উদাহরণ",faqTitle:"সাধারণ প্রশ্ন",
     footerLine:"বাংলাদেশ ও ভারতের জমির হিসাবের সহায়ক টুল।",
-    calculate:"হিসাব করুন",reset:"রিসেট",copyResult:"ফলাফল কপি",copied:"ফলাফল কপি হয়েছে।",copyUnavailable:"কপি করা যায়নি; ফলাফল নির্বাচন করে কপি করুন।",from:"যে একক থেকে",to:"যে এককে",amount:"পরিমাণ",profile:"আঞ্চলিক এককের প্রোফাইল",profileInternational:"আন্তর্জাতিক একক",profileAssam:"আসাম, ভারত (শুধু আসাম)",profileNoticeInternational:"আন্তর্জাতিক একক প্রোফাইল ব্যবহৃত হচ্ছে।",profileNoticeAssam:"শুধু আসাম, ভারতের জন্য সরকারি উৎসভিত্তিক Lessa/Katha/Bigha। বাংলাদেশ বা ভারতের অন্য অঞ্চলের জন্য প্রযোজ্য নয়।",profileSource:"সরকারি উৎস",length:"দৈর্ঘ্য (মিটার)",width:"প্রস্থ (মিটার)",
+    calculate:"হিসাব করুন",reset:"রিসেট",copyResult:"ফলাফল কপি",copied:"ফলাফল কপি হয়েছে।",copyUnavailable:"কপি করা যায়নি; ফলাফল নির্বাচন করে কপি করুন।",from:"যে একক থেকে",to:"যে এককে",amount:"পরিমাণ",profile:"আঞ্চলিক এককের প্রোফাইল",profileInternational:"আন্তর্জাতিক একক",profileAssam:"আসাম, ভারত (শুধু আসাম)",profileBangladesh:"বাংলাদেশ (ভূমি মন্ত্রণালয়ের মানক সারণি)",profileNoticeInternational:"আন্তর্জাতিক একক প্রোফাইল ব্যবহৃত হচ্ছে।",profileNoticeAssam:"শুধু আসাম, ভারতের জন্য সরকারি উৎসভিত্তিক Lessa/Katha/Bigha। বাংলাদেশ বা ভারতের অন্য অঞ্চলের জন্য প্রযোজ্য নয়।",profileNoticeBangladesh:"বাংলাদেশ ভূমি মন্ত্রণালয়ের সারণি অনুযায়ী Decimal/Shotok, Katha ও Bigha। Kani/Gonda ও জেলা-নির্দিষ্ট রূপান্তর অন্তর্ভুক্ত নয়; দলিল/স্থানীয় রেকর্ডের সঙ্গে মিলিয়ে নিন।",profileSource:"সরকারি উৎস",length:"দৈর্ঘ্য (মিটার)",width:"প্রস্থ (মিটার)",
     base:"ভূমি (মিটার)",height:"উচ্চতা (মিটার)",a:"প্রথম বাহু AB (মিটার)",b:"দ্বিতীয় বাহু BC (মিটার)",
     c:"তৃতীয় বাহু CD (মিটার)",d:"চতুর্থ বাহু DA (মিটার)",diagonal:"কর্ণ AC (মিটার)",mapLength:"মানচিত্রে দূরত্ব (সেন্টিমিটার)",scaleDenominator:"স্কেলের হর (যেমন ৫০,০০০)",
     totalArea:"মোট জমির পরিমাণ (m²)",numerator:"আপনার অংশের লব",denominator:"মোট অংশের হর",x1:"বিন্দু ১ X (মিটার)",y1:"বিন্দু ১ Y (মিটার)",x2:"বিন্দু ২ X (মিটার)",y2:"বিন্দু ২ Y (মিটার)",x3:"বিন্দু ৩ X (মিটার)",y3:"বিন্দু ৩ Y (মিটার)",x4:"বিন্দু ৪ X (মিটার)",y4:"বিন্দু ৪ Y (মিটার)",addVertex:"আরও বিন্দু যোগ",removeVertex:"শেষ বিন্দু বাদ",vertexLimit:"সর্বনিম্ন ৩টি ও সর্বোচ্চ ১২টি বিন্দু ব্যবহার করুন।",vertexNumber:"বিন্দু",plotDesigner:"২D জমির নকশা",plotHint:"স্থানাঙ্ক দিলে এখানে জমির আকৃতি দেখা যাবে।",plotKeyboardHint:"বিন্দু নির্বাচন করে Arrow keys দিয়ে সরান; Shift + Arrow keys দিলে ১০ মিটার করে সরবে।",plotEmpty:"প্রথমে প্রতিটি বিন্দুর X ও Y স্থানাঙ্ক লিখুন।",plotReady:"নকশা প্রস্তুত — স্থানাঙ্ক পরিবর্তন করলে নকশাও বদলাবে।",plotInvalid:"নকশা দেখাতে স্থানাঙ্ক ও বহুভুজের সীমানা যাচাই করুন।",plotNotice:"এটি আনুমানিক পরিকল্পনার সহায়ক; জরিপ বা আইনি সীমানা নির্ধারণের জন্য নয়.",side1:"বাহু ১ (মিটার)",side2:"বাহু ২ (মিটার)",side3:"বাহু ৩ (মিটার)",side4:"বাহু ৪ (মিটার)",plotAreaA:"প্লট A-এর আয়তন (বর্গমিটার)",plotPriceA:"প্লট A-এর মোট দাম",plotAreaB:"প্লট B-এর আয়তন (বর্গমিটার)",plotPriceB:"প্লট B-এর মোট দাম",radius:"ব্যাসার্ধ (মিটার)",parallelSideA:"সমান্তরাল বাহু A (মিটার)",parallelSideB:"সমান্তরাল বাহু B (মিটার)",plotArea1:"প্লট ১-এর ক্ষেত্রফল (m²)",plotArea2:"প্লট ২-এর ক্ষেত্রফল (m²)",plotArea3:"প্লট ৩-এর ক্ষেত্রফল (m²)",plotArea4:"প্লট ৪-এর ক্ষেত্রফল (m²)",plotArea5:"প্লট ৫-এর ক্ষেত্রফল (m²)",
@@ -41,7 +41,7 @@ const translations = {
     tabConverter:"Unit converter",tabRectangle:"Rectangle area",tabTriangle:"Triangle area",tabQuad:"4 sides + diagonal",tabOwnership:"Ownership share",tabPolygon:"Polygon area",tabPerimeter:"Plot perimeter",tabRectPerimeter:"Rectangle perimeter",tabPlotPrice:"Plot price comparison",tabMapScale:"Map scale",tabCircleArea:"Circle area",tabTrapezoidArea:"Trapezoid area",tabMultiPlotArea:"Multiple plot area total",
     resultLabel:"Calculated result",resultHint:"Enter values to calculate",howTitle:"About this calculation",exampleTitle:"Worked example",faqTitle:"Frequently asked questions",
     footerLine:"A supporting land calculation tool for Bangladesh and India.",maintainer:"Ban-Ind Land Calculator Pro",
-    calculate:"Calculate",reset:"Reset",copyResult:"Copy result",copied:"Result copied.",copyUnavailable:"Could not copy; select and copy the result manually.",from:"Convert from",to:"Convert to",amount:"Amount",profile:"Regional unit profile",profileInternational:"International units",profileAssam:"Assam, India (Assam only)",profileNoticeInternational:"International area units are selected.",profileNoticeAssam:"Government-sourced Lessa/Katha/Bigha for Assam, India only. Not applicable to Bangladesh or other Indian regions.",profileSource:"Government source",length:"Length (metres)",width:"Width (metres)",
+    calculate:"Calculate",reset:"Reset",copyResult:"Copy result",copied:"Result copied.",copyUnavailable:"Could not copy; select and copy the result manually.",from:"Convert from",to:"Convert to",amount:"Amount",profile:"Regional unit profile",profileInternational:"International units",profileAssam:"Assam, India (Assam only)",profileBangladesh:"Bangladesh (Ministry of Land standard table)",profileNoticeInternational:"International area units are selected.",profileNoticeAssam:"Government-sourced Lessa/Katha/Bigha for Assam, India only. Not applicable to Bangladesh or other Indian regions.",profileNoticeBangladesh:"Decimal/Shotok, Katha and Bigha use the Bangladesh Ministry of Land standard table. Kani/Gonda and district-specific variants are intentionally excluded; verify against the deed/local record.",profileSource:"Government source",length:"Length (metres)",width:"Width (metres)",
     base:"Base (metres)",height:"Perpendicular height (metres)",a:"Side AB (metres)",b:"Side BC (metres)",c:"Side CD (metres)",d:"Side DA (metres)",
     diagonal:"Diagonal AC (metres)",mapLength:"Map distance (centimetres)",scaleDenominator:"Scale denominator (e.g. 50,000)",totalArea:"Total land area (m²)",numerator:"Your share numerator",denominator:"Total share denominator",x1:"Vertex 1 X (metres)",y1:"Vertex 1 Y (metres)",x2:"Vertex 2 X (metres)",y2:"Vertex 2 Y (metres)",x3:"Vertex 3 X (metres)",y3:"Vertex 3 Y (metres)",x4:"Vertex 4 X (metres)",y4:"Vertex 4 Y (metres)",addVertex:"Add vertex",removeVertex:"Remove last vertex",vertexLimit:"Use between 3 and 12 vertices.",vertexNumber:"Vertex",plotDesigner:"2D plot designer",plotHint:"Enter coordinates to preview the plot shape.",plotKeyboardHint:"Focus a vertex and use the arrow keys to move it; Shift + Arrow moves 10 metres.",plotEmpty:"Enter X and Y coordinates for every vertex to draw the plot.",plotReady:"Plot preview ready — the drawing updates when coordinates change.",plotInvalid:"Check the coordinates and polygon boundary to preview this shape.",plotNotice:"For approximate planning only; not a survey or legal boundary.",side1:"Side 1 (metres)",side2:"Side 2 (metres)",side3:"Side 3 (metres)",side4:"Side 4 (metres)",plotAreaA:"Plot A area (m²)",plotPriceA:"Plot A total price",plotAreaB:"Plot B area (m²)",plotPriceB:"Plot B total price",radius:"Radius (metres)",parallelSideA:"Parallel side A (metres)",parallelSideB:"Parallel side B (metres)",plotArea1:"Plot 1 area (m²)",plotArea2:"Plot 2 area (m²)",plotArea3:"Plot 3 area (m²)",plotArea4:"Plot 4 area (m²)",plotArea5:"Plot 5 area (m²)",
     descConverter:"Convert a known area into another internationally defined unit.",descRectangle:"Calculate rectangular land area from length and width.",
@@ -62,7 +62,7 @@ const translations = {
 const tools = {
   converter:{seoTitle:{bn:"জমির একক রূপান্তর ক্যালকুলেটর | Ban-Ind Land Calculator",en:"Area Unit Converter | Ban-Ind Land Calculator"},seoDescription:{bn:"বর্গমিটার, বর্গফুট, একর ও হেক্টরের মধ্যে জমির ক্ষেত্রফল রূপান্তর করুন।",en:"Convert land area between square metres, square feet, acres and hectares with clear unit factors."},example:{bn:"উদাহরণ: ১ একর = ৪৩,৫৬০ বর্গফুট। একক রূপান্তর কেবল প্রদর্শিত নির্ধারিত এককগুলোর মধ্যে প্রযোজ্য।",en:"Example: 1 acre = 43,560 square feet. Conversion is limited to the supported, defined units."},faq:{bn:["কাঠা ও বিঘা কি এখানে রূপান্তর করা যায়?","শুধু Assam, India প্রোফাইল নির্বাচন করলে আসামের Lessa/Katha/Bigha রূপান্তর করা যায়। এই মান বাংলাদেশ বা ভারতের অন্য অঞ্চলের জন্য নয়।"],en:["Can I convert Katha and Bigha here?","Only after selecting the Assam, India profile can you convert Assam-specific Lessa/Katha/Bigha. These factors do not apply to Bangladesh or other Indian regions."]},title:{bn:"জমির একক রূপান্তর",en:"Area unit converter"},icon:"⇄",description:"descConverter",formula:"formulaConverter",fields:[
     {name:"amount",label:"amount",type:"number",min:"0.000001",step:"any",default:"1"},
-    {name:"profile",label:"profile",type:"select",options:["international","assam-india"],default:"international"},
+    {name:"profile",label:"profile",type:"select",options:["international","bangladesh-standard","assam-india"],default:"international"},
     {name:"from",label:"from",type:"select",options:Object.keys(AREA_UNITS)},
     {name:"to",label:"to",type:"select",options:Object.keys(AREA_UNITS),default:"sqft"}
   ]},
@@ -140,11 +140,11 @@ document.addEventListener("pointercancel",()=>{if(polygonDragIndex!==null){polyg
 
 function t(key){return translations[language][key] || key;}
 function currentAreaUnits(){
-  const regional = selectedAreaProfile === "assam-india" ? REGIONAL_AREA_UNIT_PROFILES["assam-india"].units : {};
+  const regional = REGIONAL_AREA_UNIT_PROFILES[selectedAreaProfile]?.units || {};
   return {...AREA_UNITS,...regional};
 }
 function unitLabel(key){return currentAreaUnits()[key]?.label || key;}
-function profileLabel(key){return key === "assam-india" ? t("profileAssam") : t("profileInternational");}
+function profileLabel(key){return key === "assam-india" ? t("profileAssam") : key === "bangladesh-standard" ? t("profileBangladesh") : t("profileInternational");}
 function number(value,maximumFractionDigits=12){return formatNumber(value,maximumFractionDigits,language==="bn"?"bn-BD":"en-IN");}
 function mountToolSearch(){
   const nav=document.querySelector("#tool-tabs");
@@ -261,9 +261,10 @@ function renderTool(){
     const profileSelect=form.elements.namedItem("profile");
     const sourceNote=document.createElement("p");sourceNote.className="unit-profile-note";sourceNote.id="unit-profile-note";
     const refreshProfileNote=()=>{
-      sourceNote.textContent=selectedAreaProfile === "assam-india" ? t("profileNoticeAssam") + " " : t("profileNoticeInternational");
-      if(selectedAreaProfile === "assam-india"){
-        const link=document.createElement("a");link.href=REGIONAL_AREA_UNIT_PROFILES["assam-india"].source;link.target="_blank";link.rel="noopener noreferrer";link.textContent=t("profileSource");sourceNote.append(link);
+      const profile=REGIONAL_AREA_UNIT_PROFILES[selectedAreaProfile];
+      sourceNote.textContent=selectedAreaProfile === "international" ? t("profileNoticeInternational") : t(selectedAreaProfile === "assam-india" ? "profileNoticeAssam" : "profileNoticeBangladesh") + " ";
+      if(profile){
+        const link=document.createElement("a");link.href=profile.source;link.target="_blank";link.rel="noopener noreferrer";link.textContent=t("profileSource");sourceNote.append(link);
       }
     };
     const refreshUnitOptions=()=>{
@@ -540,7 +541,7 @@ form.addEventListener("submit",event=>{
     let value,detail;
     if(activeTool==="converter"){
       const from=form.elements.from.value,to=form.elements.to.value;
-      const profile=selectedAreaProfile === "assam-india" ? REGIONAL_AREA_UNIT_PROFILES["assam-india"] : null;
+      const profile=REGIONAL_AREA_UNIT_PROFILES[selectedAreaProfile] || null;
       value=profile ? convertAreaWithProfile(read("amount"),from,to,profile) : convertArea(read("amount"),from,to);
       const scope=profile ? ` • ${profile.jurisdiction} only` : "";
       showResult(`${number(value)} ${unitLabel(to)}`,`${number(read("amount"))} ${unitLabel(from)} = ${number(value)} ${unitLabel(to)}${scope}`);
