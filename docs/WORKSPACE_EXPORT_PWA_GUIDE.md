@@ -1,6 +1,6 @@
 # Workspace, Export and PWA Guide
 
-Status: Draft implementation in PR #32. This guide describes the branch candidate, not a feature currently shipped on `main`.
+Status: Shipped via merged PR #32 and deployed on GitHub Pages. Post-merge Core CI and the 32-route / 5-asset / 32-sitemap public smoke passed in run 47624183565. The usage and data-boundary notes below describe the released implementation; physical-device and feature-specific manual acceptance remains separately qualified.
 
 ## Local Workspace
 

@@ -1,6 +1,6 @@
 # 2D Plot Designer — scoped implementation plan
 
-**Status (2026-12-05):** MVP candidate implemented in open Draft PR #9; not merged or deployed. Exact-head automated CI passed all three browsers (Run #47495024271). Manual touch-device and NVDA/VoiceOver review remain release blockers.  
+**Current status (2026-12-06):** The 2D Plot Designer MVP was integrated into PR #32, merged and deployed. PR #32 exact-head CI passed Chromium/Firefox/WebKit (Run #47535490083; 98/98 tests per browser) and the PR #47 post-merge release verification passed all three browser jobs. The editor reuses the existing polygon calculation engine. General Android/iPhone/keyboard/NVDA/VoiceOver acceptance is user-reported; designer-specific route/interaction checklist rows and environment metadata are not fully documented, so do not claim those detailed rows individually PASS.  
 **Architecture constraint:** Extend the existing static app and reuse `src/calculations.js` `polygonArea()`; do not add a second geometry engine, framework, route registry, backend, or persistence layer.
 
 ## Product intent
