@@ -92,7 +92,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     await page.locator("#workspace-land-numerator").fill("1");
     await page.locator("#workspace-land-denominator").fill("2");
     await page.locator("#workspace-land-save").click();
-    await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "1" && document.querySelector("#workspace-land-total")?.textContent.includes("1,600"));
+    await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "1" && /1,600|১,৬০০/.test(document.querySelector("#workspace-land-total")?.textContent || ""));
     assert.equal(await page.locator("#workspace-land-cancel").isVisible(), false);
     const afterEdit = await page.evaluate(async () => {
       const request = indexedDB.open("ban-ind-land-workspace", 2);
