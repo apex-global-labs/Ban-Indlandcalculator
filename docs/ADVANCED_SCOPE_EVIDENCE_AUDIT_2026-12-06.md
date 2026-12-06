@@ -37,10 +37,10 @@ The Core regression/performance/release-QA package previously had 0 points becau
 - 0 remaining — detailed current-build physical-device/AT session records, independent full WCAG audit and field Core Web Vitals are not established.
 
 ## Updated weighted totals
-- Core: prior 24.5 + 3.0 QA points = **27.5 / 60 = 45.83%**.
+- Core: prior 24.5 + 3.0 QA points + 2.0 Assam regional-unit points = **29.5 / 60 = 49.17%**.
 - Advanced: **19.5 / 30 = 65.00%**.
 - Future: **0 / 10**.
-- Full Product Vision: **27.5 + 19.5 = 47.0 / 100 = 47.00%**.
+- Full Product Vision: **29.5 + 19.5 = 49.0 / 100 = 49.00%**.
 - Complete weighted work packages: **1** (Extended calculator suite).
 - Overall release readiness: **NOT VERIFIED**. The product is not 100% complete.
 
