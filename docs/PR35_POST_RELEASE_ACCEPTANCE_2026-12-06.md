@@ -28,7 +28,7 @@ No calculation formulas, regional conversion factors, calculator registry or rou
 | PR #35 baseline/candidate Lighthouse comparison | [47612344606](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47612344606) | PASS — 48 JSON + 48 HTML reports generated and validated |
 | Post-merge Core browser regression, merge head `ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d` | [47613301890](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613301890) | PASS — Chromium, Firefox, WebKit; 107/107 tests each |
 | Post-merge Pages deployment and live smoke | [47613301846](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613301846) | PASS — three-browser release verification, build, deploy, live smoke |
-| Fresh production Lighthouse | [47613580748](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613580748) | IN PROGRESS at time of this document draft; update this section with artifact inspection before merge |
+| Fresh production Lighthouse | [47613580748](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613580748) | PASS — 8 JSON + 8 HTML reports inspected from artifact `15972243188` |
 
 ### Live smoke scope
 
@@ -55,7 +55,32 @@ Median LCP deltas (candidate minus baseline):
 
 Median TBT delta was 0 ms for all eight route/viewport pairs except Area Converter mobile (+18 ms). Median CLS delta was 0 for all eight pairs. These are same-runner Lighthouse lab comparisons, not field Core Web Vitals or physical-device measurements.
 
-## 4. Manual physical-device and assistive-technology acceptance
+## 4. Fresh live Lighthouse results
+
+Artifact: `lighthouse-mobile-desktop-reports`, ID `15972243188`; SHA-256 `80f0dacc1e29db86d096cde3c8af3e67cf57457123b3271a897e274236e05169`. All 8 JSON and 8 HTML reports were present and inspected.
+
+| Route | Viewport | Performance | Accessibility | Best practices | SEO | LCP ms | TBT ms | CLS |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Homepage | Mobile | 93 | 100 | 100 | 100 | 1,571 | 286 | 0 |
+| Area Converter | Mobile | 100 | 100 | 100 | 100 | 1,531 | 0 | 0 |
+| Polygon Area | Mobile | 100 | 100 | 100 | 100 | 1,534 | 0 | 0 |
+| Plot Perimeter | Mobile | 93 | 100 | 100 | 100 | 2,587 | 0 | 0 |
+| Homepage | Desktop | 100 | 100 | 100 | 100 | 281 | 0 | 0 |
+| Area Converter | Desktop | 100 | 100 | 100 | 100 | 278 | 0 | 0 |
+| Polygon Area | Desktop | 100 | 100 | 100 | 100 | 307 | 0 | 0 |
+| Plot Perimeter | Desktop | 100 | 100 | 100 | 100 | 303 | 0 | 0 |
+
+The contrast audit and console-error audit passed in all eight reports. The previously observed Polygon Area contrast failures are absent in the live reports.
+
+### Performance observations and limits
+
+This is one live lab sample per route/viewport, not a repeated median and not field Core Web Vitals. Compared with the three-sample PR candidate medians, mobile Homepage LCP is lower by about 384 ms but TBT is 286 ms (candidate median 0); mobile Plot Perimeter LCP is higher by about 934 ms (candidate median about 1,653 ms). Other route LCPs are lower than the corresponding candidate medians. Treat these as signals for a repeated same-profile run, not conclusive regressions.
+
+The Homepage mobile main-thread breakdown was about 2.4 s: Other 1,044 ms, Style/Layout 686 ms, Script Evaluation 513 ms, Parse HTML/CSS 143 ms and Rendering 57 ms. The Plot Perimeter mobile LCP element is the hero H1; its reported LCP phases were about 601 ms TTFB and 1,986 ms render delay. The sampled route/viewport reports all had CLS 0. No source change is justified from this single run alone; if repeated, inspect the route's initial render and main-thread work with a narrow, testable patch.
+
+The remaining Lighthouse diagnostics include cache lifetime opportunities, about 2 KiB estimated JavaScript minification savings and render-blocking CSS insights. They are recorded for future review; avoid risky build/runtime refactors without repeated evidence.
+
+## 5. Manual physical-device and assistive-technology acceptance
 
 **Overall manual acceptance remains NOT VERIFIED.** Automated CI, Lighthouse, simulated touch contexts and live smoke do not replace physical-device or actual assistive-technology sessions.
 
@@ -73,13 +98,13 @@ A written report is acceptable; screenshots are not mandatory. Each report must 
 
 Detailed executable checklist: [MANUAL_ACCESSIBILITY_ACCEPTANCE.md](MANUAL_ACCESSIBILITY_ACCEPTANCE.md).
 
-## 5. Other open release gates
+## 6. Other open release gates
 
 - Privacy/security/provider and legal review remains separate from source-level automated regression.
 - Regional conversion factors remain disabled until jurisdiction-specific authoritative sources and test vectors are approved.
 - Lighthouse lab data does not establish CrUX/field Core Web Vitals, Google indexing or search ranking.
 
-## 6. Formal progress tracker
+## 7. Formal progress tracker
 
 No weighted progress increase is claimed from this PR, its CI, deployment or Lighthouse evidence alone:
 
