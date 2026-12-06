@@ -11,6 +11,7 @@ const byId = id => document.getElementById(id);
 const tr = (bn, en) => document.documentElement.lang === "bn" ? bn : document.documentElement.lang === "hi" ? (HINDI_WORKSPACE[bn] || HINDI_WORKSPACE[en] || en) : en;
 const id = () => globalThis.crypto?.randomUUID?.() || `local-${Date.now()}-${Math.random().toString(16).slice(2)}`;
 const safeText = (value, max = 10000) => typeof value === "string" ? value.slice(0, max) : "";
+const safeTimestamp = value => Number.isFinite(value) && Math.abs(value) <= 8.64e15 ? value : Date.now();
 const plainObject = value => value && typeof value === "object" && !Array.isArray(value) && Object.getPrototypeOf(value) === Object.prototype;
 
 function openDatabase() {
@@ -139,7 +140,7 @@ function makeLandRecord(source) {
     shareNumerator: numerator,
     shareDenominator: denominator,
     notes: safeText(source.notes, 500).trim(),
-    createdAt: Number.isFinite(source.createdAt) ? source.createdAt : Date.now(),
+    createdAt: safeTimestamp(source.createdAt),
     updatedAt: Date.now()
   };
 }
@@ -246,7 +247,7 @@ function makeRecord(detail, name = "") {
     result: safeText(detail.result, 500),
     detail: safeText(detail.detail, 2000),
     language: detail.language === "en" ? "en" : "bn",
-    createdAt: Number.isFinite(detail.createdAt) ? detail.createdAt : Date.now(),
+    createdAt: safeTimestamp(detail.createdAt),
     updatedAt: Date.now(),
     favorite: false
   };
@@ -301,7 +302,7 @@ function downloadFile(filename, content, type) {
 
 function csvCell(value) {
   let text = typeof value === "string" ? value : JSON.stringify(value ?? "");
-  if (/^[\\s]*[=+@-]/.test(text)) text = "'" + text;
+  if (/^\s*[=+\-@]/.test(text)) text = "'" + text;
   return '"' + text.replace(/"/g, '""') + '"';
 }
 
@@ -325,7 +326,7 @@ async function exportJson() {
 async function restoreJson(file) {
   if (file.size > 5 * 1024 * 1024) throw new Error(tr("Backup ফাইল ৫ MB-এর বেশি হতে পারবে না।","Backup file must be 5 MB or smaller."));
   const parsed = JSON.parse(await file.text());
-  if (!parsed || ![1, 2].includes(parsed.schemaVersion) || !Array.isArray(parsed.projects) || !Array.isArray(parsed.history) || !Array.isArray(parsed.favorites) || (parsed.schemaVersion === 2 && !Array.isArray(parsed.landRecords))) {
+  if (!plainObject(parsed) || ![1, 2].includes(parsed.schemaVersion) || !Array.isArray(parsed.projects) || !Array.isArray(parsed.history) || !Array.isArray(parsed.favorites) || (parsed.schemaVersion === 2 && !Array.isArray(parsed.landRecords))) {
     throw new Error(tr("এটি সমর্থিত Ban-Ind Land Calculator Backup নয়।","This is not a supported Ban-Ind Land Calculator backup."));
   }
   if (parsed.projects.length > 2000 || parsed.history.length > 5000 || parsed.favorites.length > 2000 || (parsed.landRecords?.length || 0) > 2000) {
@@ -335,7 +336,7 @@ async function restoreJson(file) {
   for (const source of parsed.projects) {
     if (!plainObject(source) || !ALLOWED_TOOLS.has(source.tool) || !plainObject(source.inputs)) continue;
     const record = makeRecord(source, safeText(source.name, 120));
-    record.createdAt = Number.isFinite(source.createdAt) ? source.createdAt : Date.now();
+    record.createdAt = safeTimestamp(source.createdAt);
     record.updatedAt = Date.now();
     idMap.set(source.id, record.id);
     await put("projects", record);
