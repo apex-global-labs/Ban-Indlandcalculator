@@ -116,3 +116,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[t
 /* The workspace eyebrow is small text on a light surface; use a compliant ink tone. */
 .workspace-heading .eyebrow{color:#795b19}
 body.dark .workspace-heading .eyebrow{color:#f1d58b}
+
+/* Keep plot-designer helper/status text above WCAG AA contrast on surface-2. */
+.plot-designer-hint,.plot-keyboard-hint,.plot-status,.plot-disclaimer{color:#606f66}
