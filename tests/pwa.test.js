@@ -22,7 +22,8 @@ test("PWA manifest and service worker install, cache routes and serve offline pa
   const server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
-      const relativePath = (pathname.startsWith("/") ? pathname.slice(1) : pathname) || "index.html";
+      const requestedPath = pathname.startsWith("/") ? pathname.slice(1) : pathname;
+      const relativePath = !requestedPath ? "index.html" : requestedPath.endsWith("/") ? `${requestedPath}index.html` : requestedPath;
       const filePath = normalize(join(root, relativePath));
       const pathFromRoot = relative(root, filePath);
       if (pathFromRoot.startsWith("..") || isAbsolute(pathFromRoot)) throw new Error("Invalid path");
