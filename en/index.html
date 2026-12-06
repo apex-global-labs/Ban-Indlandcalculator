@@ -101,42 +101,42 @@
     </section>
 
     <section class="workspace-section" id="workspace" aria-labelledby="workspace-title">
-      <div class="workspace-heading"><div><p class="eyebrow">LOCAL • PRIVATE</p><h2 id="workspace-title">My Land Calculator Workspace</h2></div><div class="workspace-heading-actions"><span class="workspace-local-badge">This browser only</span><button class="secondary-button" id="pwa-install" type="button" hidden>Install app</button></div></div>
-      <p class="workspace-intro">When enabled, Saved Projects, History and Favorites stay in this browser on this device. No account is required and nothing is uploaded to an app server.</p><p id="pwa-status" class="workspace-message" role="status" aria-live="polite"></p>
-      <button class="primary-button" id="workspace-enable" type="button">Enable local workspace</button>
+      <div class="workspace-heading"><div><p class="eyebrow">LOCAL • PRIVATE</p><h2 id="workspace-title" data-i18n="workspaceTitle">My Land Calculator Workspace</h2></div><div class="workspace-heading-actions"><span class="workspace-local-badge" data-i18n="workspaceBadge">This browser only</span><button class="secondary-button" id="pwa-install" type="button" hidden>Install app</button></div></div>
+      <p class="workspace-intro" data-i18n="workspaceIntro">When enabled, Saved Projects, History and Favorites stay in this browser on this device. No account is required and nothing is uploaded to an app server.</p><p id="pwa-status" class="workspace-message" role="status" aria-live="polite"></p>
+      <button class="primary-button" id="workspace-enable" type="button" data-i18n="workspaceEnable">Enable local workspace</button>
       <div id="workspace-panel" hidden>
-        <div class="workspace-save-row"><label for="workspace-project-name">Project name</label><input id="workspace-project-name" type="text" maxlength="120" placeholder="e.g. North-side plot"><button class="primary-button" id="workspace-save" type="button">Save current calculation</button></div>
+        <div class="workspace-save-row"><label for="workspace-project-name"><span data-i18n="workspaceProjectName">Project name</span></label><input id="workspace-project-name" type="text" maxlength="120" placeholder="e.g. North-side plot" data-i18n-placeholder="workspaceProjectPlaceholder"><button class="primary-button" id="workspace-save" type="button" data-i18n="workspaceSaveProject">Save current calculation</button></div>
         <div class="workspace-stats" aria-label="Workspace summary">
-          <div><strong id="workspace-project-count">0</strong><span>Saved Projects</span></div><div><strong id="workspace-history-count">0</strong><span>History</span></div><div><strong id="workspace-favorite-count">0</strong><span>Favorites</span></div>
+          <div><strong id="workspace-project-count">0</strong><span data-i18n="workspaceProjectCount">Saved Projects</span></div><div><strong id="workspace-history-count">0</strong><span data-i18n="workspaceHistoryCount">History</span></div><div><strong id="workspace-favorite-count">0</strong><span data-i18n="workspaceFavoriteCount">Favorites</span></div>
         </div>
         <section class="workspace-land-dashboard" aria-labelledby="workspace-land-title">
-          <h3 id="workspace-land-title">My land records</h3>
-          <p class="workspace-intro">Save a record label, location, area and your fractional share. All information stays in this browser; this does not verify deeds or legal ownership.</p>
+          <h3 id="workspace-land-title" data-i18n="workspaceLandTitle">My land records</h3>
+          <p class="workspace-intro" data-i18n="workspaceLandIntro">Save a record label, location, area and your fractional share. All information stays in this browser; this does not verify deeds or legal ownership.</p>
           <div class="workspace-land-form">
             <input id="workspace-land-edit-id" type="hidden" value="">
-            <label for="workspace-land-name">Record name<input id="workspace-land-name" maxlength="120" required></label>
-            <label for="workspace-land-location">Area / location<input id="workspace-land-location" maxlength="160"></label>
-            <label for="workspace-land-area">Total area (m²)<input id="workspace-land-area" type="number" min="0.000001" max="1000000000000" step="any" required></label>
-            <label for="workspace-land-numerator">Your share numerator<input id="workspace-land-numerator" type="number" min="0" max="1000000000" step="1" value="1" required></label>
-            <label for="workspace-land-denominator">Total share denominator<input id="workspace-land-denominator" type="number" min="1" max="1000000000" step="1" value="1" required></label>
-            <label for="workspace-land-notes">Notes (optional)<input id="workspace-land-notes" maxlength="500"></label>
-            <button class="primary-button" id="workspace-land-save" type="button">Save land record</button>
-            <button class="secondary-button" id="workspace-land-cancel" type="button" hidden>Cancel editing</button>
+            <label for="workspace-land-name"><span data-i18n="workspaceLandName">Record name</span><input id="workspace-land-name" maxlength="120" required></label>
+            <label for="workspace-land-location"><span data-i18n="workspaceLandLocation">Area / location</span><input id="workspace-land-location" maxlength="160"></label>
+            <label for="workspace-land-area"><span data-i18n="workspaceLandArea">Total area (m²)</span><input id="workspace-land-area" type="number" min="0.000001" max="1000000000000" step="any" required></label>
+            <label for="workspace-land-numerator"><span data-i18n="workspaceLandNumerator">Your share numerator</span><input id="workspace-land-numerator" type="number" min="0" max="1000000000" step="1" value="1" required></label>
+            <label for="workspace-land-denominator"><span data-i18n="workspaceLandDenominator">Total share denominator</span><input id="workspace-land-denominator" type="number" min="1" max="1000000000" step="1" value="1" required></label>
+            <label for="workspace-land-notes"><span data-i18n="workspaceLandNotes">Notes (optional)</span><input id="workspace-land-notes" maxlength="500"></label>
+            <button class="primary-button" id="workspace-land-save" type="button" data-i18n="workspaceLandSave">Save land record</button>
+            <button class="secondary-button" id="workspace-land-cancel" type="button" data-i18n="workspaceLandCancel" hidden>Cancel editing</button>
           </div>
           <div class="workspace-land-stats" aria-label="Land record totals">
-            <div><strong id="workspace-land-count">0</strong><span>Records</span></div>
-            <div><strong id="workspace-land-total">0 m²</strong><span>Total area</span></div>
-            <div><strong id="workspace-owned-total">0 m²</strong><span>Total owned share area</span></div>
+            <div><strong id="workspace-land-count">0</strong><span data-i18n="workspaceLandCount">Records</span></div>
+            <div><strong id="workspace-land-total">0 m²</strong><span data-i18n="workspaceLandTotal">Total area</span></div>
+            <div><strong id="workspace-owned-total">0 m²</strong><span data-i18n="workspaceOwnedTotal">Total owned share area</span></div>
           </div>
-          <label class="workspace-land-search" for="workspace-land-search">Search records<input id="workspace-land-search" type="search" maxlength="120" placeholder="Name, location or notes"></label>
+          <label class="workspace-land-search" for="workspace-land-search"><span data-i18n="workspaceLandSearch">Search records</span><input id="workspace-land-search" type="search" maxlength="120" placeholder="Name, location or notes" data-i18n-placeholder="workspaceLandSearchPlaceholder"></label>
           <div id="workspace-land-records"></div>
         </section>
         <div class="workspace-grid">
-          <section><h3>Saved Projects</h3><div id="workspace-projects"></div></section>
-          <section><h3>Recent History</h3><div id="workspace-history"></div></section>
-          <section><h3>Favorites</h3><div id="workspace-favorites"></div></section>
+          <section><h3 data-i18n="workspaceSavedProjects">Saved Projects</h3><div id="workspace-projects"></div></section>
+          <section><h3 data-i18n="workspaceRecentHistory">Recent History</h3><div id="workspace-history"></div></section>
+          <section><h3 data-i18n="workspaceFavorites">Favorites</h3><div id="workspace-favorites"></div></section>
         </div>
-        <div class="workspace-tools"><button class="secondary-button" id="workspace-export-csv" type="button">Export CSV</button><button class="secondary-button" id="workspace-export-json" type="button">JSON backup</button><label class="secondary-button workspace-file-label" for="workspace-import-json">Restore JSON<input id="workspace-import-json" type="file" accept="application/json,.json"></label><button class="secondary-button" id="workspace-print" type="button">Print / Save PDF</button><button class="secondary-button" id="workspace-clear-history" type="button">Clear history</button></div>
+        <div class="workspace-tools"><button class="secondary-button" id="workspace-export-csv" type="button" data-i18n="workspaceExportCsv">Export CSV</button><button class="secondary-button" id="workspace-export-json" type="button" data-i18n="workspaceJsonBackup">JSON backup</button><label class="secondary-button workspace-file-label" for="workspace-import-json"><span data-i18n="workspaceRestoreJson">Restore JSON</span><input id="workspace-import-json" type="file" accept="application/json,.json"></label><button class="secondary-button" id="workspace-print" type="button" data-i18n="workspacePrint">Print / Save PDF</button><button class="secondary-button" id="workspace-clear-history" type="button" data-i18n="workspaceClearHistory">Clear history</button></div>
       </div>
       <p id="workspace-message" class="workspace-message" role="status" aria-live="polite"></p>
     </section>
