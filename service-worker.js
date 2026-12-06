@@ -1,4 +1,4 @@
-const CACHE_NAME = "ban-ind-land-shell-v2";
+const CACHE_NAME = "ban-ind-land-shell-v3";
 const BASE = new URL("./", self.registration.scope);
 const SHELL = [
   "", "index.html", "en/index.html", "hi/index.html", "offline.html",
@@ -18,28 +18,24 @@ const SHELL = [
   "en/calculators/plot-perimeter.html", "en/calculators/rect-perimeter.html",
   "en/calculators/plot-price-comparison.html", "en/calculators/map-scale.html",
   "en/calculators/circle-area.html", "en/calculators/trapezoid-area.html", "en/calculators/multi-plot-area.html",
-  "hi/",
-  "hi/calculators/area-converter.html",
-  "hi/calculators/rectangle-area.html",
-  "hi/calculators/triangle-area.html",
-  "hi/calculators/quadrilateral-area.html",
-  "hi/calculators/ownership-share.html",
-  "hi/calculators/polygon-area.html",
-  "hi/calculators/plot-perimeter.html",
-  "hi/calculators/rect-perimeter.html",
-  "hi/calculators/plot-price-comparison.html",
-  "hi/calculators/map-scale.html",
-  "hi/calculators/circle-area.html",
-  "hi/calculators/trapezoid-area.html",
-  "hi/calculators/multi-plot-area.html"
+  "hi/", "hi/calculators/area-converter.html", "hi/calculators/rectangle-area.html",
+  "hi/calculators/triangle-area.html", "hi/calculators/quadrilateral-area.html",
+  "hi/calculators/ownership-share.html", "hi/calculators/polygon-area.html",
+  "hi/calculators/plot-perimeter.html", "hi/calculators/rect-perimeter.html",
+  "hi/calculators/plot-price-comparison.html", "hi/calculators/map-scale.html",
+  "hi/calculators/circle-area.html", "hi/calculators/trapezoid-area.html", "hi/calculators/multi-plot-area.html"
 ];
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
     await cache.addAll(SHELL.map(path => new URL(path, BASE).href));
-    await self.skipWaiting();
+    // A first install activates normally. Updates wait until the user accepts them.
   })());
+});
+
+self.addEventListener("message", event => {
+  if (event.data?.type === "SKIP_WAITING") self.skipWaiting();
 });
 
 self.addEventListener("activate", event => {
