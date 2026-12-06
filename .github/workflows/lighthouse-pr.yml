@@ -43,10 +43,10 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
-      - name: Install baseline and candidate dependencies
+      - name: Install baseline and candidate dependencies from committed locks
         run: |
-          npm install --prefix baseline
-          npm install --prefix candidate
+          npm ci --prefix baseline
+          npm ci --prefix candidate
       - name: Build baseline and candidate
         run: |
           SITEMAP_BASE_URL=https://apex-global-labs.github.io/Ban-Indlandcalculator/ npm --prefix baseline run build
