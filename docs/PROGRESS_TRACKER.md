@@ -222,3 +222,14 @@ Latest implementation evidence: four public trust/policy pages (About, Contact, 
 - Fresh live Lighthouse [47613580748](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613580748) PASS, artifact 15972243188: 8 JSON + 8 HTML inspected. Accessibility/Best Practices/SEO 100; CLS 0; two mobile performance scores 93 and a single-sample Homepage TBT 286 ms / Plot Perimeter LCP 2,587 ms are recorded for repeat sampling.
 - Core Release Work remains **24.5/60 = 40.83%**; Full Product Vision remains **24.5/100 = 24.5%**; verified release packages remain **0 complete**. No weighted credit is added for docs, QA, CI or deployment alone.
 - Manual Android/iPhone, hardware keyboard, NVDA and VoiceOver acceptance remains NOT VERIFIED; privacy/legal/provider review and regional-unit source approval also remain open.
+
+
+## Three-sample live Lighthouse evidence — 2026-12-06
+
+- PR #39 merged as `02d6c4dcac2a91bc1956a89ab0ebc99162525016`; this PR changes audit/deployment workflow automation only, not application code.
+- GitHub Pages deployment and 32-route live smoke [run 47616585362](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616585362) passed. The automatic three-sample Lighthouse audit [run 47616833161](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616833161) passed on that exact main/deployment workflow head.
+- Artifact `15973688631` was downloaded and inspected: 24/24 JSON and 24/24 HTML reports; ZIP SHA-256 `5e67359269828d305fd363264149448abcca99ae7bc5b03076df3a4cfbe9fc61`.
+- All 24 reports individually show Accessibility 100, Best Practices 100 and SEO 100; color-contrast and console-error audits pass. TBT and CLS medians are 0 across all eight route/viewport pairs.
+- Mobile Homepage TBT median is 0 ms, unchanged from previous production candidate. Mobile Plot Perimeter LCP median is 1,532.3 ms versus 1,653.3 ms previously (−121.0 ms). Mobile Homepage LCP median is 1,526.6 ms versus 1,954.4 ms previously (−427.8 ms).
+- This is representative-route Lighthouse lab evidence, not field Core Web Vitals or a full 32-route Lighthouse audit.
+- **Formal weighted implementation progress remains unchanged:** Core 24.5/60 = 40.83%; Full Product Vision 24.5/100 = 24.5%; verified release gate packages 0. Workflow/QA evidence does not earn product implementation points.
