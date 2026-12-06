@@ -1,4 +1,3 @@
-import { HINDI_UI, HINDI_TOOL_CONTENT } from "./hindi-content.js";
 import {
   AREA_UNITS, REGIONAL_AREA_UNIT_PROFILES, convertArea, convertAreaWithProfile, rectangleArea, triangleAreaFromBaseHeight,
   quadrilateralAreaFromDiagonal, ownershipArea, formatNumber, polygonPerimeter, polygonArea,
@@ -59,8 +58,6 @@ const translations = {
     errorShareRange:"Share numerator cannot exceed denominator.",errorRange:"The result is outside the supported numeric range.",errorAggregateCount:"Enter between two and five plot areas.",errorResult:"The result could not be calculated."
   }
 };
-translations.hi = HINDI_UI;
-
 const tools = {
   converter:{seoTitle:{bn:"জমির একক রূপান্তর ক্যালকুলেটর | Ban-Ind Land Calculator",en:"Area Unit Converter | Ban-Ind Land Calculator"},seoDescription:{bn:"বর্গমিটার, বর্গফুট, একর ও হেক্টরের মধ্যে জমির ক্ষেত্রফল রূপান্তর করুন।",en:"Convert land area between square metres, square feet, acres and hectares with clear unit factors."},example:{bn:"উদাহরণ: ১ একর = ৪৩,৫৬০ বর্গফুট। একক রূপান্তর কেবল প্রদর্শিত নির্ধারিত এককগুলোর মধ্যে প্রযোজ্য।",en:"Example: 1 acre = 43,560 square feet. Conversion is limited to the supported, defined units."},faq:{bn:["বাংলাদেশের Kani ও Gonda কি এখানে রূপান্তর করা যায়?","Bangladesh ৪০ Shotok Kani প্রোফাইল নির্বাচন করলে ১ Kani = ৪০ Shotok = ২০ Gonda হিসাব ব্যবহার করা যায়। ৮ Hat Nol বা স্থানীয় ভিন্ন মাপের জন্য এটি ব্যবহার করবেন না; দলিল/স্থানীয় রেকর্ড যাচাই করুন।"],en:["Can I convert Bangladesh Kani and Gonda here?","Select the Bangladesh 40-Shotok Kani profile for 1 Kani = 40 Shotok = 20 Gonda. Do not use it for the separate 8-Hat-Nol or other local variants; verify local records."]},title:{bn:"জমির একক রূপান্তর",en:"Area unit converter"},icon:"⇄",description:"descConverter",formula:"formulaConverter",fields:[
     {name:"amount",label:"amount",type:"number",min:"0.000001",step:"any",default:"1"},
@@ -97,11 +94,20 @@ const tools = {
     {name:"denominator",label:"denominator",type:"number",min:"1",step:"1"}
   ]}
 };
-for (const [toolId, localized] of Object.entries(HINDI_TOOL_CONTENT)) {
-  if (!tools[toolId]) continue;
-  for (const field of ["title", "seoTitle", "seoDescription", "example", "faq"]) {
-    tools[toolId][field].hi = localized[field];
+let hindiContentPromise;
+async function ensureHindiContent() {
+  if (!hindiContentPromise) {
+    hindiContentPromise = import("./hindi-content.js").then(({ HINDI_UI, HINDI_TOOL_CONTENT }) => {
+      translations.hi = HINDI_UI;
+      for (const [toolId, localized] of Object.entries(HINDI_TOOL_CONTENT)) {
+        if (!tools[toolId]) continue;
+        for (const field of ["title", "seoTitle", "seoDescription", "example", "faq"]) {
+          tools[toolId][field].hi = localized[field];
+        }
+      }
+    });
   }
+  return hindiContentPromise;
 }
 
 let language = ["en", "hi"].includes(document.documentElement.lang) ? document.documentElement.lang : "bn";
@@ -212,7 +218,8 @@ function updateToolSearch(){
     }
   }
 }
-function applyLanguage(){
+async function applyLanguage(){
+  if (language === "hi") await ensureHindiContent();
   document.documentElement.lang = language;
   const activeDefinition = tools[activeTool];
   const localizedTitle = document.body.dataset.tool ? activeDefinition.seoTitle[language] : t("pageTitle");
@@ -658,7 +665,7 @@ document.querySelector("#tool-tabs").addEventListener("click",event=>{
   renderTool();
   updateToolSearch();
 });
-document.querySelector("#language-toggle").addEventListener("click",()=>{language=({bn:"en",en:"hi",hi:"bn"})[language];applyLanguage();});
+document.querySelector("#language-toggle").addEventListener("click",async()=>{language=({bn:"en",en:"hi",hi:"bn"})[language];await applyLanguage();});
 document.querySelector("#theme-toggle").addEventListener("click",()=>document.body.classList.toggle("dark"));
 document.querySelector("#year").textContent=new Date().getFullYear();
 applyLanguage();
