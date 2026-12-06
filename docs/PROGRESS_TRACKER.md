@@ -2,8 +2,8 @@
 
 This is the current authoritative score. It corrects a tracker gap: merged PR #32/#33 features were deployed and verified but Advanced rows were still marked 0 / PLANNED. Credit below is limited to explicitly listed shipped subcriteria; unfinished scope remains uncredited.
 
-- **Core Release Work:** 27.5 / 60 = **45.83%**
-- **Full Product Vision:** 47.0 / 100 = **47.00%**
+- **Core Release Work:** 29.5 / 60 = **49.17%**
+- **Full Product Vision:** 49.0 / 100 = **49.00%**
 - **Advanced:** 19.5 / 30 = **65.00%**
 - **Verified complete work packages:** **1** — Extended calculator suite (6/6 points; six tools shipped, automated tests/builds passed, and production route/sitemap smoke passed).
 - **Overall release disposition:** NOT VERIFIED / NOT 100%. Regional source approval, complete manual accessibility records, independent security/legal review, 3D preview, additional languages and Future scope remain open.
@@ -27,7 +27,7 @@ This is the current authoritative score. It corrects a tracker gap: merged PR #3
 - Expanded SEO content and coverage: **4 / 4** — 26 bilingual calculator landing pages across 13 tools, unique metadata/formula/example/FAQ, structured data, canonical/hreflang/sitemap build checks, and 32-route live smoke pass. Search Console indexing remains a separate unverified operational gate.
 
 ### No-credit areas retained
-- Core regional unit evidence remains 0/10 until jurisdiction-specific factor conventions and complete authoritative test vectors are approved. The Assam-only source chain is not India-wide and must be separately audited before awarding partial credit.
+- Core regional unit evidence is now 2/10 for the tested Assam-only profile. This is not India-wide. Bangladesh/West Bengal/Kani conflicts and other locality-specific factors remain unapproved.
 - Core privacy/trust remains 2.5/4; dependency lockfile/SCA is now closed for the repository-side subtask, but independent infrastructure/security assessment and qualified legal/privacy review remain open.
 - Search Console ownership, sitemap submission and indexing remain unverified.
 - Manual acceptance results remain USER-REPORTED VERIFIED PASS; versions, route-by-route checklist IDs and exact feature flows are incomplete.
@@ -77,13 +77,13 @@ This snapshot supersedes older dated progress statements later in the chronologi
 | Clean rebuild baseline and repository source inventory | 5 | 2 | Separate app branch and initial source tree created; complete dependency/file audit remains | IN PROGRESS |
 | Full source/code/route inventory | 5 | 2.5 | Recursive source tree, core source files, dependencies, calculator metadata and root-only route structure documented; detailed per-file review and remaining security/performance audits remain | IN PROGRESS |
 | Calculation architecture and formula baseline | 5 | 2.5 | Pure calculation module, input guards and formula notes created; independent formula/edge-case review remains | IN PROGRESS |
-| Regional unit evidence and conversion tests | 10 | 0 | Bangladesh/India jurisdictional factors and authoritative test vectors not yet approved | NOT VERIFIED |
+| Regional unit evidence and conversion tests | 10 | 2 | Assam, India-only profile uses Government of India MDDS factors (Lessa 144 sq ft; Katha 5 Lessa; Assam Bigha 4 Katha), with unit invariants and browser jurisdiction/profile-isolation tests. Bangladesh/West Bengal/Kani conflicts and other state profiles remain unapproved | IN PROGRESS |
 | Core calculator suite and tests | 15 | 9 | Seven Core calculators implemented and exact-head Chromium/Firefox/WebKit CI passes; physical-device and broader manual edge-case checks remain | IN PROGRESS |
 | Responsive UX, Bengali/English, accessibility | 8 | 4.0 | Responsive language/theme baseline plus localized Reset/Copy actions; browser tests cover clearing stale results, clipboard copy, input invalidation and focus restoration; physical-device and broader accessibility audits remain | IN PROGRESS |
 | Privacy, About, Contact, Disclaimer | 4 | 2.5 | Four standalone pages implemented and linked; all four page headings/home links and homepage footer links pass Chromium/Firefox/WebKit browser CI; legal/privacy review and hosting-provider details remain | IN PROGRESS |
 | Core SEO and indexable content | 3 | 2 | Homepage and fourteen static bilingual calculator routes have source titles/descriptions, formula/example/FAQ content, internal links and WebApplication JSON-LD; 20-route canonical/hreflang/sitemap build checks pass in exact-head CI; live indexing and Search Console remain unverified | IN PROGRESS |
 | Core regression, performance, release QA | 5 | 3 | 1.0 cross-browser CI/build; 1.0 deployed 32-route/5-asset/32-sitemap smoke; 1.0 three-sample Lighthouse + 48+48 comparison evidence. Detailed current-build manual device/AT records, full independent WCAG and field CWV remain open | IN PROGRESS |
-| **Core subtotal** | **60** | **27.5** | **45.83% weighted implementation work** | **IN PROGRESS** |
+| **Core subtotal** | **60** | **29.5** | **49.17% weighted implementation work** | **IN PROGRESS** |
 
 ## Advanced — 30 points
 
@@ -112,7 +112,7 @@ This snapshot supersedes older dated progress statements later in the chronologi
 
 ## Current calculation
 
-- **Core Release Work Progress:** 27.5 / 60 = **45.83%**.
+- **Core Release Work Progress:** 29.5 / 60 = **49.17%**.
 - **Full Product Vision Work Progress:** 47.0 / 100 = **47.00%**.
 - **Verified complete work packages:** 1 (Extended calculator suite). Overall release disposition remains NOT VERIFIED; no whole-product release PASS claimed.
 - **Documentation Foundation:** 8 / 8 planning documents previously read back = **100% documentation verification** only.
