@@ -11,11 +11,11 @@ function safeNumber(value) {
   return Number.isFinite(value) ? Number(value.toFixed(2)) : 0;
 }
 
-export function mountPlot3D(container, getPoints, getAreaText, getLanguage, form) {
+export function mountPlot3D(container, getPoints, getAreaText, getLanguage, form, validatePoints) {
   if (!container || typeof getPoints !== "function" || !form) return () => {};
   const labels = () => getLanguage() === "en"
-    ? {heading:"Interactive 3D plot preview",hint:"Visual approximation from the entered 2D coordinates; not a survey or legal boundary.",rotation:"Rotate",zoom:"Zoom",depth:"Extrusion depth",partitions:"Show partition colours",reset:"Reset view",empty:"Enter valid polygon coordinates to preview the plot.",area:"Displayed calculator result",dimensions:"Coordinate span",metres:"m",on:"On",off:"Off"}
-    : {heading:"ইন্টারঅ্যাকটিভ 3D জমির preview",hint:"প্রদত্ত 2D স্থানাঙ্কের আনুমানিক দৃশ্য; এটি জরিপ বা আইনি সীমানা নয়।",rotation:"ঘোরান",zoom:"জুম",depth:"উচ্চতা",partitions:"ভাগের রং দেখান",reset:"ভিউ রিসেট",empty:"জমির preview দেখতে বৈধ বহুভুজের স্থানাঙ্ক দিন।",area:"ক্যালকুলেটরের প্রদর্শিত ফল",dimensions:"স্থানাঙ্কের বিস্তার",metres:"মি",on:"চালু",off:"বন্ধ"};
+    ? {heading:"Interactive 3D plot preview",hint:"Visual approximation from the entered 2D coordinates; not a survey or legal boundary.",rotation:"Rotate",zoom:"Zoom",depth:"Extrusion depth",partitions:"Show partition colours",reset:"Reset view",empty:"Enter valid, non-crossing polygon coordinates to preview the plot.",partitionNote:"Partition colours are shown for convex polygons only.",area:"Displayed calculator result",dimensions:"Coordinate span",metres:"m",on:"On",off:"Off"}
+    : {heading:"ইন্টারঅ্যাকটিভ 3D জমির preview",hint:"প্রদত্ত 2D স্থানাঙ্কের আনুমানিক দৃশ্য; এটি জরিপ বা আইনি সীমানা নয়।",rotation:"ঘোরান",zoom:"জুম",depth:"উচ্চতা",partitions:"ভাগের রং দেখান",reset:"ভিউ রিসেট",empty:"জমির preview দেখতে বৈধ, পরস্পর না-কাটা বহুভুজের স্থানাঙ্ক দিন।",partitionNote:"ভাগের রং শুধু উত্তল বহুভুজে দেখানো হয়।",area:"ক্যালকুলেটরের প্রদর্শিত ফল",dimensions:"স্থানাঙ্কের বিস্তার",metres:"মি",on:"চালু",off:"বন্ধ"};
   let rotation = 35, zoom = 100, depth = 42, partitions = true;
   const shell = document.createElement("section");
   shell.className = "plot-3d-preview";
@@ -121,7 +121,12 @@ export function mountPlot3D(container, getPoints, getAreaText, getLanguage, form
       svg.append(svgNode("polygon", {points:polygonPoints([base[i],base[next],top[next],top[i]]), class:"plot-3d-side"}));
     }
     svg.append(svgNode("polygon", {points:polygonPoints(top), class:"plot-3d-top"}));
-    if (partitions) {
+    const turns = points.map((point,index) => {
+      const next = points[(index+1)%points.length], after = points[(index+2)%points.length];
+      return (next.x-point.x)*(after.y-next.y)-(next.y-point.y)*(after.x-next.x);
+    }).filter(value => Math.abs(value) > 1e-9);
+    const convex = turns.length > 0 && (turns.every(value => value > 0) || turns.every(value => value < 0));
+    if (partitions && convex) {
       const center = top.reduce((sum,point)=>({x:sum.x+point.x/top.length,y:sum.y+point.y/top.length}),{x:0,y:0});
       const colors=["plot-3d-part-a","plot-3d-part-b","plot-3d-part-c","plot-3d-part-d"];
       for(let i=0;i<top.length;i++) svg.append(svgNode("polygon",{points:polygonPoints([center,top[i],top[(i+1)%top.length]]),class:colors[i%colors.length]}));
