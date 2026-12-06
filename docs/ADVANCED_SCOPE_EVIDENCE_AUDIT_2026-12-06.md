@@ -25,7 +25,7 @@
 | Reports and exports | 3 | **2** | CSV, versioned JSON backup/restore and browser Print/Save PDF are shipped and covered by browser automation. A full standalone calculation report with inputs, formulas, assumptions and disclaimers is not evidenced. |
 | PWA and expanded offline features | 2 | **1.5** | Manifest, service worker, static shell cache, offline fallback, install prompt and automated offline navigation checks are shipped. Explicit update UX and physical install/offline evidence remain incomplete. |
 | Additional language support | 2 | **0** | Bengali and English are shipped; no third language is implemented. |
-| Expanded SEO content and coverage | 4 | **4** | 26 bilingual calculator landing pages across 13 tools, unique titles/descriptions/formulas/examples/FAQs, structured data, canonical/hreflang/sitemap checks and live 32-URL smoke are verified. Search Console/indexing is an operational follow-up, not silently assumed. |
+| Expanded SEO content and coverage | 4 | **4** | 12 additional bilingual calculator landing pages for the six Advanced tools, unique titles/descriptions/formulas/examples/FAQs, structured data, canonical/hreflang/sitemap checks and live 32-URL smoke are verified. Search Console/indexing is an operational follow-up, not silently assumed. |
 | **Total** | **30** | **19.5** | **65.00%** |
 
 ## Core QA progress recalculation: 3 / 5
