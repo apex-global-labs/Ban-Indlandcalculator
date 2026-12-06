@@ -1,14 +1,32 @@
 # Documentation reconciliation audit and remaining gate plan — 2026-12-06
 
 **Repository:** apex-global-labs/Ban-Indlandcalculator  
-**Audit base:** main at 6cca16510350db6a7e100989442943f0678f047d (PR #42)  
+**Current main:** `721b726bd544e45ce1c0dd3cd769c25f2144ece6` (PR #43 merged)  
+**Production URL:** https://apex-global-labs.github.io/Ban-Indlandcalculator/
+
+## Current release overlay — PR #43
+
+- Post-merge Core CI [47621129770](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621129770): Chromium, Firefox and WebKit tests/builds PASS.
+- Pages deployment [47621129823](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621129823): deploy PASS; live smoke PASS for 32 routes, 5 assets and 32 sitemap URLs.
+- Three-sample live Lighthouse [47621369968](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621369968): triggered after deployment; still running at this documentation checkpoint.
+- PR #44 updates Privacy page in Bengali and English with GitHub Pages visitor-IP logging and Google Fonts request disclosures; automated content assertions added.
+- Public provider documentation review: GitHub Pages confirms visitor IP logging/storage for security; GitHub's general privacy statement describes broader service/website usage data and purpose-dependent retention. Google Fonts states no API cookies and no profile/ad use of API request data, while requests still reach Google's servers and require IP routing. See [Privacy/Security Technical Review](PRIVACY_SECURITY_TECHNICAL_REVIEW_2026-12-06.md).
+- Gate A remains PARTIAL / NOT VERIFIED: no access to actual provider infrastructure logs or site-specific retention; no committed npm lockfile or reproducible SCA; no independent security testing/infrastructure assessment; no qualified legal opinion.
+- Formal progress unchanged: Core 40.83%; Full Product Vision 24.5%; verified release packages 0.
+
+The prior PR #42 reconciliation details below remain as historical evidence and should not override this current overlay.
+
+# Documentation reconciliation audit and remaining gate plan — 2026-12-06
+
+**Repository:** apex-global-labs/Ban-Indlandcalculator  
+**Historical audit base:** main at 6cca16510350db6a7e100989442943f0678f047d (PR #42)  
 **Production URL:** https://apex-global-labs.github.io/Ban-Indlandcalculator/  
 **Application implementation SHA:** ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d (PR #35)  
 **Latest deployment workflow head:** 02d6c4dcac2a91bc1956a89ab0ebc99162525016 (PR #39 automation)
 
 ## 1. Executive result
 
-The application is deployed and the current QA evidence is substantially stronger than the top-level summaries in several older documents. The main issue was documentation drift: README, QA matrix, project-state header, release acceptance and manual checklist continued to describe older draft/pending states after PR #32–#39 and PR #41–#42.
+At this earlier checkpoint, the application was deployed and the current QA evidence was substantially stronger than older document summaries. PR #43's newer release and provider assessment is recorded in the current overlay above.
 
 This reconciliation preserves historical run records, establishes a current status overlay and distinguishes automated PASS, user-reported manual PASS, unverified external dependencies and intentionally disabled jurisdiction-dependent features. No calculator source, formula, route registry, regional conversion factor or runtime behavior is changed by this documentation batch.
 
