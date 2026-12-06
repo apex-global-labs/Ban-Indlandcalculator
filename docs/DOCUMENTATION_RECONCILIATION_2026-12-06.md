@@ -1,14 +1,14 @@
 # Documentation reconciliation audit and remaining gate plan — 2026-12-06
 
 **Repository:** apex-global-labs/Ban-Indlandcalculator  
-**Audit base:** main at 2b9b13af902b13635e93d409ac0ff266834c66d0 (PR #41)  
+**Audit base:** main at 6cca16510350db6a7e100989442943f0678f047d (PR #42)  
 **Production URL:** https://apex-global-labs.github.io/Ban-Indlandcalculator/  
 **Application implementation SHA:** ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d (PR #35)  
 **Latest deployment workflow head:** 02d6c4dcac2a91bc1956a89ab0ebc99162525016 (PR #39 automation)
 
 ## 1. Executive result
 
-The application is deployed and the current QA evidence is substantially stronger than the top-level summaries in several older documents. The main issue was documentation drift: README, QA matrix, project-state header, release acceptance and manual checklist continued to describe older draft/pending states after PR #32–#39 and PR #41.
+The application is deployed and the current QA evidence is substantially stronger than the top-level summaries in several older documents. The main issue was documentation drift: README, QA matrix, project-state header, release acceptance and manual checklist continued to describe older draft/pending states after PR #32–#39 and PR #41–#42.
 
 This reconciliation preserves historical run records, establishes a current status overlay and distinguishes automated PASS, user-reported manual PASS, unverified external dependencies and intentionally disabled jurisdiction-dependent features. No calculator source, formula, route registry, regional conversion factor or runtime behavior is changed by this documentation batch.
 
@@ -16,7 +16,7 @@ This reconciliation preserves historical run records, establishes a current stat
 
 | Item | Result | Evidence / scope |
 |---|---|---|
-| Current main at audit start | 2b9b13af902b13635e93d409ac0ff266834c66d0 | PR #41 merged; docs commit |
+| Current main at audit start | 6cca16510350db6a7e100989442943f0678f047d | PR #42 merged; docs commit |
 | Core CI on PR #41 | PASS | [47618722814](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47618722814), Chromium/Firefox/WebKit |
 | Pages deployment + live smoke | PASS | [47616585362](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616585362), 32/32 routes and required assets |
 | Three-sample Lighthouse | PASS | [47616833161](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616833161), exact deployed workflow head |
@@ -42,7 +42,8 @@ Lighthouse scope is four representative routes × two viewports × three samples
 
 - **PASS:** cross-browser CI, GitHub Pages deployment, 32-route live smoke, sampled three-run Lighthouse quality/performance checks and targeted accessibility automation.
 - **USER-REPORTED VERIFIED PASS:** physical Android, iPhone 17, hardware keyboard, NVDA and VoiceOver.
-- **OPEN / NOT VERIFIED:** privacy/security/provider/legal review; Google Search Console property/submission/processing/indexing; jurisdiction-specific regional-unit source approvals and test vectors; detailed manual session metadata and route/checklist traceability.
+- **PARTIAL / NOT VERIFIED:** source-based privacy/security review is now documented in [PRIVACY_SECURITY_TECHNICAL_REVIEW_2026-12-06.md](PRIVACY_SECURITY_TECHNICAL_REVIEW_2026-12-06.md); provider logs, Google Fonts assessment, dependency/security assessment and qualified legal review remain open.
+- **OPEN / NOT VERIFIED:** Google Search Console property/submission/processing/indexing; jurisdiction-specific regional-unit source approvals and test vectors; detailed manual session metadata and route/checklist traceability.
 - **Not claimed:** full WCAG conformance, field Core Web Vitals, search ranking/indexing, complete 32-route Lighthouse coverage or regional-unit correctness.
 
 The manual acceptance note is accepted as a user declaration. It omits OS/browser/AT versions, test IDs, exact routes and observed announcement notes, so it is not independently reproducible. This is an evidence-quality gap, not a reason to erase the reported PASS.
@@ -50,12 +51,12 @@ The manual acceptance note is accepted as a user declaration. It omits OS/browse
 ## 5. Remaining gates — ordered plan
 
 ### Gate A — Privacy, security, provider and legal review
-**Priority: High | Status: OPEN**
+**Priority: High | Status: PARTIAL / NOT VERIFIED**
 
-1. Review local IndexedDB workspace, JSON import/restore, CSV export and service-worker cache boundaries against current source.
-2. Review the third-party Google Fonts stylesheet request and hosting/provider data-handling/logging scope.
-3. Review Privacy, Contact, About and Disclaimer wording for accurate data handling, limitations and contact expectations.
-4. Record reviewer, reviewed commit, findings, fixes and evidence. Automated source guards are not a completed legal/security audit.
+1. Completed scoped source review of IndexedDB workspace, JSON import/restore, CSV export, Clipboard use, service-worker cache boundaries, public feedback and runtime network APIs. See [PRIVACY_SECURITY_TECHNICAL_REVIEW_2026-12-06.md](PRIVACY_SECURITY_TECHNICAL_REVIEW_2026-12-06.md).
+2. Remaining: review the third-party Google Fonts request and hosting/provider data-handling/logging scope using current provider documentation.
+3. Remaining: dependency/SCA, infrastructure/headers and broader security testing with defined scope.
+4. Remaining: qualified legal/privacy review of Privacy, Contact, About and Disclaimer wording. Source guards and this technical review do not establish legal adequacy or a completed security certification.
 
 ### Gate B — Google Search Console and organic indexing
 **Priority: High | Status: NOT VERIFIED**
@@ -99,6 +100,6 @@ These are weighted implementation-work measures, not a release-readiness score. 
 
 ## 7. Audit limitations
 
-- This audit reconciles repository documents and GitHub Actions evidence available at the stated main SHA; it did not independently rerun browser tests or Lighthouse.
+- This audit reconciles repository documents and GitHub Actions evidence available at the stated main SHA; the later privacy/security review is a separate source inspection. It does not replace a provider or legal audit.
 - Manual sessions were not independently witnessed.
 - Search Console account data, provider/legal records and regional-unit authoritative approvals were not available in this audit.

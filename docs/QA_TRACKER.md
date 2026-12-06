@@ -12,16 +12,16 @@
 
 ## Current authoritative checkpoint — 2026-12-06
 
-**Audited main SHA:** 2b9b13af902b13635e93d409ac0ff266834c66d0 (PR #41 merged).  
+**Audited main SHA at PR #42 merge:** 6cca16510350db6a7e100989442943f0678f047d (PR #42 merged; documentation-only).  
 **Production URL:** https://apex-global-labs.github.io/Ban-Indlandcalculator/  
-**Application implementation SHA:** ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d (PR #35). PR #39 changed workflow automation and PR #41 was documentation-only; neither changed calculator runtime. PR #40 was closed as superseded without merging.  
+**Application implementation SHA:** ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d (PR #35). PR #39 changed workflow automation; PRs #41 and #42 were documentation-only. PR #40 was closed as superseded without merging. None changed calculator runtime.  
 **Latest deployment workflow head:** 02d6c4dcac2a91bc1956a89ab0ebc99162525016 (PR #39).
 
-This checkpoint supersedes older draft/pending status statements in the historical log below. Keep the old records for traceability, but do not interpret them as current status.
+Post-merge Core CI [47620360332](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47620360332) passed Chromium and Firefox but failed one WebKit assertion on the trust-page language-toggle test. The failure was traced to an assertion racing full-page navigation; PR #43 carries a wait-for-navigation test correction and must pass all three browser jobs before merge. This checkpoint supersedes older draft/pending status statements in the historical log below.
 
 | Area | Current status | Evidence and scope |
 |---|---|---|
-| Core CI | PASS | PR #41 exact-head run [47618722814](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47618722814), Chromium/Firefox/WebKit tests and builds. |
+| Core CI | PASS on PR #41; PR #42 post-merge follow-up OPEN | PR #41 exact-head run [47618722814](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47618722814) passed all three browsers. PR #42 post-merge run [47620360332](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47620360332) exposed one WebKit test-navigation race; PR #43 retest pending. |
 | Pages deployment/live smoke | PASS | [47616585362](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616585362), 32 routes and required assets. |
 | Three-sample Lighthouse | PASS | [47616833161](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616833161), artifact 15973688631: 24 JSON + 24 HTML, SHA-256 5e67359269828d305fd363264149448abcca99ae7bc5b03076df3a4cfbe9fc61. All reports A100/BP100/SEO100; contrast/console PASS; TBT/CLS median 0. Four representative routes only; lab data, not field CWV. |
 | QA-001 Source integrity | PASS (scoped) | Current source and route inventory documented; deeper independent audit remains separate. |
@@ -34,7 +34,7 @@ This checkpoint supersedes older draft/pending status statements in the historic
 | QA-008 Accessibility | PASS for tested automation; manual USER-REPORTED PASS | Lighthouse A100 and targeted checks pass; keyboard/NVDA/VoiceOver reported verified. Not a full independently audited WCAG claim. |
 | QA-009 Performance | PASS for sampled lab audit | Three-sample medians in THREE_SAMPLE_LIVE_LIGHTHOUSE report; mobile Homepage TBT 0 ms, Plot Perimeter LCP 1,532.3 ms vs 1,654.0 ms baseline. Four routes only; field CWV unverified. |
 | QA-010 / QA-016 PWA | PASS automated scope | Merged PR #32/#33 and CI/deployment coverage; no detailed manual install/offline session log supplied. |
-| QA-011 Privacy/security | PARTIAL; overall NOT VERIFIED | Local-data/source guards pass; provider logs, Google Fonts, infrastructure, legal adequacy and full security review remain open. |
+| QA-011 Privacy/security | PARTIAL; overall NOT VERIFIED | Scoped source review recorded in [PRIVACY_SECURITY_TECHNICAL_REVIEW](PRIVACY_SECURITY_TECHNICAL_REVIEW_2026-12-06.md); local-data/source guards exist. Google Fonts/provider logging, dependency/security assessment, infrastructure and qualified legal review remain open. |
 | QA-012 SEO | PASS technical smoke; indexing NOT VERIFIED | 32-route, canonical/hreflang/sitemap checks pass; Search Console processing/indexing and rankings not established. |
 | QA-013 Deployment | PASS | Pages deploy and 32-route live smoke pass. |
 | QA-014 Manual device/AT | USER-REPORTED VERIFIED PASS | Android latest Chrome, iPhone 17 latest Safari, hardware keyboard, NVDA, VoiceOver. See USER_REPORTED_MANUAL_ACCEPTANCE addendum; not independently witnessed, metadata incomplete. |
