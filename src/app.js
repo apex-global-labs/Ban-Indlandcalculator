@@ -58,6 +58,7 @@ const translations = {
     errorShareRange:"Share numerator cannot exceed denominator.",errorRange:"The result is outside the supported numeric range.",errorAggregateCount:"Enter between two and five plot areas.",errorResult:"The result could not be calculated."
   }
 };
+translations.hi = HINDI_UI;
 
 const tools = {
   converter:{seoTitle:{bn:"জমির একক রূপান্তর ক্যালকুলেটর | Ban-Ind Land Calculator",en:"Area Unit Converter | Ban-Ind Land Calculator"},seoDescription:{bn:"বর্গমিটার, বর্গফুট, একর ও হেক্টরের মধ্যে জমির ক্ষেত্রফল রূপান্তর করুন।",en:"Convert land area between square metres, square feet, acres and hectares with clear unit factors."},example:{bn:"উদাহরণ: ১ একর = ৪৩,৫৬০ বর্গফুট। একক রূপান্তর কেবল প্রদর্শিত নির্ধারিত এককগুলোর মধ্যে প্রযোজ্য।",en:"Example: 1 acre = 43,560 square feet. Conversion is limited to the supported, defined units."},faq:{bn:["কাঠা ও বিঘা কি এখানে রূপান্তর করা যায়?","শুধু Assam, India প্রোফাইল নির্বাচন করলে আসামের Lessa/Katha/Bigha রূপান্তর করা যায়। এই মান বাংলাদেশ বা ভারতের অন্য অঞ্চলের জন্য নয়।"],en:["Can I convert Katha and Bigha here?","Only after selecting the Assam, India profile can you convert Assam-specific Lessa/Katha/Bigha. These factors do not apply to Bangladesh or other Indian regions."]},title:{bn:"জমির একক রূপান্তর",en:"Area unit converter"},icon:"⇄",description:"descConverter",formula:"formulaConverter",fields:[
@@ -95,8 +96,14 @@ const tools = {
     {name:"denominator",label:"denominator",type:"number",min:"1",step:"1"}
   ]}
 };
+for (const [toolId, localized] of Object.entries(HINDI_TOOL_CONTENT)) {
+  if (!tools[toolId]) continue;
+  for (const field of ["title", "seoTitle", "seoDescription", "example", "faq"]) {
+    tools[toolId][field].hi = localized[field];
+  }
+}
 
-let language = document.documentElement.lang === "en" ? "en" : "bn";
+let language = ["en", "hi"].includes(document.documentElement.lang) ? document.documentElement.lang : "bn";
 const validTools = new Set(["converter","rectangle","triangle","quadrilateral","ownership","polygon","perimeter","rectPerimeter","plotPrice","mapScale","circleArea","trapezoidArea","multiPlotArea"]);
 let activeTool = validTools.has(document.body.dataset.tool) ? document.body.dataset.tool : "converter";
 let selectedAreaProfile = "international";
@@ -145,7 +152,7 @@ function currentAreaUnits(){
 }
 function unitLabel(key){return currentAreaUnits()[key]?.label || key;}
 function profileLabel(key){return key === "assam-india" ? t("profileAssam") : key === "bangladesh-standard" ? t("profileBangladesh") : t("profileInternational");}
-function number(value,maximumFractionDigits=12){return formatNumber(value,maximumFractionDigits,language==="bn"?"bn-BD":"en-IN");}
+function number(value,maximumFractionDigits=12){return formatNumber(value,maximumFractionDigits,language==="bn"?"bn-BD":language==="hi"?"hi-IN":"en-IN");}
 function mountToolSearch(){
   const nav=document.querySelector("#tool-tabs");
   if(!nav || document.querySelector("#tool-search")) return;
@@ -212,9 +219,9 @@ function applyLanguage(){
   if(metaDescription) metaDescription.content = document.body.dataset.tool ? activeDefinition.seoDescription[language] : t("pageDescription");
   document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n);});
   const languageButton = document.querySelector("#language-toggle");
-  const languageLabel = language==="bn"?"English":"বাংলা";
+  const languageLabel = language==="bn"?"English":language==="en"?"हिन्दी":"বাংলা";
   languageButton.textContent = languageLabel;
-  languageButton.setAttribute("aria-label", languageLabel + (language==="bn"?" language":" ভাষা"));
+  languageButton.setAttribute("aria-label", language==="bn"?"Switch language":language==="en"?"भाषा बदलें":"भाषा बदलें");
   document.querySelector("#tool-count").textContent=t("toolCount");
   const searchInput=document.querySelector("#tool-search");
   if(searchInput) searchInput.placeholder=t("toolSearchPlaceholder");
@@ -287,7 +294,7 @@ function renderTool(){
     const status=document.createElement("p");status.id="plot-status";status.className="plot-status";status.setAttribute("role","status");status.setAttribute("aria-live","polite");
     const notice=document.createElement("small");notice.className="plot-disclaimer";notice.textContent=t("plotNotice");
     designer.append(heading,hint,keyboardHint,svg,status,notice);
-    const previewButton=document.createElement("button");previewButton.type="button";previewButton.className="secondary-button plot-3d-open";previewButton.textContent=language==="en"?"Load interactive 3D preview":"ইন্টারঅ্যাকটিভ 3D preview চালু করুন";
+    const previewButton=document.createElement("button");previewButton.type="button";previewButton.className="secondary-button plot-3d-open";previewButton.textContent=t("plot3dLoad");
     const previewHost=document.createElement("div");previewHost.className="plot-3d-host";previewHost.id="plot-3d-host";
     previewButton.addEventListener("click",async()=>{
       previewButton.disabled=true;
@@ -297,7 +304,7 @@ function renderTool(){
         previewButton.hidden=true;
       }catch(error){
         previewButton.disabled=false;
-        const failure=document.createElement("p");failure.className="plot-3d-status";failure.setAttribute("role","alert");failure.textContent=language==="en"?"The 3D preview could not be loaded. Please retry.":"3D preview চালু হয়নি। আবার চেষ্টা করুন।";previewHost.replaceChildren(failure);
+        const failure=document.createElement("p");failure.className="plot-3d-status";failure.setAttribute("role","alert");failure.textContent=t("plot3dFailure");previewHost.replaceChildren(failure);
       }
     });
     designer.append(previewButton,previewHost);form.append(designer);
@@ -549,7 +556,7 @@ form.addEventListener("submit",event=>{
     }
     if(activeTool==="rectPerimeter"){
       value=rectangularPerimeter(read("length"),read("width"));
-      showResult(`${number(value)} m`,language==="bn"?"আয়তাকার জমির মোট পরিসীমা":"Total rectangular plot perimeter");return;
+      showResult(`${number(value)} m`,language==="hi"?t("resultRectPerimeter"):language==="bn"?"আয়তাকার জমির মোট পরিসীমা":"Total rectangular plot perimeter");return;
     }
     if(activeTool==="mapScale"){
       const distance=mapScaleGroundDistance(read("mapLength"),read("scaleDenominator"));
@@ -557,11 +564,11 @@ form.addEventListener("submit",event=>{
     }
     if(activeTool==="circleArea"){
       value=circleArea(read("radius"));
-      showResult(`${number(value)} m²`,language==="bn"?"বৃত্তাকার ক্ষেত্রফল • π × r²":"Circular area • π × r²");return;
+      showResult(`${number(value)} m²`,language==="hi"?t("resultCircleArea"):language==="bn"?"বৃত্তাকার ক্ষেত্রফল • π × r²":"Circular area • π × r²");return;
     }
     if(activeTool==="trapezoidArea"){
       value=trapezoidArea(read("parallelSideA"),read("parallelSideB"),read("height"));
-      showResult(`${number(value)} m²`,language==="bn"?"ট্রাপিজিয়ামের ক্ষেত্রফল":"Trapezoid area");return;
+      showResult(`${number(value)} m²`,language==="hi"?t("resultTrapezoidArea"):language==="bn"?"ট্রাপিজিয়ামের ক্ষেত্রফল":"Trapezoid area");return;
     }
     if(activeTool==="multiPlotArea"){
       const plotInputs=[...form.querySelectorAll('input[name^="plotArea"]')];
@@ -581,8 +588,8 @@ form.addEventListener("submit",event=>{
     }
     if(activeTool==="plotPrice"){
       const comparison=plotPriceComparison(read("areaA"),read("priceA"),read("areaB"),read("priceB"));
-      const winner=comparison.lowerCostPlot==="equal"?(language==="bn"?"দুই প্লটের প্রতি m² দাম সমান":"Both plots have the same unit price"):(language==="bn"?`প্রতি m² হিসেবে তুলনামূলক কম দাম: প্লট ${comparison.lowerCostPlot}`:`Lower price per m²: Plot ${comparison.lowerCostPlot}`);
-      showResult(`${number(comparison.pricePerSquareMetreA)} /m² vs ${number(comparison.pricePerSquareMetreB)} /m²`,`${winner} • ${language==="bn"?"পার্থক্য":"Difference"}: ${number(comparison.differencePerSquareMetre)} /m²`);return;
+      const winner=comparison.lowerCostPlot==="equal"?(language==="hi"?t("resultPriceEqual"):language==="bn"?"দুই প্লটের প্রতি m² দাম সমান":"Both plots have the same unit price"):(language==="hi"?`${t("resultPriceLower")} ${comparison.lowerCostPlot}`:language==="bn"?`প্রতি m² হিসেবে তুলনামূলক কম দাম: প্লট ${comparison.lowerCostPlot}`:`Lower price per m²: Plot ${comparison.lowerCostPlot}`);
+      showResult(`${number(comparison.pricePerSquareMetreA)} /m² vs ${number(comparison.pricePerSquareMetreB)} /m²`,`${winner} • ${language==="hi"?"अंतर":language==="bn"?"পার্থক্য":"Difference"}: ${number(comparison.differencePerSquareMetre)} /m²`);return;
     }
     if(activeTool==="rectangle"){
       value=rectangleArea(read("length"),read("width"));detail=`${t("area")}: ${number(value)} m²`;
@@ -594,7 +601,7 @@ form.addEventListener("submit",event=>{
       value=polygonArea(Array.from({length:polygonVertexCount},(_,i)=>i+1).map(n=>({x:readCoordinate("x"+n),y:readCoordinate("y"+n)})));detail=`${t("area")}: ${number(value)} m²`;
     }else if(activeTool==="perimeter"){
       value=polygonPerimeter([1,2,3,4].map(n=>read("side"+n)));
-      showResult(`${number(value)} m`,language==="bn"?"মোট সীমানার দৈর্ঘ্য":"Total boundary length");return;
+      showResult(`${number(value)} m`,language==="hi"?t("resultPerimeter"):language==="bn"?"মোট সীমানার দৈর্ঘ্য":"Total boundary length");return;
     }else{
       const result=ownershipArea(read("totalArea"),read("numerator"),read("denominator"));
       showResult(`${number(result.area)} m²`,`${t("owned")}: ${number(result.area)} m² • ${t("percent")}: ${number(result.percentage,2)}%`);
@@ -627,7 +634,7 @@ document.querySelector("#tool-tabs").addEventListener("click",event=>{
   renderTool();
   updateToolSearch();
 });
-document.querySelector("#language-toggle").addEventListener("click",()=>{language=language==="bn"?"en":"bn";applyLanguage();});
+document.querySelector("#language-toggle").addEventListener("click",()=>{language=({bn:"en",en:"hi",hi:"bn"})[language];applyLanguage();});
 document.querySelector("#theme-toggle").addEventListener("click",()=>document.body.classList.toggle("dark"));
 document.querySelector("#year").textContent=new Date().getFullYear();
 applyLanguage();
