@@ -43,9 +43,9 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
-      - name: Install baseline and candidate dependencies from committed locks
+      - name: Install baseline dependencies and candidate dependencies from committed lock
         run: |
-          npm ci --prefix baseline
+          npm install --no-package-lock --prefix baseline
           npm ci --prefix candidate
       - name: Build baseline and candidate
         run: |
