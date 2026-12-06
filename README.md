@@ -65,7 +65,7 @@ For a local static preview, serve the project with an HTTP server; do not open E
 - [Project state](docs/PROJECT_STATE.md)
 - [Progress tracker](docs/PROGRESS_TRACKER.md)
 - [QA tracker](docs/QA_TRACKER.md)
-- [Manual accessibility and real-device acceptance](docs/MANUAL_ACCESSIBILITY_ACCEPTANCE.md) — still NOT VERIFIED on current production commit.
+- [User-reported manual accessibility and real-device acceptance](docs/USER_REPORTED_MANUAL_ACCEPTANCE_2026-12-06.md) — user-reported verified pass; OS/browser/AT version details are not recorded.
 - [Architecture](docs/ARCHITECTURE.md)
 - [Calculator inventory](docs/CALCULATOR_INVENTORY.md)
 - [Performance baseline](docs/PERFORMANCE_BASELINE_2026-12-05.md)
