@@ -16,12 +16,12 @@ This is the current authoritative score. It corrects a tracker gap: merged PR #3
 - 1.0 — Three-sample Lighthouse and baseline/candidate evidence: 48 JSON + 48 HTML reports inspected; post-release lab evidence recorded.
 - 0 — Full detailed physical-device/AT checklist on the current deployed build with versions, routes, checklist IDs and defects/retests is not documented. Field CWV and full independent WCAG audit are also not established.
 
-### Advanced: 19.5 / 30
+### Advanced: 20.5 / 30
 - Extended calculator suite: **6 / 6** — Map Scale, Rectangular Perimeter, Plot Price Comparison (PR #32), Circle Area, Trapezoid Area and Multiple Plot Area (PR #33); calculation/browser tests, three-browser CI, bilingual routes, and live sitemap/route verification passed.
 - My Land Dashboard and local storage: **3 / 5** — opt-in IndexedDB Workspace, saved projects, History and Favorites are implemented and browser-tested. Full land-record dashboard, ownership details/totals and richer dashboard search are not implemented.
 - 2D Plot Designer: **3 / 4** — 3–12 vertex SVG editor, drag/keyboard editing, coordinate synchronization and existing polygonArea reuse are implemented and cross-browser tested. Designer-specific physical-device/AT session evidence and full partition workflow are not fully documented.
 - Interactive 3D preview: **0 / 4** — not implemented.
-- Reports and exports: **2 / 3** — CSV, versioned JSON backup/restore and browser Print/Save PDF are implemented/tested. A complete standalone calculation report containing all inputs, formulas, assumptions and disclaimers is not yet evidenced.
+- Reports and exports: **3 / 3** — CSV, versioned JSON backup/restore, browser Print/Save PDF and a standalone bilingual HTML report with all inputs, result/detail, formula/method, worked example, FAQ and disclaimer are implemented and browser-tested. Post-merge Core CI passes; production deployment/live smoke remains pending after a failed Pages deployment attempt.
 - PWA and expanded offline features: **1.5 / 2** — manifest, service worker, shell cache, offline fallback, install prompt and automated offline navigation tests pass. Explicit update UX and physical-device install/offline acceptance are not fully evidenced.
 - Additional language support: **0 / 2** — no additional language beyond Bengali/English is shipped.
 - Expanded SEO content and coverage: **4 / 4** — 12 additional bilingual calculator landing pages for the six Advanced tools, unique metadata/formula/example/FAQ, structured data, canonical/hreflang/sitemap build checks, and 32-route live smoke pass. Search Console indexing remains a separate unverified operational gate.
@@ -57,7 +57,7 @@ The full evidence mapping and limitations are in docs/ADVANCED_SCOPE_EVIDENCE_AU
 This snapshot supersedes older dated progress statements later in the chronological evidence ledger. Older figures are retained as historical checkpoints only.
 
 - Core Release Work: **29.5 / 60 = 49.17%**
-- Full Product Vision: **49.0 / 100 = 49.00%**
+- Full Product Vision: **50.0 / 100 = 50.00%**
 - Verified complete work packages: **1** (Extended calculator suite)
 - PR #32–#48 implementation, QA, deployment and documentation evidence is recorded in the current QA/release documents. It does not independently satisfy every weighted package subcriterion.
 - Physical-device and assistive-technology acceptance is USER-REPORTED VERIFIED PASS; it does not automatically complete the weighted accessibility package.
@@ -97,7 +97,7 @@ This snapshot supersedes older dated progress statements later in the chronologi
 | PWA and expanded offline features | 2 | 1.5 | PARTIAL — manifest, service worker, shell cache, offline fallback and automated tests pass; update UX and physical-device install/offline evidence remain |
 | Additional language support | 2 | 0 | PLANNED — Bengali/English shipped; no additional language yet |
 | Expanded SEO content and coverage | 4 | 4 | PASS — 12 additional bilingual landing pages for six Advanced tools, unique metadata/formula/example/FAQ, structured data and 32-URL live smoke verified; Search Console indexing remains separate |
-| **Advanced subtotal** | **30** | **19.5** | **65.00%** |
+| **Advanced subtotal** | **30** | **20.5** | **68.33%** |
 
 ## Future — 10 points
 
@@ -113,7 +113,7 @@ This snapshot supersedes older dated progress statements later in the chronologi
 ## Current calculation
 
 - **Core Release Work Progress:** 29.5 / 60 = **49.17%**.
-- **Full Product Vision Work Progress:** 49.0 / 100 = **49.00%**.
+- **Full Product Vision Work Progress:** 50.0 / 100 = **50.00%**.
 - **Verified complete work packages:** 1 (Extended calculator suite). Overall release disposition remains NOT VERIFIED; no whole-product release PASS claimed.
 - **Documentation Foundation:** 8 / 8 planning documents previously read back = **100% documentation verification** only.
 
