@@ -50,6 +50,13 @@ jobs:
         run: |
           SITEMAP_BASE_URL=https://apex-global-labs.github.io/Ban-Indlandcalculator/ npm --prefix baseline run build
           SITEMAP_BASE_URL=https://apex-global-labs.github.io/Ban-Indlandcalculator/ npm --prefix candidate run build
+      - name: Upload isolated candidate site for manual acceptance (no deployment)
+        uses: actions/upload-artifact@v6
+        with:
+          name: pr32-manual-acceptance-site
+          path: candidate/dist/
+          if-no-files-found: error
+          retention-days: 7
       - name: Start both local production previews
         shell: bash
         run: |
