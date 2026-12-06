@@ -461,5 +461,6 @@ async function initWorkspace() {
 
 }
 
-await initWorkspace();
+initWorkspace();
+// The module is ready once its event handlers are registered; IndexedDB initialization continues asynchronously.
 window.__landcalcWorkspaceReady = true;
