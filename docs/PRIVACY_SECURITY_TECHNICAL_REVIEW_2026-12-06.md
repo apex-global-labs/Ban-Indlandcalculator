@@ -86,7 +86,7 @@ These are targeted regression guards, not a complete static-analysis suite, depe
 
 Post-merge workflow [47620360332](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47620360332) had Chromium and Firefox pass. WebKit failed one trust-page test because the test read the URL immediately after clicking a language toggle that performs a full-page navigation. The application navigation behavior itself was not shown to be defective; the assertion did not wait for navigation completion.
 
-The test now waits for the expected Bengali URL and document language before asserting. The full Chromium/Firefox/WebKit matrix must pass on the PR head before merge.
+PR #43 changed the assertion to wait for the expected Bengali URL and document language before asserting. Exact-head PR CI [47620900935](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47620900935) and post-merge Core CI [47621129770](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621129770) both passed Chromium, Firefox and WebKit tests/builds; Pages deployment and 32-route live smoke passed in [47621129823](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621129823).
 
 ## 9. Evidence limits
 
