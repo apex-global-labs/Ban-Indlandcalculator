@@ -1,20 +1,20 @@
 # Documentation reconciliation audit and remaining gate plan — 2026-12-06
 
 **Repository:** apex-global-labs/Ban-Indlandcalculator  
-**Current main:** `721b726bd544e45ce1c0dd3cd769c25f2144ece6` (PR #43 merged)  
+**Current main:** `dce87dce3f2815cdc08abfbf1c4295bb66e8b2ef` (PR #44 merged)  
 **Production URL:** https://apex-global-labs.github.io/Ban-Indlandcalculator/
 
-## Current release overlay — PR #43
+## Current release overlay — PR #44
 
-- Post-merge Core CI [47621129770](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621129770): Chromium, Firefox and WebKit tests/builds PASS.
-- Pages deployment [47621129823](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621129823): deploy PASS; live smoke PASS for 32 routes, 5 assets and 32 sitemap URLs.
-- Three-sample live Lighthouse [47621369968](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621369968): PASS; artifact 15975703041, 24 JSON + 24 HTML, SHA-256 2a246ab89b136292d7910281a22c6e39bf948ce4ff8e4646d4e93a161f004343. All 8 route/viewport medians P100/A100/BP100/SEO100, TBT0, CLS0. See [PR43 Lighthouse report](PR43_LIVE_LIGHTHOUSE_2026-12-06.md).
-- PR #44 updates Privacy page in Bengali and English with GitHub Pages visitor-IP logging and Google Fonts request disclosures; automated content assertions added.
-- Public provider documentation review: GitHub Pages confirms visitor IP logging/storage for security; GitHub's general privacy statement describes broader service/website usage data and purpose-dependent retention. Google Fonts states no API cookies and no profile/ad use of API request data, while requests still reach Google's servers and require IP routing. See [Privacy/Security Technical Review](PRIVACY_SECURITY_TECHNICAL_REVIEW_2026-12-06.md).
-- Gate A remains PARTIAL / NOT VERIFIED: no access to actual provider infrastructure logs or site-specific retention; no committed npm lockfile or reproducible SCA; no independent security testing/infrastructure assessment; no qualified legal opinion.
-- Formal progress unchanged: Core 40.83%; Full Product Vision 24.5%; verified release packages 0.
+- PR #44 exact-head Core CI [47621915192](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621915192): Chromium, Firefox and WebKit tests/builds PASS.
+- PR #44 post-merge Core CI [47622189520](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47622189520): Chromium, Firefox and WebKit tests/builds PASS.
+- Pages deployment [47622189642](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47622189642): all three release browser checks, build, deployment and live smoke PASS. Exact smoke output: `Live Pages smoke PASS: 32 routes, 5 assets, 32 sitemap URLs.`
+- The deployed Privacy page now includes Bengali and English disclosures for GitHub Pages visitor-IP logging and Google Fonts request handling; automated privacy-boundary assertions passed.
+- PR #43 three-sample live Lighthouse remains separately verified: [47621369968](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621369968), artifact 15975703041, 24 JSON + 24 HTML, all 8 route/viewport medians P100/A100/BP100/SEO100, TBT0, CLS0. Four representative routes only.
+- Gate A remains PARTIAL / NOT VERIFIED: provider-side logs/site-specific retention are inaccessible; no committed npm lockfile or reproducible `npm ci`/SCA yet; independent infrastructure/security testing and qualified legal review remain open.
+- Formal progress unchanged: Core 40.83%; Full Product Vision 24.5%; verified release packages 0. See [PR #44 final release evidence](PR44_FINAL_RELEASE_EVIDENCE_2026-12-06.md).
 
-The prior PR #42 reconciliation details below remain as historical evidence and should not override this current overlay.
+The historical PR #42 reconciliation below is retained for traceability and must not override this current overlay.
 
 # Documentation reconciliation audit and remaining gate plan — 2026-12-06
 
