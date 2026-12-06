@@ -370,6 +370,8 @@ async function enableWorkspace() {
 async function initWorkspace() {
   lastResult = window.__landcalcLastResult || lastResult;
   const root = byId("workspace");
+  const cachedReportButton = byId("workspace-export-report");
+  if (lastResult && cachedReportButton) cachedReportButton.disabled = false;
   if (!root) return;
   window.addEventListener("landcalc:result", async event => {
     lastResult = event.detail;
