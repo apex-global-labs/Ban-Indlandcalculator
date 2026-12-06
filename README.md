@@ -6,7 +6,7 @@ A Bengali-first, mobile-first land calculation web app for Bangladesh and India.
 
 ## Current release
 
-Latest verified main/deployed commit: `ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d` (PR #35 merged).
+Latest main commit (documentation-only PR #36): `4b4969fd37dff87145d1f020324c4ca82684ad5d`. Latest deployed application commit: `ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d` (PR #35 merged).
 
 The app currently has 13 calculator types with dedicated Bengali and English pages:
 
@@ -30,7 +30,7 @@ The app also includes the 2D Plot Designer, opt-in browser-local workspace, proj
 
 The dated [PR #35 Post-Release Verification](docs/PR35_POST_RELEASE_ACCEPTANCE_2026-12-06.md) records the current exact-head release evidence, Lighthouse results and outstanding manual acceptance gates. The [earlier PR #32/#33 release report](docs/RELEASE_ACCEPTANCE_2026-12-06.md) remains as historical release evidence.
 
-- [GitHub Pages deployment and public live smoke](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613301846) — PASS on the current main commit.
+- [GitHub Pages deployment and public live smoke](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613301846) — PASS on the current deployed application commit.
 - [Cross-browser regression](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613301890) — Chromium, Firefox and WebKit PASS on the same commit.
 - [Fresh live Lighthouse audit](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613580748) — 8/8 JSON and 8/8 HTML reports inspected; Accessibility, Best Practices and SEO 100 in all eight. Mobile Homepage/Plot Perimeter performance score 93; see report for LCP/TBT details.
 - Live smoke checks the 32-URL sitemap allowlist, route responses, canonical URLs, bilingual hreflang pairs and required CSS/JavaScript assets.
