@@ -938,6 +938,15 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   await dispatchCalculatorSubmit();
   assert.equal(await page.locator("#result-value").innerText(), "12,34,000 m²",
     "English UI should render en-IN digits and grouping");
+  await page.locator("#language-toggle").click();
+  await page.locator("#field-length").fill("1234");
+  await page.locator("#field-width").fill("1000");
+  await dispatchCalculatorSubmit();
+  const hindiExpected = new Intl.NumberFormat("hi-IN", { maximumFractionDigits: 12 }).format(1234000) + " m²";
+  assert.equal(await page.locator("#result-value").innerText(), hindiExpected,
+    "Hindi UI should render Hindi digits and Indian grouping");
+  await page.locator("#language-toggle").click();
+  await page.locator("#language-toggle").click();
 
   // Ownership percentage must use the selected locale and the UI's two-decimal precision.
   await page.locator('.tool-tab[data-tool="ownership"]').click();
@@ -1052,7 +1061,12 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     "en/calculators/rectangle-area.html",
     "en/calculators/triangle-area.html",
     "en/calculators/quadrilateral-area.html",
-    "en/calculators/ownership-share.html"
+    "en/calculators/ownership-share.html",
+    "hi/calculators/area-converter.html",
+    "hi/calculators/rectangle-area.html",
+    "hi/calculators/triangle-area.html",
+    "hi/calculators/quadrilateral-area.html",
+    "hi/calculators/ownership-share.html"
   ]) {
     await page.goto(`${baseUrl}/${route}`);
     const hrefs = await page.locator("a[href]").evaluateAll(anchors =>
