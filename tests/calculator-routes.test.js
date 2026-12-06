@@ -127,10 +127,8 @@ test("all thirteen calculators calculate known answers on every Bengali and Engl
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
-    const hasBengali = value => [...value].some(character => {
-      const code = character.codePointAt(0);
-      return code >= 0x0980 && code <= 0x09FF;
-    });
+    const hasBengali = value => [...value].some(character => character.codePointAt(0) >= 0x0980 && character.codePointAt(0) <= 0x09FF);
+    const hasHindi = value => [...value].some(character => character.codePointAt(0) >= 0x0900 && character.codePointAt(0) <= 0x097F);
 
     for (const fixture of fixtures) {
       for (const language of ["bn", "en", "hi"]) {
@@ -218,10 +216,10 @@ test("all twenty-six bilingual calculator routes validate invalid input and keep
     page.on("pageerror", error => pageErrors.push(error.message));
 
     for (const fixture of fixtures) {
-      for (const language of ["bn", "en"]) {
+      for (const language of ["bn", "en", "hi"]) {
         const route = language === "bn"
           ? `calculators/${fixture.slug}.html`
-          : `en/calculators/${fixture.slug}.html`;
+          : language === "en" ? `en/calculators/${fixture.slug}.html` : `hi/calculators/${fixture.slug}.html`;
         await page.goto(`${baseUrl}/${route}`);
         assert.equal(await page.locator("html").getAttribute("lang"), language, route);
         const error = page.locator("#form-error");
@@ -257,6 +255,7 @@ test("all twenty-six bilingual calculator routes validate invalid input and keep
           assert.equal(await field.getAttribute("aria-invalid"), "true", `${route} empty ${name} marks the field invalid`);
           assert.equal(await field.getAttribute("aria-describedby"), "form-error");
           if (language === "bn") assert.equal(hasBengali(await error.innerText()), true, `${route} error should be Bengali`);
+          else if (language === "hi") assert.equal(hasHindi(await error.innerText()), true, `${route} error should be Hindi`);
           else assert.equal(hasBengali(await error.innerText()), false, `${route} error should be English`);
           await field.fill(validValue);
           assert.equal((await error.innerText()).trim(), "", `${route} editing ${name} clears the old error`);
