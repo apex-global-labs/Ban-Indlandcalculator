@@ -22,3 +22,7 @@ p,li{font-size:15px}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 .language-toggle{border:1px solid #dce7df;border-radius:9px;padding:7px 12px;background:#fff;color:#17372a;font:inherit;font-weight:600;cursor:pointer}.language-toggle:focus-visible{outline:3px solid #176443;outline-offset:3px}[hidden]{display:none!important}@media(max-width:760px){.site-header{height:auto;min-height:76px;flex-wrap:wrap;gap:10px;padding:14px 18px}.site-nav{flex-wrap:wrap}.language-toggle{margin-left:auto}}
+
+
+/* Hindi policy pages use a Devanagari typeface; Bengali defaults remain unchanged. */
+html[lang="hi"], html[lang="hi"] body { font-family:"Noto Sans Devanagari","Noto Sans",system-ui,sans-serif; }
