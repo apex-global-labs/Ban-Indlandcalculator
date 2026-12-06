@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/deploy-pages.yml"
+      - ".github/workflows/lighthouse-audit.yml"
       - "src/**"
       - "scripts/**"
       - "public/**"
