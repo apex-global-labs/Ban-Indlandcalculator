@@ -213,7 +213,7 @@ export const REGIONAL_AREA_UNIT_PROFILES = Object.freeze({
   }),
   "bangladesh-standard": createRegionalAreaUnitProfile({
     id: "bangladesh-standard",
-    jurisdiction: "Bangladesh (Ministry of Land standard table)",
+    jurisdiction: "Bangladesh (40-Shotok Kani variant)",
     source: "https://minland.gov.bd/pages/static-pages/694032ae35ce18e1c0560717",
     units: {
       ...AREA_UNITS,
