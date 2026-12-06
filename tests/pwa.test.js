@@ -55,11 +55,14 @@ test("PWA manifest and service worker install, cache routes and serve offline pa
     await page.reload();
     await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
     const cacheKeys = await page.evaluate(() => caches.keys());
-    assert.ok(cacheKeys.includes("ban-ind-land-shell-v1"));
+    assert.ok(cacheKeys.includes("ban-ind-land-shell-v2"));
     const hasOfflineFallback = await page.evaluate(async () => Boolean(await caches.match(new URL("offline.html", location.href).href)));
     assert.equal(hasOfflineFallback, true);
 
     await context.setOffline(true);
+    await page.goto(new URL("hi/calculators/rect-perimeter.html", baseUrl).href);
+    assert.equal(await page.locator("html").getAttribute("lang"), "hi");
+    assert.match(await page.title(), /आयत परिमिति/);
     await page.goto(new URL("calculators/rect-perimeter.html", baseUrl).href);
     assert.match(await page.title(), /Rectangle Perimeter|আয়তাকার জমির পরিসীমা/i);
     if (browserType === chromium) {
