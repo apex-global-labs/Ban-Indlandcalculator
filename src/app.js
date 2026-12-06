@@ -318,6 +318,7 @@ function applyLanguage(){
   if(searchInput) searchInput.placeholder=t("toolSearchPlaceholder");
   renderTool();
   updateToolSearch();
+  window.dispatchEvent(new CustomEvent("landcalc:language", { detail: { language } }));
 }
 function renderTool(){
   if(plot3DUnmount){plot3DUnmount();plot3DUnmount=null;}
