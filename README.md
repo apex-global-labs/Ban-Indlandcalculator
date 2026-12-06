@@ -6,9 +6,9 @@ A Bengali-first, mobile-first land calculation web app for Bangladesh and India.
 
 ## Current release
 
-- **Current main at this task's start:** 6cca16510350db6a7e100989442943f0678f047d (PR #42 merged; documentation-only).
-- **Latest deployment workflow head:** 02d6c4dcac2a91bc1956a89ab0ebc99162525016 (PR #39 automation).
-- **Deployed application implementation:** ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d (PR #35). PR #39 changed workflow automation; PRs #41 and #42 were documentation-only. PR #40 was closed as superseded without merging. None changed calculator formulas or runtime behavior.
+- **Current main:** 721b726bd544e45ce1c0dd3cd769c25f2144ece6 (PR #43 merged).
+- **Latest deployment workflow head:** 721b726bd544e45ce1c0dd3cd769c25f2144ece6 (PR #43).
+- **Latest app/runtime change:** PR #43 only corrected a browser-test navigation wait; it did not change calculator formulas or product runtime. Earlier application features remain as documented.
 
 The app has 13 calculator types with dedicated Bengali and English pages:
 
@@ -30,20 +30,24 @@ The app also includes the 2D Plot Designer, opt-in browser-local workspace, proj
 
 ## Latest release evidence
 
-- [Core CI on PR #41 main head](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47618722814) — Chromium, Firefox and WebKit tests/builds PASS.
-- [GitHub Pages deployment and 32-route live smoke](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616585362) — PASS.
-- [Three-sample live Lighthouse audit](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616833161) — 24 JSON + 24 HTML inspected; all reports Accessibility 100, Best Practices 100 and SEO 100; contrast and console audits PASS; TBT/CLS medians 0. Four representative routes only, lab data rather than field CWV.
-- PR #42 exact-head Core CI [47620152941](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47620152941) passed all three browsers; its post-merge follow-up [47620360332](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47620360332) exposed a WebKit test-navigation race, corrected in the current PR #43 candidate and awaiting retest.
+- [Post-merge Core CI for PR #43](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621129770) — Chromium, Firefox and WebKit tests/builds PASS.
+- [PR #43 GitHub Pages deployment and live smoke](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621129823) — deployment PASS; 32 routes, 5 assets and 32 sitemap URLs PASS.
+- [PR #43 three-sample live Lighthouse audit](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621369968) — 24 JSON + 24 HTML reports verified; all 8 route/viewport medians Performance 100, Accessibility 100, Best Practices 100, SEO 100, TBT 0 and CLS 0. See [full report](docs/PR43_LIVE_LIGHTHOUSE_2026-12-06.md).
+- PR #43 corrected the WebKit test-navigation race. Its exact-head CI and post-merge Core CI passed all three browsers.
 - Full metrics and artifact integrity: [Three-sample Lighthouse verification](docs/THREE_SAMPLE_LIVE_LIGHTHOUSE_2026-12-06.md).
 - Android, iPhone 17, hardware keyboard, NVDA and VoiceOver acceptance is **USER-REPORTED VERIFIED PASS**. OS/browser/AT versions and detailed route/checklist logs were not supplied; not independently witnessed. See [user-reported manual acceptance](docs/USER_REPORTED_MANUAL_ACCEPTANCE_2026-12-06.md).
 
 ## Remaining release and product gates
 
-1. Complete privacy/security/provider/legal review, including the third-party Google Fonts request and hosting/provider data-handling scope.
+1. Complete Gate A: dependency reproducibility/SCA controls, infrastructure/security review and qualified legal/privacy review. GitHub Pages and Google Fonts public provider documentation is now assessed and disclosed in the Bengali/English Privacy page; see [Privacy/Security Technical Review](docs/PRIVACY_SECURITY_TECHNICAL_REVIEW_2026-12-06.md).
 2. Approve jurisdiction-specific authoritative sources and test vectors before enabling Katha, Bigha, Decimal/Shotok or other regional units.
 3. Verify Google Search Console URL-prefix ownership, sitemap submission/processing, indexing coverage and representative URL inspection. Lighthouse SEO scores are not indexing evidence.
 4. Enrich the manual session record with device/OS/browser/AT versions, checklist IDs, routes and observed outcomes if an auditable record is required; preserve the user-reported status without overstating independent verification.
 5. Continue the product roadmap after release-gate review; see [documentation reconciliation and remaining gate plan](docs/DOCUMENTATION_RECONCILIATION_2026-12-06.md).
+
+## Privacy and security disclosure
+
+The Privacy page now explains GitHub Pages visitor-IP logging and Google Fonts request handling in Bengali and English. This improves transparency but does not close Gate A: site-specific provider logs/retention are not accessible to the project, dependency reproducibility/SCA and qualified legal review remain open.
 
 ## Important regional-unit policy
 

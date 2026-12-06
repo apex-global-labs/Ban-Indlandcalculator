@@ -1,5 +1,34 @@
 # QA Tracker
 
+## Current authoritative checkpoint — PR #43 release + PR #44 provider disclosure candidate
+
+**Current main SHA:** `721b726bd544e45ce1c0dd3cd769c25f2144ece6` (PR #43 merged).  
+**Production URL:** https://apex-global-labs.github.io/Ban-Indlandcalculator/  
+**PR #43 Core CI:** [47621129770](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621129770) — Chromium, Firefox and WebKit tests/builds PASS.  
+**PR #43 Pages deployment:** [47621129823](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621129823) — browser release gates, deployment and live smoke PASS. Exact smoke output: `Live Pages smoke PASS: 32 routes, 5 assets, 32 sitemap URLs.`  
+**PR #43 Lighthouse:** [47621369968](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621369968) — three-sample live audit triggered after deployment; result/artifact pending at this checkpoint.  
+**Privacy/security Gate A:** PARTIAL / NOT VERIFIED. Source review and public provider documentation assessment are recorded in [PRIVACY_SECURITY_TECHNICAL_REVIEW](PRIVACY_SECURITY_TECHNICAL_REVIEW_2026-12-06.md). PR #44 adds Bengali/English disclosures for GitHub Pages visitor-IP logging and Google Fonts request handling, with automated assertions. Provider infrastructure/site-specific logs cannot be independently inspected; reproducible dependency controls and qualified legal review remain open.  
+**Formal progress:** Core 24.5/60 = 40.83%; Full Product Vision 24.5/100 = 24.5%; Verified Release Gate 0 complete packages.
+
+## Current gate summary
+
+| Area | Current status | Evidence / limitation |
+|---|---|---|
+| Core CI | PASS | PR #43 post-merge run 47621129770, all three browsers |
+| Pages deployment/live smoke | PASS | Run 47621129823; 32 routes, 5 assets, 32 sitemap URLs |
+| Three-sample Lighthouse | PASS (sampled lab scope) | Run 47621369968; artifact 15975703041, 24 JSON + 24 HTML; all 8 medians P100/A100/BP100/SEO100, TBT0, CLS0; four routes only; see PR43 report |
+| Source/data-flow review | PASS (scoped) | Named source files and targeted tests; not penetration testing |
+| Provider transparency | PARTIAL / disclosed | GitHub Pages and Google Fonts public docs reviewed; privacy page updated in PR #44 |
+| Dependency/SCA controls | NOT VERIFIED | No committed package lock; CI currently uses npm install --no-package-lock; 0 vulnerabilities reported for one ephemeral 3-package install is only a point-in-time result |
+| Qualified legal/privacy review | NOT VERIFIED | No legal opinion; jurisdictional adequacy remains open |
+| Regional conversion factors | NOT VERIFIED / withheld | Jurisdiction-specific authoritative sources and test vectors not approved |
+| Search Console/indexing | NOT VERIFIED | Lighthouse SEO does not prove Google indexing |
+| Physical-device / AT acceptance | USER-REPORTED VERIFIED PASS | Android, iPhone 17, hardware keyboard, NVDA and VoiceOver; metadata/checklist details absent |
+
+The historical PR #42 checkpoint and older QA matrix/ledger below are retained for traceability only; they must not override this current overlay.
+
+# Historical QA Tracker — earlier checkpoint
+
 **Historical status note:** The initial 2026-12-05 PR #28/#32 status was accurate at the time but is superseded by this 2026-12-06 checkpoint and PR #32–#41 evidence.
 
 
@@ -10,7 +39,7 @@
 - **NOT VERIFIED:** evidence is absent, incomplete, or not reproducible.
 - **IN PROGRESS:** work is actively underway.
 
-## Current authoritative checkpoint — 2026-12-06
+## Historical authoritative checkpoint — PR #42 (superseded by current overlay above)
 
 **Audited main SHA at PR #42 merge:** 6cca16510350db6a7e100989442943f0678f047d (PR #42 merged; documentation-only).  
 **Production URL:** https://apex-global-labs.github.io/Ban-Indlandcalculator/  
