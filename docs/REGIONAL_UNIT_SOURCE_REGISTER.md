@@ -96,8 +96,7 @@ A factor can move from research to implementation only when all items are record
 
 ## Implementation status
 
-- No code or runtime factor was changed by this audit.
-- The existing converter remains limited to m², ft², acre and hectare.
-- The Assam Bigha/Katha/Lessa profile is opt-in and explicitly labelled Assam only, with the conflicting older MDDS convention disclosed.
+- Runtime includes an opt-in Assam-only Bigha/Katha/Lessa profile using the 2022 AIRBMP convention, corroborated by the 2025 Glossary of Revenue Terms. The older 2009 MDDS conflict is disclosed in the UI and must be checked against each land record.
+- International units remain available independently of the Assam profile.
 - Bangladesh Decimal/Shotok, Katha, Bigha, Kani, Gonda, Kora, Kranti and Til remain disabled; the available official source chains are not internally consistent enough to support runtime conversion.
-- This research task does not earn calculator implementation progress; it is a source-audit prerequisite.
+- No other regional factor is approved by this register. New local units require the full approval checklist and separate regression evidence.
