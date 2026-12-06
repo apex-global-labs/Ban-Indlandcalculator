@@ -218,7 +218,7 @@ test("all thirty-nine trilingual calculator routes validate invalid input and ke
     page.on("pageerror", error => pageErrors.push(error.message));
 
     for (const fixture of fixtures) {
-      for (const language of ["bn", "en"]) {
+      for (const language of ["bn", "en", "hi"]) {
         const route = language === "bn"
           ? `calculators/${fixture.slug}.html`
           : `${language}/calculators/${fixture.slug}.html`;
@@ -257,7 +257,7 @@ test("all thirty-nine trilingual calculator routes validate invalid input and ke
           assert.equal(await field.getAttribute("aria-invalid"), "true", `${route} empty ${name} marks the field invalid`);
           assert.equal(await field.getAttribute("aria-describedby"), "form-error");
           if (language === "bn") assert.equal(hasBengali(await error.innerText()), true, `${route} error should be Bengali`);
-          if (language === "hi") assert.equal(/[\\u0900-\\u097F]/.test(await error.innerText()), true, `${route} error should be Hindi`);
+          if (language === "hi") assert.equal(/[\u0900-\u097F]/.test(await error.innerText()), true, `${route} error should be Hindi`);
           else assert.equal(hasBengali(await error.innerText()), false, `${route} error should be English`);
           await field.fill(validValue);
           assert.equal((await error.innerText()).trim(), "", `${route} editing ${name} clears the old error`);
@@ -382,10 +382,10 @@ test("keyboard, focus, announcements and mobile interaction are accessible on al
     page.on("pageerror", error => pageErrors.push(error.message));
 
     for (const fixture of fixtures) {
-      for (const language of ["bn", "en"]) {
+      for (const language of ["bn", "en", "hi"]) {
         const route = language === "bn"
           ? `calculators/${fixture.slug}.html`
-          : `en/calculators/${fixture.slug}.html`;
+          : `${language}/calculators/${fixture.slug}.html`;
         await page.goto(`${baseUrl}/${route}`);
         const skip = page.locator(".skip-link");
         const main = page.locator("#main-content");
