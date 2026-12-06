@@ -55,13 +55,15 @@ test("PWA manifest and service worker install, cache routes and serve offline pa
     await page.reload();
     await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
     const cacheKeys = await page.evaluate(() => caches.keys());
-    assert.ok(cacheKeys.includes("ban-ind-land-shell-v1"));
+    assert.ok(cacheKeys.includes("ban-ind-land-shell-v2"));
     const hasOfflineFallback = await page.evaluate(async () => Boolean(await caches.match(new URL("offline.html", location.href).href)));
     assert.equal(hasOfflineFallback, true);
 
     await context.setOffline(true);
     await page.goto(new URL("calculators/rect-perimeter.html", baseUrl).href);
-    assert.match(await page.title(), /Rectangle Perimeter|আয়তাকার জমির পরিসীমা/i);
+    assert.match(await page.title(), /Rectangle Perimeter|आयताकार प्लॉट की परिमिति|আয়তাকার জমির পরিসীমা/i);
+    await page.goto(new URL("hi/calculators/area-converter.html", baseUrl).href);
+    assert.equal(await page.locator("html").getAttribute("lang"), "hi");
     if (browserType === chromium) {
       await page.goto(new URL("not-in-precache.html", baseUrl).href);
       assert.match(await page.locator("h1").innerText(), /You are offline/);
