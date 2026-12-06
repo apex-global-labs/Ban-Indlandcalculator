@@ -11,7 +11,7 @@
 - Main SHA: `721b726bd544e45ce1c0dd3cd769c25f2144ece6`.
 - Post-merge Core CI [47621129770](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621129770): Chromium, Firefox and WebKit tests/builds PASS.
 - Pages deployment [47621129823](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621129823): deployment PASS; live smoke PASS for 32 routes, 5 assets and 32 sitemap URLs.
-- Three-sample live Lighthouse [47621369968](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621369968) was triggered automatically after deployment; reports pending at this checkpoint.
+- Three-sample live Lighthouse [47621369968](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621369968): PASS; artifact 15975703041 (24 JSON + 24 HTML), all 8 route/viewport medians P100/A100/BP100/SEO100, TBT0, CLS0. Four representative routes only; see docs/PR43_LIVE_LIGHTHOUSE_2026-12-06.md.
 - Privacy/security review: source inspection and public provider documentation assessment completed; Privacy page disclosure update and automated assertions are in PR #44. Gate A remains PARTIAL / NOT VERIFIED because provider-side logs/site-specific retention cannot be inspected, dependency reproducibility/SCA controls remain open, and qualified legal review is not complete.
 - Product inventory remains 13 calculator types, 26 bilingual calculator pages, 32 indexable routes; 2D Plot Designer, opt-in browser-local workspace, CSV/JSON export, Print/Save PDF and PWA shell/offline fallback.
 - Manual acceptance remains USER-REPORTED VERIFIED PASS for Android/latest Chrome, iPhone 17/latest Safari, hardware keyboard, NVDA and VoiceOver; OS/browser/AT versions and detailed route checklist remain absent.
