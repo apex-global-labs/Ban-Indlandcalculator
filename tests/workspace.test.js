@@ -36,6 +36,12 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     const context = await browser.newContext({ acceptDownloads: true });
     const page = await context.newPage();
     await page.setViewportSize({ width: 390, height: 500 });
+    await page.addInitScript(() => {
+      window.IntersectionObserver = class {
+        observe() {}
+        disconnect() {}
+      };
+    });
     const pageErrors = [];
     const workspaceRequests = [];
     page.on("request", request => { if (new URL(request.url()).pathname.endsWith("/src/workspace.js")) workspaceRequests.push(request.url()); });
