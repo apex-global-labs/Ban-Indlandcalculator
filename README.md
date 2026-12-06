@@ -6,7 +6,7 @@ A Bengali-first, mobile-first land calculation web app for Bangladesh and India.
 
 ## Current release
 
-Latest main commit (documentation-only PR #36): `4b4969fd37dff87145d1f020324c4ca82684ad5d`. Latest deployed application commit: `ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d` (PR #35 merged).
+Latest main commit (PR #39 Lighthouse workflow automation): `02d6c4dcac2a91bc1956a89ab0ebc99162525016`. Latest deployed application commit: `ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d` (PR #35 merged; later PRs are docs/automation only).
 
 The app currently has 13 calculator types with dedicated Bengali and English pages:
 
@@ -28,13 +28,13 @@ The app also includes the 2D Plot Designer, opt-in browser-local workspace, proj
 
 ## Release evidence
 
-The dated [PR #35 Post-Release Verification](docs/PR35_POST_RELEASE_ACCEPTANCE_2026-12-06.md) records the current exact-head release evidence, Lighthouse results and outstanding manual acceptance gates. The [earlier PR #32/#33 release report](docs/RELEASE_ACCEPTANCE_2026-12-06.md) remains as historical release evidence.
+The [post-release Lighthouse report](docs/POST_RELEASE_LIGHTHOUSE_2026-12-06.md) includes the latest three-sample live audit. The dated [PR #35 Post-Release Verification](docs/PR35_POST_RELEASE_ACCEPTANCE_2026-12-06.md) preserves the earlier release checkpoint; the [PR #39 release reconciliation](docs/RELEASE_ACCEPTANCE_2026-12-06.md) is the latest release-state addendum. The [earlier PR #32/#33 release report](docs/RELEASE_ACCEPTANCE_2026-12-06.md) remains as historical release evidence.
 
 - [GitHub Pages deployment and public live smoke](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613301846) — PASS on the current deployed application commit.
 - [Cross-browser regression](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613301890) — Chromium, Firefox and WebKit PASS on the same commit.
-- [Fresh live Lighthouse audit](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613580748) — 8/8 JSON and 8/8 HTML reports inspected; Accessibility, Best Practices and SEO 100 in all eight. Mobile Homepage/Plot Perimeter performance score 93; see report for LCP/TBT details.
+- [Latest three-sample live Lighthouse audit](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616833161) — 24/24 JSON and 24/24 HTML reports inspected; Accessibility, Best Practices and SEO 100 in every report; contrast and console audits pass; TBT/CLS medians are 0 across all eight route/viewport pairs. See `docs/POST_RELEASE_LIGHTHOUSE_2026-12-06.md` for LCP/TBT medians and baseline comparison.
 - Live smoke checks the 32-URL sitemap allowlist, route responses, canonical URLs, bilingual hreflang pairs and required CSS/JavaScript assets.
-- Physical Android/iPhone, hardware-keyboard, NVDA and VoiceOver acceptance remains a separate manual gate; automated browser tests do not replace it.
+- Physical Android/iPhone, hardware-keyboard, NVDA and VoiceOver acceptance is recorded as USER-REPORTED VERIFIED PASS; OS/browser/AT versions and detailed flow evidence remain undocumented. Automated browser tests do not replace independent observation.
 
 ## Important regional-unit policy
 
