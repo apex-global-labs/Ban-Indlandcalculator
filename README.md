@@ -1,14 +1,16 @@
 # Ban-Ind Land Calculator Pro
 
-A Bengali-first, mobile-first land calculation web app for Bangladesh and India. The production site is hosted on GitHub Pages:
+A Bengali-first, mobile-first land calculation web app for Bangladesh and India. Production is hosted on GitHub Pages.
 
 **Live site:** https://apex-global-labs.github.io/Ban-Indlandcalculator/
 
 ## Current release
 
-Latest main commit (documentation-only PR #36): `4b4969fd37dff87145d1f020324c4ca82684ad5d`. Latest deployed application commit: `ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d` (PR #35 merged).
+- **Main commit audited before this documentation update:** 2b9b13af902b13635e93d409ac0ff266834c66d0 (PR #41; documentation-only). This reconciliation is proposed in PR #42.
+- **Latest deployment workflow head:** 02d6c4dcac2a91bc1956a89ab0ebc99162525016 (PR #39 automation).
+- **Deployed application implementation:** ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d (PR #35). PR #39 changed workflow automation and PR #41 was documentation-only; neither changed calculator source. PR #40 was closed as superseded without merging.
 
-The app currently has 13 calculator types with dedicated Bengali and English pages:
+The app has 13 calculator types with dedicated Bengali and English pages:
 
 1. Area unit converter
 2. Rectangle area
@@ -26,19 +28,25 @@ The app currently has 13 calculator types with dedicated Bengali and English pag
 
 The app also includes the 2D Plot Designer, opt-in browser-local workspace, project history/favorites, CSV and JSON export/restore, Print / Save PDF, and a PWA shell with an offline fallback. Workspace data is stored locally in the user's browser; it is not a cloud-sync feature.
 
-## Release evidence
+## Latest release evidence
 
-The dated [PR #35 Post-Release Verification](docs/PR35_POST_RELEASE_ACCEPTANCE_2026-12-06.md) records the current exact-head release evidence, Lighthouse results and outstanding manual acceptance gates. The [earlier PR #32/#33 release report](docs/RELEASE_ACCEPTANCE_2026-12-06.md) remains as historical release evidence.
+- [Core CI on PR #41 main head](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47618722814) — Chromium, Firefox and WebKit tests/builds PASS.
+- [GitHub Pages deployment and 32-route live smoke](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616585362) — PASS.
+- [Three-sample live Lighthouse audit](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616833161) — 24 JSON + 24 HTML inspected; all reports Accessibility 100, Best Practices 100 and SEO 100; contrast and console audits PASS; TBT/CLS medians 0. Four representative routes only, lab data rather than field CWV.
+- Full metrics and artifact integrity: [Three-sample Lighthouse verification](docs/THREE_SAMPLE_LIVE_LIGHTHOUSE_2026-12-06.md).
+- Android, iPhone 17, hardware keyboard, NVDA and VoiceOver acceptance is **USER-REPORTED VERIFIED PASS**. OS/browser/AT versions and detailed route/checklist logs were not supplied; not independently witnessed. See [user-reported manual acceptance](docs/USER_REPORTED_MANUAL_ACCEPTANCE_2026-12-06.md).
 
-- [GitHub Pages deployment and public live smoke](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613301846) — PASS on the current deployed application commit.
-- [Cross-browser regression](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613301890) — Chromium, Firefox and WebKit PASS on the same commit.
-- [Fresh live Lighthouse audit](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613580748) — 8/8 JSON and 8/8 HTML reports inspected; Accessibility, Best Practices and SEO 100 in all eight. Mobile Homepage/Plot Perimeter performance score 93; see report for LCP/TBT details.
-- Live smoke checks the 32-URL sitemap allowlist, route responses, canonical URLs, bilingual hreflang pairs and required CSS/JavaScript assets.
-- Physical Android/iPhone, hardware-keyboard, NVDA and VoiceOver acceptance remains a separate manual gate; automated browser tests do not replace it.
+## Remaining release and product gates
+
+1. Complete privacy/security/provider/legal review, including the third-party Google Fonts request and hosting/provider data-handling scope.
+2. Approve jurisdiction-specific authoritative sources and test vectors before enabling Katha, Bigha, Decimal/Shotok or other regional units.
+3. Verify Google Search Console URL-prefix ownership, sitemap submission/processing, indexing coverage and representative URL inspection. Lighthouse SEO scores are not indexing evidence.
+4. Enrich the manual session record with device/OS/browser/AT versions, checklist IDs, routes and observed outcomes if an auditable record is required; preserve the user-reported status without overstating independent verification.
+5. Continue the product roadmap after release-gate review; see [documentation reconciliation and remaining gate plan](docs/DOCUMENTATION_RECONCILIATION_2026-12-06.md).
 
 ## Important regional-unit policy
 
-Katha, Bigha, Decimal/Shotok and other jurisdiction-dependent regional units are not enabled until their definitions have documented authoritative sources and verified test vectors. Do not assume a single conversion factor applies across all regions.
+Katha, Bigha, Decimal/Shotok and other jurisdiction-dependent regional units remain disabled until their definitions have documented authoritative sources and verified test vectors. Do not assume a single conversion factor applies across all regions.
 
 ## Calculation limitations
 
@@ -57,7 +65,7 @@ npm test
 npm run build
 ```
 
-For a local static preview, serve the project with an HTTP server; do not open ES-module pages through a `file://` URL. The production build generates the bilingual canonical/hreflang metadata and the sitemap. The live smoke test is run against the deployed GitHub Pages URL by the deployment workflow.
+For a local static preview, serve the project with an HTTP server; do not open ES-module pages through a file:// URL. The production build generates bilingual canonical/hreflang metadata and the sitemap. The live smoke test runs against the deployed GitHub Pages URL.
 
 ## Project documentation
 
@@ -65,10 +73,12 @@ For a local static preview, serve the project with an HTTP server; do not open E
 - [Project state](docs/PROJECT_STATE.md)
 - [Progress tracker](docs/PROGRESS_TRACKER.md)
 - [QA tracker](docs/QA_TRACKER.md)
-- [Manual accessibility and real-device acceptance](docs/MANUAL_ACCESSIBILITY_ACCEPTANCE.md) — still NOT VERIFIED on current production commit.
+- [Manual accessibility and real-device checklist](docs/MANUAL_ACCESSIBILITY_ACCEPTANCE.md)
+- [User-reported manual acceptance record](docs/USER_REPORTED_MANUAL_ACCEPTANCE_2026-12-06.md)
+- [Documentation reconciliation and remaining gate plan](docs/DOCUMENTATION_RECONCILIATION_2026-12-06.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Calculator inventory](docs/CALCULATOR_INVENTORY.md)
 - [Performance baseline](docs/PERFORMANCE_BASELINE_2026-12-05.md)
 - [Regional unit source register](docs/REGIONAL_UNIT_SOURCE_REGISTER.md)
 
-Formal progress percentages are maintained in the progress tracker and are implementation-work measures, not a release-readiness score.
+Formal progress percentages measure implementation work, not release readiness.

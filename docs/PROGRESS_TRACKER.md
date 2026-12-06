@@ -4,6 +4,17 @@
 **Branch:** main (PR #1 merged; feature branch retained for traceability)  
 **Measurement:** Partial points are awarded only against explicitly listed, evidence-backed subcriteria. These are implementation-work percentages, not release approval.
 
+## Authoritative progress snapshot — 2026-12-06
+
+This snapshot supersedes older dated progress statements later in the chronological evidence ledger. Older figures are retained as historical checkpoints only.
+
+- Core Release Work: **24.5 / 60 = 40.83%**
+- Full Product Vision: **24.5 / 100 = 24.5%**
+- Verified Release Gate: **0 complete packages**
+- PR #32–#41 implementation, QA, deployment and documentation evidence is recorded in the current QA/release documents. It does not independently satisfy every weighted package subcriterion.
+- Physical-device and assistive-technology acceptance is USER-REPORTED VERIFIED PASS; it does not automatically complete the weighted accessibility package.
+- The three-sample Lighthouse audit and 32-route live smoke are complete for their stated scopes; they do not establish field CWV, Search Console indexing or legal/provider review.
+
 ## Progress views
 
 1. **Core Release Work Progress:** partial weighted progress within Core (60 points maximum).
@@ -232,3 +243,12 @@ Latest implementation evidence: four public trust/policy pages (About, Contact, 
 - All 24 reports scored Accessibility 100, Best Practices 100 and SEO 100; all had CLS 0, TBT 0 ms, color-contrast audit PASS and console-error audit PASS. Mobile Homepage TBT median was 0 ms; Mobile Plot Perimeter LCP median was 1,532.3 ms, 121.7 ms lower than the recorded three-sample baseline median of 1,654.0 ms.
 - Full route/viewport medians and comparison methodology are recorded in `docs/THREE_SAMPLE_LIVE_LIGHTHOUSE_2026-12-06.md`.
 - This is QA evidence only. It does not award implementation points or complete a weighted package by itself. **Core Release Work remains 24.5/60 = 40.83%; Full Product Vision remains 24.5/100 = 24.5%; Verified Release Gate remains 0 complete packages.** Historical percentages and evidence above are retained; field Core Web Vitals and search indexing are not established by Lighthouse lab reports.
+
+
+## Documentation reconciliation checkpoint — 2026-12-06
+
+- Audit base: main SHA 2b9b13af902b13635e93d409ac0ff266834c66d0 (PR #41).
+- Current QA/release status is reconciled in docs/QA_TRACKER.md and docs/DOCUMENTATION_RECONCILIATION_2026-12-06.md.
+- Android, iPhone 17, hardware keyboard, NVDA and VoiceOver are USER-REPORTED VERIFIED PASS; OS/browser/AT versions and detailed checklist logs remain missing.
+- Three-sample Lighthouse and 32-route deployment/live smoke are complete for their stated scopes. They do not automatically satisfy implementation package criteria.
+- **No weighted progress change:** Core 24.5/60 = 40.83%; Full Product Vision 24.5/100 = 24.5%; Verified Release Gate 0 complete packages.
