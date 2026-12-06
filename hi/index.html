@@ -6,16 +6,16 @@
   <meta name="theme-color" content="#12372a">
   <meta name="mobile-web-app-capable" content="yes">
   <link rel="manifest" href="../manifest.webmanifest">
-  <meta id="meta-description" name="description" content="स्पष्ट सूत्रों और सीमाओं के साथ भूमि का क्षेत्रफल निकालें, वर्ग मीटर, वर्ग फुट, एकड़ और हेक्टेयर बदलें तथा स्वामित्व का हिस्सा गणना करें।">
+  <meta id="meta-description" name="description" content="Calculate land area, convert area units, measure four-vertex polygon area and plot perimeter, and estimate ownership shares with clear formulas and limitations.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ban-Ind Land Calculator Pro">
   <meta property="og:title" content="Ban-Ind Land Calculator Pro | भूमि क्षेत्रफल कैलकुलेटर">
-  <meta property="og:description" content="स्पष्ट सूत्रों और सीमाओं के साथ भूमि का क्षेत्रफल निकालें, इकाइयाँ बदलें और स्वामित्व का हिस्सा गणना करें।">
+  <meta property="og:description" content="स्पष्ट सूत्रों और सीमाओं के साथ भूमि का क्षेत्रफल निकालें, वर्ग मीटर, वर्ग फुट, एकड़ और हेक्टेयर बदलें तथा स्वामित्व का हिस्सा गणना करें।">
   <meta property="og:locale" content="hi_IN">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Ban-Ind Land Calculator Pro | भूमि क्षेत्रफल कैलकुलेटर">
+  <meta name="twitter:title" content="Ban-Ind Land Calculator Pro | Land Area Calculators">
   <meta name="twitter:description" content="स्पष्ट सूत्रों और सीमाओं के साथ भूमि का क्षेत्रफल निकालें, इकाइयाँ बदलें और स्वामित्व का हिस्सा गणना करें।">
-  <title>Ban-Ind Land Calculator Pro | भूमि क्षेत्रफल कैलकुलेटर</title>
+  <title>Ban-Ind Land Calculator Pro | Land Area Calculators</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" media="(max-width: 700px)" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=optional" onload="this.onload=null;this.rel='stylesheet'">
@@ -101,20 +101,40 @@
     </section>
 
     <section class="workspace-section" id="workspace" aria-labelledby="workspace-title">
-      <div class="workspace-heading"><div><p class="eyebrow">LOCAL • PRIVATE</p><h2 id="workspace-title">My Land Calculator Workspace</h2></div><div class="workspace-heading-actions"><span class="workspace-local-badge">This browser only</span><button class="secondary-button" id="pwa-install" type="button" hidden>Install app</button></div></div>
-      <p class="workspace-intro">When enabled, Saved Projects, History and Favorites stay in this browser on this device. No account is required and nothing is uploaded to an app server.</p><p id="pwa-status" class="workspace-message" role="status" aria-live="polite"></p>
-      <button class="primary-button" id="workspace-enable" type="button">Enable local workspace</button>
+      <div class="workspace-heading"><div><p class="eyebrow">स्थानीय • निजी</p><h2 id="workspace-title">मेरा भूमि कैलकुलेटर कार्यस्थान</h2></div><div class="workspace-heading-actions"><span class="workspace-local-badge">केवल यह ब्राउज़र</span><button class="secondary-button" id="pwa-install" type="button" hidden>ऐप इंस्टॉल करें</button></div></div>
+      <p class="workspace-intro">चालू करने पर सहेजे गए प्रोजेक्ट, इतिहास, पसंदीदा और भूमि रिकॉर्ड इसी डिवाइस के इस ब्राउज़र में रहते हैं। किसी खाते की आवश्यकता नहीं है और डेटा ऐप सर्वर पर अपलोड नहीं होता।</p><p id="pwa-status" class="workspace-message" role="status" aria-live="polite"></p>
+      <button class="primary-button" id="workspace-enable" type="button">स्थानीय कार्यस्थान चालू करें</button>
       <div id="workspace-panel" hidden>
-        <div class="workspace-save-row"><label for="workspace-project-name">Project name</label><input id="workspace-project-name" type="text" maxlength="120" placeholder="e.g. North-side plot"><button class="primary-button" id="workspace-save" type="button">Save current calculation</button></div>
-        <div class="workspace-stats" aria-label="Workspace summary">
-          <div><strong id="workspace-project-count">0</strong><span>Saved Projects</span></div><div><strong id="workspace-history-count">0</strong><span>History</span></div><div><strong id="workspace-favorite-count">0</strong><span>Favorites</span></div>
+        <div class="workspace-save-row"><label for="workspace-project-name">प्रोजेक्ट का नाम</label><input id="workspace-project-name" type="text" maxlength="120" placeholder="जैसे: उत्तर दिशा का प्लॉट"><button class="primary-button" id="workspace-save" type="button">वर्तमान गणना सहेजें</button></div>
+        <div class="workspace-stats" aria-label="कार्यस्थान सारांश">
+          <div><strong id="workspace-project-count">0</strong><span>सहेजे गए प्रोजेक्ट</span></div><div><strong id="workspace-history-count">0</strong><span>इतिहास</span></div><div><strong id="workspace-favorite-count">0</strong><span>पसंदीदा</span></div>
         </div>
+        <section class="workspace-land-dashboard" aria-labelledby="workspace-land-title">
+          <h3 id="workspace-land-title">मेरे भूमि रिकॉर्ड</h3>
+          <p class="workspace-intro">रिकॉर्ड का नाम, स्थान, क्षेत्रफल और आपका भिन्नात्मक हिस्सा सहेजें। सारी जानकारी इसी ब्राउज़र में रहती है; यह दस्तावेज़ या कानूनी स्वामित्व सत्यापित नहीं करता।</p>
+          <div class="workspace-land-form">
+            <label for="workspace-land-name">रिकॉर्ड का नाम<input id="workspace-land-name" maxlength="120" required></label>
+            <label for="workspace-land-location">क्षेत्र / स्थान<input id="workspace-land-location" maxlength="160"></label>
+            <label for="workspace-land-area">कुल क्षेत्रफल (m²)<input id="workspace-land-area" type="number" min="0.000001" max="1000000000000" step="any" required></label>
+            <label for="workspace-land-numerator">आपके हिस्से का अंश<input id="workspace-land-numerator" type="number" min="0" max="1000000000" step="1" value="1" required></label>
+            <label for="workspace-land-denominator">कुल हिस्सों का हर<input id="workspace-land-denominator" type="number" min="1" max="1000000000" step="1" value="1" required></label>
+            <label for="workspace-land-notes">टिप्पणियाँ (वैकल्पिक)<input id="workspace-land-notes" maxlength="500"></label>
+            <button class="primary-button" id="workspace-land-save" type="button">भूमि रिकॉर्ड सहेजें</button>
+          </div>
+          <div class="workspace-land-stats" aria-label="भूमि रिकॉर्ड का कुल योग">
+            <div><strong id="workspace-land-count">0</strong><span>रिकॉर्ड</span></div>
+            <div><strong id="workspace-land-total">0 m²</strong><span>कुल क्षेत्रफल</span></div>
+            <div><strong id="workspace-owned-total">0 m²</strong><span>आपके हिस्से का कुल क्षेत्रफल</span></div>
+          </div>
+          <label class="workspace-land-search" for="workspace-land-search">रिकॉर्ड खोजें<input id="workspace-land-search" type="search" maxlength="120" placeholder="नाम, स्थान या टिप्पणियाँ"></label>
+          <div id="workspace-land-records"></div>
+        </section>
         <div class="workspace-grid">
-          <section><h3>Saved Projects</h3><div id="workspace-projects"></div></section>
-          <section><h3>Recent History</h3><div id="workspace-history"></div></section>
-          <section><h3>Favorites</h3><div id="workspace-favorites"></div></section>
+          <section><h3>सहेजे गए प्रोजेक्ट</h3><div id="workspace-projects"></div></section>
+          <section><h3>हाल का इतिहास</h3><div id="workspace-history"></div></section>
+          <section><h3>पसंदीदा</h3><div id="workspace-favorites"></div></section>
         </div>
-        <div class="workspace-tools"><button class="secondary-button" id="workspace-export-csv" type="button">Export CSV</button><button class="secondary-button" id="workspace-export-json" type="button">JSON backup</button><label class="secondary-button workspace-file-label" for="workspace-import-json">Restore JSON<input id="workspace-import-json" type="file" accept="application/json,.json"></label><button class="secondary-button" id="workspace-print" type="button">Print / Save PDF</button><button class="secondary-button" id="workspace-clear-history" type="button">Clear history</button></div>
+        <div class="workspace-tools"><button class="secondary-button" id="workspace-export-csv" type="button">CSV निर्यात करें</button><button class="secondary-button" id="workspace-export-json" type="button">JSON बैकअप</button><label class="secondary-button workspace-file-label" for="workspace-import-json">JSON पुनर्स्थापित करें<input id="workspace-import-json" type="file" accept="application/json,.json"></label><button class="secondary-button" id="workspace-print" type="button">प्रिंट / PDF सहेजें</button><button class="secondary-button" id="workspace-clear-history" type="button">इतिहास साफ़ करें</button></div>
       </div>
       <p id="workspace-message" class="workspace-message" role="status" aria-live="polite"></p>
     </section>
