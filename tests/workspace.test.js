@@ -64,7 +64,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     await page.locator('#calculator-form button[type="submit"]').click();
     await page.waitForFunction(() => document.querySelector("#workspace-history-count")?.textContent === "1");
 
-    await page.locator("#workspace-project-name").fill("=1+1");
+    await page.locator("#workspace-project-name").fill(" \t=1+1");
     await page.locator("#workspace-save").click();
     await page.waitForFunction(() => document.querySelector("#workspace-project-count")?.textContent === "1");
     await page.locator("#workspace-projects li button").nth(1).click();
@@ -143,7 +143,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     assert.equal(csvDownload.suggestedFilename(), "ban-ind-land-workspace.csv");
     assert.equal(await csvDownload.failure(), null);
     const csvPath = await csvDownload.path();
-    assert.ok((await readFile(csvPath, "utf8")).includes("'=1+1"), "CSV text cells must be protected from spreadsheet formula injection");
+    assert.ok((await readFile(csvPath, "utf8")).includes("' \t=1+1"), "CSV text cells must be protected from spreadsheet formula injection");
 
     const jsonPromise = page.waitForEvent("download");
     await page.locator("#workspace-export-json").click();
