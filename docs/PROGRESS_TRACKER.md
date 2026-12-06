@@ -4,6 +4,17 @@
 **Branch:** main (PR #1 merged; feature branch retained for traceability)  
 **Measurement:** Partial points are awarded only against explicitly listed, evidence-backed subcriteria. These are implementation-work percentages, not release approval.
 
+## Authoritative progress snapshot — 2026-12-06
+
+This snapshot supersedes older dated progress statements later in the chronological evidence ledger. Older figures are retained as historical checkpoints only.
+
+- Core Release Work: **24.5 / 60 = 40.83%**
+- Full Product Vision: **24.5 / 100 = 24.5%**
+- Verified Release Gate: **0 complete packages**
+- PR #32–#41 implementation, QA, deployment and documentation evidence is recorded in the current QA/release documents. It does not independently satisfy every weighted package subcriterion.
+- Physical-device and assistive-technology acceptance is USER-REPORTED VERIFIED PASS; it does not automatically complete the weighted accessibility package.
+- The three-sample Lighthouse audit and 32-route live smoke are complete for their stated scopes; they do not establish field CWV, Search Console indexing or legal/provider review.
+
 ## Progress views
 
 1. **Core Release Work Progress:** partial weighted progress within Core (60 points maximum).
