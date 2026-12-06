@@ -2,12 +2,13 @@
 
 ## Current authoritative checkpoint — PR #43 release + PR #44 provider disclosure candidate
 
-**Current main SHA:** `721b726bd544e45ce1c0dd3cd769c25f2144ece6` (PR #43 merged).  
+**Current main SHA:** `dce87dce3f2815cdc08abfbf1c4295bb66e8b2ef` (PR #44 merged).  
 **Production URL:** https://apex-global-labs.github.io/Ban-Indlandcalculator/  
-**PR #43 Core CI:** [47621129770](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621129770) — Chromium, Firefox and WebKit tests/builds PASS.  
-**PR #43 Pages deployment:** [47621129823](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621129823) — browser release gates, deployment and live smoke PASS. Exact smoke output: `Live Pages smoke PASS: 32 routes, 5 assets, 32 sitemap URLs.`  
+**PR #44 exact-head Core CI:** [47621915192](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621915192) — Chromium, Firefox and WebKit tests/builds PASS.
+**PR #44 post-merge Core CI:** [47622189520](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47622189520) — Chromium, Firefox and WebKit tests/builds PASS.  
+**PR #44 Pages deployment:** [47622189642](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47622189642) — browser release gates, deployment and live smoke PASS. Exact smoke output: `Live Pages smoke PASS: 32 routes, 5 assets, 32 sitemap URLs.`  
 **PR #43 Lighthouse:** [47621369968](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621369968) — three-sample live audit triggered after deployment; result/artifact pending at this checkpoint.  
-**Privacy/security Gate A:** PARTIAL / NOT VERIFIED. Source review and public provider documentation assessment are recorded in [PRIVACY_SECURITY_TECHNICAL_REVIEW](PRIVACY_SECURITY_TECHNICAL_REVIEW_2026-12-06.md). PR #44 adds Bengali/English disclosures for GitHub Pages visitor-IP logging and Google Fonts request handling, with automated assertions. Provider infrastructure/site-specific logs cannot be independently inspected; reproducible dependency controls and qualified legal review remain open.  
+**Privacy/security Gate A:** PARTIAL / NOT VERIFIED. Source review and public provider documentation assessment are recorded in [PRIVACY_SECURITY_TECHNICAL_REVIEW](PRIVACY_SECURITY_TECHNICAL_REVIEW_2026-12-06.md). PR #44 is merged and deployed; Bengali/English disclosures for GitHub Pages visitor-IP logging and Google Fonts request handling are live, with automated assertions. Provider infrastructure/site-specific logs cannot be independently inspected; reproducible dependency controls and qualified legal review remain open. See `PR44_FINAL_RELEASE_EVIDENCE_2026-12-06.md`.  
 **Formal progress:** Core 24.5/60 = 40.83%; Full Product Vision 24.5/100 = 24.5%; Verified Release Gate 0 complete packages.
 
 ## Current gate summary
@@ -25,7 +26,7 @@
 | Search Console/indexing | NOT VERIFIED | Lighthouse SEO does not prove Google indexing |
 | Physical-device / AT acceptance | USER-REPORTED VERIFIED PASS | Android, iPhone 17, hardware keyboard, NVDA and VoiceOver; metadata/checklist details absent |
 
-The historical PR #42 checkpoint and older QA matrix/ledger below are retained for traceability only; they must not override this current overlay.
+The historical PR #42 checkpoint and older QA matrix/ledger below are retained for traceability only; they must not override this current overlay. PR #44 final release evidence is recorded in `PR44_FINAL_RELEASE_EVIDENCE_2026-12-06.md`.
 
 # Historical QA Tracker — earlier checkpoint
 
