@@ -215,7 +215,8 @@ Latest implementation evidence: four public trust/policy pages (About, Contact, 
 
 ## PR #35 release evidence checkpoint — 2026-12-06 (no score change)
 
-- Current main/deployed commit: `ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d`.
+- Latest main SHA (documentation-only PR #36): `4b4969fd37dff87145d1f020324c4ca82684ad5d`.
+- Latest deployed application SHA (PR #35): `ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d`; docs-only PR #36 does not change the deployed app.
 - PR #35 exact-head CI [47612344554](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47612344554) PASS; baseline/candidate Lighthouse comparison [47612344606](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47612344606) PASS with 48 JSON + 48 HTML reports.
 - Post-merge Core regression [47613301890](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613301890) PASS across Chromium/Firefox/WebKit (107/107 tests each). Pages deploy/live smoke [47613301846](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613301846) PASS: 32 routes, 5 assets, 32 sitemap URLs.
 - Fresh live Lighthouse [47613580748](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613580748) PASS, artifact 15972243188: 8 JSON + 8 HTML inspected. Accessibility/Best Practices/SEO 100; CLS 0; two mobile performance scores 93 and a single-sample Homepage TBT 286 ms / Plot Perimeter LCP 2,587 ms are recorded for repeat sampling.

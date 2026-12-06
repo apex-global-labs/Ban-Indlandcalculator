@@ -539,3 +539,10 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - Fresh live Lighthouse [47613580748](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613580748) PASS; artifact 15972243188 inspected: 8 JSON + 8 HTML. Accessibility, Best Practices and SEO 100 in all reports; contrast and console-error audits pass. Mobile Homepage TBT 286 ms and Plot Perimeter LCP 2,587 ms are single-run signals, not confirmed regressions; see `docs/PR35_POST_RELEASE_ACCEPTANCE_2026-12-06.md`.
 - Manual physical Android/iPhone, hardware keyboard, NVDA and VoiceOver acceptance remains NOT VERIFIED on this exact deployed commit. See `docs/MANUAL_ACCESSIBILITY_ACCEPTANCE.md`.
 - Privacy/security/legal/provider review and jurisdiction-specific regional-unit source approval remain open.
+
+
+## Documentation-only PR #36 main pointer — 2026-12-06
+
+- PR #36 merged as `4b4969fd37dff87145d1f020324c4ca82684ad5d`; it updates release documentation and manual acceptance records only.
+- The latest deployed application commit remains `ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d`; PR #36 did not change application code or trigger a Pages deployment.
+- Post-merge Core CI on documentation commit [47614264023](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47614264023) PASS across Chromium, Firefox and WebKit.
