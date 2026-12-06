@@ -421,6 +421,17 @@ test("browser smoke: all thirteen calculators, three languages, theme and mobile
   assert.equal(await page.locator("#tool-title").innerText(), "भूमि स्वामित्व हिस्से की गणना");
   assert.match(await page.title(), /भूमि क्षेत्रफल कैलकुलेटर/);
   assert.match(await page.locator("#meta-description").getAttribute("content"), /भूमि/);
+  await page.locator("#workspace-enable").click();
+  await page.locator("#workspace-panel").waitFor({ state: "visible" });
+  assert.equal(await page.locator("#workspace-land-title").innerText(), "मेरे भूमि रिकॉर्ड");
+  assert.equal(await page.locator("#workspace-land-area").getAttribute("type"), "number");
+  assert.equal(await page.locator("#workspace-land-search").getAttribute("placeholder"), "नाम, स्थान या टिप्पणियाँ");
+  await page.locator("#workspace-land-name").fill("हिंदी भूमि रिकॉर्ड");
+  await page.locator("#workspace-land-area").fill("120");
+  await page.locator("#workspace-land-numerator").fill("1");
+  await page.locator("#workspace-land-denominator").fill("4");
+  await page.locator("#workspace-land-save").click();
+  await page.waitForFunction(() => document.querySelector("#workspace-message")?.textContent.includes("भूमि रिकॉर्ड इस ब्राउज़र में सहेजा गया।"));
   await page.locator("#language-toggle").click();
   assert.equal(await page.locator("html").getAttribute("lang"), "bn");
   await page.locator("#language-toggle").click();
