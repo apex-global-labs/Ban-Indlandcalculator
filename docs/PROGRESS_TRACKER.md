@@ -1,6 +1,6 @@
 # Progress Tracker
 
-**Updated:** 2026-12-05  
+**Updated:** 2026-12-06  
 **Branch:** main (PR #1 merged; feature branch retained for traceability)  
 **Measurement:** Partial points are awarded only against explicitly listed, evidence-backed subcriteria. These are implementation-work percentages, not release approval.
 
@@ -222,3 +222,13 @@ Latest implementation evidence: four public trust/policy pages (About, Contact, 
 - Fresh live Lighthouse [47613580748](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613580748) PASS, artifact 15972243188: 8 JSON + 8 HTML inspected. Accessibility/Best Practices/SEO 100; CLS 0; two mobile performance scores 93 and a single-sample Homepage TBT 286 ms / Plot Perimeter LCP 2,587 ms are recorded for repeat sampling.
 - Core Release Work remains **24.5/60 = 40.83%**; Full Product Vision remains **24.5/100 = 24.5%**; verified release packages remain **0 complete**. No weighted credit is added for docs, QA, CI or deployment alone.
 - Manual Android/iPhone, hardware keyboard, NVDA and VoiceOver acceptance remains NOT VERIFIED; privacy/legal/provider review and regional-unit source approval also remain open.
+
+
+## Production QA evidence update — 2026-12-06
+
+- PR #35 production release remains deployed at commit `ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d`; subsequent documentation/QA workflow changes do not alter calculator implementation.
+- PR #39 introduced the post-deploy three-sample Lighthouse workflow. Deployment workflow [47616585362](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616585362) passed GitHub Pages deployment and the 32-route live smoke on commit `02d6c4dcac2a91bc1956a89ab0ebc99162525016`.
+- Three-sample live Lighthouse workflow [47616833161](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616833161) passed on that exact deployed commit. Artifact `15973688631` was downloaded and verified: 24 JSON + 24 HTML reports; SHA-256 `5e67359269828d305fd363264149448abcca99ae7bc5b03076df3a4cfbe9fc61`.
+- All 24 reports scored Accessibility 100, Best Practices 100 and SEO 100; all had CLS 0, TBT 0 ms, color-contrast audit PASS and console-error audit PASS. Mobile Homepage TBT median was 0 ms; Mobile Plot Perimeter LCP median was 1,532.3 ms, 121.7 ms lower than the recorded three-sample baseline median of 1,654.0 ms.
+- Full route/viewport medians and comparison methodology are recorded in `docs/THREE_SAMPLE_LIVE_LIGHTHOUSE_2026-12-06.md`.
+- This is QA evidence only. It does not award implementation points or complete a weighted package by itself. **Core Release Work remains 24.5/60 = 40.83%; Full Product Vision remains 24.5/100 = 24.5%; Verified Release Gate remains 0 complete packages.** Historical percentages and evidence above are retained; field Core Web Vitals and search indexing are not established by Lighthouse lab reports.
