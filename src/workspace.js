@@ -1,4 +1,6 @@
-import { HINDI_WORKSPACE } from "./hindi-content.js";\n\nconst DB_NAME = "ban-ind-land-workspace";
+import { HINDI_WORKSPACE } from "./hindi-content.js";
+
+const DB_NAME = "ban-ind-land-workspace";
 const DB_VERSION = 2;
 const ALLOWED_TOOLS = new Set(["converter","rectangle","triangle","quadrilateral","ownership","polygon","perimeter","rectPerimeter","plotPrice","mapScale","circleArea","trapezoidArea","multiPlotArea"]);
 let dbPromise;
@@ -6,7 +8,7 @@ let enabled = false;
 let lastResult = null;
 
 const byId = id => document.getElementById(id);
-const tr = (bn, en) => document.documentElement.lang === "bn" ? bn : document.documentElement.lang === "hi" ? (HINDI_WORKSPACE[en] || en) : en;
+const tr = (bn, en) => document.documentElement.lang === "bn" ? bn : document.documentElement.lang === "hi" ? (HINDI_WORKSPACE[bn] || HINDI_WORKSPACE[en] || en) : en;
 const id = () => globalThis.crypto?.randomUUID?.() || `local-${Date.now()}-${Math.random().toString(16).slice(2)}`;
 const safeText = (value, max = 10000) => typeof value === "string" ? value.slice(0, max) : "";
 const plainObject = value => value && typeof value === "object" && !Array.isArray(value) && Object.getPrototypeOf(value) === Object.prototype;
