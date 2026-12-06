@@ -5,6 +5,7 @@ import { readFile } from "node:fs/promises";
 import { extname, join, normalize, relative as relativePath, isAbsolute } from "node:path";
 import { chromium, firefox, webkit } from "playwright";
 import { INDEXABLE_ROUTES } from "../scripts/generate-sitemap.js";
+import { HINDI_TOOL_CONTENT } from "../src/hindi-content.js";
 
 const root = process.cwd();
 let server;
@@ -86,7 +87,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     ["multi-plot-area","multiPlotArea","Multiple Plot Area Aggregator","একাধিক প্লটের মোট ক্ষেত্রফল ক্যালকুলেটর"]
   ];
   for (const [slug,tool,enTitle,bnTitle] of routes) {
-    for (const [lang,pathPrefix,expectedTitle] of [["bn","calculators/",bnTitle],["en","en/calculators/",enTitle]]) {
+    for (const [lang,pathPrefix,expectedTitle] of [["bn","calculators/",bnTitle],["en","en/calculators/",enTitle],["hi","hi/calculators/",HINDI_TOOL_CONTENT[tool].seoTitle]]) {
       const sourceHtml = await readFile(join(root, pathPrefix + slug + ".html"), "utf8");
       assert.ok(sourceHtml.toLowerCase().includes(expectedTitle.toLowerCase()), lang + " " + slug + " static title should contain " + expectedTitle);
       assert.ok(sourceHtml.includes('property="og:type" content="website"'), lang + " " + slug + " should declare Open Graph website type");
@@ -94,7 +95,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
       const pageTitle = sourceHtml.match(/<title>([\s\S]*?)<\/title>/i)?.[1];
       assert.ok(pageTitle && sourceHtml.includes('property="og:title" content="' + pageTitle + '"'), lang + " " + slug + " Open Graph title should match page title");
       assert.ok(sourceHtml.includes('property="og:description" content="'), lang + " " + slug + " should have an Open Graph description");
-      assert.ok(sourceHtml.includes('property="og:locale" content="' + (lang === "en" ? "en_US" : "bn_BD") + '"'));
+      assert.ok(sourceHtml.includes('property="og:locale" content="' + (lang === "en" ? "en_US" : lang === "hi" ? "hi_IN" : "bn_BD") + '"'));
       assert.ok(sourceHtml.includes('name="twitter:card" content="summary"'), lang + " " + slug + " should declare a social card type");
       assert.ok(sourceHtml.includes('name="twitter:title" content="' + pageTitle + '"'), lang + " " + slug + " social title should match page title");
       assert.ok(sourceHtml.includes('name="twitter:description" content="'), lang + " " + slug + " should have a social description");
@@ -117,8 +118,8 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
         "trapezoid-area": lang === "en" ? "32 m²" : "৩২ বর্গমিটার",
         "multi-plot-area": lang === "en" ? "combined area of 400 m²" : "মোট ক্ষেত্রফল = ৪০০ বর্গমিটার"
       };
-      assert.ok(sourceHtml.includes(exampleChecks[slug]), lang + " " + slug + " worked example must contain the checked result");
-      if (slug === "rectangle-area") {
+      assert.ok(sourceHtml.includes(lang === "hi" ? HINDI_TOOL_CONTENT[tool].example : exampleChecks[slug]), lang + " " + slug + " worked example must contain the checked result");
+      if (slug === "rectangle-area" && lang !== "hi") {
         assert.ok(sourceHtml.includes(lang === "en" ? "Convert each length measurement to metres" : "দৈর্ঘ্যের একককে মিটারে রূপান্তর করুন"));
         assert.ok(!sourceHtml.includes(lang === "en" ? "area or length units" : "ক্ষেত্রফল একক রূপান্তর টুল"));
       }
@@ -423,6 +424,17 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   const englishHomeDescription = await page.locator("#meta-description").getAttribute("content");
   assert.ok(englishHomeDescription.length >= 100 && !/[\u0980-\u09FF]/.test(englishHomeDescription),
     "Homepage should expose English SEO metadata when English is selected");
+  await page.locator("#language-toggle").click();
+  assert.equal(await page.locator("html").getAttribute("lang"), "hi");
+  assert.equal(await page.locator("#tool-title").innerText(), "भूमि स्वामित्व हिस्सा");
+  assert.match(await page.locator("#meta-description").getAttribute("content"), /भूमि क्षेत्रफल|हिस्से/);
+  assert.equal(await page.locator("#workspace-title").innerText(), "मेरी भूमि गणना Workspace");
+  const hindiHomeSchema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  assert.equal(hindiHomeSchema.inLanguage, "hi");
+  await page.locator("#language-toggle").click();
+  assert.equal(await page.locator("html").getAttribute("lang"), "bn");
+  await page.locator("#language-toggle").click();
+  assert.equal(await page.locator("html").getAttribute("lang"), "en");
   assert.doesNotMatch(await page.locator("footer").innerText(), /Mohsin|Tushar|মোহসিন|তুষার/i,
     "Homepage footer must not publish unapproved personal identity details");
 
@@ -837,7 +849,8 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     }
   }
 
-  // Earlier smoke checks leave the page in English; switch explicitly to Bengali for this assertion.
+  // Earlier smoke checks leave the page in English; cycle through Hindi back to Bengali for this assertion.
+  await page.locator("#language-toggle").click();
   await page.locator("#language-toggle").click();
   assert.equal(await page.locator("html").getAttribute("lang"), "bn");
 
@@ -909,7 +922,8 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.equal(await page.locator("#result-value").innerText(), "0.000000000001 m²",
     "A small positive rectangle area should remain visible instead of rounding to zero");
 
-  // Bengali language must use Bengali numerals; switching back restores English digits.
+  // Bengali language must use Bengali numerals; cycle from English through Hindi to Bengali.
+  await page.locator("#language-toggle").click();
   await page.locator("#language-toggle").click();
   await page.locator("#field-length").fill("1234");
   await page.locator("#field-width").fill("1000");
@@ -924,6 +938,15 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   await dispatchCalculatorSubmit();
   assert.equal(await page.locator("#result-value").innerText(), "12,34,000 m²",
     "English UI should render en-IN digits and grouping");
+  await page.locator("#language-toggle").click();
+  await page.locator("#field-length").fill("1234");
+  await page.locator("#field-width").fill("1000");
+  await dispatchCalculatorSubmit();
+  const hindiExpected = new Intl.NumberFormat("hi-IN-u-nu-deva", { maximumFractionDigits: 12 }).format(1234000) + " m²";
+  assert.equal(await page.locator("#result-value").innerText(), hindiExpected,
+    "Hindi UI should render Hindi digits and Indian grouping");
+  await page.locator("#language-toggle").click();
+  await page.locator("#language-toggle").click();
 
   // Ownership percentage must use the selected locale and the UI's two-decimal precision.
   await page.locator('.tool-tab[data-tool="ownership"]').click();
@@ -935,6 +958,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.match(await page.locator("#result-detail").innerText(), /33\.33%$/,
     "English ownership percentage should round to two decimal places");
 
+  await page.locator("#language-toggle").click();
   await page.locator("#language-toggle").click();
   await page.locator("#field-totalArea").fill("3");
   await page.locator("#field-numerator").fill("1");
@@ -958,6 +982,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     const enAnswer = await page.locator("#faq-answer").innerText();
     assert.ok(enExample.length >= 40 && !/[\u0980-\u09FF]/.test(enExample), `${tool} should have an English worked example`);
     assert.ok(enQuestion.length >= 12 && enAnswer.length >= 25 && !/[\u0980-\u09FF]/.test(enQuestion+enAnswer), `${tool} should have a useful English FAQ`);
+    await page.locator("#language-toggle").click();
     await page.locator("#language-toggle").click();
   }
 
@@ -1036,7 +1061,12 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     "en/calculators/rectangle-area.html",
     "en/calculators/triangle-area.html",
     "en/calculators/quadrilateral-area.html",
-    "en/calculators/ownership-share.html"
+    "en/calculators/ownership-share.html",
+    "hi/calculators/area-converter.html",
+    "hi/calculators/rectangle-area.html",
+    "hi/calculators/triangle-area.html",
+    "hi/calculators/quadrilateral-area.html",
+    "hi/calculators/ownership-share.html"
   ]) {
     await page.goto(`${baseUrl}/${route}`);
     const hrefs = await page.locator("a[href]").evaluateAll(anchors =>
@@ -1065,6 +1095,10 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   await page.locator("#tool-title").waitFor();
   assert.equal(await page.locator("html").getAttribute("lang"), "en");
   assert.equal(await page.locator('body[data-tool="ownership"]').count(), 1);
+  await page.goto(`${projectSite}hi/calculators/ownership-share.html`);
+  await page.locator("#tool-title").waitFor();
+  assert.equal(await page.locator("html").getAttribute("lang"), "hi");
+  assert.equal(await page.locator('body[data-tool="ownership"]').count(), 1);
 
   // Exercise every allowlisted indexable page under the GitHub Pages project path.
   // The sitemap allowlist is the single source of truth for route coverage.
@@ -1073,7 +1107,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     const response = await page.goto(target);
     assert.equal(response?.status(), 200, `Project-site route should return HTTP 200: ${route || "(homepage)"}`);
     const language = await page.locator("html").getAttribute("lang");
-    assert.ok(language === "bn" || language === "en", `Route should declare a supported language: ${route}`);
+    assert.ok(language === "bn" || language === "en" || language === "hi", `Route should declare a supported language: ${route}`);
     assert.ok((await page.title()).trim().length >= 12, `Route should have a useful title: ${route}`);
 
     const localAssets = await page.locator('link[rel="stylesheet"][href], script[src]').evaluateAll(nodes =>
