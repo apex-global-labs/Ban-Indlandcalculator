@@ -1,9 +1,24 @@
 # Project State
 
-**Updated:** 2026-12-05  
+**Updated:** 2026-12-06  
 **Repository:** apex-global-labs/Ban-Indlandcalculator  
-**Current branch:** main (PR #1 merged)  
+**Current branch:** main — latest audited documentation commit 2b9b13af902b13635e93d409ac0ff266834c66d0 (PR #41 merged)  
 **Decision:** Clean rebuild; legacy ZIP recovery is not a prerequisite.
+
+## Authoritative current state — 2026-12-06 (supersedes older status notes)
+
+- Latest main SHA: 2b9b13af902b13635e93d409ac0ff266834c66d0 (PR #41, documentation-only).
+- Production URL: https://apex-global-labs.github.io/Ban-Indlandcalculator/
+- Application implementation SHA: ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d (PR #35). Latest deployment workflow head: 02d6c4dcac2a91bc1956a89ab0ebc99162525016 (PR #39). Later workflow/docs PRs did not change calculator runtime.
+- Product inventory: 13 calculator types, 26 dedicated bilingual calculator pages, 32 indexable routes including home/policy pages; 2D Plot Designer, opt-in browser-local workspace, CSV/JSON export, Print/Save PDF and PWA shell/offline fallback.
+- Core CI: PR #41 exact-head [47618722814](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47618722814) passed Chromium, Firefox and WebKit tests/builds.
+- Pages deploy/live smoke: [47616585362](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616585362) passed deployment and 32-route smoke.
+- Three-sample Lighthouse: [47616833161](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616833161), artifact 15973688631, 24 JSON + 24 HTML; all reports A100/BP100/SEO100, contrast/console PASS, TBT/CLS medians 0. Four representative routes only; lab data, not field CWV.
+- Manual acceptance: Android/latest Chrome, iPhone 17/latest Safari, hardware keyboard, NVDA and VoiceOver are USER-REPORTED VERIFIED PASS. Device/OS/browser/AT versions and detailed route/checklist logs are missing; not independently witnessed.
+- Open gates: privacy/security/provider/legal review; regional conversion sources and jurisdictional test vectors; Search Console/indexing verification; detailed manual session metadata.
+- Formal progress remains Core 24.5/60 = 40.83%; Full Product Vision 24.5/100 = 24.5%; Verified Release Gate 0 complete packages. QA/docs/CI/deployment do not automatically award implementation points.
+
+See docs/DOCUMENTATION_RECONCILIATION_2026-12-06.md for the consolidated audit and ordered remaining gates. Older entries below are chronological history and must not override this checkpoint.
 
 ## Verified repository facts
 - Public GitHub repository; default branch remains `main`.
@@ -40,12 +55,10 @@
 - Associated labels and label-click focus were also checked.
 - Additional targeted accessibility evidence: Run #73 (`47336050964`) passed reduced-motion emulation (scroll behavior auto; tab transitions zero); Run #74 (`47336223534`) passed calculator tab accessible-name/`aria-pressed`, result `role=status`, and validation `role=alert` assertions. Remaining: manual NVDA/VoiceOver screen-reader testing, broader keyboard testing, untested contrast states/components, real-device testing, performance, privacy/security, SEO, and release verification. Targeted non-text boundary contrast now passes in Chromium, Firefox and WebKit (Run #102).
 
-## Next sequence
-1. Continue accessibility review with manual NVDA/VoiceOver testing, non-text contrast, and broader keyboard coverage.
-2. Run representative real-device regression; automated Chromium/Firefox/WebKit CI matrix is now PASS (Run #78).
-3. Complete About, Contact, Privacy and Disclaimer pages without exposing private address.
-4. Research and approve regional conversion sources before enabling local units.
-5. Reconcile all QA evidence and progress percentage before any release proposal.
+## Next sequence (superseded by the 2026-12-06 checkpoint)
+
+See docs/DOCUMENTATION_RECONCILIATION_2026-12-06.md for the current ordered release/product gate plan. The former sequence is retained as historical context.
+
 
 ## Release safety
 PR #1 has been merged and GitHub Pages deployment Run #1 succeeded. External live HTTP acceptance remains unverified. No private contact/address publication has been performed.
@@ -203,3 +216,8 @@ PR #1 has been merged and GitHub Pages deployment Run #1 succeeded. External liv
 - Fresh live Lighthouse [47613580748](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613580748) PASS; all 8 reports inspected. Accessibility/Best Practices/SEO are 100 throughout; CLS 0 throughout. Mobile Homepage TBT 286 ms and Plot Perimeter LCP 2,587 ms require repeated lab sampling before treating as a performance regression.
 - Physical-device Android/iPhone, hardware keyboard, NVDA and VoiceOver acceptance remains NOT VERIFIED on this exact SHA. Previous device reports from pre-PR32/33/35 main do not satisfy this gate.
 - Privacy/legal/provider review and regional conversion source approval remain open. See `docs/PR35_POST_RELEASE_ACCEPTANCE_2026-12-06.md`.
+
+
+## Final documentation reconciliation pointer — 2026-12-06
+
+The authoritative current-state block near the top of this file and docs/DOCUMENTATION_RECONCILIATION_2026-12-06.md control present-day interpretation. Older chronological sections remain historical.
