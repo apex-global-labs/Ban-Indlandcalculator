@@ -216,23 +216,8 @@ export const REGIONAL_AREA_UNIT_PROFILES = Object.freeze({
       katha: { label: "Katha (Assam)", squareMetres: 2880 * AREA_UNITS.sqft.squareMetres },
       bigha: { label: "Bigha (Assam)", squareMetres: 14400 * AREA_UNITS.sqft.squareMetres }
     }
-  }),
-  "bangladesh-standard": createRegionalAreaUnitProfile({
-    id: "bangladesh-standard",
-    jurisdiction: "Bangladesh (40-Shotok Kani variant)",
-    source: "https://minland.gov.bd/pages/static-pages/694032ae35ce18e1c0560717",
-    units: {
-      ...AREA_UNITS,
-      decimal: { label: "Decimal / Shotok (Bangladesh standard)", squareMetres: 435.6 * AREA_UNITS.sqft.squareMetres },
-      katha: { label: "Katha (Bangladesh standard)", squareMetres: 720 * AREA_UNITS.sqft.squareMetres },
-      bigha: { label: "Bigha (Bangladesh standard)", squareMetres: 14400 * AREA_UNITS.sqft.squareMetres },
-      kani: { label: "Kani (40 Shotok, Bangladesh)", squareMetres: 17424 * AREA_UNITS.sqft.squareMetres },
-      gonda: { label: "Gonda (40-Shotok Kani system)", squareMetres: 871.2 * AREA_UNITS.sqft.squareMetres },
-      kora: { label: "Kora (40-Shotok Kani system)", squareMetres: 217.8 * AREA_UNITS.sqft.squareMetres },
-      kranti: { label: "Kranti (40-Shotok Kani system)", squareMetres: 72.6 * AREA_UNITS.sqft.squareMetres },
-      til: { label: "Til (40-Shotok Kani system)", squareMetres: 3.63 * AREA_UNITS.sqft.squareMetres }
-    }
   })
+});
 });
 
 /** Perimeter of a polygon from its ordered side lengths. */
