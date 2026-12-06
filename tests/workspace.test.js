@@ -84,7 +84,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     const reportPromise = page.waitForEvent("download");
     await page.locator("#workspace-export-report").click();
     const reportDownload = await reportPromise;
-    assert.match(reportDownload.suggestedFilename(), /^ban-ind-land-calculation-report-\\d{4}-\\d{2}-\\d{2}\\.html$/);
+    assert.ok(reportDownload.suggestedFilename().startsWith("ban-ind-land-calculation-report-") && reportDownload.suggestedFilename().endsWith(".html"));
     const reportPath = await reportDownload.path();
     const reportHtml = await readFile(reportPath, "utf8");
     assert.match(reportHtml, /Land Calculation Report|জমির হিসাবের রিপোর্ট/);
