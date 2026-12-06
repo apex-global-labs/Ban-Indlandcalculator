@@ -32,7 +32,7 @@ The app also includes the 2D Plot Designer, opt-in browser-local workspace, proj
 
 - [Post-merge Core CI for PR #43](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621129770) — Chromium, Firefox and WebKit tests/builds PASS.
 - [PR #43 GitHub Pages deployment and live smoke](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621129823) — deployment PASS; 32 routes, 5 assets and 32 sitemap URLs PASS.
-- [PR #43 three-sample live Lighthouse audit](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621369968) — automatically triggered after the PR #43 deployment; four representative routes × two viewports × three samples. Results are pending in this documentation candidate.
+- [PR #43 three-sample live Lighthouse audit](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621369968) — 24 JSON + 24 HTML reports verified; all 8 route/viewport medians Performance 100, Accessibility 100, Best Practices 100, SEO 100, TBT 0 and CLS 0. See [full report](docs/PR43_LIVE_LIGHTHOUSE_2026-12-06.md).
 - PR #43 corrected the WebKit test-navigation race. Its exact-head CI and post-merge Core CI passed all three browsers.
 - Full metrics and artifact integrity: [Three-sample Lighthouse verification](docs/THREE_SAMPLE_LIVE_LIGHTHOUSE_2026-12-06.md).
 - Android, iPhone 17, hardware keyboard, NVDA and VoiceOver acceptance is **USER-REPORTED VERIFIED PASS**. OS/browser/AT versions and detailed route/checklist logs were not supplied; not independently witnessed. See [user-reported manual acceptance](docs/USER_REPORTED_MANUAL_ACCEPTANCE_2026-12-06.md).
