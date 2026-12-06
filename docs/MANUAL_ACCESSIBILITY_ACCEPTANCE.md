@@ -2,9 +2,11 @@
 
 **Purpose:** Record hands-on acceptance evidence that automated Playwright/browser emulation cannot provide. This document is an execution record, not a declaration of conformance.
 
-**Current status:** NOT VERIFIED — all physical-device and manual assistive-technology checks below are intentionally **NOT RUN** until an actual tester performs them and records evidence.
+**Current status (2026-12-06): USER-REPORTED VERIFIED PASS** for Android, iPhone, hardware keyboard, NVDA and VoiceOver, as recorded in docs/USER_REPORTED_MANUAL_ACCEPTANCE_2026-12-06.md. This supersedes the earlier blanket NOT VERIFIED status. Detailed checklist rows remain NOT RUN/NOT DOCUMENTED because no row-level outcomes or route coverage were supplied. Do not infer every checklist item passed or claim independent observation/full WCAG conformance.
 
-**Latest production target (2026-12-06):** commit `ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d` — PR #35 merged and deployed. GitHub Pages deployment/live smoke [run 47613301846](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613301846) PASS; cross-browser release verification and Core regression [run 47613301890](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613301890) PASS; fresh live Lighthouse [run 47613580748](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613580748) PASS with 100 Accessibility across eight sampled reports. These automated results do **not** change any manual NOT RUN status below. The earlier PR #28 baseline commit is historical only; execute this checklist against the latest production target above.
+
+**Latest production target (2026-12-06):** application implementation ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d (PR #35). The PR #39 deployment workflow later verified 32 routes on workflow head 02d6c4dcac2a91bc1956a89ab0ebc99162525016; three-sample Lighthouse [47616833161](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616833161) passed. PRs #40/#41 are documentation-only. User-reported manual acceptance is recorded separately with metadata limitations.
+
 
 **Application under test:** https://apex-global-labs.github.io/Ban-Indlandcalculator/
 
@@ -179,18 +181,19 @@ Copy one block per physical device or assistive-technology combination. Attach e
 
 ## 6. Release gate and current disposition
 
-This acceptance remains open until the evidence is populated and reviewed.
+The user explicitly reported the following manual acceptance areas as verified on 2026-12-06. Classification is **USER-REPORTED VERIFIED PASS**, not independently observed:
 
-| Gate | Required evidence | Current status |
+| Gate | Current status | Evidence qualification |
 |---|---|---|
-| Real Android | Completed mobile checklist + route coverage + device/session record | NOT VERIFIED |
-| Real iPhone | Completed mobile checklist + route coverage + device/session record | NOT VERIFIED |
-| Keyboard-only | Completed desktop keyboard matrix on physical keyboard | NOT VERIFIED |
-| NVDA | Completed manual screen-reader matrix and observed announcement notes | NOT VERIFIED |
-| VoiceOver | Completed manual screen-reader matrix and observed announcement notes | NOT VERIFIED |
-| Defect retest | Every FAIL/BLOCKED item resolved or explicitly accepted with rationale and retest evidence | NOT VERIFIED |
+| Real Android | USER-REPORTED VERIFIED PASS | Latest Chrome reported; model, Android version, exact Chrome version, routes and checklist IDs not supplied |
+| Real iPhone | USER-REPORTED VERIFIED PASS | iPhone 17/latest Safari reported; iOS/Safari versions, routes and checklist IDs not supplied |
+| Keyboard-only | USER-REPORTED VERIFIED PASS | Physical keyboard reported; host OS/browser and executed checklist IDs not supplied |
+| NVDA | USER-REPORTED VERIFIED PASS | NVDA reported; version, Windows/browser versions and announcement log not supplied |
+| VoiceOver | USER-REPORTED VERIFIED PASS | VoiceOver reported; host device/OS/browser versions and announcement log not supplied |
+| Detailed checklist rows | NOT RUN / NOT DOCUMENTED | No row-by-row outcomes or route coverage supplied; preserve the detailed table values below |
+| Defect retest | NOT VERIFIED | No defect-by-defect session record supplied |
 
-**Do not mark overall accessibility acceptance PASS** while any required platform/AT gate is NOT VERIFIED. Automated CI success, Lighthouse scores, screenshots, or simulated touch events cannot replace these manual checks.
+The declaration supersedes the older blanket NOT VERIFIED summary, but does not convert every detailed checklist row into PASS. Do not claim a full WCAG audit. Screenshots are not mandatory; written session observations with versions, routes, checklist IDs and outcomes are sufficient.
 
 ## 7. Existing automated evidence (separate from this manual record)
 
@@ -207,3 +210,8 @@ This acceptance remains open until the evidence is populated and reviewed.
 - Current status for all five sessions: **NOT RUN / NOT VERIFIED** on this exact deployed SHA.
 - A previous user-reported device/AT result on the earlier main build predates PR #32, PR #33 and PR #35; it is not evidence for the current release and must be repeated.
 - Screenshots are optional. A written observation log with device/OS/browser/AT versions, test date, checklist IDs, exact result and any reproduction steps is sufficient. Classify as USER-REPORTED PASS unless independently witnessed.
+
+
+## 9. Reconciliation note — 2026-12-06
+
+Current manual acceptance classification is USER-REPORTED VERIFIED PASS for all five named sessions. The detailed checklist is intentionally retained without inferred row-level outcomes. Append any later metadata to docs/USER_REPORTED_MANUAL_ACCEPTANCE_2026-12-06.md; do not relabel the original declaration as independently witnessed.
