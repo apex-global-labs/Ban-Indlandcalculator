@@ -58,7 +58,7 @@ test("3D plot preview is lazy, interactive, bilingual and derived from valid pol
     assert.equal(await page.locator("#plot-3d-host input[type=checkbox]").isChecked(), true);
 
     const initialPoints = await page.locator("#plot-3d-host .plot-3d-top").getAttribute("points");
-    await page.locator("#plot-3d-host input[type=range]").nth(0).fill("120");
+    await page.locator("#plot-3d-host input[type=range]").nth(0).evaluate(el => { el.value = "120"; el.dispatchEvent(new Event("input", { bubbles: true })); });
     const rotatedPoints = await page.locator("#plot-3d-host .plot-3d-top").getAttribute("points");
     assert.notEqual(rotatedPoints, initialPoints, "rotation control should change the projected plot geometry");
 
@@ -73,6 +73,7 @@ test("3D plot preview is lazy, interactive, bilingual and derived from valid pol
     await page.locator("#language-toggle").click();
     assert.equal(await page.locator("#plot-3d-host svg").count(), 0, "changing language should unmount the lazy preview with the rerendered tool form");
     assert.equal(await page.locator(".plot-3d-open").count(), 1);
+    for (const [name,value] of Object.entries(coordinates)) await page.locator(`#field-${name}`).fill(value);
     await page.locator(".plot-3d-open").click();
     await page.locator("#plot-3d-host svg").waitFor();
     assert.match(await page.locator("#plot-3d-heading").innerText(), /Interactive 3D plot preview/);
