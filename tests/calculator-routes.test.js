@@ -166,7 +166,7 @@ test("all thirteen calculators calculate known answers on every Bengali and Engl
     }
 
     assert.deepEqual(pageErrors, [], "No dedicated calculator route should produce a browser page error");
-    t.diagnostic(`Validated ${fixtures.length} calculators × 2 languages = ${fixtures.length * 2} live form/calculation flows in ${process.env.PLAYWRIGHT_BROWSER || "chromium"}.`);
+    t.diagnostic(`Validated ${fixtures.length} calculators × 3 languages = ${fixtures.length * 3} live form/calculation flows in ${process.env.PLAYWRIGHT_BROWSER || "chromium"}.`);
   } finally {
     await browser?.close();
     await new Promise(resolve => server.close(resolve));
