@@ -15,6 +15,7 @@ test("PWA manifest and service worker install, cache routes and serve offline pa
   assert.ok(manifest.icons.some(icon => icon.src === "./icons/icon.svg" && icon.sizes === "any"));
   const workerSource = await readFile(join(root, "service-worker.js"), "utf8");
   assert.match(workerSource, /cache\.addAll\(SHELL/);
+  assert.match(workerSource, /src\/workspace-loader\.js/, "the lazy loader must be available offline");
   assert.match(workerSource, /request\.mode === "navigate"/);
   assert.match(workerSource, /offline\.html/);
 
