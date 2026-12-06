@@ -88,7 +88,7 @@ test("browser smoke: all thirteen calculators, three languages, theme and mobile
   for (const [slug,tool,enTitle,bnTitle] of routes) {
     const hiPath = `hi/calculators/${slug}.html`;
     const hiSourceHtml = await readFile(join(root, hiPath), "utf8");
-    const hiTitle = hiSourceHtml.match(/<title>([\\s\\S]*?)<\\/title>/i)?.[1] || "";
+    const hiTitle = hiSourceHtml.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || "";
     for (const [lang,pathPrefix,expectedTitle] of [["bn","calculators/",bnTitle],["en","en/calculators/",enTitle],["hi","hi/calculators/",hiTitle]]) {
       const sourceHtml = await readFile(join(root, pathPrefix + slug + ".html"), "utf8");
       assert.ok(sourceHtml.toLowerCase().includes(expectedTitle.toLowerCase()), lang + " " + slug + " static title should contain " + expectedTitle);
@@ -158,6 +158,10 @@ test("browser smoke: all thirteen calculators, three languages, theme and mobile
       assert.ok((await page.locator("#worked-example").innerText()).length >= 40);
       assert.ok((await page.locator("#faq-question").innerText()).length >= 12);
       assert.ok((await page.locator("#faq-answer").innerText()).length >= 25);
+      if (lang === "hi") {
+        assert.match(await page.locator("#worked-example").innerText(), /[\u0900-\u097F]/, `${slug} Hindi example must use Devanagari`);
+        assert.match(await page.locator("#faq-question").innerText() + await page.locator("#faq-answer").innerText(), /[\u0900-\u097F]/, `${slug} Hindi FAQ must use Devanagari`);
+      }
       const relatedCount = await page.locator('.footer-links[aria-label="Related calculators"] a').count() + await page.locator('.footer-links[aria-label="সম্পর্কিত ক্যালকুলেটর"] a').count();
       assert.equal(relatedCount, 4);
     }
