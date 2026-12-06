@@ -1,6 +1,6 @@
 # Calculator Inventory
 
-**Status:** Main currently ships seven Core tools. This Draft batch contains nine additional/expanded calculator candidates (Map Scale plus Rectangular Perimeter and Plot Price Comparison) and must not be counted as shipped until exact-head CI and merge/deployment gates pass. The merged PR head passed Chromium/Firefox/WebKit; subsequent Node 24 main-branch CI is tracked separately. GitHub Pages deployment succeeded, while live HTTP acceptance, physical-device checks and jurisdiction-specific regional-unit verification remain pending.  
+**Current status (2026-12-06):** Main ships 13 calculator types across 26 dedicated Bengali/English calculator pages, plus two homepages and four trust/policy pages (32 indexable URLs). PR #32 and PR #33 are merged and deployed. PR #47 post-merge Pages run 47624183565 passed; its public smoke log confirms 32 routes, 5 assets and 32 sitemap URLs. PR #32 adds Map Scale, Rectangular Perimeter, Plot Price Comparison, 2D Plot Designer, local Workspace, exports/print and PWA; PR #33 adds Circle Area, Trapezoid Area and Multiple Plot Area. See docs/PR47_POST_MERGE_RELEASE_EVIDENCE_2026-12-06.md. Physical-device and detailed feature-specific manual checks remain qualified separately; regional conversions remain jurisdiction-limited and unsupported chains stay disabled.  
 **Source of initial names:** Earlier project scope notes; current implementation evidence is listed below.  
 **Rule:** IMPLEMENTED means code exists, not that the calculator has passed full QA.
 
@@ -14,9 +14,12 @@
 | CALC-006 | Irregular Polygon Area | V3 addition | Advanced | NOT VERIFIED |
 | CALC-007 | Land Partition | V3 addition | Advanced | NOT VERIFIED |
 | CALC-008 | Ownership Fraction | V3 addition | Core basic / Advanced extended | IMPLEMENTED — fraction calculator; unit and cross-browser regression passed |
-| CALC-009 | Rectangular Perimeter | V3 addition | Advanced | IMPLEMENTED IN DRAFT PR #32; exact-head CI pending; not merged/deployed |
-| CALC-010 | Plot Price Comparison | V3 addition | Advanced | IMPLEMENTED IN DRAFT PR #32; exact-head CI pending; not merged/deployed |
-| CALC-011 | Map Scale Calculator | V3 addition | Advanced | SELECTIVELY PORTED into Draft PR #32; exact-head CI pending; not merged/deployed |\n| CALC-012 | Four-Vertex Polygon Area | New Core addition | Core | IMPLEMENTED — Shoelace formula; blank coordinates and self-intersections rejected; cross-browser CI passed on tested PR head |\n| CALC-013 | Four-Side Plot Perimeter | New Core addition | Core | IMPLEMENTED — sum of four side lengths; cross-browser CI passed on tested PR head |
+| CALC-009 | Rectangular Perimeter | V3 addition | Advanced | SHIPPED — PR #32 merged; exact-head CI and production route/sitemap smoke PASS |
+| CALC-010 | Plot Price Comparison | V3 addition | Advanced | SHIPPED — PR #32 merged; exact-head CI and production route/sitemap smoke PASS |
+| CALC-011 | Map Scale Calculator | V3 addition | Advanced | SHIPPED — PR #32 merged; exact-head CI and production route/sitemap smoke PASS |\n| CALC-012 | Four-Vertex Polygon Area | New Core addition | Core | IMPLEMENTED — Shoelace formula; blank coordinates and self-intersections rejected; cross-browser CI passed on tested PR head |\n| CALC-013 | Four-Side Plot Perimeter | New Core addition | Core | SHIPPED — sum of four side lengths; cross-browser CI and production route/sitemap smoke PASS |
+| CALC-014 | Circle Area | Advanced expansion | Advanced | SHIPPED — PR #33; radius validation, formula invariants, bilingual routes and post-merge CI PASS |
+| CALC-015 | Trapezoid Area | Advanced expansion | Advanced | SHIPPED — PR #33; perpendicular-height assumption, validation, bilingual routes and post-merge CI PASS |
+| CALC-016 | Multiple Plot Area Aggregator | Advanced expansion | Advanced | SHIPPED — PR #33; 2–5 m² inputs, compensated summation, bilingual routes and post-merge CI PASS |
 
 ## Candidate backlog — not confirmed as implemented
 - Sale/valuation estimator.
