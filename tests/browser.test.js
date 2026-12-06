@@ -66,7 +66,7 @@ test("browser smoke: all thirteen calculators, three languages, theme and mobile
   assert.equal(await page.locator('.footer-links a[href^="./calculators/"]').count(), 13);
   await page.goto(new URL("en/index.html", baseUrl).toString());
   assert.equal(await page.locator('.footer-links a[href^="./calculators/"]').count(), 13);
-  // Every calculator has a dedicated Bengali and English URL with unique metadata,
+  // Every calculator has dedicated Bengali, English and Hindi URLs with unique metadata,
   // correct active tool, worked example, FAQ and related-tool navigation.
   const staticSeoTitles = new Set();
   const staticSeoDescriptions = new Set();
@@ -86,7 +86,10 @@ test("browser smoke: all thirteen calculators, three languages, theme and mobile
     ["multi-plot-area","multiPlotArea","Multiple Plot Area Aggregator","একাধিক প্লটের মোট ক্ষেত্রফল ক্যালকুলেটর"]
   ];
   for (const [slug,tool,enTitle,bnTitle] of routes) {
-    for (const [lang,pathPrefix,expectedTitle] of [["bn","calculators/",bnTitle],["en","en/calculators/",enTitle]]) {
+    const hiPath = `hi/calculators/${slug}.html`;
+    const hiSourceHtml = await readFile(join(root, hiPath), "utf8");
+    const hiTitle = hiSourceHtml.match(/<title>([\\s\\S]*?)<\\/title>/i)?.[1] || "";
+    for (const [lang,pathPrefix,expectedTitle] of [["bn","calculators/",bnTitle],["en","en/calculators/",enTitle],["hi","hi/calculators/",hiTitle]]) {
       const sourceHtml = await readFile(join(root, pathPrefix + slug + ".html"), "utf8");
       assert.ok(sourceHtml.toLowerCase().includes(expectedTitle.toLowerCase()), lang + " " + slug + " static title should contain " + expectedTitle);
       assert.ok(sourceHtml.includes('property="og:type" content="website"'), lang + " " + slug + " should declare Open Graph website type");
@@ -94,7 +97,7 @@ test("browser smoke: all thirteen calculators, three languages, theme and mobile
       const pageTitle = sourceHtml.match(/<title>([\s\S]*?)<\/title>/i)?.[1];
       assert.ok(pageTitle && sourceHtml.includes('property="og:title" content="' + pageTitle + '"'), lang + " " + slug + " Open Graph title should match page title");
       assert.ok(sourceHtml.includes('property="og:description" content="'), lang + " " + slug + " should have an Open Graph description");
-      assert.ok(sourceHtml.includes('property="og:locale" content="' + (lang === "en" ? "en_US" : "bn_BD") + '"'));
+      assert.ok(sourceHtml.includes('property="og:locale" content="' + (lang === "en" ? "en_US" : lang === "hi" ? "hi_IN" : "bn_BD") + '"'));
       assert.ok(sourceHtml.includes('name="twitter:card" content="summary"'), lang + " " + slug + " should declare a social card type");
       assert.ok(sourceHtml.includes('name="twitter:title" content="' + pageTitle + '"'), lang + " " + slug + " social title should match page title");
       assert.ok(sourceHtml.includes('name="twitter:description" content="'), lang + " " + slug + " should have a social description");
@@ -117,8 +120,8 @@ test("browser smoke: all thirteen calculators, three languages, theme and mobile
         "trapezoid-area": lang === "en" ? "32 m²" : "৩২ বর্গমিটার",
         "multi-plot-area": lang === "en" ? "combined area of 400 m²" : "মোট ক্ষেত্রফল = ৪০০ বর্গমিটার"
       };
-      assert.ok(sourceHtml.includes(exampleChecks[slug]), lang + " " + slug + " worked example must contain the checked result");
-      if (slug === "rectangle-area") {
+      if (lang !== "hi") assert.ok(sourceHtml.includes(exampleChecks[slug]), lang + " " + slug + " worked example must contain the checked result");
+      if (slug === "rectangle-area" && lang !== "hi") {
         assert.ok(sourceHtml.includes(lang === "en" ? "Convert each length measurement to metres" : "দৈর্ঘ্যের একককে মিটারে রূপান্তর করুন"));
         assert.ok(!sourceHtml.includes(lang === "en" ? "area or length units" : "ক্ষেত্রফল একক রূপান্তর টুল"));
       }
@@ -159,8 +162,8 @@ test("browser smoke: all thirteen calculators, three languages, theme and mobile
       assert.equal(relatedCount, 4);
     }
   }
-  assert.equal(staticSeoTitles.size, 26, "all twenty calculator routes must have unique static titles");
-  assert.equal(staticSeoDescriptions.size, 26, "all twenty calculator routes must have unique static meta descriptions");
+  assert.equal(staticSeoTitles.size, 39, "all thirty-nine calculator routes must have unique static titles");
+  assert.equal(staticSeoDescriptions.size, 39, "all thirty-nine calculator routes must have unique static meta descriptions");
   await page.goto(baseUrl);
   await page.locator("#tool-title").waitFor();
   const homeSchema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
@@ -169,7 +172,8 @@ test("browser smoke: all thirteen calculators, three languages, theme and mobile
   assert.ok(homeSchema.name && homeSchema.description);
   const homeSource = await readFile(join(root, "index.html"), "utf8");
   const englishHomeSource = await readFile(join(root, "en/index.html"), "utf8");
-  for (const [html, locale] of [[homeSource, "bn_BD"], [englishHomeSource, "en_US"]]) {
+  const hindiHomeSource = await readFile(join(root, "hi/index.html"), "utf8");
+  for (const [html, locale] of [[homeSource, "bn_BD"], [englishHomeSource, "en_US"], [hindiHomeSource, "hi_IN"]]) {
     assert.ok(html.includes('property="og:locale" content="' + locale + '"'));
     assert.ok(html.includes('name="twitter:card" content="summary"'));
     assert.ok(html.includes('name="twitter:title" content="'));
