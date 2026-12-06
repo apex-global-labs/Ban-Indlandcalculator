@@ -4,7 +4,7 @@ const SHELL = [
   "", "index.html", "en/index.html", "hi/index.html", "offline.html",
   "about.html", "contact.html", "privacy.html", "disclaimer.html",
   "styles.css", "pages.css", "pages.js", "robots.txt",
-  "src/app.js", "src/calculations.js", "src/workspace.js", "src/hindi-content.js", "src/pwa.js",
+  "src/app.js", "src/calculations.js", "src/workspace-loader.js", "src/workspace.js", "src/hindi-content.js", "src/pwa.js",
   "manifest.webmanifest", "icons/icon.svg",
   "calculators/area-converter.html", "calculators/rectangle-area.html",
   "calculators/triangle-area.html", "calculators/quadrilateral-area.html",
