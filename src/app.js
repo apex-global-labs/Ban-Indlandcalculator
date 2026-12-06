@@ -581,7 +581,7 @@ form.addEventListener("submit",event=>{
       const from=form.elements.from.value,to=form.elements.to.value;
       const profile=REGIONAL_AREA_UNIT_PROFILES[selectedAreaProfile] || null;
       value=profile ? convertAreaWithProfile(read("amount"),from,to,profile) : convertArea(read("amount"),from,to);
-      const scope=profile ? (language==="hi" ? ` • केवल ${selectedAreaProfile==="bangladesh-standard"?"बांग्लादेश":"असम, भारत"}` : ` • ${profile.jurisdiction} only`) : "";
+      const scope=profile ? (language==="hi" ? " • केवल असम, भारत" : ` • ${profile.jurisdiction} only`) : "";
       showResult(`${number(value)} ${unitLabel(to)}`,`${number(read("amount"))} ${unitLabel(from)} = ${number(value)} ${unitLabel(to)}${scope}`);
       return;
     }
