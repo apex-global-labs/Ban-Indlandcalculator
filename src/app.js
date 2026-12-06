@@ -219,6 +219,7 @@ function applyLanguage(){
   const metaDescription = document.querySelector("#meta-description");
   if(metaDescription) metaDescription.content = document.body.dataset.tool ? activeDefinition.seoDescription[language] : t("pageDescription");
   document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n);});
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{el.placeholder=t(el.dataset.i18nPlaceholder);});
   const languageButton = document.querySelector("#language-toggle");
   const languageLabel = language==="bn"?"English":language==="en"?"हिन्दी":"বাংলা";
   languageButton.textContent = languageLabel;
