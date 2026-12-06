@@ -292,7 +292,7 @@ function renderTool(){
       previewButton.disabled=true;
       try{
         const module=await import("./plot-3d.js");
-        plot3DUnmount=module.mountPlot3D(previewHost,()=>readPolygonEditorInputs(),()=>resultValue.textContent,()=>language,form);
+        plot3DUnmount=module.mountPlot3D(previewHost,()=>readPolygonEditorInputs(),()=>resultValue.textContent,()=>language,form,points=>{try{polygonArea(points);return true;}catch{return false;}});
         previewButton.hidden=true;
       }catch(error){
         previewButton.disabled=false;
