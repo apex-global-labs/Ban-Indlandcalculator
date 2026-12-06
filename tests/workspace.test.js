@@ -206,6 +206,8 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     assert.deepEqual(pageErrors, []);
   } finally {
     await browser?.close();
-    await new Promise(resolve => server.close(resolve));
+    const serverClosed = new Promise(resolve => server.close(resolve));
+    server.closeAllConnections?.();
+    await serverClosed;
   }
 });
