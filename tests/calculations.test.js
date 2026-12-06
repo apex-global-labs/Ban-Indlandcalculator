@@ -235,7 +235,7 @@ test("Assam regional profile matches the cited government conversion chain", () 
 
 test("Bangladesh Ministry of Land 40-Shotok Kani profile follows the selected conversion chain", () => {
   const profile = REGIONAL_AREA_UNIT_PROFILES["bangladesh-standard"];
-  assert.equal(profile.jurisdiction, "Bangladesh (Ministry of Land standard table)");
+  assert.equal(profile.jurisdiction, "Bangladesh (40-Shotok Kani variant)");
   assert.equal(profile.source, "https://minland.gov.bd/pages/static-pages/694032ae35ce18e1c0560717");
   assert.equal(convertAreaWithProfile(1, "decimal", "sqft", profile), 435.6);
   assert.equal(convertAreaWithProfile(1, "katha", "sqft", profile), 720);
