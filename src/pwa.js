@@ -26,5 +26,5 @@ document.getElementById("pwa-install")?.addEventListener("click", async () => {
 });
 window.addEventListener("appinstalled", () => {
   const status = document.getElementById("pwa-status");
-  if (status) status.textContent = document.documentElement.lang === "en" ? "App installed on this device." : "এই ডিভাইসে App Install হয়েছে।";
+  if (status) status.textContent = document.documentElement.lang === "en" ? "App installed on this device." : document.documentElement.lang === "hi" ? "इस डिवाइस पर ऐप इंस्टॉल हो गया।" : "এই ডিভাইসে App Install হয়েছে।";
 });
