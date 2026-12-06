@@ -5,7 +5,7 @@
 **Current status (2026-12-06): USER-REPORTED VERIFIED PASS** for Android, iPhone, hardware keyboard, NVDA and VoiceOver, as recorded in docs/USER_REPORTED_MANUAL_ACCEPTANCE_2026-12-06.md. This supersedes the earlier blanket NOT VERIFIED status. Detailed checklist rows remain NOT RUN/NOT DOCUMENTED because no row-level outcomes or route coverage were supplied. Do not infer every checklist item passed or claim independent observation/full WCAG conformance.
 
 
-**Latest production target (2026-12-06):** application implementation ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d (PR #35). The PR #39 deployment workflow later verified 32 routes on workflow head 02d6c4dcac2a91bc1956a89ab0ebc99162525016; three-sample Lighthouse [47616833161](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616833161) passed. PRs #40/#41 are documentation-only. User-reported manual acceptance is recorded separately with metadata limitations.
+**Latest production target (2026-12-06):** application implementation ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d (PR #35). The PR #39 deployment workflow later verified 32 routes on workflow head 02d6c4dcac2a91bc1956a89ab0ebc99162525016; three-sample Lighthouse [47616833161](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616833161) passed. PR #41 is documentation-only; PR #40 was closed as superseded without merging. User-reported manual acceptance is recorded separately with metadata limitations.
 
 
 **Application under test:** https://apex-global-labs.github.io/Ban-Indlandcalculator/
