@@ -93,6 +93,8 @@ test("3D plot preview is lazy, interactive, multilingual and derived from valid 
     assert.deepEqual(pageErrors, []);
   } finally {
     await browser?.close();
-    await new Promise(resolve => server.close(resolve));
+    const serverClosed = new Promise(resolve => server.close(resolve));
+    server.closeAllConnections?.();
+    await serverClosed;
   }
 });
