@@ -35,7 +35,7 @@ jobs:
           npm audit --json > npm-audit.json
           audit_status=$?
           set -e
-          node --input-type=module <<'NODE'
+          AUDIT_STATUS="$audit_status" node --input-type=module <<'NODE'
           import fs from 'node:fs';
           const report = JSON.parse(fs.readFileSync('npm-audit.json', 'utf8'));
           const v = report.metadata?.vulnerabilities ?? {};
