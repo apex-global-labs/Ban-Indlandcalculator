@@ -328,7 +328,7 @@ async function restoreJson(file) {
     try { await put("landRecords", makeLandRecord(source)); } catch { /* Skip malformed optional records without blocking valid backup data. */ }
   }
   await renderDashboard();
-  setStatus(tr("Backup এই ব্রাউজারে Restore হয়েছে। আগের রেকর্ড রাখা হয়েছে।","Backup restored into this browser. Existing records were kept."));
+  setStatus(parsed.schemaVersion === 1 ? tr("পুরোনো JSON Backup সফলভাবে Restore হয়েছে।","Legacy JSON backup restored successfully.") : tr("Backup এই ব্রাউজারে Restore হয়েছে। আগের রেকর্ড রাখা হয়েছে।","Backup restored into this browser. Existing records were kept."));
 }
 
 async function enableWorkspace() {
