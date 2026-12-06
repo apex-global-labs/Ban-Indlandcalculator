@@ -115,7 +115,7 @@ test("production build emits complete Hindi calculator content in raw HTML and m
       const file = pair.hi;
       const html = await readFile(join(outputDir, file), "utf8");
       const content = HINDI_TOOL_CONTENT[pair.tool];
-      const suffix = pair.tool[0].toUpperCase() + pair.tool.slice(1);
+      const suffix = pair.tool === "quadrilateral" ? "Quad" : pair.tool[0].toUpperCase() + pair.tool.slice(1);
       const expected = [
         content.title,
         content.seoTitle,
@@ -129,6 +129,33 @@ test("production build emits complete Hindi calculator content in raw HTML and m
       for (const value of expected) assert.ok(html.includes(value), file + " must contain raw Hindi text: " + value);
       assert.ok(html.includes('lang="hi"'), file + " must declare Hindi");
       assert.ok(!html.includes("Compare two land offers using price per square metre."), file + " must not ship the generic English fallback");
+    }
+    const homepage = await readFile(join(outputDir, "hi/index.html"), "utf8");
+    assert.ok(homepage.includes('<html lang="hi">'), "Hindi homepage must declare Hindi");
+    assert.ok(homepage.includes("<title>Ban-Ind Land Calculator Pro | भूमि क्षेत्रफल कैलकुलेटर</title>"), "Hindi homepage must contain its localized title");
+    assert.ok(homepage.includes('name="description" content="भूमि का क्षेत्रफल निकालें'), "Hindi homepage must contain its localized meta description");
+    for (const value of [
+      "भूमि की माप और गणना आसानी से करें",
+      "बांग्लादेश और भारत • भूमि उपकरण",
+      "परिणाम प्रारंभिक अनुमान के लिए हैं",
+      "मेरी भूमि गणना Workspace",
+      "हल किया हुआ उदाहरण",
+      "अक्सर पूछे जाने वाले प्रश्न"
+    ]) assert.ok(homepage.includes(value), "Hindi homepage must contain raw Hindi content: " + value);
+
+    const policyExpectations = [
+      { file: "hi/about.html", title: "हमारे बारे में | Ban-Ind Land Calculator Pro", description: "Ban-Ind Land Calculator Pro का उद्देश्य, सुविधाएँ और सीमाएँ जानें।", h1: "हमारे बारे में", body: "बांग्लादेश और भारत के लोगों के लिए बनाया गया एक स्वतंत्र भूमि मापन और गणना सहायक" },
+      { file: "hi/contact.html", title: "संपर्क | Ban-Ind Land Calculator Pro", description: "Ban-Ind Land Calculator Pro में समस्या रिपोर्ट करने या सुधार का सुझाव देने के तरीके।", h1: "संपर्क करें", body: "वर्तमान में सत्यापित सार्वजनिक संपर्क माध्यम GitHub Issues है।" },
+      { file: "hi/privacy.html", title: "गोपनीयता नीति | Ban-Ind Land Calculator Pro", description: "Ban-Ind Land Calculator Pro कैलकुलेटर इनपुट, स्थानीय Workspace और तृतीय-पक्ष सेवाओं को कैसे संभालता है।", h1: "गोपनीयता नीति", body: "इसी उपकरण के इसी ब्राउज़र की IndexedDB में सहेजे जाते हैं।" },
+      { file: "hi/disclaimer.html", title: "उपयोग की शर्तें और अस्वीकरण | Ban-Ind Land Calculator Pro", description: "भूमि गणना के परिणामों की सीमाएँ, सटीकता और कानूनी सावधानियाँ।", h1: "उपयोग की शर्तें और अस्वीकरण", body: "दोनों त्रिभुज वैध होने चाहिए और विकर्ण आकृति के अंदर होना चाहिए।" }
+    ];
+    for (const page of policyExpectations) {
+      const html = await readFile(join(outputDir, page.file), "utf8");
+      assert.ok(html.includes('<html lang="hi">'), page.file + " must declare Hindi");
+      assert.ok(html.includes("<title>" + page.title + "</title>"), page.file + " must contain its localized title");
+      assert.ok(html.includes('name="description" content="' + page.description + '"'), page.file + " must contain its localized meta description");
+      assert.ok(html.includes("<h1>" + page.h1 + "</h1>"), page.file + " must contain its localized main heading");
+      assert.ok(html.includes(page.body), page.file + " must contain meaningful Hindi body content");
     }
     const quadrilateral = await readFile(join(outputDir, "hi/calculators/quadrilateral-area.html"), "utf8");
     assert.ok(quadrilateral.includes("किसी भी दो भुजाओं का योग तीसरी भुजा से बड़ा होना चाहिए"), "Hindi quadrilateral formula must disclose triangle inequalities");
