@@ -1,5 +1,5 @@
 const DB_NAME = "ban-ind-land-workspace";
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 const ALLOWED_TOOLS = new Set(["converter","rectangle","triangle","quadrilateral","ownership","polygon","perimeter","rectPerimeter","plotPrice","mapScale"]);
 let dbPromise;
 let enabled = false;
@@ -22,6 +22,7 @@ function openDatabase() {
       if (!db.objectStoreNames.contains("history")) db.createObjectStore("history", { keyPath: "id" });
       if (!db.objectStoreNames.contains("favorites")) db.createObjectStore("favorites", { keyPath: "id" });
       if (!db.objectStoreNames.contains("settings")) db.createObjectStore("settings", { keyPath: "key" });
+      if (!db.objectStoreNames.contains("landRecords")) db.createObjectStore("landRecords", { keyPath: "id" });
     };
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error || new Error("Could not open local workspace."));
@@ -116,6 +117,79 @@ function renderRows(container, records, kind) {
   container.append(list);
 }
 
+function formatArea(value) {
+  return new Intl.NumberFormat(document.documentElement.lang === "bn" ? "bn-BD" : "en-IN", { maximumFractionDigits: 2 }).format(value);
+}
+
+function makeLandRecord(source) {
+  const areaM2 = Number(source.areaM2);
+  const numerator = Number(source.shareNumerator);
+  const denominator = Number(source.shareDenominator);
+  if (!Number.isFinite(areaM2) || areaM2 <= 0 || areaM2 > 1e12) throw new Error(tr("ক্ষেত্রফল ০-এর বেশি এবং অনুমোদিত সীমার মধ্যে দিন।","Enter an area greater than zero and within the supported limit."));
+  if (!Number.isSafeInteger(numerator) || !Number.isSafeInteger(denominator) || numerator < 0 || denominator <= 0 || numerator > denominator || denominator > 1e9) {
+    throw new Error(tr("মালিকানার অংশের লব ও হর সঠিক পূর্ণসংখ্যা হতে হবে; লব হরের বেশি হতে পারবে না।","Enter valid whole-number ownership shares; the numerator cannot exceed the denominator."));
+  }
+  return {
+    id: id(),
+    name: safeText(source.name, 120).trim(),
+    location: safeText(source.location, 160).trim(),
+    areaM2,
+    shareNumerator: numerator,
+    shareDenominator: denominator,
+    notes: safeText(source.notes, 500).trim(),
+    createdAt: Number.isFinite(source.createdAt) ? source.createdAt : Date.now(),
+    updatedAt: Date.now()
+  };
+}
+
+async function renderLandRecords() {
+  const records = await getAll("landRecords");
+  records.sort((a,b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+  const query = safeText(byId("workspace-land-search")?.value || "", 120).trim().toLocaleLowerCase();
+  const filtered = records.filter(record => [record.name, record.location, record.notes].some(value => safeText(value, 500).toLocaleLowerCase().includes(query)));
+  const total = records.reduce((sum, record) => sum + record.areaM2, 0);
+  const owned = records.reduce((sum, record) => sum + record.areaM2 * record.shareNumerator / record.shareDenominator, 0);
+  byId("workspace-land-count").textContent = String(records.length);
+  byId("workspace-land-total").textContent = formatArea(total) + " m²";
+  byId("workspace-owned-total").textContent = formatArea(owned) + " m²";
+  const container = byId("workspace-land-records");
+  container.replaceChildren();
+  if (!filtered.length) {
+    const empty = document.createElement("p");
+    empty.className = "workspace-empty";
+    empty.textContent = records.length ? tr("কোনো মিল পাওয়া যায়নি।","No matching land records.") : tr("এখনো কোনো Land Record নেই।","No land records yet.");
+    container.append(empty);
+    return;
+  }
+  const list = document.createElement("ul");
+  list.className = "workspace-list";
+  for (const record of filtered) {
+    const item = document.createElement("li");
+    const copy = document.createElement("div");
+    copy.className = "workspace-record";
+    const title = document.createElement("strong");
+    title.textContent = record.name || tr("নামহীন জমির রেকর্ড","Unnamed land record");
+    const ownedArea = record.areaM2 * record.shareNumerator / record.shareDenominator;
+    const detail = document.createElement("small");
+    detail.textContent = [
+      record.location,
+      formatArea(record.areaM2) + " m²",
+      tr("অংশ","Share") + " " + record.shareNumerator + "/" + record.shareDenominator,
+      tr("আপনার অংশ","Owned share") + " " + formatArea(ownedArea) + " m²",
+      record.notes
+    ].filter(Boolean).join(" · ");
+    copy.append(title, detail);
+    item.append(copy, makeButton(tr("মুছুন","Delete"), async () => {
+      if (!window.confirm(tr("এই Land Record এই ব্রাউজার থেকে মুছবেন?","Delete this land record from this browser?"))) return;
+      await remove("landRecords", record.id);
+      await renderDashboard();
+      setStatus(tr("Land Record মুছে ফেলা হয়েছে।","Land record deleted from this browser."));
+    }));
+    list.append(item);
+  }
+  container.append(list);
+}
+
 async function renderDashboard() {
   const [projects, history, favorites] = await Promise.all([getAll("projects"), getAll("history"), getAll("favorites")]);
   projects.sort((a,b) => (b.updatedAt || 0) - (a.updatedAt || 0));
@@ -129,6 +203,7 @@ async function renderDashboard() {
   renderRows(byId("workspace-projects"), projects, "projects");
   renderRows(byId("workspace-history"), history.slice(0, 20), "history");
   renderRows(byId("workspace-favorites"), favouriteProjects, "favorites");
+  await renderLandRecords();
 }
 
 function makeRecord(detail, name = "") {
@@ -204,17 +279,18 @@ function csvCell(value) {
 }
 
 async function exportCsv() {
-  const [projects, history] = await Promise.all([getAll("projects"), getAll("history")]);
-  const rows = [["Type","Name","Calculator","Inputs","Result","Created"]];
+  const [projects, history, landRecords] = await Promise.all([getAll("projects"), getAll("history"), getAll("landRecords")]);
+  const rows = [["Type","Name","Calculator / Location","Inputs / Area m²","Result / Ownership share","Created"]];
   for (const item of projects) rows.push(["Project",item.name,item.tool,item.inputs,item.result,new Date(item.createdAt).toISOString()]);
   for (const item of history) rows.push(["History",item.title,item.tool,item.inputs,item.result,new Date(item.createdAt).toISOString()]);
+  for (const item of landRecords) rows.push(["Land record",item.name,item.location,item.areaM2,`${item.shareNumerator}/${item.shareDenominator}`,new Date(item.createdAt).toISOString()]);
   downloadFile("ban-ind-land-workspace.csv", rows.map(row => row.map(csvCell).join(",")).join("\r\n"), "text/csv;charset=utf-8");
   setStatus(tr("CSV ফাইল তৈরি হয়েছে।","CSV export prepared."));
 }
 
 async function exportJson() {
-  const [projects, history, favorites] = await Promise.all([getAll("projects"), getAll("history"), getAll("favorites")]);
-  const backup = { schemaVersion: 1, exportedAt: new Date().toISOString(), projects, history, favorites };
+  const [projects, history, favorites, landRecords] = await Promise.all([getAll("projects"), getAll("history"), getAll("favorites"), getAll("landRecords")]);
+  const backup = { schemaVersion: 2, exportedAt: new Date().toISOString(), projects, history, favorites, landRecords };
   downloadFile("ban-ind-land-workspace-backup.json", JSON.stringify(backup, null, 2), "application/json");
   setStatus(tr("JSON Backup ডাউনলোড হয়েছে। নিরাপদ স্থানে রাখুন।","JSON backup downloaded. Keep it somewhere safe."));
 }
@@ -222,10 +298,10 @@ async function exportJson() {
 async function restoreJson(file) {
   if (file.size > 5 * 1024 * 1024) throw new Error(tr("Backup ফাইল ৫ MB-এর বেশি হতে পারবে না।","Backup file must be 5 MB or smaller."));
   const parsed = JSON.parse(await file.text());
-  if (!parsed || parsed.schemaVersion !== 1 || !Array.isArray(parsed.projects) || !Array.isArray(parsed.history) || !Array.isArray(parsed.favorites)) {
+  if (!parsed || ![1, 2].includes(parsed.schemaVersion) || !Array.isArray(parsed.projects) || !Array.isArray(parsed.history) || !Array.isArray(parsed.favorites) || (parsed.schemaVersion === 2 && !Array.isArray(parsed.landRecords))) {
     throw new Error(tr("এটি সমর্থিত Ban-Ind Land Calculator Backup নয়।","This is not a supported Ban-Ind Land Calculator backup."));
   }
-  if (parsed.projects.length > 2000 || parsed.history.length > 5000 || parsed.favorites.length > 2000) {
+  if (parsed.projects.length > 2000 || parsed.history.length > 5000 || parsed.favorites.length > 2000 || (parsed.landRecords?.length || 0) > 2000) {
     throw new Error(tr("Backup-এ অনুমোদিত সীমার চেয়ে বেশি রেকর্ড আছে।","The backup contains more records than this workspace accepts."));
   }
   const idMap = new Map();
@@ -246,6 +322,10 @@ async function restoreJson(file) {
   for (const source of parsed.favorites) {
     const mapped = idMap.get(source?.projectId);
     if (mapped) await put("favorites", { id: mapped, projectId: mapped, createdAt: Date.now() });
+  }
+  for (const source of parsed.landRecords || []) {
+    if (!plainObject(source)) continue;
+    try { await put("landRecords", makeLandRecord(source)); } catch { /* Skip malformed optional records without blocking valid backup data. */ }
   }
   await renderDashboard();
   setStatus(tr("Backup এই ব্রাউজারে Restore হয়েছে। আগের রেকর্ড রাখা হয়েছে।","Backup restored into this browser. Existing records were kept."));
@@ -298,6 +378,24 @@ async function initWorkspace() {
   const reportExportButton = byId("workspace-export-report");
   if (reportExportButton) reportExportButton.addEventListener("click", exportCalculationReport);
   byId("workspace-print").addEventListener("click", () => window.print());
+  byId("workspace-land-save").addEventListener("click", async () => {
+    try {
+      const record = makeLandRecord({
+        name: byId("workspace-land-name").value,
+        location: byId("workspace-land-location").value,
+        areaM2: byId("workspace-land-area").value,
+        shareNumerator: byId("workspace-land-numerator").value,
+        shareDenominator: byId("workspace-land-denominator").value,
+        notes: byId("workspace-land-notes").value
+      });
+      if (!record.name) throw new Error(tr("রেকর্ডের নাম দিন।","Enter a record name."));
+      await put("landRecords", record);
+      for (const field of ["workspace-land-name","workspace-land-location","workspace-land-area","workspace-land-numerator","workspace-land-denominator","workspace-land-notes"]) byId(field).value = "";
+      await renderDashboard();
+      setStatus(tr("Land Record এই ব্রাউজারে সংরক্ষণ হয়েছে।","Land record saved in this browser."));
+    } catch (error) { setStatus(error.message || "Could not save land record.", true); }
+  });
+  byId("workspace-land-search").addEventListener("input", () => renderLandRecords().catch(error => setStatus(error.message, true)));
   byId("workspace-clear-history").addEventListener("click", async () => {
     if (!window.confirm(tr("এই ব্রাউজারে সংরক্ষিত History মুছবেন? Saved Projects থাকবে।","Clear calculation history stored in this browser? Saved projects will remain."))) return;
     await clear("history");
