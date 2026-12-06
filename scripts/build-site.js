@@ -7,7 +7,7 @@ import { BILINGUAL_PAIRS } from "./bilingual-routes.js";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC_FILES = [
   "index.html", "about.html", "contact.html", "privacy.html", "disclaimer.html",
-  "styles.css", "pages.css", "pages.js", "robots.txt", "src", "calculators", "en", "manifest.webmanifest", "service-worker.js", "offline.html", "icons"
+  "styles.css", "pages.css", "pages.js", "robots.txt", "src", "calculators", "en", "hi", "manifest.webmanifest", "service-worker.js", "offline.html", "icons"
 ];
 
 function routeFile(route) {
@@ -21,10 +21,11 @@ function seoHeadLinks(route, baseUrl) {
     `<link rel="canonical" href="${publicUrl(route, baseUrl)}">`,
     `<link rel="icon" type="image/svg+xml" href="${publicUrl("icons/icon.svg", baseUrl)}">`
   ];
-  const pair = BILINGUAL_PAIRS.find(item => item.bn === route || item.en === route);
+  const pair = BILINGUAL_PAIRS.find(item => item.bn === route || item.en === route || item.hi === route);
   if (pair) {
     tags.push(`<link rel="alternate" hreflang="bn" href="${publicUrl(pair.bn, baseUrl)}">`);
     tags.push(`<link rel="alternate" hreflang="en" href="${publicUrl(pair.en, baseUrl)}">`);
+    tags.push(`<link rel="alternate" hreflang="hi" href="${publicUrl(pair.hi, baseUrl)}">`);
   }
   return tags.join("\n  ");
 }
