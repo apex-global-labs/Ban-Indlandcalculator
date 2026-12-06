@@ -371,7 +371,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   await page.locator("#field-from").selectOption("bigha");
   await page.locator("#field-to").selectOption("sqft");
   await page.locator("#calculator-form button[type=submit]").click();
-  assert.match(await page.locator("#result-value").innerText(), /২,৮৮০/);
+  assert.match(await page.locator("#result-value").innerText(), /১৪,৪০০/); // 1 Assam Bigha = 14,400 sq ft.
   assert.match(await page.locator("#result-detail").innerText(), /Assam, India only/);
   // Saved workspace restoration must apply the jurisdiction profile before unit values.
   await page.evaluate(() => window.dispatchEvent(new CustomEvent("landcalc:restore", { detail: {
