@@ -8,7 +8,7 @@
 
 ## 1. Executive result
 
-The application is deployed and the current QA evidence is substantially stronger than the top-level summaries in several older documents. The main issue was documentation drift: README, QA matrix, project-state header, release acceptance and manual checklist continued to describe older draft/pending states after PR #32–#41.
+The application is deployed and the current QA evidence is substantially stronger than the top-level summaries in several older documents. The main issue was documentation drift: README, QA matrix, project-state header, release acceptance and manual checklist continued to describe older draft/pending states after PR #32–#39 and PR #41.
 
 This reconciliation preserves historical run records, establishes a current status overlay and distinguishes automated PASS, user-reported manual PASS, unverified external dependencies and intentionally disabled jurisdiction-dependent features. No calculator source, formula, route registry, regional conversion factor or runtime behavior is changed by this documentation batch.
 
