@@ -49,7 +49,7 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
-      - run: npm install --no-package-lock
+      - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: npm test
         env:
@@ -73,7 +73,7 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
-      - run: npm install --no-package-lock
+      - run: npm ci
       - run: npm run build
         env:
           SITEMAP_BASE_URL: ${{ inputs.site_base_url || 'https://apex-global-labs.github.io/Ban-Indlandcalculator/' }}
@@ -95,7 +95,7 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
-      - run: npm install --no-package-lock
+      - run: npm ci
       - name: Run public GitHub Pages smoke checks
         run: npm run smoke:live
         env:
