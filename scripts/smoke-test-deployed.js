@@ -1,7 +1,7 @@
 import { INDEXABLE_ROUTES, normalizeSitemapBaseUrl } from "./generate-sitemap.js";
 import { BILINGUAL_PAIRS } from "./bilingual-routes.js";
 
-const REQUIRED_ASSETS = ["styles.css", "pages.css", "pages.js", "src/app.js", "src/calculations.js"];
+const REQUIRED_ASSETS = ["styles.css", "pages.css", "pages.js", "src/app.js", "src/calculations.js", "src/hindi-content.js"];
 const CONCURRENCY = 4;
 function assert(condition, message) { if (!condition) throw new Error(message); }
 async function fetchOk(fetchImpl, url, label) {
