@@ -43,7 +43,16 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   const browserType = ({ chromium, firefox, webkit })[process.env.PLAYWRIGHT_BROWSER || "chromium"];
   if (!browserType) throw new Error(`Unsupported PLAYWRIGHT_BROWSER: ${process.env.PLAYWRIGHT_BROWSER}`);
   browser = await browserType.launch({ headless: true });
-  t.after(async () => { await browser?.close(); await new Promise(resolve => server?.close(resolve)); });
+  t.after(async () => {
+    await browser?.close();
+    if (server?.listening) {
+      const closed = new Promise((resolve, reject) => {
+        server.close(error => error ? reject(error) : resolve());
+      });
+      server.closeAllConnections?.();
+      await closed;
+    }
+  });
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await page.addInitScript(() => {
     Object.defineProperty(navigator, "clipboard", {
@@ -146,7 +155,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
       assert.ok(staticDescription.length >= 50, lang + " " + slug + " must have a useful source-level meta description");
       staticSeoTitles.add(staticTitle);
       staticSeoDescriptions.add(staticDescription);
-      await page.goto(new URL(pathPrefix + slug + ".html", baseUrl).toString());
+      await page.goto(new URL(pathPrefix + slug + ".html", baseUrl).toString(), { waitUntil: "domcontentloaded" });
       await page.locator("#tool-title").waitFor();
       assert.equal(await page.locator("html").getAttribute("lang"), lang);
       assert.equal(await page.locator("body").getAttribute("data-tool"), tool);
@@ -1018,7 +1027,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     ["privacy.html", "গোপনীয়তা নীতি"],
     ["disclaimer.html", "ব্যবহারের শর্ত ও দায়মুক্তি"]
   ]) {
-    await page.goto(`${baseUrl}/${path}`);
+    await page.goto(`${baseUrl}/${path}`, { waitUntil: "domcontentloaded" });
     await page.locator('main [data-language-content="bn"] h1').waitFor();
     assert.equal(await page.locator('main [data-language-content="bn"] h1').innerText(), heading, `${path} should expose its Bengali page heading`);
     assert.equal(await page.locator('a[href="./index.html"]').count() > 0, true, `${path} should link back home`);
@@ -1084,7 +1093,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     "hi/calculators/quadrilateral-area.html",
     "hi/calculators/ownership-share.html"
   ]) {
-    await page.goto(`${baseUrl}/${route}`);
+    await page.goto(`${baseUrl}/${route}`, { waitUntil: "domcontentloaded" });
     const hrefs = await page.locator("a[href]").evaluateAll(anchors =>
       anchors.map(anchor => anchor.getAttribute("href")).filter(Boolean));
     for (const href of hrefs) {
@@ -1120,7 +1129,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   // The sitemap allowlist is the single source of truth for route coverage.
   for (const route of INDEXABLE_ROUTES) {
     const target = projectSite + route;
-    const response = await page.goto(target);
+    const response = await page.goto(target, { waitUntil: "domcontentloaded" });
     assert.equal(response?.status(), 200, `Project-site route should return HTTP 200: ${route || "(homepage)"}`);
     const language = await page.locator("html").getAttribute("lang");
     assert.ok(language === "bn" || language === "en" || language === "hi", `Route should declare a supported language: ${route}`);
