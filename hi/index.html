@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12372a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta id="meta-description" name="description" content="भूमि का क्षेत्रफल निकालें, वर्ग मीटर, वर्ग फुट, एकड़ और हेक्टेयर में रूपांतरण करें तथा स्पष्ट सूत्रों से हिस्सेदारी का अनुमान लगाएँ।">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ban-Ind Land Calculator Pro">
+  <meta property="og:title" content="Ban-Ind Land Calculator Pro | भूमि क्षेत्रफल कैलकुलेटर">
+  <meta property="og:description" content="भूमि का क्षेत्रफल निकालें, वर्ग मीटर, वर्ग फुट, एकड़ और हेक्टेयर में रूपांतरण करें तथा स्पष्ट सूत्रों से हिस्सेदारी का अनुमान लगाएँ।">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Ban-Ind Land Calculator Pro | भूमि क्षेत्रफल कैलकुलेटर">
+  <meta name="twitter:description" content="भूमि का क्षेत्रफल निकालें, वर्ग मीटर, वर्ग फुट, एकड़ और हेक्टेयर में रूपांतरण करें तथा स्पष्ट सूत्रों से हिस्सेदारी का अनुमान लगाएँ।">
+  <title>Ban-Ind Land Calculator Pro | भूमि क्षेत्रफल कैलकुलेटर</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" media="(max-width: 700px)" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=optional"></noscript>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="module" src="../src/app.js"></script>
+  <script type="module" src="../src/workspace.js"></script>
+  <script type="module" src="../src/pwa.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Ban-Ind Land Calculator Pro",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "inLanguage":"hi",
+    "description": "Free bilingual land calculation tools for area conversion, rectangle, triangle, quadrilateral and ownership share estimates."
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Ban-Ind Land Calculator Pro home">
+      <span class="brand-mark" aria-hidden="true">ভূ</span>
+      <span><strong>Ban-Ind Land Calculator</strong><small>Clear and practical land calculations</small></span>
+    </a>
+    <div class="header-actions">
+      <button id="language-toggle" class="quiet-button" type="button" aria-label="Switch language">বাংলা</button>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Change theme">◐</button>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="eyebrow">BANGLADESH & INDIA • LAND TOOLS</p>
+        <h1 data-i18n="heroTitle">Calculate land area with clarity</h1>
+        <p data-i18n="heroText">Calculate rectangles, triangles, area-unit conversions and ownership shares in one place.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="plot-outline"><span></span><span></span><span></span><span></span></div>
+        <div class="plot-label">LAND<br>MEASURE</div>
+      </div>
+    </section>
+
+    <section class="notice" role="note">
+      <span aria-hidden="true">ⓘ</span>
+      <p data-i18n="notice">Results are preliminary estimates. Verify boundaries, deeds and legal measurements with a qualified surveyor or relevant authority before relying on them.</p>
+    </section>
+
+    <section class="section-heading">
+      <div><p class="eyebrow" data-i18n="coreTools">CORE TOOLS</p><h2 data-i18n="chooseTool">Essential calculators</h2></div>
+      <span class="tool-count" id="tool-count">13 tools</span>
+    </section>
+
+    <nav class="tool-tabs" aria-label="Calculator tools" id="tool-tabs">
+      <button class="tool-tab active" data-tool="converter" type="button"><span>⇄</span><b data-i18n="tabConverter">Area converter</b></button>
+      <button class="tool-tab" data-tool="rectangle" type="button"><span>▱</span><b data-i18n="tabRectangle">Rectangle area</b></button>
+      <button class="tool-tab" data-tool="triangle" type="button"><span>△</span><b data-i18n="tabTriangle">Triangle area</b></button>
+      <button class="tool-tab" data-tool="quadrilateral" type="button"><span>◇</span><b data-i18n="tabQuad">Four sides + diagonal</b></button>
+      <button class="tool-tab" data-tool="ownership" type="button"><span>◉</span><b data-i18n="tabOwnership">Ownership share</b></button>
+      <button class="tool-tab" data-tool="polygon" type="button"><span>⬠</span><b data-i18n="tabPolygon">Polygon area</b></button>
+      <button class="tool-tab" data-tool="perimeter" type="button"><span>↔</span><b data-i18n="tabPerimeter">Plot perimeter</b></button>
+      <button class="tool-tab" data-tool="rectPerimeter" type="button"><span>↔</span><b data-i18n="tabRectPerimeter">Rectangle perimeter</b></button>
+      <button class="tool-tab" data-tool="plotPrice" type="button"><span>৳</span><b data-i18n="tabPlotPrice">Plot price comparison</b></button>
+      <button class="tool-tab" data-tool="mapScale" type="button"><span>⌖</span><b data-i18n="tabMapScale">Map scale</b></button>
+      <button class="tool-tab" data-tool="circleArea" type="button"><span>◯</span><b data-i18n="tabCircleArea">Circle area</b></button>
+      <button class="tool-tab" data-tool="trapezoidArea" type="button"><span>▱</span><b data-i18n="tabTrapezoidArea">Trapezoid area</b></button>
+      <button class="tool-tab" data-tool="multiPlotArea" type="button"><span>Σ</span><b data-i18n="tabMultiPlotArea">Multiple plot area total</b></button>
+    </nav>
+
+    <section class="calculator-panel">
+      <div class="panel-intro"><div><p class="eyebrow" id="tool-kicker">AREA CONVERTER</p><h2 id="tool-title">Area unit converter</h2></div><span class="panel-icon" id="tool-icon">⇄</span></div>
+      <p class="tool-description" id="tool-description">Convert a known area into another supported area unit.</p>
+      <form id="calculator-form" novalidate></form>
+      <div id="result" class="result-card" role="status" aria-live="polite" aria-atomic="true">
+        <span class="result-label" data-i18n="resultLabel">Calculated result</span>
+        <strong id="result-value">—</strong>
+        <span id="result-detail" class="result-detail" data-i18n="resultHint">Enter values to calculate</span>
+      </div>
+    </section>
+
+    <section class="workspace-section" id="workspace" aria-labelledby="workspace-title">
+      <div class="workspace-heading"><div><p class="eyebrow">LOCAL • PRIVATE</p><h2 id="workspace-title" data-i18n="workspaceTitle">My Land Calculator Workspace</h2></div><div class="workspace-heading-actions"><span class="workspace-local-badge" data-i18n="workspaceBadge">This browser only</span><button class="secondary-button" id="pwa-install" type="button" hidden>Install app</button></div></div>
+      <p class="workspace-intro" data-i18n="workspaceIntro">When enabled, Saved Projects, History and Favorites stay in this browser on this device. No account is required and nothing is uploaded to an app server.</p><p id="pwa-status" class="workspace-message" role="status" aria-live="polite"></p>
+      <button class="primary-button" id="workspace-enable" type="button" data-i18n="workspaceEnable">Enable local workspace</button>
+      <div id="workspace-panel" hidden>
+        <div class="workspace-save-row"><label for="workspace-project-name"><span data-i18n="workspaceProjectName">Project name</span></label><input id="workspace-project-name" type="text" maxlength="120" placeholder="e.g. North-side plot" data-i18n-placeholder="workspaceProjectPlaceholder"><button class="primary-button" id="workspace-save" type="button" data-i18n="workspaceSaveProject">Save current calculation</button></div>
+        <div class="workspace-stats" aria-label="Workspace summary">
+          <div><strong id="workspace-project-count">0</strong><span data-i18n="workspaceProjectCount">Saved Projects</span></div><div><strong id="workspace-history-count">0</strong><span data-i18n="workspaceHistoryCount">History</span></div><div><strong id="workspace-favorite-count">0</strong><span data-i18n="workspaceFavoriteCount">Favorites</span></div>
+        </div>
+        <section class="workspace-land-dashboard" aria-labelledby="workspace-land-title">
+          <h3 id="workspace-land-title" data-i18n="workspaceLandTitle">My land records</h3>
+          <p class="workspace-intro" data-i18n="workspaceLandIntro">Save a record label, location, area and your fractional share. All information stays in this browser; this does not verify deeds or legal ownership.</p>
+          <div class="workspace-land-form">
+            <input id="workspace-land-edit-id" type="hidden" value="">
+            <label for="workspace-land-name"><span data-i18n="workspaceLandName">Record name</span><input id="workspace-land-name" maxlength="120" required></label>
+            <label for="workspace-land-location"><span data-i18n="workspaceLandLocation">Area / location</span><input id="workspace-land-location" maxlength="160"></label>
+            <label for="workspace-land-area"><span data-i18n="workspaceLandArea">Total area (m²)</span><input id="workspace-land-area" type="number" min="0.000001" max="1000000000000" step="any" required></label>
+            <label for="workspace-land-numerator"><span data-i18n="workspaceLandNumerator">Your share numerator</span><input id="workspace-land-numerator" type="number" min="0" max="1000000000" step="1" value="1" required></label>
+            <label for="workspace-land-denominator"><span data-i18n="workspaceLandDenominator">Total share denominator</span><input id="workspace-land-denominator" type="number" min="1" max="1000000000" step="1" value="1" required></label>
+            <label for="workspace-land-notes"><span data-i18n="workspaceLandNotes">Notes (optional)</span><input id="workspace-land-notes" maxlength="500"></label>
+            <button class="primary-button" id="workspace-land-save" type="button" data-i18n="workspaceLandSave">Save land record</button>
+            <button class="secondary-button" id="workspace-land-cancel" type="button" data-i18n="workspaceLandCancel" hidden>Cancel editing</button>
+          </div>
+          <div class="workspace-land-stats" aria-label="Land record totals">
+            <div><strong id="workspace-land-count">0</strong><span data-i18n="workspaceLandCount">Records</span></div>
+            <div><strong id="workspace-land-total">0 m²</strong><span data-i18n="workspaceLandTotal">Total area</span></div>
+            <div><strong id="workspace-owned-total">0 m²</strong><span data-i18n="workspaceOwnedTotal">Total owned share area</span></div>
+          </div>
+          <label class="workspace-land-search" for="workspace-land-search"><span data-i18n="workspaceLandSearch">Search records</span><input id="workspace-land-search" type="search" maxlength="120" placeholder="Name, location or notes" data-i18n-placeholder="workspaceLandSearchPlaceholder"></label>
+          <div id="workspace-land-records"></div>
+        </section>
+        <div class="workspace-grid">
+          <section><h3 data-i18n="workspaceSavedProjects">Saved Projects</h3><div id="workspace-projects"></div></section>
+          <section><h3 data-i18n="workspaceRecentHistory">Recent History</h3><div id="workspace-history"></div></section>
+          <section><h3 data-i18n="workspaceFavorites">Favorites</h3><div id="workspace-favorites"></div></section>
+        </div>
+        <div class="workspace-tools"><button class="secondary-button" id="workspace-export-csv" type="button" data-i18n="workspaceExportCsv">Export CSV</button><button class="secondary-button" id="workspace-export-json" type="button" data-i18n="workspaceJsonBackup">JSON backup</button><label class="secondary-button workspace-file-label" for="workspace-import-json"><span data-i18n="workspaceRestoreJson">Restore JSON</span><input id="workspace-import-json" type="file" accept="application/json,.json"></label><button class="secondary-button" id="workspace-print" type="button" data-i18n="workspacePrint">Print / Save PDF</button><button class="secondary-button" id="workspace-clear-history" type="button" data-i18n="workspaceClearHistory">Clear history</button></div>
+      </div>
+      <p id="workspace-message" class="workspace-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="how-section">
+      <h2 data-i18n="howTitle">About this calculation</h2>
+      <p id="formula-explanation">Formula: result = input area × source unit m² factor ÷ target unit m² factor. Supported units are square metre, square foot, acre and hectare.</p>
+    </section>
+    <section class="how-section" aria-labelledby="example-title">
+      <h2 id="example-title" data-i18n="exampleTitle">Worked example</h2>
+      <p id="worked-example">Example: 1 acre = 43,560 square feet. Conversion is limited to the supported, defined units.</p>
+    </section>
+    <section class="how-section" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-i18n="faqTitle">Frequently asked questions</h2>
+      <h3 id="faq-question">Can I convert Katha and Bigha here?</h3>
+      <p id="faq-answer">Not yet. These units vary by region and will be added only after reliable jurisdiction-specific definitions are verified.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>Ban-Ind Land Calculator Pro</strong><p data-i18n="footerLine">An independent land calculation tool for Bangladesh and India.</p>
+      <nav class="footer-links" aria-label="Information and policies">
+        <a href="../about.html?lang=en">About</a><a href="../contact.html?lang=en">Contact</a>
+        <a href="../privacy.html?lang=en">Privacy</a><a href="../disclaimer.html?lang=en">Disclaimer</a><a href="../index.html">বাংলা</a>
+      </nav>
+      <nav class="footer-links" aria-label="Calculators"><a href="./calculators/area-converter.html">Area converter</a><a href="./calculators/rectangle-area.html">Rectangle area</a><a href="./calculators/triangle-area.html">Triangle area</a><a href="./calculators/quadrilateral-area.html">Quadrilateral area</a><a href="./calculators/ownership-share.html">Ownership share</a><a href="./calculators/polygon-area.html">Polygon area</a><a href="./calculators/plot-perimeter.html">Plot perimeter</a><a href="./calculators/rect-perimeter.html">Rectangle perimeter</a><a href="./calculators/plot-price-comparison.html">Plot price comparison</a><a href="./calculators/map-scale.html">Map scale</a><a href="./calculators/circle-area.html">Circle area</a><a href="./calculators/trapezoid-area.html">Trapezoid area</a><a href="./calculators/multi-plot-area.html">Multiple plot area</a></nav>
+    </div>
+    <p class="footer-meta">© <span id="year"></span> <span data-i18n="maintainer">Ban-Ind Land Calculator Pro</span></p>
+  </footer>
+</body>
+</html>
