@@ -14,3 +14,11 @@ export const BILINGUAL_PAIRS = Object.freeze([
   { name: "trapezoid area", bn: "calculators/trapezoid-area.html", en: "en/calculators/trapezoid-area.html", hi: "hi/calculators/trapezoid-area.html", tool: "trapezoidArea" },
   { name: "multiple plot area", bn: "calculators/multi-plot-area.html", en: "en/calculators/multi-plot-area.html", hi: "hi/calculators/multi-plot-area.html", tool: "multiPlotArea" }
 ]);
+
+
+export const POLICY_PAGE_PAIRS = Object.freeze([
+  { name: "about", bn: "about.html", en: "about.html?lang=en", hi: "hi/about.html" },
+  { name: "contact", bn: "contact.html", en: "contact.html?lang=en", hi: "hi/contact.html" },
+  { name: "privacy", bn: "privacy.html", en: "privacy.html?lang=en", hi: "hi/privacy.html" },
+  { name: "disclaimer", bn: "disclaimer.html", en: "disclaimer.html?lang=en", hi: "hi/disclaimer.html" }
+]);

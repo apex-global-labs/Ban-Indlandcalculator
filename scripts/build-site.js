@@ -2,7 +2,7 @@ import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildSitemapXml, INDEXABLE_ROUTES, normalizeSitemapBaseUrl } from "./generate-sitemap.js";
-import { BILINGUAL_PAIRS } from "./bilingual-routes.js";
+import { BILINGUAL_PAIRS, POLICY_PAGE_PAIRS } from "./bilingual-routes.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC_FILES = [
@@ -21,7 +21,7 @@ function seoHeadLinks(route, baseUrl) {
     `<link rel="canonical" href="${publicUrl(route, baseUrl)}">`,
     `<link rel="icon" type="image/svg+xml" href="${publicUrl("icons/icon.svg", baseUrl)}">`
   ];
-  const pair = BILINGUAL_PAIRS.find(item => item.bn === route || item.en === route || item.hi === route);
+  const pair = BILINGUAL_PAIRS.find(item => item.bn === route || item.en === route || item.hi === route) || POLICY_PAGE_PAIRS.find(item => item.bn === route || item.hi === route);
   if (pair) {
     tags.push(`<link rel="alternate" hreflang="bn" href="${publicUrl(pair.bn, baseUrl)}">`);
     tags.push(`<link rel="alternate" hreflang="en" href="${publicUrl(pair.en, baseUrl)}">`);

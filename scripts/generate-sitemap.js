@@ -47,7 +47,11 @@ export const INDEXABLE_ROUTES = Object.freeze([
   "about.html",
   "contact.html",
   "privacy.html",
-  "disclaimer.html"
+  "disclaimer.html",
+  "hi/about.html",
+  "hi/contact.html",
+  "hi/privacy.html",
+  "hi/disclaimer.html"
 ]);
 
 const EXPECTED_HOST = "apex-global-labs.github.io";

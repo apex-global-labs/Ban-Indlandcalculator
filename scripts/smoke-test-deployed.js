@@ -1,5 +1,5 @@
 import { INDEXABLE_ROUTES, normalizeSitemapBaseUrl } from "./generate-sitemap.js";
-import { BILINGUAL_PAIRS } from "./bilingual-routes.js";
+import { BILINGUAL_PAIRS, POLICY_PAGE_PAIRS } from "./bilingual-routes.js";
 
 const REQUIRED_ASSETS = ["styles.css", "pages.css", "pages.js", "src/app.js", "src/calculations.js", "src/hindi-content.js"];
 const CONCURRENCY = 4;
@@ -42,7 +42,7 @@ export async function runLiveSmokeTest({ baseUrl, fetchImpl = fetch, concurrency
           assert(canonical[0] === item.url, `${item.label}: canonical mismatch (${canonical[0]})`);
           const language = item.route.startsWith("en/") ? "en" : item.route.startsWith("hi/") ? "hi" : "bn";
           assert(new RegExp(`<html\\b[^>]*\\blang=["']${language}["']`, "i").test(html), `${item.label}: expected html lang=${language}`);
-          const pair = BILINGUAL_PAIRS.find(candidate => candidate.bn === item.route || candidate.en === item.route || candidate.hi === item.route);
+          const pair = BILINGUAL_PAIRS.find(candidate => candidate.bn === item.route || candidate.en === item.route || candidate.hi === item.route) || POLICY_PAGE_PAIRS.find(candidate => candidate.bn === item.route || candidate.hi === item.route);
           if (pair) {
             const alternates = [...html.matchAll(/<link\s+rel=["']alternate["']\s+hreflang=["'](bn|en|hi)["']\s+href=["']([^"']+)["'][^>]*>/gi)].map(match => [match[1], match[2]]);
             const expected = [["bn", new URL(pair.bn, base).href], ["en", new URL(pair.en, base).href], ["hi", new URL(pair.hi, base).href]];
