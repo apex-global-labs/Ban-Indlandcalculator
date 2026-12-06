@@ -270,7 +270,7 @@ function applyLanguage(){
   const languageButton = document.querySelector("#language-toggle");
   const languageLabel = localized("English","हिन्दी","বাংলা");
   languageButton.textContent = languageLabel;
-  languageButton.setAttribute("aria-label", localized("Switch language to English","भाषा हिन्दी में बदलें","भाषा बंगला में बदलें"));
+  languageButton.setAttribute("aria-label", localized("ভাষা ইংরেজিতে বদলান","Change language to Hindi","भाषा बंगाली में बदलें"));
   document.querySelector("#tool-count").textContent=t("toolCount");
   const searchInput=document.querySelector("#tool-search");
   if(searchInput) searchInput.placeholder=t("toolSearchPlaceholder");
@@ -342,7 +342,7 @@ function renderTool(){
     const status=document.createElement("p");status.id="plot-status";status.className="plot-status";status.setAttribute("role","status");status.setAttribute("aria-live","polite");
     const notice=document.createElement("small");notice.className="plot-disclaimer";notice.textContent=t("plotNotice");
     designer.append(heading,hint,keyboardHint,svg,status,notice);
-    const previewButton=document.createElement("button");previewButton.type="button";previewButton.className="secondary-button plot-3d-open";previewButton.textContent=localized("इंटरैक्टिव 3D पूर्वावलोकन चालू करें","Load interactive 3D preview","इंटरैक्टिव 3D पूर्वावलोकन चालू करें");
+    const previewButton=document.createElement("button");previewButton.type="button";previewButton.className="secondary-button plot-3d-open";previewButton.textContent=localized("ইন্টারঅ্যাকটিভ 3D preview চালু করুন","Load interactive 3D preview","इंटरैक्टिव 3D पूर्वावलोकन चालू करें");
     const previewHost=document.createElement("div");previewHost.className="plot-3d-host";previewHost.id="plot-3d-host";
     previewButton.addEventListener("click",async()=>{
       previewButton.disabled=true;
@@ -352,7 +352,7 @@ function renderTool(){
         previewButton.hidden=true;
       }catch(error){
         previewButton.disabled=false;
-        const failure=document.createElement("p");failure.className="plot-3d-status";failure.setAttribute("role","alert");failure.textContent=localized("3D पूर्वावलोकन लोड नहीं हो सका। कृपया फिर प्रयास करें।","The 3D preview could not be loaded. Please retry.","3D पूर्वावलोकन लोड नहीं हो सका। कृपया फिर प्रयास करें।");previewHost.replaceChildren(failure);
+        const failure=document.createElement("p");failure.className="plot-3d-status";failure.setAttribute("role","alert");failure.textContent=localized("3D preview চালু হয়নি। আবার চেষ্টা করুন।","The 3D preview could not be loaded. Please retry.","3D पूर्वावलोकन लोड नहीं हो सका। कृपया फिर प्रयास करें।");previewHost.replaceChildren(failure);
       }
     });
     designer.append(previewButton,previewHost);form.append(designer);
@@ -604,7 +604,7 @@ form.addEventListener("submit",event=>{
     }
     if(activeTool==="rectPerimeter"){
       value=rectangularPerimeter(read("length"),read("width"));
-      showResult(`${number(value)} m`,localized("आयताकार प्लॉट की कुल परिमिति","Total rectangular plot perimeter","आयताकार प्लॉट की कुल परिमिति"));return;
+      showResult(`${number(value)} m`,localized("আয়তাকার জমির মোট পরিসীমা","Total rectangular plot perimeter","आयताकार प्लॉट की कुल परिमिति"));return;
     }
     if(activeTool==="mapScale"){
       const distance=mapScaleGroundDistance(read("mapLength"),read("scaleDenominator"));
@@ -612,11 +612,11 @@ form.addEventListener("submit",event=>{
     }
     if(activeTool==="circleArea"){
       value=circleArea(read("radius"));
-      showResult(`${number(value)} m²`,localized("वृत्त का क्षेत्रफल • π × r²","Circular area • π × r²","वृत्त का क्षेत्रफल • π × r²"));return;
+      showResult(`${number(value)} m²`,localized("বৃত্তাকার ক্ষেত্রফল • π × r²","Circular area • π × r²","वृत्त का क्षेत्रफल • π × r²"));return;
     }
     if(activeTool==="trapezoidArea"){
       value=trapezoidArea(read("parallelSideA"),read("parallelSideB"),read("height"));
-      showResult(`${number(value)} m²`,localized("समलंब का क्षेत्रफल","Trapezoid area","समलंब का क्षेत्रफल"));return;
+      showResult(`${number(value)} m²`,localized("ট্রাপিজিয়ামের ক্ষেত্রফল","Trapezoid area","समलंब का क्षेत्रफल"));return;
     }
     if(activeTool==="multiPlotArea"){
       const plotInputs=[...form.querySelectorAll('input[name^="plotArea"]')];
@@ -632,12 +632,12 @@ form.addEventListener("submit",event=>{
         return;
       }
       value=aggregatePlotAreas(areas);
-      showResult(`${number(value)} m²`,localized(`${areas.length} प्लॉटों का कुल क्षेत्रफल`, `Combined area of ${areas.length} plots`, `${areas.length} प्लॉटों का कुल क्षेत्रफल`));return;
+      showResult(`${number(value)} m²`,localized(`${areas.length}টি প্লটের মোট ক্ষেত্রফল`, `Combined area of ${areas.length} plots`, `${areas.length} प्लॉटों का कुल क्षेत्रफल`));return;
     }
     if(activeTool==="plotPrice"){
       const comparison=plotPriceComparison(read("areaA"),read("priceA"),read("areaB"),read("priceB"));
-      const winner=comparison.lowerCostPlot==="equal"?(localized("दोनों प्लॉटों की प्रति m² कीमत समान है","Both plots have the same unit price","दोनों प्लॉटों की प्रति m² कीमत समान है")):(localized(`प्रति m² कम कीमत: प्लॉट ${comparison.lowerCostPlot}`,`Lower price per m²: Plot ${comparison.lowerCostPlot}`,`प्रति m² कम कीमत: प्लॉट ${comparison.lowerCostPlot}`));
-      showResult(`${number(comparison.pricePerSquareMetreA)} /m² vs ${number(comparison.pricePerSquareMetreB)} /m²`,`${winner} • ${localized("अंतर","Difference","अंतर")}: ${number(comparison.differencePerSquareMetre)} /m²`);return;
+      const winner=comparison.lowerCostPlot==="equal"?(localized("দুই প্লটের প্রতি m² দাম সমান","Both plots have the same unit price","दोनों प्लॉटों की प्रति m² कीमत समान है")):(localized(`প্রতি m² হিসেবে তুলনামূলক কম দাম: প্লট ${comparison.lowerCostPlot}`,`Lower price per m²: Plot ${comparison.lowerCostPlot}`,`प्रति m² कम कीमत: प्लॉट ${comparison.lowerCostPlot}`));
+      showResult(`${number(comparison.pricePerSquareMetreA)} /m² vs ${number(comparison.pricePerSquareMetreB)} /m²`,`${winner} • ${localized("পার্থক্য","Difference","अंतर")}: ${number(comparison.differencePerSquareMetre)} /m²`);return;
     }
     if(activeTool==="rectangle"){
       value=rectangleArea(read("length"),read("width"));detail=`${t("area")}: ${number(value)} m²`;
@@ -649,7 +649,7 @@ form.addEventListener("submit",event=>{
       value=polygonArea(Array.from({length:polygonVertexCount},(_,i)=>i+1).map(n=>({x:readCoordinate("x"+n),y:readCoordinate("y"+n)})));detail=`${t("area")}: ${number(value)} m²`;
     }else if(activeTool==="perimeter"){
       value=polygonPerimeter([1,2,3,4].map(n=>read("side"+n)));
-      showResult(`${number(value)} m`,localized("कुल सीमा लंबाई","Total boundary length","कुल सीमा लंबाई"));return;
+      showResult(`${number(value)} m`,localized("মোট সীমানার দৈর্ঘ্য","Total boundary length","कुल सीमा लंबाई"));return;
     }else{
       const result=ownershipArea(read("totalArea"),read("numerator"),read("denominator"));
       showResult(`${number(result.area)} m²`,`${t("owned")}: ${number(result.area)} m² • ${t("percent")}: ${number(result.percentage,2)}%`);
