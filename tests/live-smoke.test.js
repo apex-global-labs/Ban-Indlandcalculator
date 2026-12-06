@@ -4,7 +4,7 @@ import { runLiveSmokeTest } from "../scripts/smoke-test-deployed.js";
 import { INDEXABLE_ROUTES, buildSitemapXml } from "../scripts/generate-sitemap.js";
 import { BILINGUAL_PAIRS } from "../scripts/bilingual-routes.js";
 const base = "https://apex-global-labs.github.io/Ban-Indlandcalculator/";
-const assets = ["styles.css", "pages.css", "pages.js", "src/app.js", "src/calculations.js"];
+const assets = ["styles.css", "pages.css", "pages.js", "src/app.js", "src/calculations.js", "src/hindi-content.js"];
 function fixtureFetch({ missingRoute = null, badCanonical = null, badSitemap = false } = {}) {
   return async input => {
     const url = new URL(input);
@@ -16,10 +16,10 @@ function fixtureFetch({ missingRoute = null, badCanonical = null, badSitemap = f
     if (route === null || route === missingRoute) return new Response("not found", { status: 404, headers: { "content-type": "text/plain" } });
     if (assets.includes(route)) return new Response("fixture", { status: 200, headers: { "content-type": route.endsWith(".css") ? "text/css" : "text/javascript" } });
     if (INDEXABLE_ROUTES.includes(route)) {
-      const lang = route.startsWith("en/") ? "en" : "bn";
+      const lang = route.startsWith("en/") ? "en" : route.startsWith("hi/") ? "hi" : "bn";
       const canonical = route === badCanonical ? "https://example.com/wrong" : url.href;
-      const pair = BILINGUAL_PAIRS.find(item => item.bn === route || item.en === route);
-      const alternates = pair ? `<link rel="alternate" hreflang="bn" href="${new URL(pair.bn, base).href}"><link rel="alternate" hreflang="en" href="${new URL(pair.en, base).href}">` : "";
+      const pair = BILINGUAL_PAIRS.find(item => item.bn === route || item.en === route || item.hi === route);
+      const alternates = pair ? `<link rel="alternate" hreflang="bn" href="${new URL(pair.bn, base).href}"><link rel="alternate" hreflang="en" href="${new URL(pair.en, base).href}"><link rel="alternate" hreflang="hi" href="${new URL(pair.hi, base).href}">` : "";
       const html = `<!doctype html><html lang="${lang}"><head><link rel="canonical" href="${canonical}">${alternates}</head><body>fixture</body></html>`;
       return new Response(html, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
     }
@@ -28,7 +28,7 @@ function fixtureFetch({ missingRoute = null, badCanonical = null, badSitemap = f
 }
 test("live smoke gate verifies all allowlisted pages, 5 assets and sitemap", async () => {
   const result = await runLiveSmokeTest({ baseUrl: base, fetchImpl: fixtureFetch() });
-  assert.deepEqual(result, { baseUrl: base, checkedPages: 32, checkedAssets: 5, sitemapUrls: 32 });
+  assert.deepEqual(result, { baseUrl: base, checkedPages: 46, checkedAssets: 6, sitemapUrls: 46 });
 });
 test("live smoke gate fails when a published route is missing", async () => {
   await assert.rejects(runLiveSmokeTest({ baseUrl: base, fetchImpl: fixtureFetch({ missingRoute: "calculators/polygon-area.html" }) }), /expected HTTP 200, received 404/);
@@ -37,7 +37,7 @@ test("live smoke gate fails on incorrect canonical metadata", async () => {
   await assert.rejects(runLiveSmokeTest({ baseUrl: base, fetchImpl: fixtureFetch({ badCanonical: "en/calculators/area-converter.html" }) }), /canonical mismatch/);
 });
 test("live smoke gate fails when sitemap includes an unapproved URL", async () => {
-  await assert.rejects(runLiveSmokeTest({ baseUrl: base, fetchImpl: fixtureFetch({ badSitemap: true }) }), /expected 32 URLs, found 33/);
+  await assert.rejects(runLiveSmokeTest({ baseUrl: base, fetchImpl: fixtureFetch({ badSitemap: true }) }), /expected 46 URLs, found 47/);
 });
 test("live smoke gate rejects unverified project hosts", async () => {
   await assert.rejects(runLiveSmokeTest({ baseUrl: "https://example.com/", fetchImpl: fixtureFetch() }), /host must be/);
