@@ -19,7 +19,7 @@ function extractTitle(html) {
   return start >= 0 && end > start ? html.slice(start + 7, end).trim() : "";
 }
 
-test("all bilingual SEO mapping pairs resolve to existing pages with correct language", async () => {
+test("all trilingual SEO mapping groups resolve to existing pages with correct language", async () => {
   const allTitles = new Set();
 
   for (const pair of BILINGUAL_PAIRS) {
@@ -44,6 +44,7 @@ test("all bilingual SEO mapping pairs resolve to existing pages with correct lan
     assert.notEqual(hiTitle, bnTitle, pair.name + " Hindi and Bengali titles must be distinct");
     assert.ok(!allTitles.has(bnTitle), "Duplicate Bengali title: " + bnTitle);
     assert.ok(!allTitles.has(enTitle), "Duplicate English title: " + enTitle);
+    assert.ok(!allTitles.has(hiTitle), "Duplicate Hindi title: " + hiTitle);
     allTitles.add(bnTitle);
     allTitles.add(enTitle);
     allTitles.add(hiTitle);
@@ -69,7 +70,7 @@ test("all bilingual SEO mapping pairs resolve to existing pages with correct lan
   }
 });
 
-test("bilingual route mapping excludes query-string language variants", () => {
+test("localized route mapping excludes query-string language variants", () => {
   for (const pair of BILINGUAL_PAIRS) {
     assert.ok(!pair.bn.includes("?") && !pair.en.includes("?") && !pair.hi.includes("?"), pair.name + " mapping must use dedicated static routes");
     assert.ok(!pair.bn.includes("#") && !pair.en.includes("#") && !pair.hi.includes("#"), pair.name + " mapping must not contain fragments");
