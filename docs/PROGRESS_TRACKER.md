@@ -52,12 +52,12 @@ The full evidence mapping and limitations are in docs/ADVANCED_SCOPE_EVIDENCE_AU
 **Branch:** main (PR #1 merged; feature branch retained for traceability)  
 **Measurement:** Partial points are awarded only against explicitly listed, evidence-backed subcriteria. These are implementation-work percentages, not release approval.
 
-## Authoritative progress snapshot — 2026-12-06
+## Current authoritative progress snapshot — 2026-12-06
 
 This snapshot supersedes older dated progress statements later in the chronological evidence ledger. Older figures are retained as historical checkpoints only.
 
-- Core Release Work: **27.5 / 60 = 45.83%**
-- Full Product Vision: **47.0 / 100 = 47.00%**
+- Core Release Work: **29.5 / 60 = 49.17%**
+- Full Product Vision: **49.0 / 100 = 49.00%**
 - Verified complete work packages: **1** (Extended calculator suite)
 - PR #32–#48 implementation, QA, deployment and documentation evidence is recorded in the current QA/release documents. It does not independently satisfy every weighted package subcriterion.
 - Physical-device and assistive-technology acceptance is USER-REPORTED VERIFIED PASS; it does not automatically complete the weighted accessibility package.
