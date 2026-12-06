@@ -34,7 +34,8 @@ function replaceMetaContent(html, attribute, key, value) {
 function localizeHindiCalculatorHtml(html, tool) {
   const content = HINDI_TOOL_CONTENT[tool];
   if (!content) throw new Error("Missing Hindi calculator content for " + tool);
-  const suffix = tool[0].toUpperCase() + tool.slice(1);
+  // The quadrilateral calculator uses the established "Quad" translation key.
+  const suffix = tool === "quadrilateral" ? "Quad" : tool[0].toUpperCase() + tool.slice(1);
   const description = HINDI_UI["desc" + suffix];
   const formula = HINDI_UI["formula" + suffix];
   if (!description || !formula) throw new Error("Missing Hindi description or formula for " + tool);
