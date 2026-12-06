@@ -89,7 +89,7 @@ const fixtures = [
 ];
 
 function normalizedNumber(text) {
-  const ascii = String(text).replace(/[০-৯]/g, digit => String("০১২৩৪৫৬৭৮৯".indexOf(digit)));
+  const ascii = String(text).replace(/[০-৯]/g, digit => String("০১২৩৪৫৬৭৮৯".indexOf(digit))).replace(/[०-९]/g, digit => String("०१२३४५६७८९".indexOf(digit)));
   const compact = ascii.replace(/,/g, "");
   const match = compact.match(/-?\d+(?:\.\d+)?/);
   return match?.[0] ?? "";
@@ -133,10 +133,10 @@ test("all thirteen calculators calculate known answers on every Bengali and Engl
     });
 
     for (const fixture of fixtures) {
-      for (const language of ["bn", "en"]) {
+      for (const language of ["bn", "en", "hi"]) {
         const route = language === "bn"
           ? `calculators/${fixture.slug}.html`
-          : `en/calculators/${fixture.slug}.html`;
+          : language === "en" ? `en/calculators/${fixture.slug}.html` : `hi/calculators/${fixture.slug}.html`;
         const response = await page.goto(`${baseUrl}/${route}`);
         assert.equal(response?.status(), 200, `${route} should load`);
         assert.equal(await page.locator("html").getAttribute("lang"), language, `${route} language`);
