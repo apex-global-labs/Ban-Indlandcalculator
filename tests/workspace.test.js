@@ -81,6 +81,20 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     assert.equal(backup.history.length, 1);
     assert.equal(backup.favorites.length, 1);
 
+    const reportPromise = page.waitForEvent("download");
+    await page.locator("#workspace-export-report").click();
+    const reportDownload = await reportPromise;
+    assert.ok(reportDownload.suggestedFilename().startsWith("ban-ind-land-calculation-report-") && reportDownload.suggestedFilename().endsWith(".html"));
+    const reportPath = await reportDownload.path();
+    const reportHtml = await readFile(reportPath, "utf8");
+    assert.match(reportHtml, /Land Calculation Report|জমির হিসাবের রিপোর্ট/);
+    assert.match(reportHtml, /Rectangular plot perimeter|আয়তাকার জমির মোট পরিসীমা/);
+    assert.match(reportHtml, /Formula and method|সূত্র ও পদ্ধতি/);
+    assert.match(reportHtml, /Important limitation|গুরুত্বপূর্ণ সীমাবদ্ধতা/);
+    assert.match(reportHtml, /20/);
+    assert.match(reportHtml, /10/);
+    assert.ok(reportHtml.includes("does not establish legal boundaries") || reportHtml.includes("আইনি/দলিলগত সীমানা"));
+
     await page.locator("#workspace-clear-history").click();
     await page.waitForFunction(() => document.querySelector("#workspace-history-count")?.textContent === "0");
     await page.locator("#workspace-import-json").setInputFiles({
