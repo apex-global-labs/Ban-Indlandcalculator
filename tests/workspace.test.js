@@ -36,13 +36,27 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     const context = await browser.newContext({ acceptDownloads: true });
     const page = await context.newPage();
     const pageErrors = [];
+    const workspaceRequests = [];
+    page.on("request", request => { if (new URL(request.url()).pathname.endsWith("/src/workspace.js")) workspaceRequests.push(request.url()); });
     page.on("pageerror", error => pageErrors.push(error.message));
     page.on("dialog", dialog => dialog.accept());
     await page.goto(baseUrl);
     await page.locator("#workspace-enable").waitFor();
     assert.equal(await page.locator("#workspace-panel").isVisible(), false);
+    assert.equal(workspaceRequests.length, 0, "workspace module must not load during initial page startup");
+
+    await page.locator('.tool-tab[data-tool="rectPerimeter"]').click();
+    await page.locator("#field-length").fill("20");
+    await page.locator("#field-width").fill("10");
+    await page.locator('#calculator-form button[type="submit"]').click();
+    assert.equal(workspaceRequests.length, 0, "calculator result should be cached without loading workspace");
+    assert.equal(await page.evaluate(() => Boolean(window.__landcalcLastResult?.result)), true, "latest calculation must be cached before workspace initialization");
+
     await page.locator("#workspace-enable").click();
     await page.locator("#workspace-panel").waitFor({state:"visible"});
+    await page.waitForFunction(() => window.__landcalcWorkspaceReady === true);
+    assert.equal(workspaceRequests.length, 1, "workspace module should load on explicit interaction");
+    assert.equal(await page.locator("#workspace-export-report").isEnabled(), true, "cached result must remain available to report export after lazy initialization");
 
     await page.locator('.tool-tab[data-tool="rectPerimeter"]').click();
     await page.locator("#field-length").fill("20");
