@@ -2,7 +2,7 @@
 
 **Branch:** `feat/area-expansion-circular-trapezoid-aggregator`  
 **Dependency:** PR #32 (`feat/full-implementation-batch-2026-12-05`)  
-**Status:** Implementation committed; exact-head automated acceptance PASS on application-code head `469129cf1493f81c5f2f6c5605d33256111b82f4`. A subsequent documentation-only regional-unit evidence audit is recorded on head `dc04ee8ed5a6b708c0543608f61c843ae395bd43`. This branch is stacked on PR #32 and is not released.
+**Current status (2026-12-06):** PR #33 merged and deployed after PR #32. Exact-head Core CI [47609836304](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47609836304) and Lighthouse comparison [47609836257](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47609836257) passed; the Lighthouse artifact contained 48 JSON + 48 HTML reports. The later PR #47 Pages release verification [47624183565](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47624183565) also passed, with 32 routes, 5 assets and 32 sitemap URLs confirmed in the job log.
 
 ## CALC-014 — Circle Area
 
