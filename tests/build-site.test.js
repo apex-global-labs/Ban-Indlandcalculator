@@ -14,7 +14,7 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
   const outputDir = resolve(tempRoot, "dist");
   try {
     const result = await buildSite({ baseUrl, outputDir });
-    assert.equal(result.routeCount, 32);
+    assert.equal(result.routeCount, 46);
     assert.equal(result.baseUrl, baseUrl);
 
     for (const route of INDEXABLE_ROUTES) {
@@ -23,39 +23,43 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
       const canonical = [...html.matchAll(/<link\s+rel="canonical"\s+href="([^"]+)">/g)];
       assert.equal(canonical.length, 1, file + " must have exactly one canonical");
       assert.equal(canonical[0][1], new URL(route, baseUrl).href, file + " canonical must be self-referencing");
-      const isCalculatorRoute = route === "" || route === "en/" || route.startsWith("calculators/") || route.startsWith("en/calculators/");
+      const isCalculatorRoute = route === "" || route === "en/" || route === "hi/" || route.startsWith("calculators/") || route.startsWith("en/calculators/") || route.startsWith("hi/calculators/");
       if (isCalculatorRoute) {
         assert.equal((html.match(/data-critical-css/g) || []).length, 0, file + " must not inline the experimental critical CSS while layout stability is restored");
-        const expectedStylesheetHref = route.startsWith("en/calculators/") ? "../../styles.css" : route.startsWith("calculators/") ? "../styles.css" : route === "en/" ? "../styles.css" : "styles.css";
+        const expectedStylesheetHref = route.startsWith("en/calculators/") || route.startsWith("hi/calculators/") ? "../../styles.css" : route.startsWith("calculators/") ? "../styles.css" : route === "en/" || route === "hi/" ? "../styles.css" : "styles.css";
         assert.ok(html.includes(`href="${expectedStylesheetHref}"`) || html.includes(`href="./${expectedStylesheetHref}"`), file + " must load the stable full stylesheet in normal document flow");
       } else {
         assert.equal((html.match(/data-critical-css/g) || []).length, 0, file + " content pages must not receive calculator critical CSS");
         assert.ok(html.includes("pages.css"), file + " must retain its content stylesheet");
       }
-      assert.equal((html.match(/hreflang=/g) || []).length, BILINGUAL_PAIRS.some(pair => pair.bn === route || pair.en === route) ? 2 : 0);
+      assert.equal((html.match(/hreflang=/g) || []).length, BILINGUAL_PAIRS.some(pair => pair.bn === route || pair.en === route || pair.hi === route) ? 3 : 0);
     }
 
     for (const pair of BILINGUAL_PAIRS) {
       const bnFile = pair.bn === "" ? "index.html" : pair.bn.endsWith("/") ? pair.bn + "index.html" : pair.bn;
       const enFile = pair.en.endsWith("/") ? pair.en + "index.html" : pair.en;
-      const [bnHtml, enHtml] = await Promise.all([
+      const hiFile = pair.hi.endsWith("/") ? pair.hi + "index.html" : pair.hi;
+      const [bnHtml, enHtml, hiHtml] = await Promise.all([
         readFile(join(outputDir, bnFile), "utf8"),
-        readFile(join(outputDir, enFile), "utf8")
+        readFile(join(outputDir, enFile), "utf8"),
+        readFile(join(outputDir, hiFile), "utf8")
       ]);
       const expected = [
         new URL(pair.bn, baseUrl).href,
-        new URL(pair.en, baseUrl).href
+        new URL(pair.en, baseUrl).href,
+        new URL(pair.hi, baseUrl).href
       ];
-      for (const html of [bnHtml, enHtml]) {
-        const alternates = [...html.matchAll(/<link\s+rel="alternate"\s+hreflang="(?:bn|en)"\s+href="([^"]+)">/g)].map(match => match[1]);
+      for (const html of [bnHtml, enHtml, hiHtml]) {
+        const alternates = [...html.matchAll(/<link\s+rel="alternate"\s+hreflang="(?:bn|en|hi)"\s+href="([^"]+)">/g)].map(match => match[1]);
         assert.deepEqual(alternates, expected);
       }
     }
 
     const sitemap = await readFile(join(outputDir, "sitemap.xml"), "utf8");
-    assert.equal((sitemap.match(/<loc>/g) || []).length, 32);
+    assert.equal((sitemap.match(/<loc>/g) || []).length, 46);
     await access(join(outputDir, "src/app.js"));
     await access(join(outputDir, "src/workspace.js"));
+    await access(join(outputDir, "src/hindi-content.js"));
     await access(join(outputDir, "src/pwa.js"));
     await access(join(outputDir, "manifest.webmanifest"));
     await access(join(outputDir, "service-worker.js"));
@@ -63,6 +67,8 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
     await access(join(outputDir, "icons/icon.svg"));
     await access(join(outputDir, "calculators/area-converter.html"));
     await access(join(outputDir, "en/calculators/ownership-share.html"));
+    await access(join(outputDir, "hi/index.html"));
+    await access(join(outputDir, "hi/calculators/ownership-share.html"));
     await access(join(outputDir, "calculators/polygon-area.html"));
     await access(join(outputDir, "calculators/plot-perimeter.html"));
     await access(join(outputDir, "en/calculators/polygon-area.html"));
