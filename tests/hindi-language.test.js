@@ -41,3 +41,10 @@ test("every Workspace message pair has a Hindi translation", async () => {
   assert.deepEqual(missing, [], "Workspace messages must not silently fall back to English");
   for (const message of englishMessages) assert.ok(hindiScript.test(HINDI_WORKSPACE[message]), "Hindi translation missing for: " + message);
 });
+
+test("Bengali and English initial loads defer the Hindi content module until Hindi is selected", async () => {
+  const app = await readFile(new URL("../src/app.js", import.meta.url), "utf8");
+  assert.doesNotMatch(app, /^import\s+.*hindi-content\.js/m, "Hindi content must not be a static initial-load dependency");
+  assert.match(app, /import\(["']\.\/hindi-content\.js["']\)/, "Hindi content should load on demand");
+  assert.match(app, /if \(language === "hi"\) await ensureHindiContent\(\)/, "Hindi content should load before Hindi rendering");
+});
