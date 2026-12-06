@@ -54,7 +54,19 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     assert.equal(await page.evaluate(() => Boolean(window.__landcalcLastResult?.result)), true, "latest calculation must be cached before workspace initialization");
 
     await page.locator("#workspace-enable").click();
-    await page.locator("#workspace-panel").waitFor({state:"visible"});
+    await page.waitForFunction(() => {
+      const panel = document.querySelector("#workspace-panel");
+      const button = document.querySelector("#workspace-enable");
+      const status = document.querySelector("#workspace-message");
+      return !panel?.hidden || button?.disabled || status?.dataset.state === "error";
+    }, { timeout: 8000 }).catch(() => {});
+    const workspaceState = await page.evaluate(() => ({
+      ready: window.__landcalcWorkspaceReady === true,
+      panelHidden: document.querySelector("#workspace-panel")?.hidden,
+      buttonDisabled: document.querySelector("#workspace-enable")?.disabled,
+      message: document.querySelector("#workspace-message")?.textContent || ""
+    }));
+    assert.equal(workspaceState.panelHidden, false, "workspace activation did not open its panel: " + JSON.stringify(workspaceState));
     await page.waitForFunction(() => window.__landcalcWorkspaceReady === true);
     assert.equal(workspaceRequests.length, 1, "workspace module should load on explicit interaction");
     assert.equal(await page.locator("#workspace-export-report").isEnabled(), true, "cached result must remain available to report export after lazy initialization");
