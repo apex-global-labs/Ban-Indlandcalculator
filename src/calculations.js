@@ -210,6 +210,17 @@ export const REGIONAL_AREA_UNIT_PROFILES = Object.freeze({
       katha: { label: "Katha (Assam)", squareMetres: 720 * AREA_UNITS.sqft.squareMetres },
       bigha: { label: "Bigha (Assam)", squareMetres: 2880 * AREA_UNITS.sqft.squareMetres }
     }
+  }),
+  "bangladesh-standard": createRegionalAreaUnitProfile({
+    id: "bangladesh-standard",
+    jurisdiction: "Bangladesh (Ministry of Land standard table)",
+    source: "https://minland.gov.bd/pages/static-pages/694032ae35ce18e1c0560717",
+    units: {
+      ...AREA_UNITS,
+      decimal: { label: "Decimal / Shotok (Bangladesh standard)", squareMetres: 435.6 * AREA_UNITS.sqft.squareMetres },
+      katha: { label: "Katha (Bangladesh standard)", squareMetres: 720 * AREA_UNITS.sqft.squareMetres },
+      bigha: { label: "Bigha (Bangladesh standard)", squareMetres: 14400 * AREA_UNITS.sqft.squareMetres }
+    }
   })
 });
 
