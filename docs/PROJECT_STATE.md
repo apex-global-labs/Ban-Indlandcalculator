@@ -203,3 +203,15 @@ PR #1 has been merged and GitHub Pages deployment Run #1 succeeded. External liv
 - Fresh live Lighthouse [47613580748](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613580748) PASS; all 8 reports inspected. Accessibility/Best Practices/SEO are 100 throughout; CLS 0 throughout. Mobile Homepage TBT 286 ms and Plot Perimeter LCP 2,587 ms require repeated lab sampling before treating as a performance regression.
 - Physical-device Android/iPhone, hardware keyboard, NVDA and VoiceOver acceptance remains NOT VERIFIED on this exact SHA. Previous device reports from pre-PR32/33/35 main do not satisfy this gate.
 - Privacy/legal/provider review and regional conversion source approval remain open. See `docs/PR35_POST_RELEASE_ACCEPTANCE_2026-12-06.md`.
+
+
+## Authoritative current state — 2026-12-06 after PR #39
+
+- Current main SHA: `02d6c4dcac2a91bc1956a89ab0ebc99162525016`.
+- Current deployed application SHA remains `ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d`; PR #39 changed CI workflow automation only.
+- Production URL: https://apex-global-labs.github.io/Ban-Indlandcalculator/
+- Post-merge Pages deployment, three-browser release checks and 32-route live smoke: [run 47616585362](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616585362), PASS.
+- Automatic three-sample Lighthouse audit: [run 47616833161](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616833161), PASS. Artifact 15973688631: 24 JSON + 24 HTML reports; all reports Accessibility/Best Practices/SEO 100, contrast/console audits PASS, TBT/CLS medians 0. Mobile Homepage TBT median 0 ms; Plot Perimeter mobile LCP median 1,532.3 ms, 121.0 ms below previous production median. See `docs/POST_RELEASE_LIGHTHOUSE_2026-12-06.md`.
+- User-reported manual acceptance for Android/latest Chrome, iPhone 17/latest Safari, hardware keyboard, NVDA and VoiceOver is recorded as USER-REPORTED VERIFIED PASS in `docs/USER_REPORTED_MANUAL_ACCEPTANCE_2026-12-06.md`; version metadata and detailed route/flow checklist are absent.
+- Remaining: jurisdiction-specific regional-unit source approval; privacy/security/provider/legal review; Search Console indexing verification; broader full-site and field performance evidence.
+- PR #39 changes workflow automation only; no calculator formula, runtime feature, route or production application code changed.
