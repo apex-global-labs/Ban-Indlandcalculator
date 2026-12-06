@@ -32,18 +32,22 @@ The app also includes the 2D Plot Designer, opt-in browser-local workspace, proj
 
 - [Post-merge Core CI for PR #43](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621129770) — Chromium, Firefox and WebKit tests/builds PASS.
 - [PR #43 GitHub Pages deployment and live smoke](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621129823) — deployment PASS; 32 routes, 5 assets and 32 sitemap URLs PASS.
-- [Three-sample live Lighthouse audit](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616833161) — 24 JSON + 24 HTML inspected; all reports Accessibility 100, Best Practices 100 and SEO 100; contrast and console audits PASS; TBT/CLS medians 0. Four representative routes only, lab data rather than field CWV.
+- [PR #43 three-sample live Lighthouse audit](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621369968) — automatically triggered after the PR #43 deployment; four representative routes × two viewports × three samples. Results are pending in this documentation candidate.
 - PR #43 corrected the WebKit test-navigation race. Its exact-head CI and post-merge Core CI passed all three browsers.
 - Full metrics and artifact integrity: [Three-sample Lighthouse verification](docs/THREE_SAMPLE_LIVE_LIGHTHOUSE_2026-12-06.md).
 - Android, iPhone 17, hardware keyboard, NVDA and VoiceOver acceptance is **USER-REPORTED VERIFIED PASS**. OS/browser/AT versions and detailed route/checklist logs were not supplied; not independently witnessed. See [user-reported manual acceptance](docs/USER_REPORTED_MANUAL_ACCEPTANCE_2026-12-06.md).
 
 ## Remaining release and product gates
 
-1. Complete Gate A: dependency reproducibility/SCA controls, infrastructure/security review and qualified legal/privacy review. GitHub Pages and Google Fonts public provider documentation is now assessed and disclosed in the Privacy page; see [Privacy/Security Technical Review](docs/PRIVACY_SECURITY_TECHNICAL_REVIEW_2026-12-06.md).
+1. Complete Gate A: dependency reproducibility/SCA controls, infrastructure/security review and qualified legal/privacy review. GitHub Pages and Google Fonts public provider documentation is now assessed and disclosed in the Bengali/English Privacy page; see [Privacy/Security Technical Review](docs/PRIVACY_SECURITY_TECHNICAL_REVIEW_2026-12-06.md).
 2. Approve jurisdiction-specific authoritative sources and test vectors before enabling Katha, Bigha, Decimal/Shotok or other regional units.
 3. Verify Google Search Console URL-prefix ownership, sitemap submission/processing, indexing coverage and representative URL inspection. Lighthouse SEO scores are not indexing evidence.
 4. Enrich the manual session record with device/OS/browser/AT versions, checklist IDs, routes and observed outcomes if an auditable record is required; preserve the user-reported status without overstating independent verification.
 5. Continue the product roadmap after release-gate review; see [documentation reconciliation and remaining gate plan](docs/DOCUMENTATION_RECONCILIATION_2026-12-06.md).
+
+## Privacy and security disclosure
+
+The Privacy page now explains GitHub Pages visitor-IP logging and Google Fonts request handling in Bengali and English. This improves transparency but does not close Gate A: site-specific provider logs/retention are not accessible to the project, dependency reproducibility/SCA and qualified legal review remain open.
 
 ## Important regional-unit policy
 
