@@ -359,7 +359,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   await page.locator("#field-from").selectOption("gonda");
   await page.locator("#field-to").selectOption("sqft");
   await page.locator('#calculator-form button[type="submit"]').click();
-  assert.match(await page.locator("#result-value").innerText(), /871\\.2|৮৭১\\.২/);
+  assert.match(await page.locator("#result-value").innerText(), /871[.]2|৮৭১[.]২/);
   await page.locator("#field-profile").selectOption("international");
   assert.equal(await page.locator("#field-from option[value=decimal]").count(), 0);
   assert.equal(await page.locator("#field-from option[value=kani]").count(), 0);
