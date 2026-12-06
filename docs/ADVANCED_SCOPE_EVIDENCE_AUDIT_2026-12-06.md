@@ -14,7 +14,7 @@
 - PR #47 post-merge Core CI [47624183559](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47624183559) and dependency audit [47624183578](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47624183578): PASS.
 - Current source confirms 13 calculator experiences and 26 calculator URLs in scripts/bilingual-routes.js, with 32 indexable URLs in scripts/generate-sitemap.js.
 
-## Earned score: 19.5 / 30 Advanced
+## Earned score: 20.5 / 30 Advanced
 
 | Package | Weight | Earned | Evidence and remaining scope |
 |---|---:|---:|---|
@@ -22,11 +22,11 @@
 | My Land Dashboard and local storage | 5 | **3** | Opt-in IndexedDB Workspace, saved projects, history and favorites are implemented and browser-tested. Full dashboard with land-record details, ownership totals and richer search is not evidenced. |
 | 2D Plot Designer | 4 | **3** | SVG 3–12 vertex editor, pointer drag, keyboard editing, coordinate synchronization and reuse of existing polygonArea are integrated and cross-browser tested. Designer-specific physical-device/AT checklist records and a full partition workflow remain incomplete. |
 | Interactive 3D preview | 4 | **0** | Not implemented. |
-| Reports and exports | 3 | **2** | CSV, versioned JSON backup/restore and browser Print/Save PDF are shipped and covered by browser automation. A full standalone calculation report with inputs, formulas, assumptions and disclaimers is not evidenced. |
+| Reports and exports | 3 | **3** | CSV, versioned JSON backup/restore, browser Print/Save PDF and standalone bilingual HTML report are implemented. The report includes calculator/title, timestamp, all inputs, result/detail, formula/method, worked example, FAQ and disclaimer; content is HTML-escaped. Exact-head Core CI and Lighthouse comparison passed. Pages deployment remains NOT VERIFIED pending a successful deploy and live smoke. |
 | PWA and expanded offline features | 2 | **1.5** | Manifest, service worker, static shell cache, offline fallback, install prompt and automated offline navigation checks are shipped. Explicit update UX and physical install/offline evidence remain incomplete. |
 | Additional language support | 2 | **0** | Bengali and English are shipped; no third language is implemented. |
 | Expanded SEO content and coverage | 4 | **4** | 12 additional bilingual calculator landing pages for the six Advanced tools, unique titles/descriptions/formulas/examples/FAQs, structured data, canonical/hreflang/sitemap checks and live 32-URL smoke are verified. Search Console/indexing is an operational follow-up, not silently assumed. |
-| **Total** | **30** | **19.5** | **65.00%** |
+| **Total** | **30** | **20.5** | **68.33%** |
 
 ## Core QA progress recalculation: 3 / 5
 
@@ -38,9 +38,9 @@ The Core regression/performance/release-QA package previously had 0 points becau
 
 ## Updated weighted totals
 - Core: prior 24.5 + 3.0 QA points + 2.0 Assam regional-unit points = **29.5 / 60 = 49.17%**.
-- Advanced: **19.5 / 30 = 65.00%**.
+- Advanced: **20.5 / 30 = 68.33%**.
 - Future: **0 / 10**.
-- Full Product Vision: **29.5 + 19.5 = 49.0 / 100 = 49.00%**.
+- Full Product Vision: **29.5 + 20.5 = 50.0 / 100 = 50.00%**.
 - Complete weighted work packages: **1** (Extended calculator suite).
 - Overall release readiness: **NOT VERIFIED**. The product is not 100% complete.
 
@@ -56,3 +56,13 @@ The Core regression/performance/release-QA package previously had 0 points becau
 - 3D preview, third language and Future items remain unimplemented.
 
 No score is assigned for a design document, roadmap item or code presence without the evidence described above. The 100% target cannot be honestly reported until all remaining weighted scope and acceptance criteria are completed.
+
+
+## PR #52 report export evidence — 2026-12-06
+
+- PR #52 merged as `1e168d3122d5e3bdf01db09d966b839c73f7271f`.
+- Exact-head Core CI [47627161027](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47627161027) passed Chromium, Firefox and WebKit (109/109 tests per browser; build passed).
+- Exact-head Lighthouse [47627161043](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47627161043) passed. Artifact 15977928318 inspected: 48 JSON + 48 HTML reports. Mobile TBT rose by 24 ms (Homepage), 25.5 ms (Area Converter), and 53 ms (Polygon Area); mobile LCP deltas remained within 1.6 ms and CLS remained 0. These are lab measurements, not field CWV.
+- The standalone HTML report includes all entered inputs, result/detail, formula/method, worked example, FAQ and disclaimer, with escaped text. It can be printed/saved as PDF after opening.
+- Post-merge Core CI [47628293041](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47628293041) passed all browsers. Pages deployment [47628293054](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47628293054) failed at the Pages deployment-status step after artifact upload; retry also failed. Live smoke was skipped. Do not claim production release until a new deployment and public smoke pass.
+- Reports & exports earns 3/3 implementation points. Advanced is 20.5/30 = 68.33%; Core 29.5/60 = 49.17%; Full Product Vision 50.0/100 = 50.00%. Complete weighted work packages remain 1 because live deployment verification is pending.
