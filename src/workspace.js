@@ -368,6 +368,7 @@ async function enableWorkspace() {
 }
 
 async function initWorkspace() {
+  lastResult = window.__landcalcLastResult || lastResult;
   const root = byId("workspace");
   if (!root) return;
   window.addEventListener("landcalc:result", async event => {
@@ -459,3 +460,4 @@ async function initWorkspace() {
 }
 
 initWorkspace();
+window.__landcalcWorkspaceReady = true;
