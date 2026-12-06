@@ -11,7 +11,8 @@ test("Hindi UI dictionary covers every existing English UI key", async () => {
   const end = app.indexOf("\n  }\n};", start);
   assert.ok(start >= 0 && end > start, "English UI dictionary must be locatable");
   const englishBlock = app.slice(start + 7, end);
-  const englishKeys = [...new Set([...englishBlock.matchAll(/(?:^|[,{\\n])\\s*([A-Za-z][A-Za-z0-9]*)\\s*:/g)].map(match => match[1]))];
+  const englishKeys = [...new Set([...englishBlock.matchAll(/(?:^|,)\s*([A-Za-z][A-Za-z0-9]*)\s*:/g)].map(match => match[1]))];
+  assert.ok(englishKeys.length >= 180, "English UI key extraction must not silently return an empty or partial list");
   const missing = englishKeys.filter(key => !Object.hasOwn(HINDI_UI, key));
   assert.deepEqual(missing, [], "Hindi must not silently fall back to English UI labels");
   for (const key of englishKeys) {
@@ -36,7 +37,8 @@ test("all thirteen calculator SEO, formula, example and FAQ fields have Hindi co
 
 test("every Workspace message pair has a Hindi translation", async () => {
   const workspace = await readFile(new URL("../src/workspace.js", import.meta.url), "utf8");
-  const englishMessages = [...new Set([...workspace.matchAll(/tr\("([^"]*(?:\\.[^"]*)*)","([^"]*(?:\\.[^"]*)*)"\)/g)].map(match => match[2]))];
+  const englishMessages = [...new Set([...workspace.matchAll(/tr\("([^"]*)","([^"]*)"\)/g)].map(match => match[2]))];
+  assert.ok(englishMessages.length >= 40, "Workspace message extraction must not silently return an empty or partial list");
   const missing = englishMessages.filter(message => !Object.hasOwn(HINDI_WORKSPACE, message));
   assert.deepEqual(missing, [], "Workspace messages must not silently fall back to English");
   for (const message of englishMessages) assert.ok(hindiScript.test(HINDI_WORKSPACE[message]), "Hindi translation missing for: " + message);
