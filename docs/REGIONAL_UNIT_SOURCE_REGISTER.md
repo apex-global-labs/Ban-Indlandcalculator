@@ -1,16 +1,17 @@
 # Regional Land-Unit Source Register and Audit
 
-**Status:** Research evidence collected; no new regional conversion factor approved for production.  
-**Updated:** 2026-12-05  
-**Scope:** Bangladesh and India; preliminary evidence register, not legal interpretation.
+**Status:** Assam-only profile is enabled with an explicit jurisdiction warning; Bangladesh local-unit profiles remain disabled pending resolution of conflicting sources.  
+**Updated:** 2026-12-06  
+**Scope:** Bangladesh and India; evidence register, not legal interpretation.
 
 ## Decision summary
 
-- Keep the shipped converter restricted to square metres, square feet, acres and hectares.
+- International units (m², ft², acre and hectare) remain the default and universal baseline.
+- The only enabled regional profile is the explicitly opt-in **Assam, India** Bigha/Katha/Lessa profile. It follows the 2022 Assam Government AIRBMP project convention and is corroborated by the Government of India's 2025 Glossary of Revenue Terms for Assam. Users must still match their own deed/Jamabandi convention.
+- Bangladesh Decimal/Shotok, Katha, Bigha, Kani, Gonda, Kora, Kranti and Til are **not enabled**. The Ministry of Land page contains internally conflicting chains, and project reports do not establish one universal, locality-specific legal schedule for all of Bangladesh.
 - Do not enable one universal Katha, Bigha, Kani, Gonda, Biswa, Kanal, Marla or similar factor for either country.
-- Treat Bangladesh Decimal/Shotok as a promising candidate for a later narrowly scoped Bangladesh profile, but do not activate it from this audit alone. A second authoritative, internally consistent source and a jurisdictional definition are still required.
-- Treat Indian local units as state/district/revenue-settlement specific. The available Government of India standards and statistical manuals are useful inventories, but are not a current, complete legal conversion schedule for every state and district.
-- No conversion values from this register are to be copied into runtime code until the approval checklist below is satisfied.
+- Treat Indian local units as state/district/revenue-settlement specific. National metadata and statistical manuals are useful inventories, not current universal legal conversion schedules.
+- No additional conversion values from this register may be copied into runtime code until the approval checklist below is satisfied.
 
 ## Source register
 
@@ -22,7 +23,7 @@
 - **Scope stated:** Land-area measurement in Bangladesh.
 - **Useful statements:** 1 Decimal = 1 Shotangsho/Shotok = approximately 435.6 sq ft; 1 Katha approximately 720 sq ft; 20 Katha = 1 Bigha; 1 Bigha = 33 Decimal; 1 Acre = 100 Shotok.
 - **Quality findings:** The same page contains material internal contradictions. It states 1 Acre = 43,560 sq ft in one section and 43,200 sq ft in another; it states 120 Decimal = 1 Kani in one place but later gives a 40-Decimal Kani basis; it also presents incompatible Kani/Gonda square-foot and square-metre figures. The page mixes several local measurement chains without consistently assigning a district or settlement scope.
-- **Decision:** Useful official lead, but not sufficient by itself to approve Katha/Bigha/Kani/Gonda factors. The conflicting entries must not be silently normalized.
+- **Decision:** Bangladesh regional profile remains disabled. Do not select one Kani chain or infer a universal Katha/Bigha factor from this internally inconsistent page.
 
 ### BD-02 — Bangladesh Water Resources Ministry project reports
 
@@ -40,6 +41,15 @@
 - **Use:** Secondary historical/geographical reference showing district-level variation in traditional measures.
 - **Examples shown:** Katha/Bigha/Kani/Pakhi values vary across named areas including Netrokona, Mymensingh, Rajshahi, Tangail, Faridpur, Barisal, Dhaka, Kushtia, Bogra, Khulna, Comilla, Chittagong, Noakhali and Rangpur. The page also notes that different districts have substantially varying nomenclature and measurement systems.
 - **Decision:** Strong reason to require district/settlement scope and local verification. Secondary reference only; do not use it as the sole authority for production factors.
+
+### AS-01 — Assam Government AIRBMP Resettlement Policy Framework (November 2022)
+
+- **Publisher:** Government of Assam, Assam Integrated River Basin Management Program.
+- **Document:** [AIRBMP Resettlement Policy Framework (November 2022)](https://igr.assam.gov.in/sites/default/files/swf_utility_folder/departments/asdma_revenue_uneecopscloud_com_oid_70/menu/document/airbmp_rpf_0.pdf), printed page 28, section 7.2 Terms.
+- **Selected convention:** 1 Assam Bigha = 14,400 sq ft; 1 Katha = 2,880 sq ft; 1 Lessa = 144 sq ft; 1 Bigha = 5 Katha = 100 Lessa.
+- **Independent corroboration:** [Glossary of Revenue Terms — Assam](https://www.lbsnaa.gov.in/pdfs/1770357039_Glossary%20of%20Revenue%20Terms.pdf), Assam area entry 10.2 (printed page 28), gives the same 14,400 / 2,880 / 144 sq ft factors.
+- **Conflict disclosure:** The 2009 Assam MDDS metadata source below reports a materially different 2,880 sq ft Assam Bigha and 720 sq ft Katha while retaining 144 sq ft Lessa. Do not assume every Assam land record follows the selected AIRBMP/Glossary convention.
+- **Decision:** Runtime enables this convention only as an explicit “Assam, India (Assam only)” profile and displays a warning to verify the land record. It is not an Assam-wide legal guarantee.
 
 ### IN-01 — Government of India, MDDS Demographic v1.1
 
@@ -88,5 +98,6 @@ A factor can move from research to implementation only when all items are record
 
 - No code or runtime factor was changed by this audit.
 - The existing converter remains limited to m², ft², acre and hectare.
-- Regional Katha/Bigha/Decimal/Kani and Indian state-specific units remain disabled pending the approval checklist.
+- The Assam Bigha/Katha/Lessa profile is opt-in and explicitly labelled Assam only, with the conflicting older MDDS convention disclosed.
+- Bangladesh Decimal/Shotok, Katha, Bigha, Kani, Gonda, Kora, Kranti and Til remain disabled; the available official source chains are not internally consistent enough to support runtime conversion.
 - This research task does not earn calculator implementation progress; it is a source-audit prerequisite.
