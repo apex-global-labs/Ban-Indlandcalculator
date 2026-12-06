@@ -93,7 +93,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     assert.match(reportHtml, /Important limitation|গুরুত্বপূর্ণ সীমাবদ্ধতা/);
     assert.match(reportHtml, /20/);
     assert.match(reportHtml, /10/);
-    assert.match(reportHtml, /does not establish legal boundaries|আইনি\\/দলিলগত সীমানা/);
+    assert.ok(reportHtml.includes("does not establish legal boundaries") || reportHtml.includes("আইনি/দলিলগত সীমানা"));
 
     await page.locator("#workspace-clear-history").click();
     await page.waitForFunction(() => document.querySelector("#workspace-history-count")?.textContent === "0");
