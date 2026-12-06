@@ -7,6 +7,13 @@ import { chromium, firefox, webkit } from "playwright";
 import { INDEXABLE_ROUTES } from "../scripts/generate-sitemap.js";
 import { HINDI_TOOL_CONTENT } from "../src/hindi-content.js";
 
+async function clickLanguageAndWait(page) {
+  const current = await page.locator("html").getAttribute("lang");
+  const expected = ({ bn: "en", en: "hi", hi: "bn" })[current];
+  await clickLanguageAndWait(page);
+  await page.waitForFunction(lang => document.documentElement.lang === lang, expected);
+}
+
 const root = process.cwd();
 let server;
 let browser;
@@ -426,23 +433,23 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.notEqual((await page.locator("#form-error").innerText()).trim(), "");
 
   // Language toggle updates document language and calculator labels.
-  await page.locator("#language-toggle").click();
+  await clickLanguageAndWait(page);
   assert.equal(await page.locator("html").getAttribute("lang"), "en");
   assert.equal(await page.locator("#tool-title").innerText(), "Ownership share calculator");
   assert.equal(await page.title(), "Ban-Ind Land Calculator Pro | Land Area Calculators");
   const englishHomeDescription = await page.locator("#meta-description").getAttribute("content");
   assert.ok(englishHomeDescription.length >= 100 && !/[\u0980-\u09FF]/.test(englishHomeDescription),
     "Homepage should expose English SEO metadata when English is selected");
-  await page.locator("#language-toggle").click();
+  await clickLanguageAndWait(page);
   assert.equal(await page.locator("html").getAttribute("lang"), "hi");
   assert.equal(await page.locator("#tool-title").innerText(), "भूमि स्वामित्व हिस्सा");
   assert.match(await page.locator("#meta-description").getAttribute("content"), /भूमि क्षेत्रफल|हिस्से/);
   assert.equal(await page.locator("#workspace-title").innerText(), "मेरी भूमि गणना Workspace");
   const hindiHomeSchema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
   assert.equal(hindiHomeSchema.inLanguage, "hi");
-  await page.locator("#language-toggle").click();
+  await clickLanguageAndWait(page);
   assert.equal(await page.locator("html").getAttribute("lang"), "bn");
-  await page.locator("#language-toggle").click();
+  await clickLanguageAndWait(page);
   assert.equal(await page.locator("html").getAttribute("lang"), "en");
   assert.doesNotMatch(await page.locator("footer").innerText(), /Mohsin|Tushar|মোহসিন|তুষার/i,
     "Homepage footer must not publish unapproved personal identity details");
@@ -859,8 +866,8 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   }
 
   // Earlier smoke checks leave the page in English; cycle through Hindi back to Bengali for this assertion.
-  await page.locator("#language-toggle").click();
-  await page.locator("#language-toggle").click();
+  await clickLanguageAndWait(page);
+  await clickLanguageAndWait(page);
   assert.equal(await page.locator("html").getAttribute("lang"), "bn");
 
   // Unsafe share integers must focus the exact field that needs correction.
@@ -874,7 +881,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.match(await page.locator("#form-error").innerText(), /মোট অংশের হর/,
     "Bengali denominator validation should name the denominator field");
 
-  await page.locator("#language-toggle").click();
+  await clickLanguageAndWait(page);
   // Changing language rerenders the form, so restore valid values before testing the English error.
   await page.locator("#field-totalArea").fill("100");
   await page.locator("#field-numerator").fill("1");
@@ -932,8 +939,8 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     "A small positive rectangle area should remain visible instead of rounding to zero");
 
   // Bengali language must use Bengali numerals; cycle from English through Hindi to Bengali.
-  await page.locator("#language-toggle").click();
-  await page.locator("#language-toggle").click();
+  await clickLanguageAndWait(page);
+  await clickLanguageAndWait(page);
   await page.locator("#field-length").fill("1234");
   await page.locator("#field-width").fill("1000");
   await dispatchCalculatorSubmit();
@@ -941,21 +948,21 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.equal(await page.locator("#result-value").innerText(), bengaliExpected,
     "Bengali UI should render Bengali digits and Bengali grouping");
 
-  await page.locator("#language-toggle").click();
+  await clickLanguageAndWait(page);
   await page.locator("#field-length").fill("1234");
   await page.locator("#field-width").fill("1000");
   await dispatchCalculatorSubmit();
   assert.equal(await page.locator("#result-value").innerText(), "12,34,000 m²",
     "English UI should render en-IN digits and grouping");
-  await page.locator("#language-toggle").click();
+  await clickLanguageAndWait(page);
   await page.locator("#field-length").fill("1234");
   await page.locator("#field-width").fill("1000");
   await dispatchCalculatorSubmit();
   const hindiExpected = new Intl.NumberFormat("hi-IN-u-nu-deva", { maximumFractionDigits: 12 }).format(1234000) + " m²";
   assert.equal(await page.locator("#result-value").innerText(), hindiExpected,
     "Hindi UI should render Hindi digits and Indian grouping");
-  await page.locator("#language-toggle").click();
-  await page.locator("#language-toggle").click();
+  await clickLanguageAndWait(page);
+  await clickLanguageAndWait(page);
 
   // Ownership percentage must use the selected locale and the UI's two-decimal precision.
   await page.locator('.tool-tab[data-tool="ownership"]').click();
@@ -967,8 +974,8 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.match(await page.locator("#result-detail").innerText(), /33\.33%$/,
     "English ownership percentage should round to two decimal places");
 
-  await page.locator("#language-toggle").click();
-  await page.locator("#language-toggle").click();
+  await clickLanguageAndWait(page);
+  await clickLanguageAndWait(page);
   await page.locator("#field-totalArea").fill("3");
   await page.locator("#field-numerator").fill("1");
   await page.locator("#field-denominator").fill("3");
@@ -985,14 +992,14 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     const bnAnswer = await page.locator("#faq-answer").innerText();
     assert.ok(bnExample.length >= 40 && /[\u0980-\u09FF]/.test(bnExample), `${tool} should have a Bengali worked example`);
     assert.ok(bnQuestion.length >= 12 && bnAnswer.length >= 25, `${tool} should have a useful Bengali FAQ`);
-    await page.locator("#language-toggle").click();
+    await clickLanguageAndWait(page);
     const enExample = await page.locator("#worked-example").innerText();
     const enQuestion = await page.locator("#faq-question").innerText();
     const enAnswer = await page.locator("#faq-answer").innerText();
     assert.ok(enExample.length >= 40 && !/[\u0980-\u09FF]/.test(enExample), `${tool} should have an English worked example`);
     assert.ok(enQuestion.length >= 12 && enAnswer.length >= 25 && !/[\u0980-\u09FF]/.test(enQuestion+enAnswer), `${tool} should have a useful English FAQ`);
-    await page.locator("#language-toggle").click();
-    await page.locator("#language-toggle").click();
+    await clickLanguageAndWait(page);
+    await clickLanguageAndWait(page);
   }
 
   // Public trust pages must accurately describe the current tools and browser-only copy behavior.
