@@ -2,7 +2,8 @@
 
 **Repository:** `apex-global-labs/Ban-Indlandcalculator`  
 **Production:** https://apex-global-labs.github.io/Ban-Indlandcalculator/  
-**Current main/deployed commit:** `ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d`  
+**Current production application commit:** `ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d`  
+**Latest main commit (documentation-only PR #36):** `4b4969fd37dff87145d1f020324c4ca82684ad5d`  
 **Merged PR:** [#35 — Lighthouse accessibility and console regressions](https://github.com/apex-global-labs/Ban-Indlandcalculator/pull/35)  
 **PR #35 merge commit:** `ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d`
 
