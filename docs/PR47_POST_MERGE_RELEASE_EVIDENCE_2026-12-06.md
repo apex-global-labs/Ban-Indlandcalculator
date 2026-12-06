@@ -20,7 +20,7 @@ No calculator formula, route, or runtime feature code was changed by PR #47.
 - Merge commit: `ae6255b231b88e7a6bedb7b9c5c52418e37ebfd0`
 - Main branch read-back matched the merge SHA.
 - Post-merge Core CI [47624183559](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47624183559): Chromium, Firefox, WebKit PASS.
-- Pages deployment/release verification [47624183565](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47624183565): deploy PASS; npm ci, build, three browser release-verification jobs and public deployed routes/assets/SEO smoke step PASS.
+- Pages deployment/release verification [47624183565](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47624183565): deploy PASS; npm ci, build, three browser release-verification jobs and public deployed routes/assets/SEO smoke step PASS; job log confirms exactly 32 routes, 5 assets and 32 sitemap URLs.
 - Post-merge dependency audit [47624183578](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47624183578): PASS.
 
 ## Lighthouse comparison notes
