@@ -7,7 +7,7 @@
 - PR #47 post-merge Pages release verification [47624183565](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47624183565) PASS; job log confirms 32 routes, 5 assets and 32 sitemap URLs.
 - PR #47 post-merge Core CI [47624183559](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47624183559) PASS; dependency audit [47624183578](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47624183578) PASS.
 - PR #48 documentation reconciliation merged as 717b3b5647155890a65092db853dc4d3ec926472; its post-merge Core CI run [47625543405](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47625543405) was running when this note was drafted.
-- Criteria-based audit of merged PR #32/#33 features corrects the earlier Advanced 0-point omission. Current weighted score: Core 27.5/60 = 45.83%, Advanced 19.5/30 = 65%, Full Product Vision 47/100 = 47%, Future 0/10.
+- Criteria-based audit of merged PR #32/#33 features corrects the earlier Advanced 0-point omission. A separate source-and-test audit also awards 2/10 partial Core regional-unit credit for the explicitly scoped Assam, India profile only. Current weighted score: Core 29.5/60 = 49.17%, Advanced 19.5/30 = 65%, Full Product Vision 49/100 = 49%, Future 0/10.
 - One complete weighted work package: Extended calculator suite (6/6). Overall product/release readiness remains NOT VERIFIED, not 100%.
 - Detailed scoring and remaining blockers: docs/ADVANCED_SCOPE_EVIDENCE_AUDIT_2026-12-06.md.
 
