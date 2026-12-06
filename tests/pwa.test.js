@@ -86,7 +86,11 @@ test("PWA installs, preserves offline routes, and applies updates only after use
       const registration = await navigator.serviceWorker.getRegistration();
       await registration.update();
     });
-    await page.getByRole("button", { name: "Reload now" }).waitFor({ state: "visible", timeout: 30000 });
+    await page.waitForFunction(async () => {
+      const registration = await navigator.serviceWorker.getRegistration();
+      return Boolean(registration?.waiting);
+    }, undefined, { timeout: 30000 });
+    await page.getByRole("button", { name: "Reload now" }).waitFor({ state: "visible", timeout: 10000 });
     assert.equal(await page.evaluate(() => Boolean(navigator.serviceWorker.controller)), true);
     await page.getByRole("button", { name: "Reload now" }).click();
     await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller?.scriptURL), { timeout: 30000 });
