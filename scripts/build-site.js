@@ -3,6 +3,7 @@ import { dirname, resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildSitemapXml, INDEXABLE_ROUTES, normalizeSitemapBaseUrl } from "./generate-sitemap.js";
 import { BILINGUAL_PAIRS, POLICY_PAGE_PAIRS } from "./bilingual-routes.js";
+import { HINDI_UI, HINDI_TOOL_CONTENT } from "../src/hindi-content.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC_FILES = [
@@ -16,6 +17,42 @@ function routeFile(route) {
 function publicUrl(route, baseUrl) {
   return new URL(route, baseUrl).href;
 }
+
+function escapeHtml(value) {
+  return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+}
+function replaceElementText(html, id, value) {
+  const pattern = new RegExp('(<[^>]+\\\\bid="' + id + '"[^>]*>)[\\\\s\\\\S]*?(</[^>]+>)', "i");
+  if (!pattern.test(html)) throw new Error("Missing #" + id + " in Hindi static route");
+  return html.replace(pattern, "$1" + escapeHtml(value) + "$2");
+}
+function replaceMetaContent(html, attribute, key, value) {
+  const pattern = new RegExp('<meta\\\\b(?=[^>]*\\\\b' + attribute + '="' + key + '")[^>]*>', "i");
+  if (!pattern.test(html)) return html;
+  return html.replace(pattern, tag => tag.replace(/\\\\bcontent="[^"]*"/i, 'content="' + escapeHtml(value) + '"'));
+}
+function localizeHindiCalculatorHtml(html, tool) {
+  const content = HINDI_TOOL_CONTENT[tool];
+  if (!content) throw new Error("Missing Hindi calculator content for " + tool);
+  const suffix = tool[0].toUpperCase() + tool.slice(1);
+  const description = HINDI_UI["desc" + suffix];
+  const formula = HINDI_UI["formula" + suffix];
+  if (!description || !formula) throw new Error("Missing Hindi description or formula for " + tool);
+  html = html.replace(/<title>[\\s\\S]*?<\\/title>/i, "<title>" + escapeHtml(content.seoTitle) + "</title>");
+  html = replaceMetaContent(html, "name", "description", content.seoDescription);
+  html = replaceMetaContent(html, "property", "og:title", content.seoTitle);
+  html = replaceMetaContent(html, "property", "og:description", content.seoDescription);
+  html = replaceMetaContent(html, "name", "twitter:title", content.seoTitle);
+  html = replaceMetaContent(html, "name", "twitter:description", content.seoDescription);
+  html = replaceElementText(html, "tool-title", content.title);
+  html = replaceElementText(html, "tool-description", description);
+  html = replaceElementText(html, "formula-explanation", formula);
+  html = replaceElementText(html, "worked-example", content.example);
+  html = replaceElementText(html, "faq-question", content.faq[0]);
+  html = replaceElementText(html, "faq-answer", content.faq[1]);
+  return html;
+}
+
 function seoHeadLinks(route, baseUrl) {
   const tags = [
     `<link rel="canonical" href="${publicUrl(route, baseUrl)}">`,
@@ -42,6 +79,8 @@ export async function buildSite({ baseUrl, outputDir = resolve(ROOT, "dist") }) 
   for (const route of INDEXABLE_ROUTES) {
     const file = join(outputDir, routeFile(route));
     let html = await readFile(file, "utf8");
+    const hindiRoute = BILINGUAL_PAIRS.find(item => item.hi === route && item.tool);
+    if (hindiRoute) html = localizeHindiCalculatorHtml(html, hindiRoute.tool);
     html = html.replace(/\n?\s*<link\s+rel=["']canonical["'][^>]*>/gi, "");
     html = html.replace(/\n?\s*<link\s+rel=["']alternate["'][^>]*hreflang=["'][^"']+["'][^>]*>/gi, "");
     // Let the visible brand text provide its accessible name; a conflicting aria-label
