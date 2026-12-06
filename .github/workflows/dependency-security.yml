@@ -5,13 +5,18 @@ on:
     paths:
       - "package.json"
       - "package-lock.json"
+      - "src/workspace.js"
+      - "tests/workspace.test.js"
       - ".github/workflows/dependency-security.yml"
   push:
     branches: [main]
     paths:
       - "package.json"
       - "package-lock.json"
+      - "src/workspace.js"
       - ".github/workflows/dependency-security.yml"
+  schedule:
+    - cron: "17 6 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -28,35 +33,33 @@ jobs:
           package-manager-cache: false
       - name: Verify clean lockfile install
         run: npm ci
-      - name: Run npm dependency audit and retain complete JSON evidence
+      - name: Run dependency audit and enforce high/critical threshold
         shell: bash
         run: |
-          set +e
-          npm audit --json > npm-audit.json
-          audit_status=$?
-          set -e
-          AUDIT_STATUS="$audit_status" node --input-type=module <<'NODE'
+          npm audit --json > npm-audit.json || true
+          node --input-type=module <<'NODE'
           import fs from 'node:fs';
           const report = JSON.parse(fs.readFileSync('npm-audit.json', 'utf8'));
-          const v = report.metadata?.vulnerabilities ?? {};
-          console.log(JSON.stringify({
-            auditExitCode: Number(process.env.AUDIT_STATUS ?? 0),
+          if (!report.metadata?.vulnerabilities) throw new Error('npm audit returned no vulnerability metadata');
+          const v = report.metadata.vulnerabilities;
+          const summary = {
             vulnerabilities: {
-              info: v.info ?? 0,
-              low: v.low ?? 0,
-              moderate: v.moderate ?? 0,
-              high: v.high ?? 0,
-              critical: v.critical ?? 0,
-              total: v.total ?? 0
+              info: v.info ?? 0, low: v.low ?? 0, moderate: v.moderate ?? 0,
+              high: v.high ?? 0, critical: v.critical ?? 0, total: v.total ?? 0
             },
-            dependencyCounts: report.metadata?.dependencies ?? null,
+            dependencyCounts: report.metadata.dependencies ?? null,
             advisories: Object.keys(report.vulnerabilities ?? {})
-          }, null, 2));
+          };
+          console.log(JSON.stringify(summary, null, 2));
+          if ((v.high ?? 0) > 0 || (v.critical ?? 0) > 0) {
+            console.error('Security gate failed: high or critical dependency vulnerabilities were found.');
+            process.exitCode = 1;
+          }
           NODE
-          echo "npm audit exit code: $audit_status"
       - uses: actions/upload-artifact@v6
+        if: always()
         with:
           name: npm-dependency-audit-json
           path: npm-audit.json
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 30
