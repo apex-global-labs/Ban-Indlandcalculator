@@ -209,7 +209,10 @@ function applyLanguage(){
   const metaDescription = document.querySelector("#meta-description");
   if(metaDescription) metaDescription.content = document.body.dataset.tool ? activeDefinition.seoDescription[language] : t("pageDescription");
   document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n);});
-  document.querySelector("#language-toggle").textContent = language==="bn"?"English":"বাংলা";
+  const languageButton = document.querySelector("#language-toggle");
+  const languageLabel = language==="bn"?"English":"বাংলা";
+  languageButton.textContent = languageLabel;
+  languageButton.setAttribute("aria-label", languageLabel + (language==="bn"?" language":" ভাষা"));
   document.querySelector("#tool-count").textContent=t("toolCount");
   const searchInput=document.querySelector("#tool-search");
   if(searchInput) searchInput.placeholder=t("toolSearchPlaceholder");
