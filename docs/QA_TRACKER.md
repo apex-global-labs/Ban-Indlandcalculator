@@ -1,6 +1,8 @@
 # QA Tracker
 
-**Status (2026-12-05):** PR #28 merge commit `7ddde0f6106b27b1ab6d34392205b9506673f8e1` passed post-merge Core CI [Run #47511984142](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47511984142) in Chromium, Firefox and WebKit. Pages deployment and public route/assets/SEO smoke [Run #47511984156](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47511984156) passed. Lighthouse baseline artifact [Run #47512142756](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47512142756) has been inspected and summarized in `docs/PERFORMANCE_BASELINE_2026-12-05.md`: mobile LCP 2.35–3.08 s, TBT 0 ms, CLS 0.047–0.180 across four sampled routes; remediation is not yet verified. PR #29 latest exact-head CI [Run #47514035504](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47514035504) passed all three browser jobs and builds after tracker updates; manual device/AT checks remain NOT VERIFIED. Draft PR #32 now contains the complete requested implementation batch: three calculator additions, current-main 2D Plot Designer integration, opt-in local workspace, CSV/JSON/PDF-print export and PWA/offline shell. Exact-head CI and post-patch Lighthouse comparison remain pending; manual device/AT and final privacy/security/legal review remain NOT VERIFIED.
+**Historical status note:** The initial 2026-12-05 PR #28/#32 status was accurate at the time but is superseded by this 2026-12-06 checkpoint and PR #32–#41 evidence.
+
+
 
 ## Gate definitions
 - **PASS:** test executed against a known commit/source version and evidence recorded.
@@ -8,27 +10,43 @@
 - **NOT VERIFIED:** evidence is absent, incomplete, or not reproducible.
 - **IN PROGRESS:** work is actively underway.
 
-## Test matrix
-| QA ID | Test area | Acceptance criteria | Status | Current evidence |
-|---|---|---|---|---|
-| QA-001 | Source integrity | New repository files inventoried; source paths and commit recorded | PASS (repository snapshot) | 50-file PR #1 merged to `main` as `c33ed62add624a7860aec581ba1d412058a61d64` |
-| QA-002 | Formula unit tests | Known-answer and boundary tests pass for every implemented Core calculator | PASS | 16/16 calculation unit tests passed in run 47334279160; app syntax check passed |
-| QA-003 | Invalid input handling | Invalid dimensions, impossible geometry, empty and malformed values handled safely | PASS (automated scope) | Exact-head `npm test` passed in Chromium/Firefox/WebKit; broader adversarial/manual review remains |
-| QA-004 | Regional conversion | Every supported factor has source, region, date, and test vectors | NOT VERIFIED | Only SI/international units currently enabled; local units intentionally withheld |
-| QA-005 | Regression | UI changes do not alter established calculation outputs | PASS (automated) | Exact-head Runs #476/#477 passed all three browsers; each ran `npm test` and `npm run build`; real-device regression remains unverified |
-| QA-006 | Mobile browser | Core flows usable at small-screen widths and touch input | PASS (responsive automation) | 13 viewport widths from 320 to 1440 CSS px pass in Chromium/Firefox/WebKit; 2D Plot Designer pointer/touch emulation is covered by PR #32 browser tests; physical-device/touch checks remain unverified |
-| QA-007 | Desktop browser | Core flows work at common desktop widths | IN PROGRESS | Core flows at 1440×900 and responsive bounds at 1024/1280/1440 pass in headless browser CI; physical-device checks remain |
-| QA-008 | Accessibility | Keyboard, focus, labels, contrast, and reduced-motion checks pass | IN PROGRESS | Targeted keyboard, labels, ARIA, reduced-motion, text and selected non-text contrast automation pass; 2D Plot Designer keyboard vertex adjustment is covered by PR #32 tests; complete WCAG audit and manual NVDA/VoiceOver review remain |
-| QA-009 | Performance | Measured on a known build; major regressions resolved | MOBILE FONT PATCH + FIXED TAB GEOMETRY; DESKTOP FONT POLICY RETEST PENDING | First same-runner comparison #47517427782 improved mobile CLS but regressed desktop CLS; fixed-tab comparison #47518296839 still showed desktop calculator-panel shifts, including Polygon Area CLS 0.327. Latest Draft limits optional Hind Siliguri loading to mobile widths and uses system fallback on desktop. Exact-head Lighthouse retest and real desktop Bengali typography review pending. See `docs/PERFORMANCE_BASELINE_2026-12-05.md`. |
-| QA-010 | Offline/PWA | Offline behavior and update lifecycle verified, if shipped | IMPLEMENTED IN DRAFT; EXACT-HEAD TEST PENDING | PR #32 includes manifest, same-origin service-worker shell cache, precached calculator routes and offline fallback; `tests/pwa.test.js` exercises install scope and offline navigation. No production deployment yet. |
-| QA-011 | Privacy/security | Local data, import/export, and data handling reviewed | AUTOMATED LOCAL-DATA GUARD; MANUAL REVIEW PENDING | `tests/privacy-boundary.test.js` is merged and passed exact-head PR CI [Run #655](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47502689441) and post-merge main CI [Run #47502868903](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47502868903). It guards runtime source boundaries, first-party executable scripts and user-activated Clipboard API use. PR #32 adds opt-in IndexedDB workspace storage and local-only import/export; project data is not sent to the application server. This does not verify hosting/provider logs, browser extensions, network infrastructure or legal adequacy. Google Fonts remains an explicit third-party stylesheet request; provider/privacy/legal review remains open. |
-| QA-012 | SEO | Live routes, canonical, sitemap, robots, metadata, and rendered content checked | DRAFT SOURCE/BUILD REGRESSION; LIVE SMOKE PENDING | Existing main release smoke verified 20 URLs and eight pairs. Draft PR #32 expands this to 26 sitemap URLs and 10 bilingual calculator pairs; exact-head build/live smoke and Search Console submission/indexing remain unverified. |
-| QA-013 | Deployment | Exact Git commit and deployed URL match; smoke tests pass | PASS FOR CURRENT MAIN ONLY; PR #32 NOT DEPLOYED | GitHub Pages post-merge workflow run `47497759019` deployed `8bc41306922d202c95e73697d4eb09b7757e6eb4`; post-deploy smoke verified 20 routes, five CSS/JS assets, sitemap inventory, canonical and hreflang. PR #15 changed workflow/docs only, so it did not require an app redeploy. |
-| QA-014 | Manual accessibility/device acceptance | Physical Android/iPhone, keyboard-only hardware, NVDA and VoiceOver reviewed | NOT RUN / NOT VERIFIED | PR #29 and PR #32 checklist; browser emulation is not physical-device evidence |
-| QA-015 | Workspace and Export | Local projects/history/favorites, CSV, JSON restore and print-to-PDF workflows validated | DRAFT IMPLEMENTED; EXACT-HEAD CI PENDING | IndexedDB is opt-in and browser-local; browser regression covers save, restore, favorites, CSV formula-safety and Print / Save PDF. |
-| QA-016 | PWA install/offline | Manifest, install prompt, same-origin cache, offline routes and fallback verified | DRAFT IMPLEMENTED; EXACT-HEAD CI PENDING | Browser test covers service-worker scope, precached routes and offline fallback; production build and live install checks remain pending. |
+## Current authoritative checkpoint — 2026-12-06
 
-## Current test evidence
+**Audited main SHA:** 2b9b13af902b13635e93d409ac0ff266834c66d0 (PR #41 merged).  
+**Production URL:** https://apex-global-labs.github.io/Ban-Indlandcalculator/  
+**Application implementation SHA:** ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d (PR #35). PR #39–#41 changed workflow automation/documentation, not calculator runtime.  
+**Latest deployment workflow head:** 02d6c4dcac2a91bc1956a89ab0ebc99162525016 (PR #39).
+
+This checkpoint supersedes older draft/pending status statements in the historical log below. Keep the old records for traceability, but do not interpret them as current status.
+
+| Area | Current status | Evidence and scope |
+|---|---|---|
+| Core CI | PASS | PR #41 exact-head run [47618722814](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47618722814), Chromium/Firefox/WebKit tests and builds. |
+| Pages deployment/live smoke | PASS | [47616585362](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616585362), 32 routes and required assets. |
+| Three-sample Lighthouse | PASS | [47616833161](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616833161), artifact 15973688631: 24 JSON + 24 HTML, SHA-256 5e67359269828d305fd363264149448abcca99ae7bc5b03076df3a4cfbe9fc61. All reports A100/BP100/SEO100; contrast/console PASS; TBT/CLS median 0. Four representative routes only; lab data, not field CWV. |
+| QA-001 Source integrity | PASS (scoped) | Current source and route inventory documented; deeper independent audit remains separate. |
+| QA-002 Formula tests | PASS (automated scope) | Current cross-browser CI passes; not independent survey/legal certification. |
+| QA-003 Invalid input | PASS (automated scope) | Browser regression covers validation/recovery; broader manual/adversarial review remains. |
+| QA-004 Regional conversion | NOT VERIFIED / withheld | Jurisdiction-specific authoritative sources and test vectors not approved; regional units remain disabled. |
+| QA-005 Regression | PASS (automated scope) | Exact-head Chromium/Firefox/WebKit regression passes. |
+| QA-006 Mobile | PASS automation + USER-REPORTED physical acceptance | Android/latest Chrome and iPhone 17/latest Safari reported verified; device/OS/browser versions and route checklist absent. |
+| QA-007 Desktop | PASS automated scope | Desktop viewport and cross-browser tests pass; hardware keyboard reported verified, session metadata absent. |
+| QA-008 Accessibility | PASS for tested automation; manual USER-REPORTED PASS | Lighthouse A100 and targeted checks pass; keyboard/NVDA/VoiceOver reported verified. Not a full independently audited WCAG claim. |
+| QA-009 Performance | PASS for sampled lab audit | Three-sample medians in THREE_SAMPLE_LIVE_LIGHTHOUSE report; mobile Homepage TBT 0 ms, Plot Perimeter LCP 1,532.3 ms vs 1,654.0 ms baseline. Four routes only; field CWV unverified. |
+| QA-010 / QA-016 PWA | PASS automated scope | Merged PR #32/#33 and CI/deployment coverage; no detailed manual install/offline session log supplied. |
+| QA-011 Privacy/security | PARTIAL; overall NOT VERIFIED | Local-data/source guards pass; provider logs, Google Fonts, infrastructure, legal adequacy and full security review remain open. |
+| QA-012 SEO | PASS technical smoke; indexing NOT VERIFIED | 32-route, canonical/hreflang/sitemap checks pass; Search Console processing/indexing and rankings not established. |
+| QA-013 Deployment | PASS | Pages deploy and 32-route live smoke pass. |
+| QA-014 Manual device/AT | USER-REPORTED VERIFIED PASS | Android latest Chrome, iPhone 17 latest Safari, hardware keyboard, NVDA, VoiceOver. See USER_REPORTED_MANUAL_ACCEPTANCE addendum; not independently witnessed, metadata incomplete. |
+| QA-015 Workspace/export | PASS automated scope | Save/restore/history/favorites/CSV/JSON/Print regression is covered in merged CI; user report does not itemize each manual flow. |
+
+## Test matrix
+
+## Current test evidence (historical run ledger follows)
+
+The authoritative current statuses are summarized above. Older run records below are retained for traceability and do not override the current checkpoint.
+
+
 - [Run #69](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47335571859), commit `b94a6298b2403676bb98b03c7813b66a7d81993e`: `npm test` PASS (17/17); selected key-text contrast assertions pass at >=4.5:1 in both light and dark themes. This is targeted coverage, not a full WCAG audit.
 - [Run #62](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47334864935), commit `da636d406c54f0a3a02b0b246f2473d72eed03e2`: `npm test` PASS; hero eyebrow contrast assertion passed against both specified gradient endpoints.
 - Latest verification: [Run #69](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47335571859), exact head `b94a6298b2403676bb98b03c7813b66a7d81993e`; job `test` completed successfully. `npm test` passed (17/17); selected text contrast assertions passed at >=4.5:1 in both themes.
@@ -546,3 +564,13 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - PR #36 merged as `4b4969fd37dff87145d1f020324c4ca82684ad5d`; it updates release documentation and manual acceptance records only.
 - The latest deployed application commit remains `ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d`; PR #36 did not change application code or trigger a Pages deployment.
 - Post-merge Core CI on documentation commit [47614264023](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47614264023) PASS across Chromium, Firefox and WebKit.
+
+
+## Reconciliation disposition — 2026-12-06
+
+- The historical test ledger is retained; the authoritative status overlay at the top controls current interpretation.
+- Manual device/AT status is USER-REPORTED VERIFIED PASS, not NOT RUN. Detailed checklist rows remain undocumented because row-level outcomes were not supplied; do not claim independent observation or full WCAG conformance.
+- Lighthouse is complete for four representative routes and three samples, not all 32 routes and not field Core Web Vitals.
+- Technical deployment/SEO smoke is PASS for 32 routes. Search Console processing, indexing and organic performance remain NOT VERIFIED.
+- QA-011 provider/privacy/legal review and QA-004 regional-unit source approval remain open.
+- Weighted progress remains Core 24.5/60 (40.83%), Full Product Vision 24.5/100 (24.5%), Verified Release Gate 0 complete packages.
