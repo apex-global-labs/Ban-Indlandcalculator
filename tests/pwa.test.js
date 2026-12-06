@@ -60,7 +60,7 @@ test("PWA manifest and service worker install, cache routes and serve offline pa
     await page.reload();
     await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
     const cacheKeys = await page.evaluate(() => caches.keys());
-    assert.ok(cacheKeys.includes("ban-ind-land-shell-v2"));
+    assert.ok(cacheKeys.includes("ban-ind-land-shell-v3"));
     const hasOfflineFallback = await page.evaluate(async () => Boolean(await caches.match(new URL("offline.html", location.href).href)));
     assert.equal(hasOfflineFallback, true);
 
