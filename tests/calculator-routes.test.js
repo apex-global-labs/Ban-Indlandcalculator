@@ -89,13 +89,14 @@ const fixtures = [
 ];
 
 function normalizedNumber(text) {
-  const ascii = String(text).replace(/[০-৯]/g, digit => String("০১২৩৪৫৬৭৮৯".indexOf(digit)));
+  const bengaliNormalized = String(text).replace(/[০-৯]/g, digit => String("০১২৩৪৫৬৭৮৯".indexOf(digit)));
+  const ascii = bengaliNormalized.replace(/[०-९]/g, digit => String("०१२३४५६७८९".indexOf(digit)));
   const compact = ascii.replace(/,/g, "");
   const match = compact.match(/-?\d+(?:\.\d+)?/);
   return match?.[0] ?? "";
 }
 
-test("all thirteen calculators calculate known answers on every Bengali and English dedicated route", async t => {
+test("all thirteen calculators calculate known answers on Bengali, English and Hindi dedicated routes", async t => {
   const server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
