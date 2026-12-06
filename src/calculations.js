@@ -219,7 +219,12 @@ export const REGIONAL_AREA_UNIT_PROFILES = Object.freeze({
       ...AREA_UNITS,
       decimal: { label: "Decimal / Shotok (Bangladesh standard)", squareMetres: 435.6 * AREA_UNITS.sqft.squareMetres },
       katha: { label: "Katha (Bangladesh standard)", squareMetres: 720 * AREA_UNITS.sqft.squareMetres },
-      bigha: { label: "Bigha (Bangladesh standard)", squareMetres: 14400 * AREA_UNITS.sqft.squareMetres }
+      bigha: { label: "Bigha (Bangladesh standard)", squareMetres: 14400 * AREA_UNITS.sqft.squareMetres },
+      kani: { label: "Kani (40 Shotok, Bangladesh)", squareMetres: 17424 * AREA_UNITS.sqft.squareMetres },
+      gonda: { label: "Gonda (40-Shotok Kani system)", squareMetres: 871.2 * AREA_UNITS.sqft.squareMetres },
+      kora: { label: "Kora (40-Shotok Kani system)", squareMetres: 217.8 * AREA_UNITS.sqft.squareMetres },
+      kranti: { label: "Kranti (40-Shotok Kani system)", squareMetres: 72.6 * AREA_UNITS.sqft.squareMetres },
+      til: { label: "Til (40-Shotok Kani system)", squareMetres: 3.63 * AREA_UNITS.sqft.squareMetres }
     }
   })
 });
