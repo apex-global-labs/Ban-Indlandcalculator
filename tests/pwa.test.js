@@ -15,6 +15,10 @@ test("PWA manifest and service worker install, cache routes and serve offline pa
   assert.ok(manifest.icons.some(icon => icon.src === "./icons/icon.svg" && icon.sizes === "any"));
   const workerSource = await readFile(join(root, "service-worker.js"), "utf8");
   assert.match(workerSource, /cache\.addAll\(SHELL/);
+  assert.match(workerSource, /type === "SKIP_WAITING"/, "worker activation must require an explicit user message");
+  assert.doesNotMatch(workerSource, /await self\.skipWaiting\(\)/, "updates must not activate automatically");
+  const pwaSource = await readFile(join(root, "src/pwa.js"), "utf8");
+  for (const phrase of ["An update is ready.", "एक नया अपडेट उपलब्ध है।", "নতুন আপডেট প্রস্তুত।", "controllerchange", "registration.waiting"]) assert.ok(pwaSource.includes(phrase), `PWA update lifecycle must include ${phrase}`);
   assert.match(workerSource, /src\/workspace-loader\.js/, "the lazy loader must be available offline");
   assert.match(workerSource, /request\.mode === "navigate"/);
   assert.match(workerSource, /offline\.html/);
