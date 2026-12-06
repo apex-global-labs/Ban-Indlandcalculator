@@ -172,7 +172,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
       assert.ok((await page.locator("#worked-example").innerText()).length >= 40);
       assert.ok((await page.locator("#faq-question").innerText()).length >= 12);
       assert.ok((await page.locator("#faq-answer").innerText()).length >= 25);
-      const relatedCount = await page.locator('.footer-links[aria-label="Related calculators"] a').count() + await page.locator('.footer-links[aria-label="সম্পর্কিত ক্যালকুলেটর"] a').count();
+      const relatedCount = await page.locator('.footer-links[aria-label="Related calculators"] a').count() + await page.locator('.footer-links[aria-label="সম্পর্কিত ক্যালকুলেটর"] a').count() + await page.locator('.footer-links[aria-label="कैलकुलेटर"] a').count();
       assert.equal(relatedCount, 4);
     }
   }
