@@ -81,3 +81,18 @@ The percentages represent weighted implementation work, not release approval. QA
 2. Reconcile `docs/QA_TRACKER.md`, `docs/PROJECT_STATE.md` and `docs/PROGRESS_TRACKER.md` against the exact merged commits and current workflow evidence, preserving historical run context.
 3. Complete privacy/security/legal review and regional-unit source approval before enabling jurisdiction-sensitive conversions.
 4. Plan the next product batch only after the release and documentation gates are reconciled.
+
+
+## 9. Authoritative post-PR39 release and Lighthouse checkpoint — 2026-12-06
+
+The following checkpoint supersedes the earlier “manual acceptance remains open” wording in this document where it conflicts with the later user report and PR #38 documentation. Historical PR #32/#33 evidence remains unchanged.
+
+- Current main workflow commit: `02d6c4dcac2a91bc1956a89ab0ebc99162525016`; deployed application commit remains `ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d` because PR #36–#39 were documentation/automation-only.
+- Pages deployment, Chromium/Firefox/WebKit release verification and 32-route live smoke: [run 47616585362](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616585362), PASS.
+- Automatic three-sample Lighthouse workflow: [run 47616833161](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616833161), PASS on exact main SHA. Artifact ID `15973688631`; 24 JSON + 24 HTML reports; ZIP SHA-256 `5e67359269828d305fd363264149448abcca99ae7bc5b03076df3a4cfbe9fc61`.
+- All 24 reports show Accessibility 100, Best Practices 100 and SEO 100. Color-contrast and console-error audits pass in all reports. TBT and CLS medians are zero in all eight route/viewport pairs.
+- Mobile Homepage TBT median: 0 ms, unchanged from prior production. Mobile Plot Perimeter LCP median: 1,532.3 ms versus prior production 1,653.3 ms (−121.0 ms). Four representative routes only; lab data, not field Core Web Vitals.
+- Manual acceptance was reported by the user and recorded in `docs/USER_REPORTED_MANUAL_ACCEPTANCE_2026-12-06.md` as USER-REPORTED VERIFIED PASS: Android/latest Chrome, iPhone 17/latest Safari, hardware keyboard, NVDA and VoiceOver. OS/browser/AT version metadata and detailed test-flow evidence were not provided; not independently witnessed.
+- Remaining gates include privacy/security/provider/legal review, jurisdiction-specific regional-unit source approval and Search Console indexing verification.
+- Formal progress remains Core 24.5/60 = 40.83%, Full Product Vision 24.5/100 = 24.5%, verified release gate packages 0. QA and workflow evidence do not automatically award implementation points.
+- Detailed metrics and comparison are in `docs/POST_RELEASE_LIGHTHOUSE_2026-12-06.md`.
