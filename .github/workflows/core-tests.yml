@@ -9,6 +9,7 @@ on:
     branches:
       - main
       - feat/full-implementation-batch-2026-12-05
+      - feat/hindi-language-support-rebased
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
