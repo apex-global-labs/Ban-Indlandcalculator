@@ -84,3 +84,15 @@ test("PWA caches only same-origin public assets and does not persist calculator 
     assert.equal(registration.includes(token), false, `Registration module must not use ${token}`);
   }
 });
+
+
+test("privacy policy discloses GitHub Pages IP logging and Google Fonts requests in both languages", async () => {
+  const privacy = await readFile(join(root, "privacy.html"), "utf8");
+  assert.match(privacy, /GitHub Pages/);
+  assert.match(privacy, /IP address is logged and stored/);
+  assert.match(privacy, /Google Fonts/);
+  assert.match(privacy, /developers\.google\.com\/fonts\/faq/);
+  assert.match(privacy, /docs\.github\.com\/en\/pages\/getting-started-with-github-pages\/what-is-github-pages/);
+  assert.match(privacy, /data-language-content="bn"/);
+  assert.match(privacy, /data-language-content="en"/);
+});
