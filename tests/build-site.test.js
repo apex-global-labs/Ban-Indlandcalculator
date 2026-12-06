@@ -4,7 +4,7 @@ import { access, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { buildSite } from "../scripts/build-site.js";
-import { BILINGUAL_PAIRS } from "../scripts/bilingual-routes.js";
+import { BILINGUAL_PAIRS, POLICY_PAGE_PAIRS } from "../scripts/bilingual-routes.js";
 import { INDEXABLE_ROUTES } from "../scripts/generate-sitemap.js";
 
 const baseUrl = "https://apex-global-labs.github.io/Ban-Indlandcalculator/";
@@ -14,7 +14,7 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
   const outputDir = resolve(tempRoot, "dist");
   try {
     const result = await buildSite({ baseUrl, outputDir });
-    assert.equal(result.routeCount, 46);
+    assert.equal(result.routeCount, 50);
     assert.equal(result.baseUrl, baseUrl);
 
     for (const route of INDEXABLE_ROUTES) {
@@ -32,12 +32,12 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
         assert.equal((html.match(/data-critical-css/g) || []).length, 0, file + " content pages must not receive calculator critical CSS");
         assert.ok(html.includes("pages.css"), file + " must retain its content stylesheet");
       }
-      assert.equal((html.match(/hreflang=/g) || []).length, BILINGUAL_PAIRS.some(pair => pair.bn === route || pair.en === route || pair.hi === route) ? 3 : 0);
+      assert.equal((html.match(/hreflang=/g) || []).length, (BILINGUAL_PAIRS.some(pair => pair.bn === route || pair.en === route || pair.hi === route) || POLICY_PAGE_PAIRS.some(pair => pair.bn === route || pair.hi === route)) ? 3 : 0);
     }
 
-    for (const pair of BILINGUAL_PAIRS) {
+    for (const pair of [...BILINGUAL_PAIRS, ...POLICY_PAGE_PAIRS]) {
       const bnFile = pair.bn === "" ? "index.html" : pair.bn.endsWith("/") ? pair.bn + "index.html" : pair.bn;
-      const enFile = pair.en.endsWith("/") ? pair.en + "index.html" : pair.en;
+      const enFile = pair.en.endsWith("/") ? pair.en + "index.html" : pair.en.split("?")[0];
       const hiFile = pair.hi.endsWith("/") ? pair.hi + "index.html" : pair.hi;
       const [bnHtml, enHtml, hiHtml] = await Promise.all([
         readFile(join(outputDir, bnFile), "utf8"),
@@ -56,7 +56,8 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
     }
 
     const sitemap = await readFile(join(outputDir, "sitemap.xml"), "utf8");
-    assert.equal((sitemap.match(/<loc>/g) || []).length, 46);
+    assert.equal((sitemap.match(/<loc>/g) || []).length, 50);
+    for (const route of ["hi/about.html", "hi/contact.html", "hi/privacy.html", "hi/disclaimer.html"]) await access(join(outputDir, route));
     await access(join(outputDir, "src/app.js"));
     await access(join(outputDir, "src/workspace.js"));
     await access(join(outputDir, "src/hindi-content.js"));
