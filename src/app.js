@@ -153,7 +153,7 @@ function currentAreaUnits(){
 }
 function unitLabel(key){const hindiUnits={sqm:"वर्ग मीटर",sqft:"वर्ग फुट",acre:"एकड़",hectare:"हेक्टेयर",decimal:"डेसिमल / शतक",katha:"कठ्ठा",bigha:"बीघा",lessa:"लेसा"};return language==="hi"?(hindiUnits[key]||currentAreaUnits()[key]?.label||key):(currentAreaUnits()[key]?.label||key);}
 function profileLabel(key){return key === "assam-india" ? t("profileAssam") : key === "bangladesh-standard" ? t("profileBangladesh") : t("profileInternational");}
-function number(value,maximumFractionDigits=12){return formatNumber(value,maximumFractionDigits,language==="bn"?"bn-BD":language==="hi"?"hi-IN":"en-IN");}
+function number(value,maximumFractionDigits=12){return formatNumber(value,maximumFractionDigits,language==="bn"?"bn-BD":language==="hi"?"hi-IN-u-nu-deva":"en-IN");}
 function mountToolSearch(){
   const nav=document.querySelector("#tool-tabs");
   if(!nav || document.querySelector("#tool-search")) return;
