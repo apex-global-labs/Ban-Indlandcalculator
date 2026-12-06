@@ -407,7 +407,7 @@ function showResult(value,detail){
   currentResultText = [value,detail].filter(Boolean).join("\n");
   resultValue.textContent=value;resultDetail.textContent=detail;
   const inputValues=Object.fromEntries([...form.querySelectorAll("input[name],select[name]")].map(input=>[input.name,input.value]));
-  window.dispatchEvent(new CustomEvent("landcalc:result",{detail:{tool:activeTool,title:document.querySelector("#tool-title")?.textContent||activeTool,inputs:inputValues,result:String(value),detail:String(detail||""),language,createdAt:Date.now()}}));
+  window.dispatchEvent(new CustomEvent("landcalc:result",{detail:{tool:activeTool,title:document.querySelector("#tool-title")?.textContent||activeTool,inputs:inputValues,result:String(value),detail:String(detail||""),formula:document.querySelector("#formula-explanation")?.textContent||"",example:document.querySelector("#worked-example")?.textContent||"",faqQuestion:document.querySelector("#faq-question")?.textContent||"",faqAnswer:document.querySelector("#faq-answer")?.textContent||"",disclaimer:document.querySelector(".notice p")?.textContent||"",language,createdAt:Date.now()}}));
   const copyButton=form.querySelector('[data-action="copy"]');
   if(copyButton) copyButton.disabled=false;
 }
