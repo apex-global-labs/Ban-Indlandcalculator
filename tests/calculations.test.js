@@ -233,16 +233,22 @@ test("Assam regional profile matches the cited government conversion chain", () 
   assert.throws(() => convertAreaWithProfile(1, "katha", "katha", null), /profile is required/);
 });
 
-test("Bangladesh Ministry of Land profile exposes only the nationally listed Decimal, Katha and Bigha factors", () => {
+test("Bangladesh Ministry of Land 40-Shotok Kani profile follows the selected conversion chain", () => {
   const profile = REGIONAL_AREA_UNIT_PROFILES["bangladesh-standard"];
   assert.equal(profile.jurisdiction, "Bangladesh (Ministry of Land standard table)");
   assert.equal(profile.source, "https://minland.gov.bd/pages/static-pages/694032ae35ce18e1c0560717");
   assert.equal(convertAreaWithProfile(1, "decimal", "sqft", profile), 435.6);
   assert.equal(convertAreaWithProfile(1, "katha", "sqft", profile), 720);
-  assert.ok(Math.abs(convertAreaWithProfile(1, "bigha", "sqft", profile) - 14400) < 1e-9);
-  assert.ok(Math.abs(convertAreaWithProfile(20, "katha", "bigha", profile) - 1) < 1e-12);
-  assert.equal("kani" in profile.units, false, "conflicting/local Kani definitions must not be generalized");
-  assert.equal("gonda" in profile.units, false, "district/local Gonda definitions must not be generalized");
+  assert.equal(convertAreaWithProfile(1, "bigha", "sqft", profile), 14400);
+  assert.equal(convertAreaWithProfile(1, "kani", "sqft", profile), 17424);
+  assert.equal(convertAreaWithProfile(1, "kani", "decimal", profile), 40);
+  assert.equal(convertAreaWithProfile(1, "kani", "gonda", profile), 20);
+  assert.equal(convertAreaWithProfile(1, "gonda", "decimal", profile), 2);
+  assert.equal(convertAreaWithProfile(1, "gonda", "kora", profile), 4);
+  assert.equal(convertAreaWithProfile(1, "kora", "kranti", profile), 3);
+  assert.equal(convertAreaWithProfile(1, "kranti", "til", profile), 20);
+  assert.equal(convertAreaWithProfile(1, "acre", "kani", profile), 2.5);
+  assert.equal(convertAreaWithProfile(1, "acre", "gonda", profile), 50);
   assert.ok(Object.isFrozen(profile) && Object.isFrozen(profile.units));
 });
 
