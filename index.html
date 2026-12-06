@@ -38,9 +38,9 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">মূল কনটেন্টে যান</a>
+  <a class="skip-link" href="#main-content" data-i18n="skipLink">মূল কনটেন্টে যান</a>
   <header class="site-header">
-    <a class="brand" href="./" aria-label="Ban-Ind Land Calculator Pro home">
+    <a class="brand" href="./" aria-label="Ban-Ind Land Calculator Pro home" data-i18n-aria-label="brandHome">
       <span class="brand-mark" aria-hidden="true">ভূ</span>
       <span><strong>Ban-Ind Land Calculator</strong><small>জমির হিসাব, সহজ ও নির্ভুল</small></span>
     </a>
@@ -73,7 +73,7 @@
       <span class="tool-count" id="tool-count">১৩টি টুল</span>
     </section>
 
-    <nav class="tool-tabs" aria-label="Calculator tools" id="tool-tabs">
+    <nav class="tool-tabs" aria-label="Calculator tools" data-i18n-aria-label="toolNavLabel" id="tool-tabs">
       <button class="tool-tab active" data-tool="converter" type="button"><span>⇄</span><b data-i18n="tabConverter">একক রূপান্তর</b></button>
       <button class="tool-tab" data-tool="rectangle" type="button"><span>▱</span><b data-i18n="tabRectangle">আয়তাকার জমি</b></button>
       <button class="tool-tab" data-tool="triangle" type="button"><span>△</span><b data-i18n="tabTriangle">ত্রিভুজের ক্ষেত্রফল</b></button>
@@ -101,7 +101,7 @@
     </section>
 
     <section class="workspace-section" id="workspace" aria-labelledby="workspace-title">
-      <div class="workspace-heading"><div><p class="eyebrow">LOCAL • PRIVATE</p><h2 id="workspace-title" data-i18n="workspaceTitle">আমার জমির হিসাবের Workspace</h2></div><div class="workspace-heading-actions"><span class="workspace-local-badge" data-i18n="workspaceBadge">শুধু এই ব্রাউজারে</span><button class="secondary-button" id="pwa-install" type="button" hidden>App Install করুন</button></div></div>
+      <div class="workspace-heading"><div><p class="eyebrow" data-i18n="workspaceEyebrow">LOCAL • PRIVATE</p><h2 id="workspace-title" data-i18n="workspaceTitle">আমার জমির হিসাবের Workspace</h2></div><div class="workspace-heading-actions"><span class="workspace-local-badge" data-i18n="workspaceBadge">শুধু এই ব্রাউজারে</span><button class="secondary-button" id="pwa-install" type="button" hidden>App Install করুন</button></div></div>
       <p class="workspace-intro" data-i18n="workspaceIntro">ঐচ্ছিকভাবে চালু করলে Saved Projects, History ও Favorites এই ডিভাইসের ব্রাউজারেই থাকবে। কোনো অ্যাকাউন্ট বা অ্যাপ-সার্ভারে আপলোড হবে না।</p><p id="pwa-status" class="workspace-message" role="status" aria-live="polite"></p>
       <button class="primary-button" id="workspace-enable" type="button" data-i18n="workspaceEnable">Local Workspace চালু করুন</button>
       <div id="workspace-panel" hidden>
