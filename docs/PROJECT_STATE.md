@@ -7,7 +7,7 @@
 
 ## Authoritative current state — 2026-12-06 (supersedes older status notes)
 
-- Latest main SHA: 2b9b13af902b13635e93d409ac0ff266834c66d0 (PR #41, documentation-only).
+- Main SHA used as reconciliation base: 2b9b13af902b13635e93d409ac0ff266834c66d0 (PR #41, documentation-only); this file is updated in PR #42.
 - Production URL: https://apex-global-labs.github.io/Ban-Indlandcalculator/
 - Application implementation SHA: ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d (PR #35). Latest deployment workflow head: 02d6c4dcac2a91bc1956a89ab0ebc99162525016 (PR #39). Later workflow/docs PRs did not change calculator runtime.
 - Product inventory: 13 calculator types, 26 dedicated bilingual calculator pages, 32 indexable routes including home/policy pages; 2D Plot Designer, opt-in browser-local workspace, CSV/JSON export, Print/Save PDF and PWA shell/offline fallback.
