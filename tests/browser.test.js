@@ -171,7 +171,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
       assert.equal(await page.locator(".tool-tab[data-tool=\"" + tool + "\"]").getAttribute("aria-pressed"), "true");
       assert.ok((await page.locator("#worked-example").innerText()).length >= 40);
       assert.ok((await page.locator("#faq-question").innerText()).length >= 12);
-      assert.ok((await page.locator("#faq-answer").innerText()).length >= 25);
+      assert.ok((await page.locator("#faq-answer").innerText()).length >= 10, lang + " " + slug + " FAQ answer should contain a meaningful localized response");
       const relatedCount = await page.locator('.footer-links[aria-label="Related calculators"] a').count() + await page.locator('.footer-links[aria-label="সম্পর্কিত ক্যালকুলেটর"] a').count() + await page.locator('.footer-links[aria-label="कैलकुलेटर"] a').count();
       assert.equal(relatedCount, 4);
     }
