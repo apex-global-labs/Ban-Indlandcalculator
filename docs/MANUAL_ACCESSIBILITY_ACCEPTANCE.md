@@ -4,6 +4,8 @@
 
 **Current status:** NOT VERIFIED — all physical-device and manual assistive-technology checks below are intentionally **NOT RUN** until an actual tester performs them and records evidence.
 
+**Latest production target (2026-12-06):** commit `ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d` — PR #35 merged and deployed. GitHub Pages deployment/live smoke [run 47613301846](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613301846) PASS; cross-browser release verification and Core regression [run 47613301890](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613301890) PASS; fresh live Lighthouse [run 47613580748](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613580748) PASS with 100 Accessibility across eight sampled reports. These automated results do **not** change any manual NOT RUN status below. The earlier PR #28 baseline commit is historical only; execute this checklist against the latest production target above.
+
 **Application under test:** https://apex-global-labs.github.io/Ban-Indlandcalculator/
 
 **Baseline implementation:** PR #28 merge commit `7ddde0f6106b27b1ab6d34392205b9506673f8e1`. Re-check the deployed commit before testing; do not assume the current site still serves this commit.
@@ -196,3 +198,12 @@ This acceptance remains open until the evidence is populated and reviewed.
 - PR #28 post-merge Core CI: [Run #47511984142](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47511984142), all three browser jobs PASS.
 - PR #28 Pages deploy and public smoke: [Run #47511984156](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47511984156), deploy and public route/assets/SEO smoke PASS.
 - These records establish automated regression/deployment only. They do not change any NOT VERIFIED status in Sections 2–6.
+
+
+## 8. Latest production manual acceptance checkpoint — 2026-12-06
+
+- Current live target SHA: `ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d`.
+- Required repeat sessions: physical Android/current stable Chrome; iPhone 17/current stable Safari; physical hardware keyboard; Windows + NVDA; macOS + VoiceOver.
+- Current status for all five sessions: **NOT RUN / NOT VERIFIED** on this exact deployed SHA.
+- A previous user-reported device/AT result on the earlier main build predates PR #32, PR #33 and PR #35; it is not evidence for the current release and must be repeated.
+- Screenshots are optional. A written observation log with device/OS/browser/AT versions, test date, checklist IDs, exact result and any reproduction steps is sufficient. Classify as USER-REPORTED PASS unless independently witnessed.
