@@ -18,6 +18,7 @@ jobs:
   test:
     name: ${{ matrix.browser }} browser regression
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
