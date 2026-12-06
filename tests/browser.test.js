@@ -932,6 +932,7 @@ test("browser smoke: all thirteen calculators, three languages, theme and mobile
     "English ownership percentage should round to two decimal places");
 
   await page.locator("#language-toggle").click();
+  await page.locator("#language-toggle").click();
   await page.locator("#field-totalArea").fill("3");
   await page.locator("#field-numerator").fill("1");
   await page.locator("#field-denominator").fill("3");
@@ -954,6 +955,7 @@ test("browser smoke: all thirteen calculators, three languages, theme and mobile
     const enAnswer = await page.locator("#faq-answer").innerText();
     assert.ok(enExample.length >= 40 && !/[\u0980-\u09FF]/.test(enExample), `${tool} should have an English worked example`);
     assert.ok(enQuestion.length >= 12 && enAnswer.length >= 25 && !/[\u0980-\u09FF]/.test(enQuestion+enAnswer), `${tool} should have a useful English FAQ`);
+    await page.locator("#language-toggle").click();
     await page.locator("#language-toggle").click();
   }
 
