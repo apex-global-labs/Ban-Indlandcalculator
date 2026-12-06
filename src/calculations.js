@@ -218,7 +218,6 @@ export const REGIONAL_AREA_UNIT_PROFILES = Object.freeze({
     }
   })
 });
-});
 
 /** Perimeter of a polygon from its ordered side lengths. */
 export function polygonPerimeter(sideLengths) {
