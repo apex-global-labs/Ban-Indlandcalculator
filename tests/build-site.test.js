@@ -46,10 +46,11 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
       ]);
       const expected = [
         new URL(pair.bn, baseUrl).href,
-        new URL(pair.en, baseUrl).href
+        new URL(pair.en, baseUrl).href,
+        new URL(pair.hi, baseUrl).href
       ];
-      for (const html of [bnHtml, enHtml]) {
-        const alternates = [...html.matchAll(/<link\s+rel="alternate"\s+hreflang="(?:bn|en)"\s+href="([^"]+)">/g)].map(match => match[1]);
+      for (const html of [bnHtml, enHtml, hiHtml]) {
+        const alternates = [...html.matchAll(/<link\s+rel="alternate"\s+hreflang="(?:bn|en|hi)"\s+href="([^"]+)">/g)].map(match => match[1]);
         assert.deepEqual(alternates, expected);
       }
     }
