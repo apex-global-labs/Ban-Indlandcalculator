@@ -2,20 +2,20 @@
 
 **Updated:** 2026-12-06  
 **Repository:** apex-global-labs/Ban-Indlandcalculator  
-**Current branch:** main — latest audited documentation commit 2b9b13af902b13635e93d409ac0ff266834c66d0 (PR #41 merged)  
+**Current branch:** main — PR #42 merged at 6cca16510350db6a7e100989442943f0678f047d; PR #43 candidate is in progress  
 **Decision:** Clean rebuild; legacy ZIP recovery is not a prerequisite.
 
 ## Authoritative current state — 2026-12-06 (supersedes older status notes)
 
-- Main SHA used as reconciliation base: 2b9b13af902b13635e93d409ac0ff266834c66d0 (PR #41, documentation-only); this file is updated in PR #42.
+- Main SHA at latest reconciliation: 6cca16510350db6a7e100989442943f0678f047d (PR #42, documentation-only).
 - Production URL: https://apex-global-labs.github.io/Ban-Indlandcalculator/
-- Application implementation SHA: ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d (PR #35). Latest deployment workflow head: 02d6c4dcac2a91bc1956a89ab0ebc99162525016 (PR #39). PR #39 changed workflow automation and PR #41 was documentation-only; PR #40 was closed as superseded without merging. None changed calculator runtime.
+- Application implementation SHA: ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d (PR #35). Latest deployment workflow head: 02d6c4dcac2a91bc1956a89ab0ebc99162525016 (PR #39). PR #39 changed workflow automation; PRs #41 and #42 were documentation-only; PR #40 was closed as superseded without merging. None changed calculator runtime.
 - Product inventory: 13 calculator types, 26 dedicated bilingual calculator pages, 32 indexable routes including home/policy pages; 2D Plot Designer, opt-in browser-local workspace, CSV/JSON export, Print/Save PDF and PWA shell/offline fallback.
-- Core CI: PR #41 exact-head [47618722814](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47618722814) passed Chromium, Firefox and WebKit tests/builds.
+- Core CI: PR #41 exact-head [47618722814](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47618722814) passed all three browsers. PR #42 post-merge [47620360332](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47620360332) found one WebKit test-navigation race; PR #43 retest is pending.
 - Pages deploy/live smoke: [47616585362](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616585362) passed deployment and 32-route smoke.
 - Three-sample Lighthouse: [47616833161](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616833161), artifact 15973688631, 24 JSON + 24 HTML; all reports A100/BP100/SEO100, contrast/console PASS, TBT/CLS medians 0. Four representative routes only; lab data, not field CWV.
 - Manual acceptance: Android/latest Chrome, iPhone 17/latest Safari, hardware keyboard, NVDA and VoiceOver are USER-REPORTED VERIFIED PASS. Device/OS/browser/AT versions and detailed route/checklist logs are missing; not independently witnessed.
-- Open gates: privacy/security/provider/legal review; regional conversion sources and jurisdictional test vectors; Search Console/indexing verification; detailed manual session metadata.
+- Privacy/security source review is recorded in docs/PRIVACY_SECURITY_TECHNICAL_REVIEW_2026-12-06.md; provider/logging, dependency and qualified legal review remain open. Other open gates: regional conversion sources and jurisdictional test vectors; Search Console/indexing verification; detailed manual session metadata.
 - Formal progress remains Core 24.5/60 = 40.83%; Full Product Vision 24.5/100 = 24.5%; Verified Release Gate 0 complete packages. QA/docs/CI/deployment do not automatically award implementation points.
 
 See docs/DOCUMENTATION_RECONCILIATION_2026-12-06.md for the consolidated audit and ordered remaining gates. Older entries below are chronological history and must not override this checkpoint.
