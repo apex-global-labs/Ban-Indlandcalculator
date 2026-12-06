@@ -40,6 +40,10 @@ test("sitemap contains only the unique approved Bengali and English static route
   assert.ok(locs.includes(validBase + "en/calculators/rect-perimeter.html"));
   assert.ok(locs.includes(validBase + "en/calculators/plot-price-comparison.html"));
   assert.ok(locs.includes(validBase + "en/calculators/map-scale.html"));
+  for (const slug of ["circle-area.html","trapezoid-area.html","multi-plot-area.html"]) {
+    assert.ok(locs.includes(validBase + "calculators/" + slug));
+    assert.ok(locs.includes(validBase + "en/calculators/" + slug));
+  }
   assert.ok(locs.includes(validBase + "privacy.html"));
   for (const loc of locs) {
     const url = new URL(loc);

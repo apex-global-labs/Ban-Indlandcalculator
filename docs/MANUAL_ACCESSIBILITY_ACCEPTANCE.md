@@ -37,7 +37,7 @@ Execute on at least:
 
 | ID | Check | Acceptance criteria | Android | iPhone | Evidence / notes |
 |---|---|---|---|---|---|
-| MOB-01 | Real-device route loading | Homepage and all 20 calculator URLs load without broken layout or runtime errors | NOT RUN | NOT RUN | |
+| MOB-01 | Real-device route loading | Homepage and all 26 calculator URLs load without broken layout or runtime errors | NOT RUN | NOT RUN | |
 | MOB-02 | Portrait layout | At 320–390 CSS px where supported, no unintended horizontal page scrolling; labels and controls remain visible | NOT RUN | NOT RUN | |
 | MOB-03 | Landscape layout | Rotate device; calculator controls/results remain reachable and do not overlap irrecoverably | NOT RUN | NOT RUN | |
 | MOB-04 | Touch target | Calculate, Reset, Copy, language/theme, Polygon Designer, Workspace, Export and PWA controls are reliably tappable; adjacent actions are not accidentally activated | NOT RUN | NOT RUN | |
@@ -58,7 +58,7 @@ Execute on at least:
 
 ### Mobile route coverage
 
-For each physical platform, record the ten calculator types in both languages. A route counts only when opened and exercised on the real device.
+For each physical platform, record all thirteen calculator types in both languages. A route counts only when opened and exercised on the real device.
 
 | Calculator | Bengali route | English route | Android evidence | iPhone evidence |
 |---|---|---|---|---|
@@ -72,6 +72,9 @@ For each physical platform, record the ten calculator types in both languages. A
 | Rectangle Perimeter | `/Ban-Indlandcalculator/calculators/rect-perimeter.html` | `/Ban-Indlandcalculator/en/calculators/rect-perimeter.html` | NOT RUN | NOT RUN |
 | Plot Price Comparison | `/Ban-Indlandcalculator/calculators/plot-price-comparison.html` | `/Ban-Indlandcalculator/en/calculators/plot-price-comparison.html` | NOT RUN | NOT RUN |
 | Map Scale | `/Ban-Indlandcalculator/calculators/map-scale.html` | `/Ban-Indlandcalculator/en/calculators/map-scale.html` | NOT RUN | NOT RUN |
+| Circle Area | `/Ban-Indlandcalculator/calculators/circle-area.html` | `/Ban-Indlandcalculator/en/calculators/circle-area.html` | NOT RUN | NOT RUN |
+| Trapezoid Area | `/Ban-Indlandcalculator/calculators/trapezoid-area.html` | `/Ban-Indlandcalculator/en/calculators/trapezoid-area.html` | NOT RUN | NOT RUN |
+| Multiple Plot Area | `/Ban-Indlandcalculator/calculators/multi-plot-area.html` | `/Ban-Indlandcalculator/en/calculators/multi-plot-area.html` | NOT RUN | NOT RUN |
 
 If deployed route slugs differ, use the actual links from the live homepage/sitemap and record the exact URL; do not silently mark an unvisited route as tested.
 
@@ -132,6 +135,7 @@ Minimum combinations:
 | SR-15 | 2D Plot Designer | SVG vertex controls expose meaningful names/coordinates; keyboard adjustments and dynamic add/remove do not lose focus | NOT RUN | NOT RUN | |
 | SR-16 | Workspace/Export | Workspace actions, project/history/favorite lists, file picker, export controls and status messages are understandable | NOT RUN | NOT RUN | |
 | SR-17 | PWA | Install App control and offline/status messaging have meaningful names and announcements where supported | NOT RUN | NOT RUN | |
+| SR-18 | Regional area profile | Profile selector announces its jurisdiction; changing profiles exposes only valid units and preserves keyboard focus; source link is understandable | NOT RUN | NOT RUN | |
 
 ## 5. Test session evidence record
 
@@ -192,25 +196,3 @@ This acceptance remains open until the evidence is populated and reviewed.
 - PR #28 post-merge Core CI: [Run #47511984142](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47511984142), all three browser jobs PASS.
 - PR #28 Pages deploy and public smoke: [Run #47511984156](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47511984156), deploy and public route/assets/SEO smoke PASS.
 - These records establish automated regression/deployment only. They do not change any NOT VERIFIED status in Sections 2–6.
-
-
-## 6. User-reported live-site session (2026-12-05)
-
-The site owner reported completing a manual session on the currently live GitHub Pages site:
-https://apex-global-labs.github.io/Ban-Indlandcalculator/
-
-| Session | User-reported environment | Reported outcome | Evidence classification |
-|---|---|---|---|
-| Android physical device | Android phone; latest available OS; latest stable Chrome (exact versions not supplied) | PASS reported by site owner | USER-REPORTED; not independently witnessed |
-| iPhone physical device | iPhone 17; latest available iOS; latest Safari (exact versions not supplied) | PASS reported by site owner | USER-REPORTED; not independently witnessed |
-| Hardware keyboard | Latest available OS/browser; exact host device and browser version not supplied | PASS reported by site owner | USER-REPORTED; detailed KEY test IDs not supplied |
-| NVDA | Latest available OS/browser; exact OS, browser and NVDA versions not supplied | PASS reported by site owner | USER-REPORTED; detailed SR test IDs and speech observations not supplied |
-| VoiceOver | Latest available OS/browser; exact OS, Safari and VoiceOver versions not supplied | PASS reported by site owner | USER-REPORTED; detailed SR test IDs and speech observations not supplied |
-
-**Interpretation and release limitation**
-
-- These are recorded as user-reported outcomes, not independently verified test results. No screenshots were supplied; written user reports are retained as the evidence source.
-- The session was performed against the live site before PR #32 and PR #33 were merged. It therefore does not validate the new Draft branch commits.
-- Do not change the per-test NOT RUN cells above to PASS without a test-ID-level observation record. The report supports that a test session was performed, but does not identify which of the 18 mobile checks, 20 routes, keyboard checks or screen-reader announcements were exercised.
-- After PR #32 is deployed, repeat the relevant checks on the deployed commit. Capture exact OS/browser/AT versions when available and record route coverage and actual observed keyboard/speech behavior.
-- This report does not establish WCAG conformance or independently verified accessibility acceptance.

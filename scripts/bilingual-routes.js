@@ -9,5 +9,8 @@ export const BILINGUAL_PAIRS = Object.freeze([
   { name: "plot perimeter", bn: "calculators/plot-perimeter.html", en: "en/calculators/plot-perimeter.html", tool: "perimeter" },
   { name: "rectangle perimeter", bn: "calculators/rect-perimeter.html", en: "en/calculators/rect-perimeter.html", tool: "rectPerimeter" },
   { name: "plot price comparison", bn: "calculators/plot-price-comparison.html", en: "en/calculators/plot-price-comparison.html", tool: "plotPrice" },
-  { name: "map scale", bn: "calculators/map-scale.html", en: "en/calculators/map-scale.html", tool: "mapScale" }
+  { name: "map scale", bn: "calculators/map-scale.html", en: "en/calculators/map-scale.html", tool: "mapScale" },
+  { name: "circle area", bn: "calculators/circle-area.html", en: "en/calculators/circle-area.html", tool: "circleArea" },
+  { name: "trapezoid area", bn: "calculators/trapezoid-area.html", en: "en/calculators/trapezoid-area.html", tool: "trapezoidArea" },
+  { name: "multiple plot area", bn: "calculators/multi-plot-area.html", en: "en/calculators/multi-plot-area.html", tool: "multiPlotArea" }
 ]);
