@@ -293,11 +293,18 @@ function applyLanguage(){
     if (currentCrumb && document.body.dataset.tool) currentCrumb.textContent = activeDefinition.title[language];
   }
   const infoLinks = document.querySelectorAll('.footer-links[aria-label="Information and policies"] a');
-  const infoLabels = localized(["সম্পর্কে","যোগাযোগ","গোপনীয়তা","দায়মুক্তি","বাংলা"],["About","Contact","Privacy","Disclaimer","हिन्दी"],["परिचय","संपर्क","गोपनीयता","अस्वीकरण","বাংলা"]);
+  const infoLabels = localized(["সম্পর্কে","যোগাযোগ","গোপনীয়তা","দায়মুক্তি","English"],["About","Contact","Privacy","Disclaimer","বাংলা"],["परिचय","संपर्क","गोपनीयता","अस्वीकरण","বাংলা"]);
   infoLinks.forEach((link,index)=>{if(infoLabels[index])link.textContent=infoLabels[index];});
   const relatedLinks = document.querySelectorAll('.footer-links[aria-label="Related calculators"] a');
   const relatedLabels = localized(["আয়তাকার ক্ষেত্রফল","ত্রিভুজের ক্ষেত্রফল","চতুর্ভুজের ক্ষেত্রফল","মালিকানার অংশ"],["Rectangle area","Triangle area","Quadrilateral area","Ownership share"],["आयत का क्षेत्रफल","त्रिभुज का क्षेत्रफल","चतुर्भुज का क्षेत्रफल","स्वामित्व का हिस्सा"]);
   relatedLinks.forEach((link,index)=>{if(relatedLabels[index])link.textContent=relatedLabels[index];});
+  const allCalculatorLinks = document.querySelectorAll('.footer-links[aria-label="Calculators"] a');
+  const calculatorLabels = localized(
+    ["একক রূপান্তর","আয়তাকার ক্ষেত্রফল","ত্রিভুজের ক্ষেত্রফল","চতুর্ভুজের ক্ষেত্রফল","মালিকানার অংশ","বহুভুজের ক্ষেত্রফল","জমির পরিসীমা","আয়তক্ষেত্রের পরিসীমা","প্লটের দাম তুলনা","মানচিত্রের স্কেল","বৃত্তের ক্ষেত্রফল","ট্রাপিজিয়ামের ক্ষেত্রফল","একাধিক প্লটের মোট ক্ষেত্রফল"],
+    ["Area converter","Rectangle area","Triangle area","Quadrilateral area","Ownership share","Polygon area","Plot perimeter","Rectangle perimeter","Plot price comparison","Map scale","Circle area","Trapezoid area","Multiple plot area"],
+    ["क्षेत्रफल इकाई परिवर्तक","आयत का क्षेत्रफल","त्रिभुज का क्षेत्रफल","चतुर्भुज का क्षेत्रफल","स्वामित्व का हिस्सा","बहुभुज का क्षेत्रफल","प्लॉट की परिमिति","आयत की परिमिति","प्लॉट कीमत तुलना","मानचित्र का पैमाना","वृत्त का क्षेत्रफल","समलंब का क्षेत्रफल","कई प्लॉटों का कुल क्षेत्रफल"]
+  );
+  allCalculatorLinks.forEach((link,index)=>{if(calculatorLabels[index])link.textContent=calculatorLabels[index];});
   const languageButton = document.querySelector("#language-toggle");
   const languageLabel = localized("English","हिन्दी","বাংলা");
   languageButton.textContent = languageLabel;
