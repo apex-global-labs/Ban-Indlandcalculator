@@ -71,9 +71,9 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     assert.match(await page.locator("#workspace-owned-total").textContent(), /m²/);
     assert.equal(await page.locator("#workspace-land-records script").count(), 0, "land record labels must be rendered as text, not HTML");
     await page.locator("#workspace-land-search").fill("North");
-    assert.equal(await page.locator("#workspace-land-records li").count(), 1);
+    await page.waitForFunction(() => document.querySelectorAll("#workspace-land-records li").length === 1);
     await page.locator("#workspace-land-search").fill("no-match");
-    assert.equal(await page.locator("#workspace-land-records li").count(), 0);
+    await page.waitForFunction(() => document.querySelectorAll("#workspace-land-records li").length === 0);
     await page.locator("#workspace-land-search").fill("");
 
     await page.locator("#workspace-projects li button").nth(0).click();
