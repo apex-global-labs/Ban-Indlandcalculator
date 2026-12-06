@@ -74,6 +74,8 @@ test("PWA manifest and service worker install, cache routes and serve offline pa
     assert.deepEqual(errors, []);
   } finally {
     await browser?.close();
-    await new Promise(resolve => server.close(resolve));
+    const serverClosed = new Promise(resolve => server.close(resolve));
+    server.closeAllConnections?.();
+    await serverClosed;
   }
 });
