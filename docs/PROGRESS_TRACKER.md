@@ -1,12 +1,32 @@
-# Latest weighted progress recalculation — 2026-12-06
+# Latest weighted progress recalculation — 2026-12-06 (post PR #55)
 
-This is the current authoritative score. It corrects a tracker gap: merged PR #32/#33 features were deployed and verified but Advanced rows were still marked 0 / PLANNED. Credit below is limited to explicitly listed shipped subcriteria; unfinished scope remains uncredited.
+This is the current authoritative snapshot and supersedes the earlier PR #54 checkpoint below. Scores use implementation and release evidence; partial credit remains explicit and no unverified scope is counted.
 
 - **Core Release Work:** 29.5 / 60 = **49.17%**
-- **Full Product Vision:** 50.0 / 100 = **50.00%**
-- **Advanced:** 20.5 / 30 = **68.33%**
-- **Verified complete work packages:** **1** — Extended calculator suite (6/6 points; six tools shipped, automated tests/builds passed, and production route/sitemap smoke passed).
-- **Overall release disposition:** NOT VERIFIED / NOT 100%. Regional source approval, complete manual accessibility records, independent security/legal review, 3D preview, additional languages and Future scope remain open.
+- **Advanced:** 26.0 / 30 = **86.67%**
+- **Full Product Vision:** 55.5 / 100 = **55.50%**
+- **Future:** 0 / 10
+- **Verified complete weighted work packages:** **3** — Extended calculator suite (6/6), Interactive 3D preview (4/4), Reports & exports (3/3). Dashboard is 4.5/5 because editing existing land records is not yet implemented.
+- **Overall release disposition:** NOT VERIFIED / NOT 100%. Regional source approval, detailed manual accessibility records, independent security/legal review, additional languages and Future scope remain open.
+
+## Latest merged and deployed evidence
+- PR #53 3D preview merged as e2f91e3; exact-head Core CI [47629120162](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47629120162) and Lighthouse comparison [47629120182](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47629120182) PASS. The artifact contains 48 JSON + 48 HTML reports. Accessibility, Best Practices and SEO medians were 100; mobile Performance medians 98–99 and desktop 100. Mobile homepage LCP median changed 1955.65→1956.02 ms, TBT 0→10.5 ms, CLS stayed 0; this is a small lab variation, not a claimed improvement.
+- PR #54 documentation merged as 051fd3c; exact-head Core CI [47629648971](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47629648971) PASS.
+- PR #55 bilingual local land-record dashboard merged as 2ad4f3f; Core CI [47631613195](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47631613195), Pages deployment and public smoke [47631613107](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47631613107), and post-deploy Lighthouse [47631929587](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47631929587) PASS.
+- Live smoke on https://apex-global-labs.github.io/Ban-Indlandcalculator/: **32 routes, 5 assets, 32 sitemap URLs** PASS.
+- Latest deployed Lighthouse artifact: 24 JSON + 24 HTML reports (4 pages × 2 viewports × 3 samples). All eight page/viewport medians have Performance, Accessibility, Best Practices and SEO = 100; CLS/TBT medians = 0. Mobile LCP medians: homepage 1527.6 ms, area converter 1528.8 ms, polygon area 1538.5 ms, plot perimeter 1526.7 ms. Desktop LCP medians: 282.7, 280.9, 281.5 and 280.9 ms respectively. Lab data only; not field Core Web Vitals.
+
+## Current Advanced score: 26 / 30
+- Extended calculator suite: **6 / 6** — complete.
+- My Land Dashboard and local storage: **4.5 / 5** — bilingual local records, area and fractional ownership, total/owned-area aggregates, search, delete, local IndexedDB and CSV/JSON v2 backup/restore with v1 compatibility are shipped and browser-tested. Existing-record editing remains open.
+- 2D Plot Designer: **3 / 4** — existing partial score; designer-specific physical-device/AT evidence and full partition workflow remain.
+- Interactive 3D preview: **4 / 4** — lazy-loaded, interactive preview; cross-browser CI, Lighthouse comparison, Pages deployment and live smoke pass. Preview is explicitly approximate, not a survey/legal boundary.
+- Reports & exports: **3 / 3** — CSV, JSON backup/restore, Print/Save PDF and standalone bilingual HTML report; deployment and live smoke now pass.
+- PWA/offline: **1.5 / 2** — physical install/offline acceptance and update UX remain.
+- Additional languages: **0 / 2** — Bengali and English only; no third language shipped.
+- Expanded SEO: **4 / 4** — current 32-route public smoke passes; Search Console indexing remains unverified.
+
+The older dated checkpoints and ledger entries below are historical and must not override this snapshot.
 
 ## Criteria-based earned-point breakdown
 
@@ -16,7 +36,7 @@ This is the current authoritative score. It corrects a tracker gap: merged PR #3
 - 1.0 — Three-sample Lighthouse and baseline/candidate evidence: 48 JSON + 48 HTML reports inspected; post-release lab evidence recorded.
 - 0 — Full detailed physical-device/AT checklist on the current deployed build with versions, routes, checklist IDs and defects/retests is not documented. Field CWV and full independent WCAG audit are also not established.
 
-### Advanced: 20.5 / 30
+### Advanced: 26.0 / 30
 - Extended calculator suite: **6 / 6** — Map Scale, Rectangular Perimeter, Plot Price Comparison (PR #32), Circle Area, Trapezoid Area and Multiple Plot Area (PR #33); calculation/browser tests, three-browser CI, bilingual routes, and live sitemap/route verification passed.
 - My Land Dashboard and local storage: **3 / 5** — opt-in IndexedDB Workspace, saved projects, History and Favorites are implemented and browser-tested. Full land-record dashboard, ownership details/totals and richer dashboard search are not implemented.
 - 2D Plot Designer: **3 / 4** — 3–12 vertex SVG editor, drag/keyboard editing, coordinate synchronization and existing polygonArea reuse are implemented and cross-browser tested. Designer-specific physical-device/AT session evidence and full partition workflow are not fully documented.
