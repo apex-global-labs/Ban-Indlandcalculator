@@ -461,5 +461,5 @@ async function initWorkspace() {
 
 }
 
-initWorkspace();
+await initWorkspace();
 window.__landcalcWorkspaceReady = true;
