@@ -71,7 +71,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.ok((await page.title()).includes("Land Area Calculators"));
   assert.match(await page.locator('meta[name="description"]').getAttribute("content"), /Calculate land area/);
   assert.ok((await page.locator("#worked-example").innerText()).startsWith("Example:"));
-  assert.match(await page.locator("#faq-question").innerText(), /Katha and Bigha/);
+  assert.match(await page.locator("#faq-question").innerText(), /Katha, Bigha or Kani/);
   assert.match(await page.locator("#formula-explanation").innerText(), /m²/);
   const englishHomeSchema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
   assert.equal(englishHomeSchema["@type"], "WebApplication");
