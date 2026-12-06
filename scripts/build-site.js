@@ -45,7 +45,7 @@ export async function buildSite({ baseUrl, outputDir = resolve(ROOT, "dist") }) 
     html = html.replace(/\n?\s*<link\s+rel=["']alternate["'][^>]*hreflang=["'][^"']+["'][^>]*>/gi, "");
     // Let the visible brand text provide its accessible name; a conflicting aria-label
     // hides that visible wording from assistive technology (WCAG 2.5.3).
-    html = html.replace(/(<a\\b(?=[^>]*\\bclass=["'][^"']*\\bbrand\\b)[^>]*)\\s+aria-label=["'][^"']*["']/gi, "$1");
+    html = html.replace(/(<a\b(?=[^>]*\bclass=["'][^"']*\bbrand\b)[^>]*)\\s+aria-label=["'][^"']*["']/gi, "$1");
     const hasExpectedStylesheet = /<link\s+rel=["']stylesheet["']\s+href=["'][^"']*(?:styles|pages)\.css["']\s*>/i.test(html);
     if (!hasExpectedStylesheet) {
       throw new Error("Missing expected stylesheet in indexable route: " + routeFile(route));
