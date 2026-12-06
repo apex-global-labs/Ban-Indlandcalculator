@@ -6,7 +6,7 @@ import { BILINGUAL_PAIRS } from "./bilingual-routes.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC_FILES = [
-  "index.html", "about.html", "contact.html", "privacy.html", "disclaimer.html",
+  "index.html", "about.html", "contact.html", "privacy.html", "disclaimer.html", "hi",
   "styles.css", "pages.css", "pages.js", "robots.txt", "src", "calculators", "en", "manifest.webmanifest", "service-worker.js", "offline.html", "icons"
 ];
 
@@ -25,6 +25,7 @@ function seoHeadLinks(route, baseUrl) {
   if (pair) {
     tags.push(`<link rel="alternate" hreflang="bn" href="${publicUrl(pair.bn, baseUrl)}">`);
     tags.push(`<link rel="alternate" hreflang="en" href="${publicUrl(pair.en, baseUrl)}">`);
+    tags.push(`<link rel="alternate" hreflang="hi" href="${publicUrl(pair.hi, baseUrl)}">`);
   }
   return tags.join("\n  ");
 }
