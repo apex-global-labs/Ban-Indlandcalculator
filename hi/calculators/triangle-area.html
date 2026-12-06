@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12372a">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta id="meta-description" name="description" content="आधार और लंबवत ऊँचाई से त्रिभुजाकार भूमि का क्षेत्रफल निकालें।">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ban-Ind Land Calculator Pro">
+  <meta property="og:title" content="त्रिभुज क्षेत्रफल कैलकुलेटर | Ban-Ind Land Calculator">
+  <meta property="og:description" content="आधार और लंबवत ऊँचाई से त्रिभुजाकार भूमि का क्षेत्रफल निकालें।">
+  <meta property="og:locale" content="hi_IN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="त्रिभुज क्षेत्रफल कैलकुलेटर | Ban-Ind Land Calculator">
+  <meta name="twitter:description" content="आधार और लंबवत ऊँचाई से त्रिभुजाकार भूमि का क्षेत्रफल निकालें।">
+  <title>त्रिभुज क्षेत्रफल कैलकुलेटर | Ban-Ind Land Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" media="(max-width: 700px)" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=optional"></noscript>
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="module" src="../../src/app.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "त्रिभुज का क्षेत्रफल",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "inLanguage":"hi",
+    "description": "आधार और लंबवत ऊँचाई से त्रिभुजाकार भूमि का क्षेत्रफल निकालें।"
+  }
+  </script>
+</head>
+<body data-tool="triangle">
+  <a class="skip-link" href="#main-content" data-i18n="skipLink">मुख्य सामग्री पर जाएँ</a>
+  <header class="site-header">
+    <a class="brand" href="../../hi/index.html" aria-label="Ban-Ind Land Calculator Pro home" data-i18n-aria-label="brandHome">
+      <span class="brand-mark" aria-hidden="true">ভূ</span>
+      <span><strong>Ban-Ind Land Calculator</strong><small data-i18n="brandTagline">स्पष्ट और उपयोगी भूमि गणनाएँ</small></span>
+    </a>
+    <div class="header-actions">
+      <button id="language-toggle" class="quiet-button" type="button" aria-label="Switch language">বাংলা</button>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="थीम बदलें" data-i18n-aria-label="themeToggle">◐</button>
+    </div>
+  </header>
+    <nav class="breadcrumbs" aria-label="नेविगेशन पथ" data-i18n-aria-label="breadcrumb">
+      <ol><li><a href="../../hi/index.html" data-i18n="home">होम</a></li><li aria-current="page">त्रिभुज का क्षेत्रफल</li></ol>
+    </nav>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="eyebrow">बांग्लादेश और भारत • भूमि उपकरण</p>
+        <h1 data-i18n="heroTitle">भूमि की माप और गणना आसानी से करें</h1>
+        <p data-i18n="heroText">लंबाई, चौड़ाई, त्रिभुज का क्षेत्रफल, भूमि की इकाइयाँ और स्वामित्व का हिस्सा—सब एक जगह।</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="plot-outline"><span></span><span></span><span></span><span></span></div>
+        <div class="plot-label">LAND<br>MEASURE</div>
+      </div>
+    </section>
+
+    <section class="notice" role="note">
+      <span aria-hidden="true">ⓘ</span>
+      <p data-i18n="notice">परिणाम प्रारंभिक अनुमान के लिए हैं। सीमाओं, दस्तावेज़ों या कानूनी माप पर भरोसा करने से पहले लाइसेंस प्राप्त सर्वेक्षक या संबंधित प्राधिकरण से सत्यापित करें।</p>
+    </section>
+
+    <section class="section-heading">
+      <div><p class="eyebrow" data-i18n="coreTools">मुख्य उपकरण</p><h2 data-i18n="chooseTool">आवश्यक कैलकुलेटर</h2></div>
+      <span class="tool-count" id="tool-count">13 tools</span>
+    </section>
+
+    <nav class="tool-tabs" aria-label="Calculator tools" id="tool-tabs">
+      <button class="tool-tab" data-tool="converter" type="button"><span>⇄</span><b data-i18n="tabConverter">इकाई रूपांतरण</b></button>
+      <button class="tool-tab" data-tool="rectangle" type="button"><span>▱</span><b data-i18n="tabRectangle">आयत का क्षेत्रफल</b></button>
+      <button class="tool-tab active" data-tool="triangle" type="button"><span>△</span><b data-i18n="tabTriangle">त्रिभुज का क्षेत्रफल</b></button>
+      <button class="tool-tab" data-tool="quadrilateral" type="button"><span>◇</span><b data-i18n="tabQuad">4 भुजाएँ + विकर्ण</b></button>
+      <button class="tool-tab" data-tool="ownership" type="button"><span>◉</span><b data-i18n="tabOwnership">स्वामित्व का हिस्सा</b></button>
+      <button class="tool-tab" data-tool="polygon" type="button"><span>⬠</span><b data-i18n="tabPolygon">बहुभुज का क्षेत्रफल</b></button>
+      <button class="tool-tab" data-tool="perimeter" type="button"><span>↔</span><b data-i18n="tabPerimeter">प्लॉट की परिमिति</b></button>
+      <button class="tool-tab" data-tool="rectPerimeter" type="button"><span>↔</span><b data-i18n="tabRectPerimeter">आयत की परिमिति</b></button>
+      <button class="tool-tab" data-tool="plotPrice" type="button"><span>৳</span><b data-i18n="tabPlotPrice">प्लॉट की कीमत की तुलना</b></button>
+      <button class="tool-tab" data-tool="mapScale" type="button"><span>⌖</span><b data-i18n="tabMapScale">मानचित्र का पैमाना</b></button>
+      <button class="tool-tab" data-tool="circleArea" type="button"><span>◯</span><b data-i18n="tabCircleArea">वृत्त का क्षेत्रफल</b></button>
+      <button class="tool-tab" data-tool="trapezoidArea" type="button"><span>▱</span><b data-i18n="tabTrapezoidArea">समलंब का क्षेत्रफल</b></button>
+      <button class="tool-tab" data-tool="multiPlotArea" type="button"><span>Σ</span><b data-i18n="tabMultiPlotArea">कई प्लॉटों का कुल क्षेत्रफल</b></button>
+    </nav>
+
+    <section class="calculator-panel">
+      <div class="panel-intro"><div><p class="eyebrow" id="tool-kicker">कैलकुलेटर</p><h2 id="tool-title">Triangle area</h2></div><span class="panel-icon" id="tool-icon">⇄</span></div>
+      <p class="tool-description" id="tool-description">Calculate triangle area using its base and perpendicular height.</p>
+      <form id="calculator-form" novalidate></form>
+      <div id="result" class="result-card" role="status" aria-live="polite" aria-atomic="true">
+        <span class="result-label" data-i18n="resultLabel">गणना का परिणाम</span>
+        <strong id="result-value">—</strong>
+        <span id="result-detail" class="result-detail" data-i18n="resultHint">गणना के लिए मान दर्ज करें</span>
+      </div>
+    </section>
+
+    <section class="how-section">
+      <h2 data-i18n="howTitle">इस गणना के बारे में</h2>
+      <p id="formula-explanation">Formula: area = ½ × base × perpendicular height. The height must be perpendicular to the base.</p>
+    </section>
+    <section class="how-section" aria-labelledby="example-title">
+      <h2 id="example-title" data-i18n="exampleTitle">हल किया हुआ उदाहरण</h2>
+      <p id="worked-example">Example: With a 10-metre base and 8-metre perpendicular height, area = ½ × 10 × 8 = 40 m².</p>
+    </section>
+    <section class="how-section" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-i18n="faqTitle">अक्सर पूछे जाने वाले प्रश्न</h2>
+      <h3 id="faq-question">Can I use any side length as the height?</h3>
+      <p id="faq-answer">No. Height must be the perpendicular distance to the selected base, not the length of a sloping side.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>Ban-Ind Land Calculator Pro</strong><p data-i18n="footerLine">बांग्लादेश और भारत के लिए सहायक भूमि-गणना उपकरण।</p>
+      <nav class="footer-links" aria-label="जानकारी और नीतियाँ" data-i18n-aria-label="footerInfo">
+        <a href="../../about.html?lang=en" data-i18n="footerAbout">परिचय (अंग्रेज़ी)</a><a href="../../contact.html?lang=en" data-i18n="footerContact">संपर्क (अंग्रेज़ी)</a>
+        <a href="../../privacy.html?lang=en" data-i18n="footerPrivacy">गोपनीयता (अंग्रेज़ी)</a><a href="../../disclaimer.html?lang=en" data-i18n="footerDisclaimer">अस्वीकरण (अंग्रेज़ी)</a><a href="../../calculators/triangle-area.html">বাংলা</a>
+      </nav>
+      <nav class="footer-links" aria-label="कैलकुलेटर" data-i18n-aria-label="footerCalculators"><a href="../../hi/calculators/area-converter.html">भूमि इकाई रूपांतरण</a><a href="../../hi/calculators/rectangle-area.html">Rectangle area</a><a href="../../hi/calculators/quadrilateral-area.html">चतुर्भुज का क्षेत्रफल</a><a href="../../hi/calculators/ownership-share.html">भूमि स्वामित्व हिस्सा</a></nav>
+    </div>
+    <p class="footer-meta">© <span id="year"></span> <span data-i18n="maintainer">Ban-Ind Land Calculator Pro</span></p>
+  </footer>
+  <script type="module" src="../../src/pwa.js"></script>
+</body>
+</html>
