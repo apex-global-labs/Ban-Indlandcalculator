@@ -40,8 +40,6 @@ This checkpoint supersedes older draft/pending status statements in the historic
 | QA-014 Manual device/AT | USER-REPORTED VERIFIED PASS | Android latest Chrome, iPhone 17 latest Safari, hardware keyboard, NVDA, VoiceOver. See USER_REPORTED_MANUAL_ACCEPTANCE addendum; not independently witnessed, metadata incomplete. |
 | QA-015 Workspace/export | PASS automated scope | Save/restore/history/favorites/CSV/JSON/Print regression is covered in merged CI; user report does not itemize each manual flow. |
 
-## Test matrix
-
 ## Current test evidence (historical run ledger follows)
 
 The authoritative current statuses are summarized above. Older run records below are retained for traceability and do not override the current checkpoint.
