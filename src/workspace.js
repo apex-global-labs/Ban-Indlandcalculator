@@ -120,7 +120,7 @@ function renderRows(container, records, kind) {
 }
 
 function formatArea(value) {
-  return new Intl.NumberFormat(document.documentElement.lang === "bn" ? "bn-BD" : document.documentElement.lang === "hi" ? "hi-IN" : "en-IN", { maximumFractionDigits: 2 }).format(value);
+  return new Intl.NumberFormat(document.documentElement.lang === "bn" ? "bn-BD" : document.documentElement.lang === "hi" ? "hi-IN-u-nu-deva" : "en-IN", { maximumFractionDigits: 2 }).format(value);
 }
 
 function makeLandRecord(source) {
