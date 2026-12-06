@@ -81,3 +81,18 @@ The percentages represent weighted implementation work, not release approval. QA
 2. Reconcile `docs/QA_TRACKER.md`, `docs/PROJECT_STATE.md` and `docs/PROGRESS_TRACKER.md` against the exact merged commits and current workflow evidence, preserving historical run context.
 3. Complete privacy/security/legal review and regional-unit source approval before enabling jurisdiction-sensitive conversions.
 4. Plan the next product batch only after the release and documentation gates are reconciled.
+
+
+## 9. Superseding production and documentation checkpoint — 2026-12-06
+
+This section supersedes older statements in this file that describe PR #32/#33 as the latest release, list manual acceptance as pending, or say the three-sample Lighthouse audit is outstanding. Earlier evidence is retained as history.
+
+- Latest main documentation commit: 2b9b13af902b13635e93d409ac0ff266834c66d0 (PR #41).
+- Latest Pages deployment and 32-route live smoke: [47616585362](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616585362), workflow head 02d6c4dcac2a91bc1956a89ab0ebc99162525016.
+- Three-sample Lighthouse: [47616833161](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616833161), artifact 15973688631, 24 JSON + 24 HTML; SHA-256 5e67359269828d305fd363264149448abcca99ae7bc5b03076df3a4cfbe9fc61. All reports A100/BP100/SEO100; contrast/console checks pass; TBT/CLS medians 0. See docs/THREE_SAMPLE_LIVE_LIGHTHOUSE_2026-12-06.md.
+- Manual acceptance is USER-REPORTED VERIFIED PASS for Android/latest Chrome, iPhone 17/latest Safari, hardware keyboard, NVDA and VoiceOver. Versions and detailed logs are missing; not independently witnessed.
+- Application implementation remains PR #35 SHA ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d; PR #39 changed workflow automation and PR #40/#41 are docs changes.
+- Outstanding: privacy/security/provider/legal review; regional-unit source approval; Search Console/indexing verification; manual evidence metadata enrichment.
+- Weighted progress remains Core 24.5/60 (40.83%), Full Product Vision 24.5/100 (24.5%), Verified Release Gate 0 complete packages.
+
+See docs/DOCUMENTATION_RECONCILIATION_2026-12-06.md for the consolidated audit and ordered work.
