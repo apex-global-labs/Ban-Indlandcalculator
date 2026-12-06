@@ -23,10 +23,10 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
       const canonical = [...html.matchAll(/<link\s+rel="canonical"\s+href="([^"]+)">/g)];
       assert.equal(canonical.length, 1, file + " must have exactly one canonical");
       assert.equal(canonical[0][1], new URL(route, baseUrl).href, file + " canonical must be self-referencing");
-      const isCalculatorRoute = route === "" || route === "en/" || route.startsWith("calculators/") || route.startsWith("en/calculators/");
+      const isCalculatorRoute = route === "" || route === "en/" || route === "hi/" || route.startsWith("calculators/") || route.startsWith("en/calculators/") || route.startsWith("hi/calculators/");
       if (isCalculatorRoute) {
         assert.equal((html.match(/data-critical-css/g) || []).length, 0, file + " must not inline the experimental critical CSS while layout stability is restored");
-        const expectedStylesheetHref = route.startsWith("en/calculators/") ? "../../styles.css" : route.startsWith("calculators/") ? "../styles.css" : route === "en/" ? "../styles.css" : "styles.css";
+        const expectedStylesheetHref = route.startsWith("en/calculators/") || route.startsWith("hi/calculators/") ? "../../styles.css" : route.startsWith("calculators/") || route === "en/" || route === "hi/" ? "../styles.css" : "styles.css";
         assert.ok(html.includes(`href="${expectedStylesheetHref}"`) || html.includes(`href="./${expectedStylesheetHref}"`), file + " must load the stable full stylesheet in normal document flow");
       } else {
         assert.equal((html.match(/data-critical-css/g) || []).length, 0, file + " content pages must not receive calculator critical CSS");
