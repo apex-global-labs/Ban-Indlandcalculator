@@ -265,8 +265,33 @@ function applyLanguage(){
   const activeDefinition = tools[activeTool];
   document.title = document.body.dataset.tool ? activeDefinition.seoTitle[language] : t("pageTitle");
   const metaDescription = document.querySelector("#meta-description");
-  if(metaDescription) metaDescription.content = document.body.dataset.tool ? activeDefinition.seoDescription[language] : t("pageDescription");
+  const description = document.body.dataset.tool ? activeDefinition.seoDescription[language] : t("pageDescription");
+  if(metaDescription) metaDescription.content = description;
+  for (const selector of ['meta[property="og:title"]','meta[name="twitter:title"]']) {
+    const node = document.querySelector(selector); if (node) node.content = document.title;
+  }
+  for (const selector of ['meta[property="og:description"]','meta[name="twitter:description"]']) {
+    const node = document.querySelector(selector); if (node) node.content = description;
+  }
+  const localeMeta = document.querySelector('meta[property="og:locale"]');
+  if (localeMeta) localeMeta.content = language === "hi" ? "hi_IN" : language === "bn" ? "bn_BD" : "en_US";
   document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n);});
+  const skipLink = document.querySelector(".skip-link");
+  if (skipLink) skipLink.textContent = localized("মূল কনটেন্টে যান","Skip to main content","मुख्य सामग्री पर जाएँ");
+  const brandTagline = document.querySelector(".brand small");
+  if (brandTagline) brandTagline.textContent = localized("সহজ ও পরিষ্কার জমির হিসাব","Clear and practical land calculations","सरल और स्पष्ट भूमि गणनाएँ");
+  const themeButton = document.querySelector("#theme-toggle");
+  if (themeButton) themeButton.setAttribute("aria-label", localized("থিম পরিবর্তন করুন","Change theme","थीम बदलें"));
+  const toolTabs = document.querySelector("#tool-tabs");
+  if (toolTabs) toolTabs.setAttribute("aria-label", localized("ক্যালকুলেটর টুল","Calculator tools","कैलकुलेटर उपकरण"));
+  const breadcrumb = document.querySelector(".breadcrumbs");
+  if (breadcrumb) {
+    breadcrumb.setAttribute("aria-label", localized("পথনির্দেশ","Breadcrumb","ब्रेडक्रंब"));
+    const homeCrumb = breadcrumb.querySelector("li:first-child a");
+    if (homeCrumb) homeCrumb.textContent = localized("হোম","Home","मुखपृष्ठ");
+    const currentCrumb = breadcrumb.querySelector("li[aria-current='page']");
+    if (currentCrumb && document.body.dataset.tool) currentCrumb.textContent = activeDefinition.title[language];
+  }
   const languageButton = document.querySelector("#language-toggle");
   const languageLabel = localized("English","हिन्दी","বাংলা");
   languageButton.textContent = languageLabel;
