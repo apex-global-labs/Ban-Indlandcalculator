@@ -8,18 +8,18 @@ import { BILINGUAL_PAIRS } from "../scripts/bilingual-routes.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const appRoutes = INDEXABLE_ROUTES.filter(route =>
-  route === "" || route === "en/" || route.includes("/calculators/") || route.startsWith("calculators/")
+  route === "" || route === "en/" || route === "hi/" || route.includes("/calculators/") || route.startsWith("calculators/")
 );
 
 test("all homepage and calculator routes expose valid localized WebApplication JSON-LD", async () => {
-  assert.equal(appRoutes.length, BILINGUAL_PAIRS.length * 2,
-    "BILINGUAL_PAIRS already includes the Bengali and English homepages; count each pair exactly once");
+  assert.equal(appRoutes.length, BILINGUAL_PAIRS.length * 3,
+    "BILINGUAL_PAIRS includes Bengali, English and Hindi homepage routes");
 
   for (const route of appRoutes) {
     const file = route === "" ? "index.html" : route.endsWith("/") ? route + "index.html" : route;
     const html = await readFile(resolve(root, file), "utf8");
     const lang = html.match(/<html\s+lang="([^"]+)"/i)?.[1];
-    assert.ok(lang === "bn" || lang === "en", file + " must declare Bengali or English document language");
+    assert.ok(lang === "bn" || lang === "en" || lang === "hi", file + " must declare Bengali, English or Hindi document language");
 
     const blocks = [...html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
     assert.equal(blocks.length, 1, file + " must contain exactly one JSON-LD block");
