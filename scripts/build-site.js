@@ -17,7 +17,10 @@ function publicUrl(route, baseUrl) {
   return new URL(route, baseUrl).href;
 }
 function seoHeadLinks(route, baseUrl) {
-  const tags = [`<link rel="canonical" href="${publicUrl(route, baseUrl)}">`];
+  const tags = [
+    `<link rel="canonical" href="${publicUrl(route, baseUrl)}">`,
+    `<link rel="icon" type="image/svg+xml" href="${publicUrl("icons/icon.svg", baseUrl)}">`
+  ];
   const pair = BILINGUAL_PAIRS.find(item => item.bn === route || item.en === route);
   if (pair) {
     tags.push(`<link rel="alternate" hreflang="bn" href="${publicUrl(pair.bn, baseUrl)}">`);
@@ -40,6 +43,9 @@ export async function buildSite({ baseUrl, outputDir = resolve(ROOT, "dist") }) 
     let html = await readFile(file, "utf8");
     html = html.replace(/\n?\s*<link\s+rel=["']canonical["'][^>]*>/gi, "");
     html = html.replace(/\n?\s*<link\s+rel=["']alternate["'][^>]*hreflang=["'][^"']+["'][^>]*>/gi, "");
+    // Let the visible brand text provide its accessible name; a conflicting aria-label
+    // hides that visible wording from assistive technology (WCAG 2.5.3).
+    html = html.replace(/(<a\b(?=[^>]*\bclass=["'][^"']*\bbrand\b)[^>]*)\s+aria-label=["'][^"']*["']/gi, "$1");
     const hasExpectedStylesheet = /<link\s+rel=["']stylesheet["']\s+href=["'][^"']*(?:styles|pages)\.css["']\s*>/i.test(html);
     if (!hasExpectedStylesheet) {
       throw new Error("Missing expected stylesheet in indexable route: " + routeFile(route));
