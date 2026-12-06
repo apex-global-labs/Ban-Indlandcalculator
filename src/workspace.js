@@ -385,6 +385,9 @@ async function enableWorkspace() {
 async function initWorkspace() {
   const root = byId("workspace");
   if (!root) return;
+  window.addEventListener("landcalc:language", () => {
+    if (enabled) renderDashboard().catch(error => setStatus(error.message, true));
+  });
   window.addEventListener("landcalc:result", async event => {
     lastResult = event.detail;
     const reportButton = byId("workspace-export-report");
