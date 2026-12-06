@@ -10,7 +10,7 @@ import { HINDI_TOOL_CONTENT } from "../src/hindi-content.js";
 async function clickLanguageAndWait(page) {
   const current = await page.locator("html").getAttribute("lang");
   const expected = ({ bn: "en", en: "hi", hi: "bn" })[current];
-  await clickLanguageAndWait(page);
+  await page.locator("#language-toggle").click();
   await page.waitForFunction(lang => document.documentElement.lang === lang, expected);
 }
 
