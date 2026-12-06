@@ -14,7 +14,7 @@
 
 **Audited main SHA:** 2b9b13af902b13635e93d409ac0ff266834c66d0 (PR #41 merged).  
 **Production URL:** https://apex-global-labs.github.io/Ban-Indlandcalculator/  
-**Application implementation SHA:** ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d (PR #35). PR #39–#41 changed workflow automation/documentation, not calculator runtime.  
+**Application implementation SHA:** ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d (PR #35). PR #39 changed workflow automation and PR #41 was documentation-only; neither changed calculator runtime. PR #40 was closed as superseded without merging.  
 **Latest deployment workflow head:** 02d6c4dcac2a91bc1956a89ab0ebc99162525016 (PR #39).
 
 This checkpoint supersedes older draft/pending status statements in the historical log below. Keep the old records for traceability, but do not interpret them as current status.
