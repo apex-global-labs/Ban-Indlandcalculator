@@ -1,3 +1,5 @@
+import { HINDI_WORKSPACE } from "./hindi-content.js";
+
 const DB_NAME = "ban-ind-land-workspace";
 const DB_VERSION = 2;
 const ALLOWED_TOOLS = new Set(["converter","rectangle","triangle","quadrilateral","ownership","polygon","perimeter","rectPerimeter","plotPrice","mapScale","circleArea","trapezoidArea","multiPlotArea"]);
@@ -6,7 +8,7 @@ let enabled = false;
 let lastResult = null;
 
 const byId = id => document.getElementById(id);
-const tr = (bn, en) => document.documentElement.lang === "bn" ? bn : en;
+const tr = (bn, en) => document.documentElement.lang === "bn" ? bn : document.documentElement.lang === "hi" ? (HINDI_WORKSPACE[bn] || HINDI_WORKSPACE[en] || en) : en;
 const id = () => globalThis.crypto?.randomUUID?.() || `local-${Date.now()}-${Math.random().toString(16).slice(2)}`;
 const safeText = (value, max = 10000) => typeof value === "string" ? value.slice(0, max) : "";
 const plainObject = value => value && typeof value === "object" && !Array.isArray(value) && Object.getPrototypeOf(value) === Object.prototype;
@@ -118,7 +120,7 @@ function renderRows(container, records, kind) {
 }
 
 function formatArea(value) {
-  return new Intl.NumberFormat(document.documentElement.lang === "bn" ? "bn-BD" : "en-IN", { maximumFractionDigits: 2 }).format(value);
+  return new Intl.NumberFormat(document.documentElement.lang === "bn" ? "bn-BD" : document.documentElement.lang === "hi" ? "hi-IN-u-nu-deva" : "en-IN", { maximumFractionDigits: 2 }).format(value);
 }
 
 function makeLandRecord(source) {
