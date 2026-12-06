@@ -1,0 +1,104 @@
+# Documentation reconciliation audit and remaining gate plan — 2026-12-06
+
+**Repository:** apex-global-labs/Ban-Indlandcalculator  
+**Audit base:** main at 2b9b13af902b13635e93d409ac0ff266834c66d0 (PR #41)  
+**Production URL:** https://apex-global-labs.github.io/Ban-Indlandcalculator/  
+**Application implementation SHA:** ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d (PR #35)  
+**Latest deployment workflow head:** 02d6c4dcac2a91bc1956a89ab0ebc99162525016 (PR #39 automation)
+
+## 1. Executive result
+
+The application is deployed and the current QA evidence is substantially stronger than the top-level summaries in several older documents. The main issue was documentation drift: README, QA matrix, project-state header, release acceptance and manual checklist continued to describe older draft/pending states after PR #32–#41.
+
+This reconciliation preserves historical run records, establishes a current status overlay and distinguishes automated PASS, user-reported manual PASS, unverified external dependencies and intentionally disabled jurisdiction-dependent features. No calculator source, formula, route registry, regional conversion factor or runtime behavior is changed by this documentation batch.
+
+## 2. Verified release facts
+
+| Item | Result | Evidence / scope |
+|---|---|---|
+| Current main at audit start | 2b9b13af902b13635e93d409ac0ff266834c66d0 | PR #41 merged; docs commit |
+| Core CI on PR #41 | PASS | [47618722814](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47618722814), Chromium/Firefox/WebKit |
+| Pages deployment + live smoke | PASS | [47616585362](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616585362), 32/32 routes and required assets |
+| Three-sample Lighthouse | PASS | [47616833161](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47616833161), exact deployed workflow head |
+| Lighthouse artifact | Verified | ID 15973688631, 24 JSON + 24 HTML; SHA-256 5e67359269828d305fd363264149448abcca99ae7bc5b03076df3a4cfbe9fc61 |
+| Lighthouse sampled quality | PASS | All 24 reports A100/BP100/SEO100; contrast and console audits PASS; TBT/CLS medians 0 |
+| Mobile comparison | No regression in measured targets | Homepage TBT median 0 ms; Plot Perimeter LCP 1,532.3 ms vs baseline 1,654.0 ms (−121.7 ms) |
+| Manual acceptance | USER-REPORTED VERIFIED PASS | Android/latest Chrome, iPhone 17/latest Safari, hardware keyboard, NVDA, VoiceOver; versions/checklist notes absent |
+
+Lighthouse scope is four representative routes × two viewports × three samples. It is not a 32-route Lighthouse audit, CrUX/field Core Web Vitals report, Google ranking result or Search Console indexing confirmation.
+
+## 3. Cross-document drift found and corrected
+
+| Document | Drift found | Reconciliation |
+|---|---|---|
+| README.md | Pointed to PR #35 single-run audit as current; said manual acceptance remained NOT VERIFIED; older release checkpoint | Replaced with current main/app/deployment SHAs, PR #41 CI, PR #39 live smoke, three-sample Lighthouse, user-reported manual acceptance and remaining gates |
+| docs/QA_TRACKER.md | Header and matrix described PR #28/#32 draft, pending Lighthouse and NOT RUN manual checks | Added authoritative current overlay and QA-001…QA-016 status table; retained old run ledger as history |
+| docs/PROJECT_STATE.md | Header/next sequence and later sections identified older deployed main and work already completed | Updated current header and inserted a single authoritative state block; older chronology marked historical |
+| docs/RELEASE_ACCEPTANCE_2026-12-06.md | Latest checkpoint stopped at PR #36/#35 and listed manual acceptance/reconciliation as future work | Added superseding PR #39 three-sample and PR #41 main checkpoint |
+| docs/MANUAL_ACCESSIBILITY_ACCEPTANCE.md | Blanket NOT VERIFIED summary conflicted with explicit 2026-12-06 user report | Added user-reported status overlay; left row-level checklist values unfilled because detailed outcomes were not supplied |
+| docs/PROGRESS_TRACKER.md | No latest manual/Lighthouse/deployment reconciliation pointer | Added evidence pointer; weighted values deliberately unchanged |
+
+## 4. Current QA disposition
+
+- **PASS:** cross-browser CI, GitHub Pages deployment, 32-route live smoke, sampled three-run Lighthouse quality/performance checks and targeted accessibility automation.
+- **USER-REPORTED VERIFIED PASS:** physical Android, iPhone 17, hardware keyboard, NVDA and VoiceOver.
+- **OPEN / NOT VERIFIED:** privacy/security/provider/legal review; Google Search Console property/submission/processing/indexing; jurisdiction-specific regional-unit source approvals and test vectors; detailed manual session metadata and route/checklist traceability.
+- **Not claimed:** full WCAG conformance, field Core Web Vitals, search ranking/indexing, complete 32-route Lighthouse coverage or regional-unit correctness.
+
+The manual acceptance note is accepted as a user declaration. It omits OS/browser/AT versions, test IDs, exact routes and observed announcement notes, so it is not independently reproducible. This is an evidence-quality gap, not a reason to erase the reported PASS.
+
+## 5. Remaining gates — ordered plan
+
+### Gate A — Privacy, security, provider and legal review
+**Priority: High | Status: OPEN**
+
+1. Review local IndexedDB workspace, JSON import/restore, CSV export and service-worker cache boundaries against current source.
+2. Review the third-party Google Fonts stylesheet request and hosting/provider data-handling/logging scope.
+3. Review Privacy, Contact, About and Disclaimer wording for accurate data handling, limitations and contact expectations.
+4. Record reviewer, reviewed commit, findings, fixes and evidence. Automated source guards are not a completed legal/security audit.
+
+### Gate B — Google Search Console and organic indexing
+**Priority: High | Status: NOT VERIFIED**
+
+1. Verify the URL-prefix property for the production GitHub Pages URL.
+2. Submit the live sitemap.xml through Search Console.
+3. Inspect representative Bengali and English URLs; record fetch/indexing/canonical status and exclusions.
+4. Monitor indexed pages and search performance. Lighthouse SEO 100 and HTTP smoke do not prove indexing or ranking.
+
+### Gate C — Regional-unit source approval
+**Priority: High before enabling regional units | Status: BLOCKED BY EVIDENCE**
+
+1. Build a jurisdiction-specific matrix for Bangladesh and India states/regions where definitions differ.
+2. For every factor, record authoritative source, exact definition, geographic scope, effective date and provenance.
+3. Add independent known-answer vectors and boundary tests.
+4. Keep Katha, Bigha, Decimal/Shotok and other ambiguous units disabled until the matrix and vectors pass review.
+
+### Gate D — Manual acceptance evidence enrichment
+**Priority: Medium | Status: USER-REPORTED PASS; METADATA INCOMPLETE**
+
+1. Preserve the reported Android, iPhone 17, hardware keyboard, NVDA and VoiceOver PASS.
+2. If a formal audit trail is required, add device/OS/browser/AT versions, test date, checklist IDs, routes and short written observations.
+3. Screenshots are not required; written records are acceptable.
+4. Do not claim independent observation or full WCAG conformance from the user report alone.
+
+### Gate E — Product roadmap and implementation packages
+**Priority: After release gates are reconciled | Status: PLANNING**
+
+1. Re-read docs/PROJECT_MASTER_PLAN.md, docs/CALCULATOR_INVENTORY.md and docs/PROGRESS_TRACKER.md.
+2. Select the next feature package from the approved roadmap; define formula/source assumptions, routes, bilingual content, automated acceptance and release evidence before implementation.
+3. Preserve the no-duplicate-engine/registry architecture and do not add unapproved regional factors.
+4. Award weighted progress only when existing package-level subcriteria are met.
+
+## 6. Formal progress — unchanged
+
+- Core Release Work: **24.5 / 60 = 40.83%**
+- Full Product Vision: **24.5 / 100 = 24.5%**
+- Verified Release Gate: **0 complete packages**
+
+These are weighted implementation-work measures, not a release-readiness score. Documentation, QA, CI and deployment evidence do not independently earn product implementation points.
+
+## 7. Audit limitations
+
+- This audit reconciles repository documents and GitHub Actions evidence available at the stated main SHA; it did not independently rerun browser tests or Lighthouse.
+- Manual sessions were not independently witnessed.
+- Search Console account data, provider/legal records and regional-unit authoritative approvals were not available in this audit.
