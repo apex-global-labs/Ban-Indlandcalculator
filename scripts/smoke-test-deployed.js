@@ -40,13 +40,13 @@ export async function runLiveSmokeTest({ baseUrl, fetchImpl = fetch, concurrency
           const canonical = [...html.matchAll(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["'][^>]*>/gi)].map(match => match[1]);
           assert(canonical.length === 1, `${item.label}: expected exactly one canonical link, found ${canonical.length}`);
           assert(canonical[0] === item.url, `${item.label}: canonical mismatch (${canonical[0]})`);
-          const language = item.route.startsWith("en/") ? "en" : "bn";
+          const language = item.route.startsWith("en/") ? "en" : item.route.startsWith("hi/") ? "hi" : "bn";
           assert(new RegExp(`<html\\b[^>]*\\blang=["']${language}["']`, "i").test(html), `${item.label}: expected html lang=${language}`);
           const pair = BILINGUAL_PAIRS.find(candidate => candidate.bn === item.route || candidate.en === item.route);
           if (pair) {
-            const alternates = [...html.matchAll(/<link\s+rel=["']alternate["']\s+hreflang=["'](bn|en)["']\s+href=["']([^"']+)["'][^>]*>/gi)].map(match => [match[1], match[2]]);
-            const expected = [["bn", new URL(pair.bn, base).href], ["en", new URL(pair.en, base).href]];
-            assert(alternates.length === 2 && expected.every(([lang, url]) => alternates.some(([actualLang, actualUrl]) => actualLang === lang && actualUrl === url)), `${item.label}: reciprocal hreflang links missing or incorrect`);
+            const alternates = [...html.matchAll(/<link\s+rel=["']alternate["']\s+hreflang=["'](bn|en|hi)["']\s+href=["']([^"']+)["'][^>]*>/gi)].map(match => [match[1], match[2]]);
+            const expected = [["bn", new URL(pair.bn, base).href], ["en", new URL(pair.en, base).href], ["hi", new URL(pair.hi, base).href]];
+            assert(alternates.length === 3 && expected.every(([lang, url]) => alternates.some(([actualLang, actualUrl]) => actualLang === lang && actualUrl === url)), `${item.label}: reciprocal hreflang links missing or incorrect`);
           }
         } else {
           assert(/text\/css|javascript|ecmascript/i.test(contentType), `${item.label}: unexpected asset content-type ${contentType || "(missing)"}`);
