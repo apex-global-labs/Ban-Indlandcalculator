@@ -45,6 +45,17 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
 
     const sitemap = await readFile(join(outputDir, "sitemap.xml"), "utf8");
     assert.equal((sitemap.match(/<loc>/g) || []).length, 20);
+    await access(join(outputDir, "favicon.svg"));
+    const homeHtml = await readFile(join(outputDir, "index.html"), "utf8");
+    assert.ok(homeHtml.includes("display=optional"));
+    assert.ok(homeHtml.includes('media="print" onload="this.media=\'all\'"'));
+    assert.doesNotMatch(homeHtml, /<a class="brand"[^>]*aria-label=/);
+    assert.doesNotMatch(homeHtml, /<button id="language-toggle"[^>]*aria-label=/);
+    assert.ok(homeHtml.includes('href="./favicon.svg"'));
+    const nestedEnglish = await readFile(join(outputDir, "en/calculators/area-converter.html"), "utf8");
+    assert.ok(nestedEnglish.includes('href="../../favicon.svg"'));
+    assert.ok(nestedEnglish.includes("display=optional"));
+    assert.ok(nestedEnglish.includes('media="print" onload="this.media=\'all\'"'));
     await access(join(outputDir, "src/app.js"));
     await access(join(outputDir, "calculators/area-converter.html"));
     await access(join(outputDir, "en/calculators/ownership-share.html"));

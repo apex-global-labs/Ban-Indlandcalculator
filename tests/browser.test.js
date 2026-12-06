@@ -24,7 +24,7 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
       const body = await readFile(filePath);
       const mime = extname(filePath) === ".html" ? "text/html" :
         extname(filePath) === ".css" ? "text/css" :
-        extname(filePath) === ".js" ? "text/javascript" : "application/octet-stream";
+        extname(filePath) === ".js" ? "text/javascript" : extname(filePath) === ".svg" ? "image/svg+xml" : "application/octet-stream";
       res.writeHead(200, { "content-type": mime }); res.end(body);
     } catch {
       res.writeHead(404); res.end("Not found");
@@ -51,6 +51,7 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
   await page.goto(new URL("en/index.html", baseUrl).toString());
   await page.locator("#tool-title").waitFor();
   assert.equal(await page.locator("html").getAttribute("lang"), "en");
+
   assert.ok((await page.title()).includes("Land Area Calculators"));
   assert.match(await page.locator('meta[name="description"]').getAttribute("content"), /Calculate land area/);
   assert.ok((await page.locator("#worked-example").innerText()).startsWith("Example:"));
@@ -291,7 +292,7 @@ test("browser smoke: all seven calculators, language, theme and mobile layout", 
       });
       return 0.2126*rgb[0] + 0.7152*rgb[1] + 0.0722*rgb[2];
     };
-    const selectors = [".brand small", ".notice p", ".section-heading .eyebrow", ".tool-count", ".panel-intro .eyebrow", ".result-label", ".result-detail", ".how-section p", ".site-footer p"];
+    const selectors = [".brand small", ".notice p", ".section-heading .eyebrow", ".tool-count", ".panel-intro .eyebrow", ".result-label", ".result-detail", ".how-section p", ".site-footer p", ".footer-links a", ".footer-links a"];
     return selectors.flatMap(selector => [...document.querySelectorAll(selector)].map(el => {
       let node = el, background = "rgb(255, 255, 255)";
       while (node) {
