@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
-      - run: npm install --no-package-lock
+      - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: npm test
         env:
