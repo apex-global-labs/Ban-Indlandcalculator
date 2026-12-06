@@ -53,7 +53,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   const workerUrl = new URL("../service-worker.js", import.meta.url);
   const scopeUrl = new URL("./", workerUrl);
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register(workerUrl, { scope: scopeUrl.pathname }).then(registration => {
+    navigator.serviceWorker.register(workerUrl, { scope: scopeUrl.pathname, updateViaCache: "none" }).then(registration => {
       if (registration.waiting) showPwaUpdate(registration);
       registration.addEventListener("updatefound", () => {
         const installingWorker = registration.installing;
