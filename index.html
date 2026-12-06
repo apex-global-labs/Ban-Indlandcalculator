@@ -113,6 +113,7 @@
           <h3 id="workspace-land-title">আমার জমির রেকর্ড</h3>
           <p class="workspace-intro">রেকর্ড, অবস্থান, ক্ষেত্রফল ও আপনার ভগ্নাংশের অংশ সংরক্ষণ করুন। সব তথ্য শুধু এই ব্রাউজারে থাকবে; এটি দলিল বা আইনি মালিকানা যাচাই করে না।</p>
           <div class="workspace-land-form">
+            <input id="workspace-land-edit-id" type="hidden" value="">
             <label for="workspace-land-name">রেকর্ডের নাম<input id="workspace-land-name" maxlength="120" required></label>
             <label for="workspace-land-location">এলাকা / পরিচিতি<input id="workspace-land-location" maxlength="160"></label>
             <label for="workspace-land-area">মোট ক্ষেত্রফল (m²)<input id="workspace-land-area" type="number" min="0.000001" max="1000000000000" step="any" required></label>
@@ -120,6 +121,7 @@
             <label for="workspace-land-denominator">মোট অংশের হর<input id="workspace-land-denominator" type="number" min="1" max="1000000000" step="1" value="1" required></label>
             <label for="workspace-land-notes">নোট (ঐচ্ছিক)<input id="workspace-land-notes" maxlength="500"></label>
             <button class="primary-button" id="workspace-land-save" type="button">রেকর্ড সংরক্ষণ</button>
+            <button class="secondary-button" id="workspace-land-cancel" type="button" hidden>সম্পাদনা বাতিল</button>
           </div>
           <div class="workspace-land-stats" aria-label="Land record totals">
             <div><strong id="workspace-land-count">0</strong><span>রেকর্ড</span></div>

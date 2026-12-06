@@ -76,6 +76,47 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     await page.waitForFunction(() => document.querySelectorAll("#workspace-land-records li").length === 0);
     await page.locator("#workspace-land-search").fill("");
 
+    const beforeEdit = await page.evaluate(async () => {
+      const request = indexedDB.open("ban-ind-land-workspace", 2);
+      const db = await new Promise((resolve, reject) => { request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
+      const record = await new Promise((resolve, reject) => { const get = db.transaction("landRecords").objectStore("landRecords").getAll(); get.onsuccess = () => resolve(get.result[0]); get.onerror = () => reject(get.error); });
+      db.close();
+      return record;
+    });
+    await page.locator("#workspace-land-records li button").first().click();
+    assert.equal(await page.locator("#workspace-land-edit-id").inputValue(), beforeEdit.id);
+    assert.equal(await page.locator("#workspace-land-name").inputValue(), "North <script>alert(1)</script>");
+    assert.equal(await page.locator("#workspace-land-cancel").isVisible(), true);
+    await page.locator("#workspace-land-name").fill("North Field Updated");
+    await page.locator("#workspace-land-area").fill("1600");
+    await page.locator("#workspace-land-numerator").fill("1");
+    await page.locator("#workspace-land-denominator").fill("2");
+    await page.locator("#workspace-land-save").click();
+    await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "1" && /1,600|১,৬০০/.test(document.querySelector("#workspace-land-total")?.textContent || ""));
+    assert.equal(await page.locator("#workspace-land-cancel").isVisible(), false);
+    const afterEdit = await page.evaluate(async () => {
+      const request = indexedDB.open("ban-ind-land-workspace", 2);
+      const db = await new Promise((resolve, reject) => { request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
+      const record = await new Promise((resolve, reject) => { const get = db.transaction("landRecords").objectStore("landRecords").getAll(); get.onsuccess = () => resolve(get.result[0]); get.onerror = () => reject(get.error); });
+      db.close();
+      return record;
+    });
+    assert.equal(afterEdit.id, beforeEdit.id, "editing must preserve the stable record ID");
+    assert.equal(afterEdit.createdAt, beforeEdit.createdAt, "editing must preserve original creation time");
+    assert.ok(afterEdit.updatedAt >= beforeEdit.updatedAt, "editing updates the modification time");
+    assert.equal(afterEdit.areaM2, 1600);
+    assert.equal(afterEdit.shareNumerator, 1);
+    assert.equal(afterEdit.shareDenominator, 2);
+    assert.equal(afterEdit.name, "North Field Updated");
+    await page.locator("#workspace-land-records li button").first().click();
+    await page.locator("#workspace-land-cancel").click();
+    assert.equal(await page.locator("#workspace-land-edit-id").inputValue(), "");
+    assert.equal(await page.locator("#workspace-land-area").inputValue(), "");
+    await page.locator("#workspace-land-area").fill("1200");
+    await page.locator("#workspace-land-numerator").fill("1");
+    await page.locator("#workspace-land-denominator").fill("4");
+    await page.locator("#workspace-land-notes").fill("Field A");
+
     await page.locator("#workspace-projects li button").nth(0).click();
     assert.equal(await page.locator("body").getAttribute("data-tool"), null,
       "the homepage stays a shared entry point; the active calculator is controlled by its selected tab");
@@ -98,9 +139,9 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     const backup = JSON.parse(await readFile(backupPath, "utf8"));
     assert.equal(backup.schemaVersion, 2);
     assert.equal(backup.landRecords.length, 1);
-    assert.equal(backup.landRecords[0].areaM2, 1200);
+    assert.equal(backup.landRecords[0].areaM2, 1600);
     assert.equal(backup.landRecords[0].shareNumerator, 1);
-    assert.equal(backup.landRecords[0].shareDenominator, 4);
+    assert.equal(backup.landRecords[0].shareDenominator, 2);
     assert.equal(backup.projects.length, 1);
     assert.equal(backup.history.length, 1);
     assert.equal(backup.favorites.length, 1);

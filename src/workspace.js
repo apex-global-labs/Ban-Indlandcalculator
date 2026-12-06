@@ -179,15 +179,40 @@ async function renderLandRecords() {
       record.notes
     ].filter(Boolean).join(" · ");
     copy.append(title, detail);
-    item.append(copy, makeButton(tr("মুছুন","Delete"), async () => {
-      if (!window.confirm(tr("এই Land Record এই ব্রাউজার থেকে মুছবেন?","Delete this land record from this browser?"))) return;
-      await remove("landRecords", record.id);
-      await renderDashboard();
-      setStatus(tr("Land Record মুছে ফেলা হয়েছে।","Land record deleted from this browser."));
-    }));
+    item.append(copy,
+      makeButton(tr("সম্পাদনা","Edit"), () => {
+        byId("workspace-land-edit-id").value = record.id;
+        byId("workspace-land-name").value = record.name;
+        byId("workspace-land-location").value = record.location;
+        byId("workspace-land-area").value = String(record.areaM2);
+        byId("workspace-land-numerator").value = String(record.shareNumerator);
+        byId("workspace-land-denominator").value = String(record.shareDenominator);
+        byId("workspace-land-notes").value = record.notes;
+        byId("workspace-land-save").textContent = tr("পরিবর্তন সংরক্ষণ","Save changes");
+        byId("workspace-land-cancel").hidden = false;
+        byId("workspace-land-name").focus();
+        setStatus(tr("রেকর্ড সম্পাদনা করুন, তারপর পরিবর্তন সংরক্ষণ করুন।","Edit the record, then save your changes."));
+      }),
+      makeButton(tr("মুছুন","Delete"), async () => {
+        if (!window.confirm(tr("এই Land Record এই ব্রাউজার থেকে মুছবেন?","Delete this land record from this browser?"))) return;
+        await remove("landRecords", record.id);
+        if (byId("workspace-land-edit-id").value === record.id) resetLandForm();
+        await renderDashboard();
+        setStatus(tr("Land Record মুছে ফেলা হয়েছে।","Land record deleted from this browser."));
+      })
+    );
     list.append(item);
   }
   container.append(list);
+}
+
+function resetLandForm() {
+  byId("workspace-land-edit-id").value = "";
+  for (const field of ["workspace-land-name","workspace-land-location","workspace-land-area","workspace-land-notes"]) byId(field).value = "";
+  byId("workspace-land-numerator").value = "1";
+  byId("workspace-land-denominator").value = "1";
+  byId("workspace-land-save").textContent = tr("রেকর্ড সংরক্ষণ","Save land record");
+  byId("workspace-land-cancel").hidden = true;
 }
 
 async function renderDashboard() {
@@ -380,20 +405,32 @@ async function initWorkspace() {
   byId("workspace-print").addEventListener("click", () => window.print());
   byId("workspace-land-save").addEventListener("click", async () => {
     try {
+      const editingId = byId("workspace-land-edit-id").value;
+      const existing = editingId ? await get("landRecords", editingId) : null;
+      if (editingId && !existing) throw new Error(tr("সম্পাদনার রেকর্ডটি আর পাওয়া যাচ্ছে না।","The record being edited no longer exists."));
       const record = makeLandRecord({
         name: byId("workspace-land-name").value,
         location: byId("workspace-land-location").value,
         areaM2: byId("workspace-land-area").value,
         shareNumerator: byId("workspace-land-numerator").value,
         shareDenominator: byId("workspace-land-denominator").value,
-        notes: byId("workspace-land-notes").value
+        notes: byId("workspace-land-notes").value,
+        createdAt: existing?.createdAt
       });
       if (!record.name) throw new Error(tr("রেকর্ডের নাম দিন।","Enter a record name."));
+      if (existing) {
+        record.id = existing.id;
+        record.createdAt = existing.createdAt;
+      }
       await put("landRecords", record);
-      for (const field of ["workspace-land-name","workspace-land-location","workspace-land-area","workspace-land-numerator","workspace-land-denominator","workspace-land-notes"]) byId(field).value = "";
+      resetLandForm();
       await renderDashboard();
-      setStatus(tr("Land Record এই ব্রাউজারে সংরক্ষণ হয়েছে।","Land record saved in this browser."));
+      setStatus(existing ? tr("Land Record-এর পরিবর্তন সংরক্ষণ হয়েছে।","Land record changes saved.") : tr("Land Record এই ব্রাউজারে সংরক্ষণ হয়েছে।","Land record saved in this browser."));
     } catch (error) { setStatus(error.message || "Could not save land record.", true); }
+  });
+  byId("workspace-land-cancel").addEventListener("click", () => {
+    resetLandForm();
+    setStatus(tr("সম্পাদনা বাতিল হয়েছে।","Editing cancelled."));
   });
   byId("workspace-land-search").addEventListener("input", () => renderLandRecords().catch(error => setStatus(error.message, true)));
   byId("workspace-clear-history").addEventListener("click", async () => {
