@@ -16,7 +16,7 @@
 |---|---|---|
 | Core CI | PASS | PR #43 post-merge run 47621129770, all three browsers |
 | Pages deployment/live smoke | PASS | Run 47621129823; 32 routes, 5 assets, 32 sitemap URLs |
-| Three-sample Lighthouse | IN PROGRESS | Run 47621369968; four representative routes × two viewports × three samples |
+| Three-sample Lighthouse | PASS (sampled lab scope) | Run 47621369968; artifact 15975703041, 24 JSON + 24 HTML; all 8 medians P100/A100/BP100/SEO100, TBT0, CLS0; four routes only; see PR43 report |
 | Source/data-flow review | PASS (scoped) | Named source files and targeted tests; not penetration testing |
 | Provider transparency | PARTIAL / disclosed | GitHub Pages and Google Fonts public docs reviewed; privacy page updated in PR #44 |
 | Dependency/SCA controls | NOT VERIFIED | No committed package lock; CI currently uses npm install --no-package-lock; 0 vulnerabilities reported for one ephemeral 3-package install is only a point-in-time result |
