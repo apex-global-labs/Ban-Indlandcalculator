@@ -95,4 +95,8 @@ test("privacy policy discloses GitHub Pages IP logging and Google Fonts requests
   assert.match(privacy, /docs\.github\.com\/en\/pages\/getting-started-with-github-pages\/what-is-github-pages/);
   assert.match(privacy, /data-language-content="bn"/);
   assert.match(privacy, /data-language-content="en"/);
+  assert.match(privacy, /হোস্টিং ও সার্ভার লগ/);
+  assert.match(privacy, /তৃতীয় পক্ষের ফন্ট সেবা/);
+  assert.match(privacy, /Hosting and server logs/);
+  assert.match(privacy, /Third-party font service/);
 });
