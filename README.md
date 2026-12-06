@@ -8,7 +8,7 @@ A Bengali-first, mobile-first land calculation web app for Bangladesh and India.
 
 - **Main commit audited before this documentation update:** 2b9b13af902b13635e93d409ac0ff266834c66d0 (PR #41; documentation-only). This reconciliation is proposed in PR #42.
 - **Latest deployment workflow head:** 02d6c4dcac2a91bc1956a89ab0ebc99162525016 (PR #39 automation).
-- **Deployed application implementation:** ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d (PR #35). PR #39–#41 changed workflows/documentation only, not calculator source.
+- **Deployed application implementation:** ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d (PR #35). PR #39 changed workflow automation and PR #41 was documentation-only; neither changed calculator source. PR #40 was closed as superseded without merging.
 
 The app has 13 calculator types with dedicated Bengali and English pages:
 
