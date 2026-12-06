@@ -295,7 +295,8 @@ async function initWorkspace() {
     catch (error) { setStatus(error.message || "Could not restore this backup.", true); }
     finally { event.target.value = ""; }
   });
-  byId("workspace-export-report").addEventListener("click", exportCalculationReport);
+  const reportExportButton = byId("workspace-export-report");
+  if (reportExportButton) reportExportButton.addEventListener("click", exportCalculationReport);
   byId("workspace-print").addEventListener("click", () => window.print());
   byId("workspace-clear-history").addEventListener("click", async () => {
     if (!window.confirm(tr("এই ব্রাউজারে সংরক্ষিত History মুছবেন? Saved Projects থাকবে।","Clear calculation history stored in this browser? Saved projects will remain."))) return;
