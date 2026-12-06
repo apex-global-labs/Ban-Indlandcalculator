@@ -1,7 +1,7 @@
-const CACHE_NAME = "ban-ind-land-shell-v1";
+const CACHE_NAME = "ban-ind-land-shell-v2";
 const BASE = new URL("./", self.registration.scope);
 const SHELL = [
-  "", "index.html", "en/index.html", "offline.html",
+  "", "index.html", "en/index.html", "hi/index.html", "offline.html",
   "about.html", "contact.html", "privacy.html", "disclaimer.html",
   "styles.css", "pages.css", "pages.js", "robots.txt",
   "src/app.js", "src/calculations.js", "src/workspace.js", "src/pwa.js",
@@ -17,7 +17,20 @@ const SHELL = [
   "en/calculators/ownership-share.html", "en/calculators/polygon-area.html",
   "en/calculators/plot-perimeter.html", "en/calculators/rect-perimeter.html",
   "en/calculators/plot-price-comparison.html", "en/calculators/map-scale.html",
-  "en/calculators/circle-area.html", "en/calculators/trapezoid-area.html", "en/calculators/multi-plot-area.html"
+  "en/calculators/circle-area.html", "en/calculators/trapezoid-area.html", "en/calculators/multi-plot-area.html",
+  "hi/calculators/area-converter.html",
+  "hi/calculators/rectangle-area.html",
+  "hi/calculators/triangle-area.html",
+  "hi/calculators/quadrilateral-area.html",
+  "hi/calculators/ownership-share.html",
+  "hi/calculators/polygon-area.html",
+  "hi/calculators/plot-perimeter.html",
+  "hi/calculators/rect-perimeter.html",
+  "hi/calculators/plot-price-comparison.html",
+  "hi/calculators/map-scale.html",
+  "hi/calculators/circle-area.html",
+  "hi/calculators/trapezoid-area.html",
+  "hi/calculators/multi-plot-area.html"
 ];
 
 self.addEventListener("install", event => {
