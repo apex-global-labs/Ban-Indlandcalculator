@@ -11,9 +11,9 @@ This snapshot supersedes older dated progress statements later in the chronologi
 - Core Release Work: **24.5 / 60 = 40.83%**
 - Full Product Vision: **24.5 / 100 = 24.5%**
 - Verified Release Gate: **0 complete packages**
-- PR #32–#43 implementation, QA, deployment and documentation evidence is recorded in the current QA/release documents. It does not independently satisfy every weighted package subcriterion.
+- PR #32–#44 implementation, QA, deployment and documentation evidence is recorded in the current QA/release documents. It does not independently satisfy every weighted package subcriterion.
 - Physical-device and assistive-technology acceptance is USER-REPORTED VERIFIED PASS; it does not automatically complete the weighted accessibility package.
-- The three-sample Lighthouse audit and 32-route live smoke are complete for their stated scopes; they do not establish field CWV, Search Console indexing or legal/provider review. A scoped source-based privacy/security review and public provider-documentation assessment are documented; Privacy page disclosures are being added in PR #44. Dependency reproducibility/SCA and qualified legal review remain open, so the overall gate remains NOT VERIFIED.
+- The three-sample Lighthouse audit and 32-route live smoke are complete for their stated scopes; they do not establish field CWV, Search Console indexing or legal/provider review. A scoped source-based privacy/security review and public provider-documentation assessment are documented; PR #44 bilingual Privacy page disclosures are deployed. Dependency reproducibility/SCA and qualified legal review remain open. Dependency reproducibility/SCA and qualified legal review remain open, so the overall gate remains NOT VERIFIED.
 
 ## Progress views
 

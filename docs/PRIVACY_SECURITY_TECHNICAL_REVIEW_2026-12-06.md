@@ -1,9 +1,9 @@
 # Privacy and Security Technical Review — 2026-12-06
 
 **Repository:** apex-global-labs/Ban-Indlandcalculator  
-**Review base:** application and provider documentation reviewed against main `721b726bd544e45ce1c0dd3cd769c25f2144ece6` (PR #43 merge); policy/test changes are proposed in PR #44  
+**Review base:** application and provider documentation reviewed; PR #44 merged and deployed at main `dce87dce3f2815cdc08abfbf1c4295bb66e8b2ef`  
 **Review type:** source-based technical review; not a penetration test, provider audit, or legal opinion  
-**Status:** source review and public provider-documentation assessment completed; privacy disclosure updated in PR #44; dependency reproducibility, external security assurance and qualified legal review remain open. Overall Gate A remains **PARTIAL / NOT VERIFIED**
+**Status:** source review and public provider-documentation assessment completed; PR #44 bilingual privacy disclosures are deployed and automated assertions pass. Dependency reproducibility, external security assurance and qualified legal review remain open. Overall Gate A remains **PARTIAL / NOT VERIFIED** Overall Gate A remains **PARTIAL / NOT VERIFIED**
 
 ## 1. Executive result
 

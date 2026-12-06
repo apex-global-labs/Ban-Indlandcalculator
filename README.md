@@ -6,8 +6,8 @@ A Bengali-first, mobile-first land calculation web app for Bangladesh and India.
 
 ## Current release
 
-- **Current main:** 721b726bd544e45ce1c0dd3cd769c25f2144ece6 (PR #43 merged).
-- **Latest deployment workflow head:** 721b726bd544e45ce1c0dd3cd769c25f2144ece6 (PR #43).
+- **Current main:** dce87dce3f2815cdc08abfbf1c4295bb66e8b2ef (PR #44 merged).
+- **Latest deployment workflow head:** dce87dce3f2815cdc08abfbf1c4295bb66e8b2ef (PR #44).
 - **Latest app/runtime change:** PR #43 only corrected a browser-test navigation wait; it did not change calculator formulas or product runtime. Earlier application features remain as documented.
 
 The app has 13 calculator types with dedicated Bengali and English pages:
@@ -30,8 +30,8 @@ The app also includes the 2D Plot Designer, opt-in browser-local workspace, proj
 
 ## Latest release evidence
 
-- [Post-merge Core CI for PR #43](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621129770) — Chromium, Firefox and WebKit tests/builds PASS.
-- [PR #43 GitHub Pages deployment and live smoke](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621129823) — deployment PASS; 32 routes, 5 assets and 32 sitemap URLs PASS.
+- [Post-merge Core CI for PR #44](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47622189520) — Chromium, Firefox and WebKit tests/builds PASS.
+- [PR #44 GitHub Pages deployment and live smoke](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47622189642) — browser release gates, deployment and live smoke PASS; 32 routes, 5 assets and 32 sitemap URLs PASS.
 - [PR #43 three-sample live Lighthouse audit](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621369968) — 24 JSON + 24 HTML reports verified; all 8 route/viewport medians Performance 100, Accessibility 100, Best Practices 100, SEO 100, TBT 0 and CLS 0. See [full report](docs/PR43_LIVE_LIGHTHOUSE_2026-12-06.md).
 - PR #43 corrected the WebKit test-navigation race. Its exact-head CI and post-merge Core CI passed all three browsers.
 - Full metrics and artifact integrity: [Three-sample Lighthouse verification](docs/THREE_SAMPLE_LIVE_LIGHTHOUSE_2026-12-06.md).
@@ -47,7 +47,7 @@ The app also includes the 2D Plot Designer, opt-in browser-local workspace, proj
 
 ## Privacy and security disclosure
 
-The Privacy page now explains GitHub Pages visitor-IP logging and Google Fonts request handling in Bengali and English. This improves transparency but does not close Gate A: site-specific provider logs/retention are not accessible to the project, dependency reproducibility/SCA and qualified legal review remain open.
+The live Privacy page now explains GitHub Pages visitor-IP logging and Google Fonts request handling in Bengali and English (PR #44). This improves transparency but does not close Gate A: site-specific provider logs/retention are not accessible to the project, dependency reproducibility/SCA and qualified legal review remain open. See [PR #44 final release evidence](docs/PR44_FINAL_RELEASE_EVIDENCE_2026-12-06.md).
 
 ## Important regional-unit policy
 
