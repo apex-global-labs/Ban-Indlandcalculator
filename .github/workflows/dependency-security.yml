@@ -1,0 +1,62 @@
+name: Dependency security audit
+
+on:
+  pull_request:
+    paths:
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/dependency-security.yml"
+  push:
+    branches: [main]
+    paths:
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/dependency-security.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verify clean lockfile install
+        run: npm ci
+      - name: Run npm dependency audit and retain complete JSON evidence
+        shell: bash
+        run: |
+          set +e
+          npm audit --json > npm-audit.json
+          audit_status=$?
+          set -e
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const report = JSON.parse(fs.readFileSync('npm-audit.json', 'utf8'));
+          const v = report.metadata?.vulnerabilities ?? {};
+          console.log(JSON.stringify({
+            auditExitCode: Number(process.env.AUDIT_STATUS ?? 0),
+            vulnerabilities: {
+              info: v.info ?? 0,
+              low: v.low ?? 0,
+              moderate: v.moderate ?? 0,
+              high: v.high ?? 0,
+              critical: v.critical ?? 0,
+              total: v.total ?? 0
+            },
+            dependencyCounts: report.metadata?.dependencies ?? null,
+            advisories: Object.keys(report.vulnerabilities ?? {})
+          }, null, 2));
+          NODE
+          echo "npm audit exit code: $audit_status"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: npm-dependency-audit-json
+          path: npm-audit.json
+          if-no-files-found: error
+          retention-days: 30
