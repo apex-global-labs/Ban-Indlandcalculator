@@ -837,7 +837,8 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     }
   }
 
-  // Earlier smoke checks leave the page in English; switch explicitly to Bengali for this assertion.
+  // Earlier smoke checks leave the page in English; cycle through Hindi back to Bengali for this assertion.
+  await page.locator("#language-toggle").click();
   await page.locator("#language-toggle").click();
   assert.equal(await page.locator("html").getAttribute("lang"), "bn");
 
@@ -909,7 +910,8 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.equal(await page.locator("#result-value").innerText(), "0.000000000001 m²",
     "A small positive rectangle area should remain visible instead of rounding to zero");
 
-  // Bengali language must use Bengali numerals; switching back restores English digits.
+  // Bengali language must use Bengali numerals; cycle from English through Hindi to Bengali.
+  await page.locator("#language-toggle").click();
   await page.locator("#language-toggle").click();
   await page.locator("#field-length").fill("1234");
   await page.locator("#field-width").fill("1000");
@@ -936,6 +938,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     "English ownership percentage should round to two decimal places");
 
   await page.locator("#language-toggle").click();
+  await page.locator("#language-toggle").click();
   await page.locator("#field-totalArea").fill("3");
   await page.locator("#field-numerator").fill("1");
   await page.locator("#field-denominator").fill("3");
@@ -958,6 +961,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     const enAnswer = await page.locator("#faq-answer").innerText();
     assert.ok(enExample.length >= 40 && !/[\u0980-\u09FF]/.test(enExample), `${tool} should have an English worked example`);
     assert.ok(enQuestion.length >= 12 && enAnswer.length >= 25 && !/[\u0980-\u09FF]/.test(enQuestion+enAnswer), `${tool} should have a useful English FAQ`);
+    await page.locator("#language-toggle").click();
     await page.locator("#language-toggle").click();
   }
 
@@ -1065,6 +1069,10 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   await page.locator("#tool-title").waitFor();
   assert.equal(await page.locator("html").getAttribute("lang"), "en");
   assert.equal(await page.locator('body[data-tool="ownership"]').count(), 1);
+  await page.goto(`${projectSite}hi/calculators/ownership-share.html`);
+  await page.locator("#tool-title").waitFor();
+  assert.equal(await page.locator("html").getAttribute("lang"), "hi");
+  assert.equal(await page.locator('body[data-tool="ownership"]').count(), 1);
 
   // Exercise every allowlisted indexable page under the GitHub Pages project path.
   // The sitemap allowlist is the single source of truth for route coverage.
@@ -1073,7 +1081,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     const response = await page.goto(target);
     assert.equal(response?.status(), 200, `Project-site route should return HTTP 200: ${route || "(homepage)"}`);
     const language = await page.locator("html").getAttribute("lang");
-    assert.ok(language === "bn" || language === "en", `Route should declare a supported language: ${route}`);
+    assert.ok(language === "bn" || language === "en" || language === "hi", `Route should declare a supported language: ${route}`);
     assert.ok((await page.title()).trim().length >= 12, `Route should have a useful title: ${route}`);
 
     const localAssets = await page.locator('link[rel="stylesheet"][href], script[src]').evaluateAll(nodes =>
