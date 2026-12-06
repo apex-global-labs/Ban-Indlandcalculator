@@ -219,30 +219,39 @@ test("number formatting handles rounding boundaries and locale-specific grouping
   assert.equal(formatNumber(999.995,2,"bn-BD"),"১,০০০");
 });
 
-test("Assam regional profile matches the cited government conversion chain", () => {
+test("Assam regional profile uses the latest corroborated 14,400-square-foot Bigha chain", () => {
   const profile = REGIONAL_AREA_UNIT_PROFILES["assam-india"];
   assert.equal(profile.jurisdiction, "Assam, India");
-  assert.equal(profile.source, "https://docs.apisetu.gov.in/document-central/mdds/Annexure.html");
+  assert.equal(profile.source, "https://igr.assam.gov.in/sites/default/files/swf_utility_folder/departments/asdma_revenue_uneecopscloud_com_oid_70/menu/document/airbmp_rpf_0.pdf");
   assert.equal(convertAreaWithProfile(1, "lessa", "sqft", profile), 144);
-  assert.ok(Math.abs(convertAreaWithProfile(1, "katha", "lessa", profile) - 5) < 1e-12);
-  assert.ok(Math.abs(convertAreaWithProfile(1, "bigha", "katha", profile) - 4) < 1e-12);
-  assert.ok(Math.abs(convertAreaWithProfile(1, "bigha", "sqft", profile) - 2880) < 1e-10);
+  assert.ok(Math.abs(convertAreaWithProfile(1, "katha", "lessa", profile) - 20) < 1e-12);
+  assert.ok(Math.abs(convertAreaWithProfile(1, "bigha", "katha", profile) - 5) < 1e-12);
+  assert.ok(Math.abs(convertAreaWithProfile(1, "katha", "sqft", profile) - 2880) < 1e-10);
+  assert.ok(Math.abs(convertAreaWithProfile(1, "bigha", "sqft", profile) - 14400) < 1e-10);
+  assert.ok(Math.abs(convertAreaWithProfile(1, "bigha", "lessa", profile) - 100) < 1e-12);
   assert.ok(Object.isFrozen(profile));
   assert.ok(Object.isFrozen(profile.units));
   assert.ok(Object.isFrozen(profile.units.katha));
   assert.throws(() => convertAreaWithProfile(1, "katha", "katha", null), /profile is required/);
 });
 
-test("Bangladesh Ministry of Land profile exposes only the nationally listed Decimal, Katha and Bigha factors", () => {
+test("Bangladesh Ministry of Land 40-Shotok Kani profile follows the selected conversion chain", () => {
   const profile = REGIONAL_AREA_UNIT_PROFILES["bangladesh-standard"];
-  assert.equal(profile.jurisdiction, "Bangladesh (Ministry of Land standard table)");
+  const closeTo = (actual, expected) => assert.ok(Math.abs(actual - expected) <= 1e-10 * Math.max(1, Math.abs(expected)), `${actual} should be close to ${expected}`);
+  assert.equal(profile.jurisdiction, "Bangladesh (40-Shotok Kani variant)");
   assert.equal(profile.source, "https://minland.gov.bd/pages/static-pages/694032ae35ce18e1c0560717");
-  assert.equal(convertAreaWithProfile(1, "decimal", "sqft", profile), 435.6);
-  assert.equal(convertAreaWithProfile(1, "katha", "sqft", profile), 720);
-  assert.ok(Math.abs(convertAreaWithProfile(1, "bigha", "sqft", profile) - 14400) < 1e-9);
-  assert.ok(Math.abs(convertAreaWithProfile(20, "katha", "bigha", profile) - 1) < 1e-12);
-  assert.equal("kani" in profile.units, false, "conflicting/local Kani definitions must not be generalized");
-  assert.equal("gonda" in profile.units, false, "district/local Gonda definitions must not be generalized");
+  closeTo(convertAreaWithProfile(1, "decimal", "sqft", profile), 435.6);
+  closeTo(convertAreaWithProfile(1, "katha", "sqft", profile), 720);
+  closeTo(convertAreaWithProfile(1, "bigha", "sqft", profile), 14400);
+  closeTo(convertAreaWithProfile(1, "kani", "sqft", profile), 17424);
+  closeTo(convertAreaWithProfile(1, "kani", "decimal", profile), 40);
+  closeTo(convertAreaWithProfile(1, "kani", "gonda", profile), 20);
+  closeTo(convertAreaWithProfile(1, "gonda", "decimal", profile), 2);
+  closeTo(convertAreaWithProfile(1, "gonda", "kora", profile), 4);
+  closeTo(convertAreaWithProfile(1, "kora", "kranti", profile), 3);
+  closeTo(convertAreaWithProfile(1, "kranti", "til", profile), 20);
+  closeTo(convertAreaWithProfile(1, "acre", "kani", profile), 2.5);
+  closeTo(convertAreaWithProfile(1, "acre", "gonda", profile), 50);
   assert.ok(Object.isFrozen(profile) && Object.isFrozen(profile.units));
 });
 

@@ -4,8 +4,9 @@ import { access, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { buildSite } from "../scripts/build-site.js";
-import { BILINGUAL_PAIRS } from "../scripts/bilingual-routes.js";
+import { BILINGUAL_PAIRS, POLICY_PAGE_PAIRS } from "../scripts/bilingual-routes.js";
 import { INDEXABLE_ROUTES } from "../scripts/generate-sitemap.js";
+import { HINDI_UI, HINDI_TOOL_CONTENT } from "../src/hindi-content.js";
 
 const baseUrl = "https://apex-global-labs.github.io/Ban-Indlandcalculator/";
 
@@ -14,7 +15,7 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
   const outputDir = resolve(tempRoot, "dist");
   try {
     const result = await buildSite({ baseUrl, outputDir });
-    assert.equal(result.routeCount, 32);
+    assert.equal(result.routeCount, 50);
     assert.equal(result.baseUrl, baseUrl);
 
     for (const route of INDEXABLE_ROUTES) {
@@ -23,39 +24,51 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
       const canonical = [...html.matchAll(/<link\s+rel="canonical"\s+href="([^"]+)">/g)];
       assert.equal(canonical.length, 1, file + " must have exactly one canonical");
       assert.equal(canonical[0][1], new URL(route, baseUrl).href, file + " canonical must be self-referencing");
-      const isCalculatorRoute = route === "" || route === "en/" || route.startsWith("calculators/") || route.startsWith("en/calculators/");
+      const isCalculatorRoute = route === "" || route === "en/" || route === "hi/" || route.startsWith("calculators/") || route.startsWith("en/calculators/") || route.startsWith("hi/calculators/");
       if (isCalculatorRoute) {
         assert.equal((html.match(/data-critical-css/g) || []).length, 0, file + " must not inline the experimental critical CSS while layout stability is restored");
-        const expectedStylesheetHref = route.startsWith("en/calculators/") ? "../../styles.css" : route.startsWith("calculators/") ? "../styles.css" : route === "en/" ? "../styles.css" : "styles.css";
+        const expectedStylesheetHref = route.startsWith("en/calculators/") || route.startsWith("hi/calculators/") ? "../../styles.css" : route.startsWith("calculators/") ? "../styles.css" : route === "en/" || route === "hi/" ? "../styles.css" : "styles.css";
         assert.ok(html.includes(`href="${expectedStylesheetHref}"`) || html.includes(`href="./${expectedStylesheetHref}"`), file + " must load the stable full stylesheet in normal document flow");
       } else {
         assert.equal((html.match(/data-critical-css/g) || []).length, 0, file + " content pages must not receive calculator critical CSS");
         assert.ok(html.includes("pages.css"), file + " must retain its content stylesheet");
       }
-      assert.equal((html.match(/hreflang=/g) || []).length, BILINGUAL_PAIRS.some(pair => pair.bn === route || pair.en === route) ? 2 : 0);
+      assert.equal((html.match(/hreflang=/g) || []).length, (BILINGUAL_PAIRS.some(pair => pair.bn === route || pair.en === route || pair.hi === route) || POLICY_PAGE_PAIRS.some(pair => pair.bn === route || pair.hi === route)) ? 3 : 0);
     }
 
-    for (const pair of BILINGUAL_PAIRS) {
+    for (const pair of [...BILINGUAL_PAIRS, ...POLICY_PAGE_PAIRS]) {
       const bnFile = pair.bn === "" ? "index.html" : pair.bn.endsWith("/") ? pair.bn + "index.html" : pair.bn;
-      const enFile = pair.en.endsWith("/") ? pair.en + "index.html" : pair.en;
-      const [bnHtml, enHtml] = await Promise.all([
+      const enFile = pair.en.endsWith("/") ? pair.en + "index.html" : pair.en.split("?")[0];
+      const hiFile = pair.hi.endsWith("/") ? pair.hi + "index.html" : pair.hi;
+      const [bnHtml, enHtml, hiHtml] = await Promise.all([
         readFile(join(outputDir, bnFile), "utf8"),
-        readFile(join(outputDir, enFile), "utf8")
+        readFile(join(outputDir, enFile), "utf8"),
+        readFile(join(outputDir, hiFile), "utf8")
       ]);
       const expected = [
         new URL(pair.bn, baseUrl).href,
-        new URL(pair.en, baseUrl).href
+        new URL(pair.en, baseUrl).href,
+        new URL(pair.hi, baseUrl).href
       ];
-      for (const html of [bnHtml, enHtml]) {
-        const alternates = [...html.matchAll(/<link\s+rel="alternate"\s+hreflang="(?:bn|en)"\s+href="([^"]+)">/g)].map(match => match[1]);
+      for (const html of [bnHtml, enHtml, hiHtml]) {
+        const alternates = [...html.matchAll(/<link\s+rel="alternate"\s+hreflang="(?:bn|en|hi)"\s+href="([^"]+)">/g)].map(match => match[1]);
         assert.deepEqual(alternates, expected);
       }
     }
 
     const sitemap = await readFile(join(outputDir, "sitemap.xml"), "utf8");
-    assert.equal((sitemap.match(/<loc>/g) || []).length, 32);
+    assert.equal((sitemap.match(/<loc>/g) || []).length, 50);
+    for (const route of ["hi/about.html", "hi/contact.html", "hi/privacy.html", "hi/disclaimer.html"]) await access(join(outputDir, route));
     await access(join(outputDir, "src/app.js"));
     await access(join(outputDir, "src/workspace.js"));
+    await access(join(outputDir, "src/workspace-loader.js"));
+    await access(join(outputDir, "src/hindi-content.js"));
+    for (const route of ["", ...BILINGUAL_PAIRS.map(pair => pair.hi), ...POLICY_PAGE_PAIRS.map(pair => pair.hi)]) {
+      const routeFile = route === "" ? "index.html" : route.endsWith("/") ? route + "index.html" : route;
+      const html = await readFile(join(outputDir, routeFile), "utf8");
+      assert.match(html, /src="[^"]*workspace-loader\.js"/, `lazy workspace loader must be present in ${routeFile}`);
+      assert.doesNotMatch(html, /src="[^"]*workspace\.js"/, `workspace module must not be eagerly loaded in ${routeFile}`);
+    }
     await access(join(outputDir, "src/pwa.js"));
     await access(join(outputDir, "manifest.webmanifest"));
     await access(join(outputDir, "service-worker.js"));
@@ -63,6 +76,8 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
     await access(join(outputDir, "icons/icon.svg"));
     await access(join(outputDir, "calculators/area-converter.html"));
     await access(join(outputDir, "en/calculators/ownership-share.html"));
+    await access(join(outputDir, "hi/index.html"));
+    await access(join(outputDir, "hi/calculators/ownership-share.html"));
     await access(join(outputDir, "calculators/polygon-area.html"));
     await access(join(outputDir, "calculators/plot-perimeter.html"));
     await access(join(outputDir, "en/calculators/polygon-area.html"));
@@ -92,6 +107,65 @@ test("production build refuses unverified or invalid Pages base URLs", async () 
   try {
     await assert.rejects(buildSite({ baseUrl: "https://example.com/" }), /host must be/);
     await assert.rejects(buildSite({ baseUrl: "" }), /required/);
+  } finally {
+    await rm(tempRoot, { recursive: true, force: true });
+  }
+});
+
+
+test("production build emits complete Hindi calculator content in raw HTML and metadata", async () => {
+  const tempRoot = await mkdtemp(join(tmpdir(), "ban-ind-hindi-static-"));
+  const outputDir = resolve(tempRoot, "dist");
+  try {
+    await buildSite({ baseUrl, outputDir });
+    for (const pair of BILINGUAL_PAIRS.filter(item => item.tool)) {
+      const file = pair.hi;
+      const html = await readFile(join(outputDir, file), "utf8");
+      const content = HINDI_TOOL_CONTENT[pair.tool];
+      const suffix = pair.tool === "quadrilateral" ? "Quad" : pair.tool[0].toUpperCase() + pair.tool.slice(1);
+      const expected = [
+        content.title,
+        content.seoTitle,
+        content.seoDescription,
+        HINDI_UI["desc" + suffix],
+        HINDI_UI["formula" + suffix],
+        content.example,
+        content.faq[0],
+        content.faq[1]
+      ];
+      for (const value of expected) assert.ok(html.includes(value), file + " must contain raw Hindi text: " + value);
+      assert.ok(html.includes('lang="hi"'), file + " must declare Hindi");
+      assert.ok(!html.includes("Compare two land offers using price per square metre."), file + " must not ship the generic English fallback");
+    }
+    const homepage = await readFile(join(outputDir, "hi/index.html"), "utf8");
+    assert.ok(homepage.includes('<html lang="hi">'), "Hindi homepage must declare Hindi");
+    assert.ok(homepage.includes("<title>Ban-Ind Land Calculator Pro | भूमि क्षेत्रफल कैलकुलेटर</title>"), "Hindi homepage must contain its localized title");
+    assert.ok(homepage.includes('name="description" content="भूमि का क्षेत्रफल निकालें'), "Hindi homepage must contain its localized meta description");
+    for (const value of [
+      "भूमि की माप और गणना आसानी से करें",
+      "बांग्लादेश और भारत • भूमि उपकरण",
+      "परिणाम प्रारंभिक अनुमान के लिए हैं",
+      "मेरी भूमि गणना Workspace",
+      "हल किया हुआ उदाहरण",
+      "अक्सर पूछे जाने वाले प्रश्न"
+    ]) assert.ok(homepage.includes(value), "Hindi homepage must contain raw Hindi content: " + value);
+
+    const policyExpectations = [
+      { file: "hi/about.html", title: "हमारे बारे में | Ban-Ind Land Calculator Pro", description: "Ban-Ind Land Calculator Pro का उद्देश्य, सुविधाएँ और सीमाएँ जानें।", h1: "हमारे बारे में", body: "बांग्लादेश और भारत के लोगों के लिए बनाया गया एक स्वतंत्र भूमि मापन और गणना सहायक" },
+      { file: "hi/contact.html", title: "संपर्क | Ban-Ind Land Calculator Pro", description: "Ban-Ind Land Calculator Pro में समस्या रिपोर्ट करने या सुधार का सुझाव देने के तरीके।", h1: "संपर्क करें", body: "वर्तमान में सत्यापित सार्वजनिक संपर्क माध्यम GitHub Issues है।" },
+      { file: "hi/privacy.html", title: "गोपनीयता नीति | Ban-Ind Land Calculator Pro", description: "Ban-Ind Land Calculator Pro कैलकुलेटर इनपुट, स्थानीय Workspace और तृतीय-पक्ष सेवाओं को कैसे संभालता है।", h1: "गोपनीयता नीति", body: "इसी उपकरण के इसी ब्राउज़र की IndexedDB में सहेजे जाते हैं।" },
+      { file: "hi/disclaimer.html", title: "उपयोग की शर्तें और अस्वीकरण | Ban-Ind Land Calculator Pro", description: "भूमि गणना के परिणामों की सीमाएँ, सटीकता और कानूनी सावधानियाँ।", h1: "उपयोग की शर्तें और अस्वीकरण", body: "दोनों त्रिभुज वैध होने चाहिए और विकर्ण आकृति के अंदर होना चाहिए।" }
+    ];
+    for (const page of policyExpectations) {
+      const html = await readFile(join(outputDir, page.file), "utf8");
+      assert.ok(html.includes('<html lang="hi">'), page.file + " must declare Hindi");
+      assert.ok(html.includes("<title>" + page.title + "</title>"), page.file + " must contain its localized title");
+      assert.ok(html.includes('name="description" content="' + page.description + '"'), page.file + " must contain its localized meta description");
+      assert.ok(html.includes("<h1>" + page.h1 + "</h1>"), page.file + " must contain its localized main heading");
+      assert.ok(html.includes(page.body), page.file + " must contain meaningful Hindi body content");
+    }
+    const quadrilateral = await readFile(join(outputDir, "hi/calculators/quadrilateral-area.html"), "utf8");
+    assert.ok(quadrilateral.includes("किसी भी दो भुजाओं का योग तीसरी भुजा से बड़ा होना चाहिए"), "Hindi quadrilateral formula must disclose triangle inequalities");
   } finally {
     await rm(tempRoot, { recursive: true, force: true });
   }

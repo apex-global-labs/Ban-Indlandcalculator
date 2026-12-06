@@ -14,15 +14,15 @@ const translations = {
     coreTools:"CORE TOOLS", chooseTool:"প্রয়োজনীয় ক্যালকুলেটর", toolCount:"১৩টি টুল",toolSearchLabel:"ক্যালকুলেটর খুঁজুন",toolSearchPlaceholder:"নাম লিখে খুঁজুন (যেমন: ত্রিভুজ)",toolSearchEmpty:"কোনো ক্যালকুলেটর পাওয়া যায়নি।",toolSearchCount:"মিলেছে:",
     tabConverter:"একক রূপান্তর",tabRectangle:"আয়তাকার জমি",tabTriangle:"ত্রিভুজের ক্ষেত্রফল",tabQuad:"চার বাহু + কর্ণ",tabOwnership:"মালিকানার অংশ",tabPolygon:"বহুভুজের ক্ষেত্রফল",tabPerimeter:"জমির পরিসীমা",tabRectPerimeter:"আয়তক্ষেত্রের পরিসীমা",tabPlotPrice:"প্লটের দাম তুলনা",tabMapScale:"মানচিত্রের স্কেল",tabCircleArea:"বৃত্তাকার জমির ক্ষেত্রফল",tabTrapezoidArea:"ট্রাপিজিয়ামের ক্ষেত্রফল",tabMultiPlotArea:"একাধিক প্লটের মোট ক্ষেত্রফল",
     resultLabel:"হিসাবের ফলাফল",resultHint:"তথ্য দিয়ে হিসাব শুরু করুন",howTitle:"হিসাব সম্পর্কে জানুন",exampleTitle:"উদাহরণ",faqTitle:"সাধারণ প্রশ্ন",
-    footerLine:"বাংলাদেশ ও ভারতের জমির হিসাবের সহায়ক টুল।",
-    calculate:"হিসাব করুন",reset:"রিসেট",copyResult:"ফলাফল কপি",copied:"ফলাফল কপি হয়েছে।",copyUnavailable:"কপি করা যায়নি; ফলাফল নির্বাচন করে কপি করুন।",from:"যে একক থেকে",to:"যে এককে",amount:"পরিমাণ",profile:"আঞ্চলিক এককের প্রোফাইল",profileInternational:"আন্তর্জাতিক একক",profileAssam:"আসাম, ভারত (শুধু আসাম)",profileBangladesh:"বাংলাদেশ (ভূমি মন্ত্রণালয়ের মানক সারণি)",profileNoticeInternational:"আন্তর্জাতিক একক প্রোফাইল ব্যবহৃত হচ্ছে।",profileNoticeAssam:"শুধু আসাম, ভারতের জন্য সরকারি উৎসভিত্তিক Lessa/Katha/Bigha। বাংলাদেশ বা ভারতের অন্য অঞ্চলের জন্য প্রযোজ্য নয়।",profileNoticeBangladesh:"বাংলাদেশ ভূমি মন্ত্রণালয়ের সারণি অনুযায়ী Decimal/Shotok, Katha ও Bigha। Kani/Gonda ও জেলা-নির্দিষ্ট রূপান্তর অন্তর্ভুক্ত নয়; দলিল/স্থানীয় রেকর্ডের সঙ্গে মিলিয়ে নিন।",profileSource:"সরকারি উৎস",length:"দৈর্ঘ্য (মিটার)",width:"প্রস্থ (মিটার)",
+    footerLine:"বাংলাদেশ ও ভারতের জমির হিসাবের সহায়ক টুল।",workspaceTitle:"আমার জমির হিসাবের Workspace",workspaceBadge:"শুধু এই ব্রাউজারে",workspaceIntro:"ঐচ্ছিকভাবে চালু করলে Saved Projects, History ও Favorites এই ডিভাইসের ব্রাউজারেই থাকবে। কোনো অ্যাকাউন্ট বা অ্যাপ-সার্ভারে আপলোড হবে না।",workspaceEnable:"Local Workspace চালু করুন",workspaceProjectName:"প্রজেক্টের নাম",workspaceProjectPlaceholder:"যেমন: উত্তর পাশের জমি",workspaceSaveProject:"বর্তমান হিসাব Save করুন",workspaceProjectCount:"Saved Projects",workspaceHistoryCount:"History",workspaceFavoriteCount:"Favorites",workspaceLandTitle:"আমার জমির রেকর্ড",workspaceLandIntro:"রেকর্ড, অবস্থান, ক্ষেত্রফল ও আপনার ভগ্নাংশের অংশ সংরক্ষণ করুন। সব তথ্য শুধু এই ব্রাউজারে থাকবে; এটি দলিল বা আইনি মালিকানা যাচাই করে না।",workspaceLandName:"রেকর্ডের নাম",workspaceLandLocation:"এলাকা / পরিচিতি",workspaceLandArea:"মোট ক্ষেত্রফল (m²)",workspaceLandNumerator:"আপনার অংশের লব",workspaceLandDenominator:"মোট অংশের হর",workspaceLandNotes:"নোট (ঐচ্ছিক)",workspaceLandSave:"রেকর্ড সংরক্ষণ",workspaceLandCancel:"সম্পাদনা বাতিল",workspaceLandCount:"রেকর্ড",workspaceLandTotal:"মোট ক্ষেত্রফল",workspaceOwnedTotal:"আপনার অংশের মোট ক্ষেত্রফল",workspaceLandSearch:"রেকর্ড খুঁজুন",workspaceLandSearchPlaceholder:"নাম, এলাকা বা নোট",workspaceSavedProjects:"Saved Projects",workspaceRecentHistory:"Recent History",workspaceFavorites:"Favorites",workspaceExportCsv:"Export CSV",workspaceJsonBackup:"JSON Backup",workspaceRestoreJson:"Restore JSON",workspaceReport:"Calculation Report / হিসাবের রিপোর্ট",workspacePrint:"Print / Save PDF",workspaceClearHistory:"Clear History",skipLink:"মূল কনটেন্টে যান",brandTagline:"পরিষ্কার ও ব্যবহারিক জমির হিসাব",brandHome:"Ban-Ind Land Calculator Pro হোম",themeToggle:"থিম পরিবর্তন",toolNavLabel:"ক্যালকুলেটর টুল",workspaceEyebrow:"স্থানীয় • ব্যক্তিগত",pwaInstall:"App Install করুন",footerInfo:"তথ্য ও নীতিমালা",footerCalculators:"ক্যালকুলেটর",footerAbout:"পরিচিতি",footerContact:"যোগাযোগ",footerPrivacy:"গোপনীয়তা",footerDisclaimer:"দাবিত্যাগ",toolKicker:"ক্যালকুলেটর",home:"হোম",breadcrumb:"পথনির্দেশ",
+    calculate:"হিসাব করুন",reset:"রিসেট",copyResult:"ফলাফল কপি",copied:"ফলাফল কপি হয়েছে।",copyUnavailable:"কপি করা যায়নি; ফলাফল নির্বাচন করে কপি করুন।",from:"যে একক থেকে",to:"যে এককে",amount:"পরিমাণ",profile:"আঞ্চলিক এককের প্রোফাইল",profileInternational:"আন্তর্জাতিক একক",profileAssam:"আসাম, ভারত (শুধু আসাম)",profileBangladesh:"বাংলাদেশ (৪০ Shotok Kani প্রোফাইল)",profileNoticeInternational:"আন্তর্জাতিক একক প্রোফাইল ব্যবহৃত হচ্ছে।",profileNoticeAssam:"সর্বশেষ সমর্থিত Assam পদ্ধতি: ১ Bigha = ৫ Katha = ১০০ Lessa = ১৪,৪০০ বর্গফুট; ১ Katha = ২০ Lessa = ২,৮৮০ বর্গফুট; ১ Lessa = ১৪৪ বর্গফুট। পুরোনো সরকারি metadata-তে ভিন্ন Bigha factor আছে—জমির নথির সঙ্গে মিলিয়ে নিন। এটি শুধু আসামের জন্য।",profileNoticeBangladesh:"বাংলাদেশ ভূমি মন্ত্রণালয়ের প্রকাশিত ৪০ Shotok Kani হিসাব: ১ Kani = ৪০ Shotok = ১৭,৪২৪ বর্গফুট = ২০ Gonda; ১ Gonda = ৪ Kora; ১ Kora = ৩ Kranti; ১ Kranti = ২০ Til। এটি ৮ Hat Nol পদ্ধতি নয়; স্থানীয় দলিল/রেকর্ডের সঙ্গে মিলিয়ে নিন।",profileSource:"সরকারি উৎস",length:"দৈর্ঘ্য (মিটার)",width:"প্রস্থ (মিটার)",
     base:"ভূমি (মিটার)",height:"উচ্চতা (মিটার)",a:"প্রথম বাহু AB (মিটার)",b:"দ্বিতীয় বাহু BC (মিটার)",
     c:"তৃতীয় বাহু CD (মিটার)",d:"চতুর্থ বাহু DA (মিটার)",diagonal:"কর্ণ AC (মিটার)",mapLength:"মানচিত্রে দূরত্ব (সেন্টিমিটার)",scaleDenominator:"স্কেলের হর (যেমন ৫০,০০০)",
     totalArea:"মোট জমির পরিমাণ (m²)",numerator:"আপনার অংশের লব",denominator:"মোট অংশের হর",x1:"বিন্দু ১ X (মিটার)",y1:"বিন্দু ১ Y (মিটার)",x2:"বিন্দু ২ X (মিটার)",y2:"বিন্দু ২ Y (মিটার)",x3:"বিন্দু ৩ X (মিটার)",y3:"বিন্দু ৩ Y (মিটার)",x4:"বিন্দু ৪ X (মিটার)",y4:"বিন্দু ৪ Y (মিটার)",addVertex:"আরও বিন্দু যোগ",removeVertex:"শেষ বিন্দু বাদ",vertexLimit:"সর্বনিম্ন ৩টি ও সর্বোচ্চ ১২টি বিন্দু ব্যবহার করুন।",vertexNumber:"বিন্দু",plotDesigner:"২D জমির নকশা",plotHint:"স্থানাঙ্ক দিলে এখানে জমির আকৃতি দেখা যাবে।",plotKeyboardHint:"বিন্দু নির্বাচন করে Arrow keys দিয়ে সরান; Shift + Arrow keys দিলে ১০ মিটার করে সরবে।",plotEmpty:"প্রথমে প্রতিটি বিন্দুর X ও Y স্থানাঙ্ক লিখুন।",plotReady:"নকশা প্রস্তুত — স্থানাঙ্ক পরিবর্তন করলে নকশাও বদলাবে।",plotInvalid:"নকশা দেখাতে স্থানাঙ্ক ও বহুভুজের সীমানা যাচাই করুন।",plotNotice:"এটি আনুমানিক পরিকল্পনার সহায়ক; জরিপ বা আইনি সীমানা নির্ধারণের জন্য নয়.",side1:"বাহু ১ (মিটার)",side2:"বাহু ২ (মিটার)",side3:"বাহু ৩ (মিটার)",side4:"বাহু ৪ (মিটার)",plotAreaA:"প্লট A-এর আয়তন (বর্গমিটার)",plotPriceA:"প্লট A-এর মোট দাম",plotAreaB:"প্লট B-এর আয়তন (বর্গমিটার)",plotPriceB:"প্লট B-এর মোট দাম",radius:"ব্যাসার্ধ (মিটার)",parallelSideA:"সমান্তরাল বাহু A (মিটার)",parallelSideB:"সমান্তরাল বাহু B (মিটার)",plotArea1:"প্লট ১-এর ক্ষেত্রফল (m²)",plotArea2:"প্লট ২-এর ক্ষেত্রফল (m²)",plotArea3:"প্লট ৩-এর ক্ষেত্রফল (m²)",plotArea4:"প্লট ৪-এর ক্ষেত্রফল (m²)",plotArea5:"প্লট ৫-এর ক্ষেত্রফল (m²)",
     descConverter:"একটি পরিচিত ক্ষেত্রফলকে অন্য আন্তর্জাতিক এককে রূপান্তর করুন।",descRectangle:"দৈর্ঘ্য ও প্রস্থ দিয়ে আয়তাকার জমির ক্ষেত্রফল বের করুন।",
     descTriangle:"ভূমি ও লম্ব উচ্চতা দিয়ে ত্রিভুজের ক্ষেত্রফল বের করুন।",descQuad:"ভেতরের একটি কর্ণ দিয়ে চতুর্ভুজকে দুই ত্রিভুজে ভাগ করে ক্ষেত্রফল বের করুন।",
     descOwnership:"মোট জমি এবং ভগ্নাংশের ভিত্তিতে আপনার অংশের পরিমাণ বের করুন।",descPolygon:"সীমানার ক্রমানুসারে ৩ থেকে ১২টি বিন্দুর স্থানাঙ্ক দিয়ে ক্ষেত্রফল বের করুন।",descPerimeter:"চারটি বাহুর দৈর্ঘ্য যোগ করে জমির পরিসীমা হিসাব করুন।",descRectPerimeter:"দৈর্ঘ্য ও প্রস্থ দিয়ে আয়তাকার জমির চারপাশের মোট পরিসীমা হিসাব করুন।",descPlotPrice:"দুটি প্লটের মোট দামকে ক্ষেত্রফল দিয়ে ভাগ করে প্রতি বর্গমিটারের দাম তুলনা করুন।",descMapScale:"মানচিত্রের স্কেল অনুপাত ব্যবহার করে মানচিত্রের দূরত্বকে বাস্তব ভূমি-দূরত্বে রূপান্তর করুন।",descCircleArea:"ব্যাসার্ধ দিয়ে বৃত্তাকার জমির আনুমানিক ক্ষেত্রফল হিসাব করুন।",descTrapezoidArea:"দুটি সমান্তরাল বাহু ও তাদের মধ্যবর্তী লম্ব উচ্চতা দিয়ে ট্রাপিজিয়ামের ক্ষেত্রফল হিসাব করুন।",descMultiPlotArea:"২ থেকে ৫টি আলাদা প্লটের দেওয়া ক্ষেত্রফল যোগ করে মোট হিসাব করুন।",
-    formulaConverter:"সূত্র: ফলাফল = প্রদত্ত ক্ষেত্রফল × উৎস এককের m² মান ÷ গন্তব্য এককের m² মান। আন্তর্জাতিক এককের পাশাপাশি Assam, India প্রোফাইলে সরকারি উৎসে উল্লিখিত Lessa, Katha ও Bigha আছে। এই প্রোফাইল শুধু আসামের জন্য; বাংলাদেশ বা ভারতের অন্য অঞ্চলে ব্যবহার করবেন না।",
+    formulaConverter:"সূত্র: ফলাফল = প্রদত্ত ক্ষেত্রফল × উৎস এককের m² মান ÷ গন্তব্য এককের m² মান। আন্তর্জাতিক এককের পাশাপাশি Bangladesh ৪০ Shotok Kani প্রোফাইলে ১ Kani = ৪০ Shotok = ১৭,৪২৪ বর্গফুট এবং ১ Kani = ২০ Gonda হিসাব ব্যবহৃত হয়। Assam, India প্রোফাইলটি আলাদা: নির্বাচিত সর্বশেষ সমর্থিত factor হলো ১ Bigha = ১৪,৪০০ বর্গফুট = ৫ Katha = ১০০ Lessa; ১ Katha = ২,৮৮০ বর্গফুট = ২০ Lessa; ১ Lessa = ১৪৪ বর্গফুট। পুরোনো সরকারি metadata-তে বিরোধী factor আছে, তাই দলিল/স্থানীয় রেকর্ড যাচাই করুন।",
     formulaRectangle:"সূত্র: ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ। দুই মাপ একই এককে (মিটার) দিতে হবে।",
     formulaTriangle:"সূত্র: ক্ষেত্রফল = ½ × ভূমি × লম্ব উচ্চতা। উচ্চতা অবশ্যই ভূমির ওপর লম্ব হতে হবে।",
     formulaQuad:"AB ও BC এবং AC দিয়ে প্রথম ত্রিভুজ; CD ও DA এবং AC দিয়ে দ্বিতীয় ত্রিভুজ। উভয়ের Heron সূত্রে ক্ষেত্রফল যোগ করা হয়। সব মাপ একই এককে দিন; AC কর্ণটি অবশ্যই চতুর্ভুজের ভেতরের কর্ণ হতে হবে এবং দুই ত্রিভুজের triangle inequality পূরণ করতে হবে।",
@@ -40,14 +40,14 @@ const translations = {
     coreTools:"CORE TOOLS",chooseTool:"Essential calculators",toolCount:"13 tools",toolSearchLabel:"Find a calculator",toolSearchPlaceholder:"Search by name (e.g. triangle)",toolSearchEmpty:"No calculators found.",toolSearchCount:"Matches:",
     tabConverter:"Unit converter",tabRectangle:"Rectangle area",tabTriangle:"Triangle area",tabQuad:"4 sides + diagonal",tabOwnership:"Ownership share",tabPolygon:"Polygon area",tabPerimeter:"Plot perimeter",tabRectPerimeter:"Rectangle perimeter",tabPlotPrice:"Plot price comparison",tabMapScale:"Map scale",tabCircleArea:"Circle area",tabTrapezoidArea:"Trapezoid area",tabMultiPlotArea:"Multiple plot area total",
     resultLabel:"Calculated result",resultHint:"Enter values to calculate",howTitle:"About this calculation",exampleTitle:"Worked example",faqTitle:"Frequently asked questions",
-    footerLine:"A supporting land calculation tool for Bangladesh and India.",maintainer:"Ban-Ind Land Calculator Pro",
-    calculate:"Calculate",reset:"Reset",copyResult:"Copy result",copied:"Result copied.",copyUnavailable:"Could not copy; select and copy the result manually.",from:"Convert from",to:"Convert to",amount:"Amount",profile:"Regional unit profile",profileInternational:"International units",profileAssam:"Assam, India (Assam only)",profileBangladesh:"Bangladesh (Ministry of Land standard table)",profileNoticeInternational:"International area units are selected.",profileNoticeAssam:"Government-sourced Lessa/Katha/Bigha for Assam, India only. Not applicable to Bangladesh or other Indian regions.",profileNoticeBangladesh:"Decimal/Shotok, Katha and Bigha use the Bangladesh Ministry of Land standard table. Kani/Gonda and district-specific variants are intentionally excluded; verify against the deed/local record.",profileSource:"Government source",length:"Length (metres)",width:"Width (metres)",
+    footerLine:"A supporting land calculation tool for Bangladesh and India.",workspaceTitle:"My Land Calculator Workspace",workspaceBadge:"This browser only",workspaceIntro:"When enabled, Saved Projects, History and Favorites stay in this browser on this device. No account is required and nothing is uploaded to an app server.",workspaceEnable:"Enable local workspace",workspaceProjectName:"Project name",workspaceProjectPlaceholder:"e.g. North-side plot",workspaceSaveProject:"Save current calculation",workspaceProjectCount:"Saved Projects",workspaceHistoryCount:"History",workspaceFavoriteCount:"Favorites",workspaceLandTitle:"My land records",workspaceLandIntro:"Save a record label, location, area and your fractional share. All information stays in this browser; this does not verify deeds or legal ownership.",workspaceLandName:"Record name",workspaceLandLocation:"Area / location",workspaceLandArea:"Total area (m²)",workspaceLandNumerator:"Your share numerator",workspaceLandDenominator:"Total share denominator",workspaceLandNotes:"Notes (optional)",workspaceLandSave:"Save land record",workspaceLandCancel:"Cancel editing",workspaceLandCount:"Records",workspaceLandTotal:"Total area",workspaceOwnedTotal:"Total owned share area",workspaceLandSearch:"Search records",workspaceLandSearchPlaceholder:"Name, location or notes",workspaceSavedProjects:"Saved Projects",workspaceRecentHistory:"Recent History",workspaceFavorites:"Favorites",workspaceExportCsv:"Export CSV",workspaceJsonBackup:"JSON backup",workspaceRestoreJson:"Restore JSON",workspaceReport:"Calculation Report / हिसाबের রিপোর্ট",workspacePrint:"Print / Save PDF",workspaceClearHistory:"Clear history",skipLink:"Skip to main content",brandTagline:"Clear and practical land calculations",brandHome:"Ban-Ind Land Calculator Pro home",themeToggle:"Change theme",toolNavLabel:"Calculator tools",workspaceEyebrow:"LOCAL • PRIVATE",pwaInstall:"Install app",footerInfo:"Information and policies",footerCalculators:"Calculators",footerAbout:"About",footerContact:"Contact",footerPrivacy:"Privacy",footerDisclaimer:"Disclaimer",toolKicker:"CALCULATOR",home:"Home",breadcrumb:"Breadcrumb",maintainer:"Ban-Ind Land Calculator Pro",
+    calculate:"Calculate",reset:"Reset",copyResult:"Copy result",copied:"Result copied.",copyUnavailable:"Could not copy; select and copy the result manually.",from:"Convert from",to:"Convert to",amount:"Amount",profile:"Regional unit profile",profileInternational:"International units",profileAssam:"Assam, India (Assam only)",profileBangladesh:"Bangladesh (40-Shotok Kani profile)",profileNoticeInternational:"International area units are selected.",profileNoticeAssam:"Selected Assam convention (latest corroborated sources): 1 Bigha = 5 Katha = 100 Lessa = 14,400 sq ft; 1 Katha = 20 Lessa = 2,880 sq ft; 1 Lessa = 144 sq ft. An older government metadata standard conflicts on Bigha size; verify the applicable basis against the land record. Assam only.",profileNoticeBangladesh:"This opt-in profile follows the Ministry of Land page's 40-Shotok Kani chain: 1 Kani = 40 Shotok = 17,424 sq ft = 20 Gonda; 1 Gonda = 4 Kora; 1 Kora = 3 Kranti; 1 Kranti = 20 Til. It is not the separate 8-Hat-Nol system; check local deeds/records.",profileSource:"Government source",length:"Length (metres)",width:"Width (metres)",
     base:"Base (metres)",height:"Perpendicular height (metres)",a:"Side AB (metres)",b:"Side BC (metres)",c:"Side CD (metres)",d:"Side DA (metres)",
     diagonal:"Diagonal AC (metres)",mapLength:"Map distance (centimetres)",scaleDenominator:"Scale denominator (e.g. 50,000)",totalArea:"Total land area (m²)",numerator:"Your share numerator",denominator:"Total share denominator",x1:"Vertex 1 X (metres)",y1:"Vertex 1 Y (metres)",x2:"Vertex 2 X (metres)",y2:"Vertex 2 Y (metres)",x3:"Vertex 3 X (metres)",y3:"Vertex 3 Y (metres)",x4:"Vertex 4 X (metres)",y4:"Vertex 4 Y (metres)",addVertex:"Add vertex",removeVertex:"Remove last vertex",vertexLimit:"Use between 3 and 12 vertices.",vertexNumber:"Vertex",plotDesigner:"2D plot designer",plotHint:"Enter coordinates to preview the plot shape.",plotKeyboardHint:"Focus a vertex and use the arrow keys to move it; Shift + Arrow moves 10 metres.",plotEmpty:"Enter X and Y coordinates for every vertex to draw the plot.",plotReady:"Plot preview ready — the drawing updates when coordinates change.",plotInvalid:"Check the coordinates and polygon boundary to preview this shape.",plotNotice:"For approximate planning only; not a survey or legal boundary.",side1:"Side 1 (metres)",side2:"Side 2 (metres)",side3:"Side 3 (metres)",side4:"Side 4 (metres)",plotAreaA:"Plot A area (m²)",plotPriceA:"Plot A total price",plotAreaB:"Plot B area (m²)",plotPriceB:"Plot B total price",radius:"Radius (metres)",parallelSideA:"Parallel side A (metres)",parallelSideB:"Parallel side B (metres)",plotArea1:"Plot 1 area (m²)",plotArea2:"Plot 2 area (m²)",plotArea3:"Plot 3 area (m²)",plotArea4:"Plot 4 area (m²)",plotArea5:"Plot 5 area (m²)",
     descConverter:"Convert a known area into another internationally defined unit.",descRectangle:"Calculate rectangular land area from length and width.",
     descTriangle:"Calculate triangle area using its base and perpendicular height.",descQuad:"Split a quadrilateral into two triangles using an interior diagonal and add their areas.",
     descOwnership:"Calculate your portion from the total land area and a fractional share.",descPolygon:"Calculate a polygon area from 3 to 12 coordinates entered in boundary order.",descPerimeter:"Calculate a four-sided plot perimeter by adding its side lengths.",descRectPerimeter:"Calculate the total boundary length of a rectangle from its length and width.",descPlotPrice:"Compare two plot offers by dividing each total price by its measured area.",descMapScale:"Convert a map measurement to ground distance using a representative scale ratio.",descCircleArea:"Estimate circular plot area from its radius.",descTrapezoidArea:"Calculate trapezoid area from two parallel sides and their perpendicular separation.",descMultiPlotArea:"Add the supplied areas of two to five separate plots.",
-    formulaConverter:"Formula: result = input area × source unit m² factor ÷ target unit m² factor. Alongside international units, the Assam, India profile includes government-listed Lessa, Katha and Bigha. This profile is for Assam only; do not apply it to Bangladesh or other Indian regions.",
+    formulaConverter:"Formula: result = input area × source unit m² factor ÷ target unit m² factor. The opt-in Bangladesh 40-Shotok Kani profile uses 1 Kani = 40 Shotok = 17,424 sq ft = 20 Gonda. The Assam, India Lessa/Katha/Bigha profile is separate and applies only to Assam. Select the correct local profile and verify against local records.",
     formulaRectangle:"Formula: area = length × width. Enter both measurements in metres.",
     formulaTriangle:"Formula: area = ½ × base × perpendicular height. The height must be perpendicular to the base.",
     formulaQuad:"Triangle ABC uses AB, BC and AC; triangle ACD uses CD, DA and AC. Their Heron areas are added. Use the same unit for all lengths; AC must be an interior diagonal of the quadrilateral, and both triangles must satisfy triangle inequalities.",
@@ -58,9 +58,8 @@ const translations = {
     errorShareRange:"Share numerator cannot exceed denominator.",errorRange:"The result is outside the supported numeric range.",errorAggregateCount:"Enter between two and five plot areas.",errorResult:"The result could not be calculated."
   }
 };
-
 const tools = {
-  converter:{seoTitle:{bn:"জমির একক রূপান্তর ক্যালকুলেটর | Ban-Ind Land Calculator",en:"Area Unit Converter | Ban-Ind Land Calculator"},seoDescription:{bn:"বর্গমিটার, বর্গফুট, একর ও হেক্টরের মধ্যে জমির ক্ষেত্রফল রূপান্তর করুন।",en:"Convert land area between square metres, square feet, acres and hectares with clear unit factors."},example:{bn:"উদাহরণ: ১ একর = ৪৩,৫৬০ বর্গফুট। একক রূপান্তর কেবল প্রদর্শিত নির্ধারিত এককগুলোর মধ্যে প্রযোজ্য।",en:"Example: 1 acre = 43,560 square feet. Conversion is limited to the supported, defined units."},faq:{bn:["কাঠা ও বিঘা কি এখানে রূপান্তর করা যায়?","শুধু Assam, India প্রোফাইল নির্বাচন করলে আসামের Lessa/Katha/Bigha রূপান্তর করা যায়। এই মান বাংলাদেশ বা ভারতের অন্য অঞ্চলের জন্য নয়।"],en:["Can I convert Katha and Bigha here?","Only after selecting the Assam, India profile can you convert Assam-specific Lessa/Katha/Bigha. These factors do not apply to Bangladesh or other Indian regions."]},title:{bn:"জমির একক রূপান্তর",en:"Area unit converter"},icon:"⇄",description:"descConverter",formula:"formulaConverter",fields:[
+  converter:{seoTitle:{bn:"জমির একক রূপান্তর ক্যালকুলেটর | Ban-Ind Land Calculator",en:"Area Unit Converter | Ban-Ind Land Calculator"},seoDescription:{bn:"বর্গমিটার, বর্গফুট, একর ও হেক্টরের মধ্যে জমির ক্ষেত্রফল রূপান্তর করুন।",en:"Convert land area between square metres, square feet, acres and hectares with clear unit factors."},example:{bn:"উদাহরণ: ১ একর = ৪৩,৫৬০ বর্গফুট। একক রূপান্তর কেবল প্রদর্শিত নির্ধারিত এককগুলোর মধ্যে প্রযোজ্য।",en:"Example: 1 acre = 43,560 square feet. Conversion is limited to the supported, defined units."},faq:{bn:["বাংলাদেশের Kani ও Gonda কি এখানে রূপান্তর করা যায়?","Bangladesh ৪০ Shotok Kani প্রোফাইল নির্বাচন করলে ১ Kani = ৪০ Shotok = ২০ Gonda হিসাব ব্যবহার করা যায়। ৮ Hat Nol বা স্থানীয় ভিন্ন মাপের জন্য এটি ব্যবহার করবেন না; দলিল/স্থানীয় রেকর্ড যাচাই করুন।"],en:["Can I convert Bangladesh Kani and Gonda here?","Select the Bangladesh 40-Shotok Kani profile for 1 Kani = 40 Shotok = 20 Gonda. Do not use it for the separate 8-Hat-Nol or other local variants; verify local records."]},title:{bn:"জমির একক রূপান্তর",en:"Area unit converter"},icon:"⇄",description:"descConverter",formula:"formulaConverter",fields:[
     {name:"amount",label:"amount",type:"number",min:"0.000001",step:"any",default:"1"},
     {name:"profile",label:"profile",type:"select",options:["international","bangladesh-standard","assam-india"],default:"international"},
     {name:"from",label:"from",type:"select",options:Object.keys(AREA_UNITS)},
@@ -95,8 +94,23 @@ const tools = {
     {name:"denominator",label:"denominator",type:"number",min:"1",step:"1"}
   ]}
 };
+let hindiContentPromise;
+async function ensureHindiContent() {
+  if (!hindiContentPromise) {
+    hindiContentPromise = import("./hindi-content.js").then(({ HINDI_UI, HINDI_TOOL_CONTENT }) => {
+      translations.hi = HINDI_UI;
+      for (const [toolId, localized] of Object.entries(HINDI_TOOL_CONTENT)) {
+        if (!tools[toolId]) continue;
+        for (const field of ["title", "seoTitle", "seoDescription", "example", "faq"]) {
+          tools[toolId][field].hi = localized[field];
+        }
+      }
+    });
+  }
+  return hindiContentPromise;
+}
 
-let language = document.documentElement.lang === "en" ? "en" : "bn";
+let language = ["en", "hi"].includes(document.documentElement.lang) ? document.documentElement.lang : "bn";
 const validTools = new Set(["converter","rectangle","triangle","quadrilateral","ownership","polygon","perimeter","rectPerimeter","plotPrice","mapScale","circleArea","trapezoidArea","multiPlotArea"]);
 let activeTool = validTools.has(document.body.dataset.tool) ? document.body.dataset.tool : "converter";
 let selectedAreaProfile = "international";
@@ -143,9 +157,9 @@ function currentAreaUnits(){
   const regional = REGIONAL_AREA_UNIT_PROFILES[selectedAreaProfile]?.units || {};
   return {...AREA_UNITS,...regional};
 }
-function unitLabel(key){return currentAreaUnits()[key]?.label || key;}
+function unitLabel(key){const hindiUnits={sqm:"वर्ग मीटर",sqft:"वर्ग फुट",acre:"एकड़",hectare:"हेक्टेयर",decimal:"डेसिमल / शतक",katha:"कठ्ठा",bigha:"बीघा",kani:"कानी (40 शतक)",gonda:"गोंडा",kora:"कोरा",kranti:"क्रांति",til:"तिल",lessa:"लेसा"};return language==="hi"?(hindiUnits[key]||currentAreaUnits()[key]?.label||key):(currentAreaUnits()[key]?.label||key);}
 function profileLabel(key){return key === "assam-india" ? t("profileAssam") : key === "bangladesh-standard" ? t("profileBangladesh") : t("profileInternational");}
-function number(value,maximumFractionDigits=12){return formatNumber(value,maximumFractionDigits,language==="bn"?"bn-BD":"en-IN");}
+function number(value,maximumFractionDigits=12){return formatNumber(value,maximumFractionDigits,language==="bn"?"bn-BD":language==="hi"?"hi-IN-u-nu-deva":"en-IN");}
 function mountToolSearch(){
   const nav=document.querySelector("#tool-tabs");
   if(!nav || document.querySelector("#tool-search")) return;
@@ -204,15 +218,39 @@ function updateToolSearch(){
     }
   }
 }
-function applyLanguage(){
+async function applyLanguage(){
+  if (language === "hi") await ensureHindiContent();
   document.documentElement.lang = language;
   const activeDefinition = tools[activeTool];
-  document.title = document.body.dataset.tool ? activeDefinition.seoTitle[language] : t("pageTitle");
+  const localizedTitle = document.body.dataset.tool ? activeDefinition.seoTitle[language] : t("pageTitle");
+  const localizedDescription = document.body.dataset.tool ? activeDefinition.seoDescription[language] : t("pageDescription");
+  document.title = localizedTitle;
   const metaDescription = document.querySelector("#meta-description");
-  if(metaDescription) metaDescription.content = document.body.dataset.tool ? activeDefinition.seoDescription[language] : t("pageDescription");
+  if(metaDescription) metaDescription.content = localizedDescription;
+  const ogTitle = document.querySelector('meta[property="og:title"]');
+  if(ogTitle) ogTitle.content = localizedTitle;
+  const ogDescription = document.querySelector('meta[property="og:description"]');
+  if(ogDescription) ogDescription.content = localizedDescription;
+  const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+  if(twitterTitle) twitterTitle.content = localizedTitle;
+  const twitterDescription = document.querySelector('meta[name="twitter:description"]');
+  if(twitterDescription) twitterDescription.content = localizedDescription;
+  const ogLocale = document.querySelector('meta[property="og:locale"]');
+  if(ogLocale) ogLocale.content = language === "bn" ? "bn_BD" : language === "hi" ? "hi_IN" : "en_US";
+  const schemaScript = document.querySelector('script[type="application/ld+json"]');
+  if(schemaScript) {
+    try {
+      const schema = JSON.parse(schemaScript.textContent);
+      schema.inLanguage = language;
+      schema.description = localizedDescription;
+      schemaScript.textContent = JSON.stringify(schema, null, 2);
+    } catch { /* Keep the original structured data if parsing fails. */ }
+  }
   document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n);});
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{el.placeholder=t(el.dataset.i18nPlaceholder);});
+  document.querySelectorAll("[data-i18n-aria-label]").forEach(el=>{el.setAttribute("aria-label",t(el.dataset.i18nAriaLabel));});
   const languageButton = document.querySelector("#language-toggle");
-  const languageLabel = language==="bn"?"English":"বাংলা";
+  const languageLabel = language==="bn"?"English":language==="en"?"हिन्दी":"বাংলা";
   languageButton.textContent = languageLabel;
   languageButton.setAttribute("aria-label", languageLabel + (language==="bn"?" language":" ভাষা"));
   document.querySelector("#tool-count").textContent=t("toolCount");
@@ -226,7 +264,7 @@ function renderTool(){
   currentResultText = "";
   const tool=tools[activeTool];
   document.querySelector("#tool-title").textContent=tool.title[language];
-  document.querySelector("#tool-kicker").textContent=activeTool.replaceAll("_"," ").toUpperCase();
+  document.querySelector("#tool-kicker").textContent=t("toolKicker");
   document.querySelector("#tool-icon").textContent=tool.icon;
   document.querySelector("#tool-description").textContent=t(tool.description);
   document.querySelector("#formula-explanation").textContent=t(tool.formula);
@@ -287,7 +325,7 @@ function renderTool(){
     const status=document.createElement("p");status.id="plot-status";status.className="plot-status";status.setAttribute("role","status");status.setAttribute("aria-live","polite");
     const notice=document.createElement("small");notice.className="plot-disclaimer";notice.textContent=t("plotNotice");
     designer.append(heading,hint,keyboardHint,svg,status,notice);
-    const previewButton=document.createElement("button");previewButton.type="button";previewButton.className="secondary-button plot-3d-open";previewButton.textContent=language==="en"?"Load interactive 3D preview":"ইন্টারঅ্যাকটিভ 3D preview চালু করুন";
+    const previewButton=document.createElement("button");previewButton.type="button";previewButton.className="secondary-button plot-3d-open";previewButton.textContent=t("plot3dLoad");
     const previewHost=document.createElement("div");previewHost.className="plot-3d-host";previewHost.id="plot-3d-host";
     previewButton.addEventListener("click",async()=>{
       previewButton.disabled=true;
@@ -297,7 +335,7 @@ function renderTool(){
         previewButton.hidden=true;
       }catch(error){
         previewButton.disabled=false;
-        const failure=document.createElement("p");failure.className="plot-3d-status";failure.setAttribute("role","alert");failure.textContent=language==="en"?"The 3D preview could not be loaded. Please retry.":"3D preview চালু হয়নি। আবার চেষ্টা করুন।";previewHost.replaceChildren(failure);
+        const failure=document.createElement("p");failure.className="plot-3d-status";failure.setAttribute("role","alert");failure.textContent=t("plot3dFailure");previewHost.replaceChildren(failure);
       }
     });
     designer.append(previewButton,previewHost);form.append(designer);
@@ -543,25 +581,25 @@ form.addEventListener("submit",event=>{
       const from=form.elements.from.value,to=form.elements.to.value;
       const profile=REGIONAL_AREA_UNIT_PROFILES[selectedAreaProfile] || null;
       value=profile ? convertAreaWithProfile(read("amount"),from,to,profile) : convertArea(read("amount"),from,to);
-      const scope=profile ? ` • ${profile.jurisdiction} only` : "";
+      const scope=profile ? (language==="hi" ? ` • केवल ${selectedAreaProfile==="bangladesh-standard"?"बांग्लादेश":"असम, भारत"}` : ` • ${profile.jurisdiction} only`) : "";
       showResult(`${number(value)} ${unitLabel(to)}`,`${number(read("amount"))} ${unitLabel(from)} = ${number(value)} ${unitLabel(to)}${scope}`);
       return;
     }
     if(activeTool==="rectPerimeter"){
       value=rectangularPerimeter(read("length"),read("width"));
-      showResult(`${number(value)} m`,language==="bn"?"আয়তাকার জমির মোট পরিসীমা":"Total rectangular plot perimeter");return;
+      showResult(`${number(value)} m`,language==="hi"?t("resultRectPerimeter"):language==="bn"?"আয়তাকার জমির মোট পরিসীমা":"Total rectangular plot perimeter");return;
     }
     if(activeTool==="mapScale"){
       const distance=mapScaleGroundDistance(read("mapLength"),read("scaleDenominator"));
-      showResult(`${number(distance)} m`,`${number(distance/1000,6)} km • 1:${number(read("scaleDenominator"),0)}`);return;
+      showResult(`${number(distance)} m`,language==="hi"?`ज़मीनी दूरी: ${number(distance/1000,6)} km • पैमाना 1:${number(read("scaleDenominator"),0)}`:`${number(distance/1000,6)} km • 1:${number(read("scaleDenominator"),0)}`);return;
     }
     if(activeTool==="circleArea"){
       value=circleArea(read("radius"));
-      showResult(`${number(value)} m²`,language==="bn"?"বৃত্তাকার ক্ষেত্রফল • π × r²":"Circular area • π × r²");return;
+      showResult(`${number(value)} m²`,language==="hi"?t("resultCircleArea"):language==="bn"?"বৃত্তাকার ক্ষেত্রফল • π × r²":"Circular area • π × r²");return;
     }
     if(activeTool==="trapezoidArea"){
       value=trapezoidArea(read("parallelSideA"),read("parallelSideB"),read("height"));
-      showResult(`${number(value)} m²`,language==="bn"?"ট্রাপিজিয়ামের ক্ষেত্রফল":"Trapezoid area");return;
+      showResult(`${number(value)} m²`,language==="hi"?t("resultTrapezoidArea"):language==="bn"?"ট্রাপিজিয়ামের ক্ষেত্রফল":"Trapezoid area");return;
     }
     if(activeTool==="multiPlotArea"){
       const plotInputs=[...form.querySelectorAll('input[name^="plotArea"]')];
@@ -577,12 +615,12 @@ form.addEventListener("submit",event=>{
         return;
       }
       value=aggregatePlotAreas(areas);
-      showResult(`${number(value)} m²`,language==="bn"?`${areas.length}টি প্লটের মোট ক্ষেত্রফল`:`Combined area of ${areas.length} plots`);return;
+      showResult(`${number(value)} m²`,language==="hi"?`${areas.length} ${t("resultMultiPlot")}`:language==="bn"?`${areas.length}টি প্লটের মোট ক্ষেত্রফল`:`Combined area of ${areas.length} plots`);return;
     }
     if(activeTool==="plotPrice"){
       const comparison=plotPriceComparison(read("areaA"),read("priceA"),read("areaB"),read("priceB"));
-      const winner=comparison.lowerCostPlot==="equal"?(language==="bn"?"দুই প্লটের প্রতি m² দাম সমান":"Both plots have the same unit price"):(language==="bn"?`প্রতি m² হিসেবে তুলনামূলক কম দাম: প্লট ${comparison.lowerCostPlot}`:`Lower price per m²: Plot ${comparison.lowerCostPlot}`);
-      showResult(`${number(comparison.pricePerSquareMetreA)} /m² vs ${number(comparison.pricePerSquareMetreB)} /m²`,`${winner} • ${language==="bn"?"পার্থক্য":"Difference"}: ${number(comparison.differencePerSquareMetre)} /m²`);return;
+      const winner=comparison.lowerCostPlot==="equal"?(language==="hi"?t("resultPriceEqual"):language==="bn"?"দুই প্লটের প্রতি m² দাম সমান":"Both plots have the same unit price"):(language==="hi"?`${t("resultPriceLower")} ${comparison.lowerCostPlot}`:language==="bn"?`প্রতি m² হিসেবে তুলনামূলক কম দাম: প্লট ${comparison.lowerCostPlot}`:`Lower price per m²: Plot ${comparison.lowerCostPlot}`);
+      showResult(`${number(comparison.pricePerSquareMetreA)} /m² vs ${number(comparison.pricePerSquareMetreB)} /m²`,`${winner} • ${language==="hi"?"अंतर":language==="bn"?"পার্থক্য":"Difference"}: ${number(comparison.differencePerSquareMetre)} /m²`);return;
     }
     if(activeTool==="rectangle"){
       value=rectangleArea(read("length"),read("width"));detail=`${t("area")}: ${number(value)} m²`;
@@ -594,7 +632,7 @@ form.addEventListener("submit",event=>{
       value=polygonArea(Array.from({length:polygonVertexCount},(_,i)=>i+1).map(n=>({x:readCoordinate("x"+n),y:readCoordinate("y"+n)})));detail=`${t("area")}: ${number(value)} m²`;
     }else if(activeTool==="perimeter"){
       value=polygonPerimeter([1,2,3,4].map(n=>read("side"+n)));
-      showResult(`${number(value)} m`,language==="bn"?"মোট সীমানার দৈর্ঘ্য":"Total boundary length");return;
+      showResult(`${number(value)} m`,language==="hi"?t("resultPerimeter"):language==="bn"?"মোট সীমানার দৈর্ঘ্য":"Total boundary length");return;
     }else{
       const result=ownershipArea(read("totalArea"),read("numerator"),read("denominator"));
       showResult(`${number(result.area)} m²`,`${t("owned")}: ${number(result.area)} m² • ${t("percent")}: ${number(result.percentage,2)}%`);
@@ -627,7 +665,7 @@ document.querySelector("#tool-tabs").addEventListener("click",event=>{
   renderTool();
   updateToolSearch();
 });
-document.querySelector("#language-toggle").addEventListener("click",()=>{language=language==="bn"?"en":"bn";applyLanguage();});
+document.querySelector("#language-toggle").addEventListener("click",async()=>{language=({bn:"en",en:"hi",hi:"bn"})[language];await applyLanguage();});
 document.querySelector("#theme-toggle").addEventListener("click",()=>document.body.classList.toggle("dark"));
 document.querySelector("#year").textContent=new Date().getFullYear();
-applyLanguage();
+await applyLanguage();
