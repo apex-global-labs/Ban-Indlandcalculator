@@ -2,17 +2,17 @@
 
 **Updated:** 2026-12-06  
 **Repository:** apex-global-labs/Ban-Indlandcalculator  
-**Current branch:** main — PR #43 merged at `721b726bd544e45ce1c0dd3cd769c25f2144ece6`; PR #44 provider-disclosure/security documentation candidate in progress  
+**Current branch:** main — PR #44 merged at `dce87dce3f2815cdc08abfbf1c4295bb66e8b2ef`  
 **Production URL:** https://apex-global-labs.github.io/Ban-Indlandcalculator/  
 **Decision:** Clean rebuild; legacy ZIP recovery is not a prerequisite.
 
-## Current authoritative state — PR #43
+## Current authoritative state — PR #44
 
-- Main SHA: `721b726bd544e45ce1c0dd3cd769c25f2144ece6`.
-- Post-merge Core CI [47621129770](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621129770): Chromium, Firefox and WebKit tests/builds PASS.
-- Pages deployment [47621129823](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621129823): deployment PASS; live smoke PASS for 32 routes, 5 assets and 32 sitemap URLs.
+- Main/deployed SHA: `dce87dce3f2815cdc08abfbf1c4295bb66e8b2ef` (PR #44).
+- PR #44 exact-head Core CI [47621915192](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621915192) and post-merge Core CI [47622189520](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47622189520): Chromium, Firefox and WebKit tests/builds PASS.
+- Pages deployment [47622189642](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47622189642): deployment PASS; live smoke PASS for 32 routes, 5 assets and 32 sitemap URLs.
 - Three-sample live Lighthouse [47621369968](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621369968): PASS; artifact 15975703041 (24 JSON + 24 HTML), all 8 route/viewport medians P100/A100/BP100/SEO100, TBT0, CLS0. Four representative routes only; see docs/PR43_LIVE_LIGHTHOUSE_2026-12-06.md.
-- Privacy/security review: source inspection and public provider documentation assessment completed; Privacy page disclosure update and automated assertions are in PR #44. Gate A remains PARTIAL / NOT VERIFIED because provider-side logs/site-specific retention cannot be inspected, dependency reproducibility/SCA controls remain open, and qualified legal review is not complete.
+- Privacy/security review: source inspection and public provider documentation assessment completed; PR #44's Bengali/English Privacy disclosures and automated assertions are now deployed. Gate A remains PARTIAL / NOT VERIFIED because provider-side logs/site-specific retention cannot be inspected, dependency reproducibility/SCA controls remain open, and qualified legal review is not complete. See `docs/PR44_FINAL_RELEASE_EVIDENCE_2026-12-06.md`.
 - Product inventory remains 13 calculator types, 26 bilingual calculator pages, 32 indexable routes; 2D Plot Designer, opt-in browser-local workspace, CSV/JSON export, Print/Save PDF and PWA shell/offline fallback.
 - Manual acceptance remains USER-REPORTED VERIFIED PASS for Android/latest Chrome, iPhone 17/latest Safari, hardware keyboard, NVDA and VoiceOver; OS/browser/AT versions and detailed route checklist remain absent.
 - Formal progress remains Core 24.5/60 = 40.83%; Full Product Vision 24.5/100 = 24.5%; Verified Release Gate 0 complete packages.
