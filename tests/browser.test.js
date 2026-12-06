@@ -524,7 +524,7 @@ test("browser smoke: all thirteen calculators, three languages, theme and mobile
   await page.locator('#calculator-form button[type="submit"]').click();
   assert.match(await page.locator('#result-value').innerText(),/6/);
 
-  // Polygon area and perimeter are exercised on Bengali and English homepages.
+  // Polygon area and perimeter are exercised on Bengali, English and Hindi homepages.
   await page.goto(baseUrl);
   await page.locator("#tool-title").waitFor();
   assert.equal(await page.locator(".tool-tab").count(), 13);
