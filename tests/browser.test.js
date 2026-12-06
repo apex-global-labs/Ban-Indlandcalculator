@@ -381,7 +381,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.equal(await page.locator("#field-from").inputValue(), "katha");
   assert.equal(await page.locator("#field-to").inputValue(), "lessa");
   await page.locator("#calculator-form button[type=submit]").click();
-  assert.match(await page.locator("#result-value").innerText(), /১০/);
+  assert.match(await page.locator("#result-value").innerText(), /৪০/); // 2 Katha = 40 Lessa.
   await page.locator("#field-profile").selectOption("international");
   assert.equal(await page.locator("#field-from option[value=bigha]").count(), 0);
   assert.equal(await page.locator("#field-to option[value=katha]").count(), 0);
