@@ -195,7 +195,8 @@ PR #1 has been merged and GitHub Pages deployment Run #1 succeeded. External liv
 
 ## Authoritative current release state — 2026-12-06 after PR #35
 
-- Current main and deployed production SHA: `ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d`.
+- Latest main SHA (documentation-only PR #36): `4b4969fd37dff87145d1f020324c4ca82684ad5d`.
+- Latest deployed application SHA (PR #35): `ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d`; PR #36 did not modify app source or deploy a new app build.
 - PR #35 merged and deployed; it resolves the measured Lighthouse accessibility/console findings without changing calculator formulas, regional conversion factors, route registry or tool inventory.
 - Post-merge Core CI [47613301890](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613301890) PASS: Chromium, Firefox and WebKit, 107/107 tests each.
 - Pages deployment and live smoke [47613301846](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47613301846) PASS: 32 routes, 5 assets, 32 sitemap URLs.
