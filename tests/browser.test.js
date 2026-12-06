@@ -942,7 +942,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   await page.locator("#field-length").fill("1234");
   await page.locator("#field-width").fill("1000");
   await dispatchCalculatorSubmit();
-  const hindiExpected = new Intl.NumberFormat("hi-IN", { maximumFractionDigits: 12 }).format(1234000) + " m²";
+  const hindiExpected = new Intl.NumberFormat("hi-IN-u-nu-deva", { maximumFractionDigits: 12 }).format(1234000) + " m²";
   assert.equal(await page.locator("#result-value").innerText(), hindiExpected,
     "Hindi UI should render Hindi digits and Indian grouping");
   await page.locator("#language-toggle").click();
