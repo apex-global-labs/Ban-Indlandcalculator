@@ -24,7 +24,7 @@ This is the current authoritative score. It corrects a tracker gap: merged PR #3
 - Reports and exports: **2 / 3** — CSV, versioned JSON backup/restore and browser Print/Save PDF are implemented/tested. A complete standalone calculation report containing all inputs, formulas, assumptions and disclaimers is not yet evidenced.
 - PWA and expanded offline features: **1.5 / 2** — manifest, service worker, shell cache, offline fallback, install prompt and automated offline navigation tests pass. Explicit update UX and physical-device install/offline acceptance are not fully evidenced.
 - Additional language support: **0 / 2** — no additional language beyond Bengali/English is shipped.
-- Expanded SEO content and coverage: **4 / 4** — 26 bilingual calculator landing pages across 13 tools, unique metadata/formula/example/FAQ, structured data, canonical/hreflang/sitemap build checks, and 32-route live smoke pass. Search Console indexing remains a separate unverified operational gate.
+- Expanded SEO content and coverage: **4 / 4** — 12 additional bilingual calculator landing pages for the six Advanced tools, unique metadata/formula/example/FAQ, structured data, canonical/hreflang/sitemap build checks, and 32-route live smoke pass. Search Console indexing remains a separate unverified operational gate.
 
 ### No-credit areas retained
 - Core regional unit evidence is now 2/10 for the tested Assam-only profile. This is not India-wide. Bangladesh/West Bengal/Kani conflicts and other locality-specific factors remain unapproved.
@@ -96,7 +96,7 @@ This snapshot supersedes older dated progress statements later in the chronologi
 | Reports and exports | 3 | 2 | PARTIAL — CSV, versioned JSON backup/restore and Print/Save PDF shipped; complete standalone calculation report remains |
 | PWA and expanded offline features | 2 | 1.5 | PARTIAL — manifest, service worker, shell cache, offline fallback and automated tests pass; update UX and physical-device install/offline evidence remain |
 | Additional language support | 2 | 0 | PLANNED — Bengali/English shipped; no additional language yet |
-| Expanded SEO content and coverage | 4 | 4 | PASS — 26 bilingual calculator landing pages, metadata/formula/example/FAQ, structured data and 32-URL live smoke verified; Search Console indexing remains separate |
+| Expanded SEO content and coverage | 4 | 4 | PASS — 12 additional bilingual landing pages for six Advanced tools, unique metadata/formula/example/FAQ, structured data and 32-URL live smoke verified; Search Console indexing remains separate |
 | **Advanced subtotal** | **30** | **19.5** | **65.00%** |
 
 ## Future — 10 points
