@@ -40,6 +40,10 @@ export async function buildSite({ baseUrl, outputDir = resolve(ROOT, "dist") }) 
     let html = await readFile(file, "utf8");
     html = html.replace(/\n?\s*<link\s+rel=["']canonical["'][^>]*>/gi, "");
     html = html.replace(/\n?\s*<link\s+rel=["']alternate["'][^>]*hreflang=["'][^"']+["'][^>]*>/gi, "");
+    const hasExpectedStylesheet = /<link\s+rel=["']stylesheet["']\s+href=["'][^"']*(?:styles|pages)\.css["']\s*>/i.test(html);
+    if (!hasExpectedStylesheet) {
+      throw new Error("Missing expected stylesheet in indexable route: " + routeFile(route));
+    }
     const headClose = html.indexOf("</head>");
     if (headClose < 0) throw new Error(`Missing </head> in indexable route: ${routeFile(route)}`);
     const tags = seoHeadLinks(route, normalizedBase);

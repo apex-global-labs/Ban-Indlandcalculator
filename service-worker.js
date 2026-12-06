@@ -11,11 +11,13 @@ const SHELL = [
   "calculators/ownership-share.html", "calculators/polygon-area.html",
   "calculators/plot-perimeter.html", "calculators/rect-perimeter.html",
   "calculators/plot-price-comparison.html", "calculators/map-scale.html",
+  "calculators/circle-area.html", "calculators/trapezoid-area.html", "calculators/multi-plot-area.html",
   "en/calculators/area-converter.html", "en/calculators/rectangle-area.html",
   "en/calculators/triangle-area.html", "en/calculators/quadrilateral-area.html",
   "en/calculators/ownership-share.html", "en/calculators/polygon-area.html",
   "en/calculators/plot-perimeter.html", "en/calculators/rect-perimeter.html",
-  "en/calculators/plot-price-comparison.html", "en/calculators/map-scale.html"
+  "en/calculators/plot-price-comparison.html", "en/calculators/map-scale.html",
+  "en/calculators/circle-area.html", "en/calculators/trapezoid-area.html", "en/calculators/multi-plot-area.html"
 ];
 
 self.addEventListener("install", event => {

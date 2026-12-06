@@ -192,6 +192,27 @@ export function convertAreaWithProfile(value, fromUnit, toUnit, profile) {
   return multiplyDividePositive(amount, from.squareMetres, to.squareMetres, "Area conversion");
 }
 
+/**
+ * Source-backed profiles are deliberately locality-scoped. Assam values below
+ * are derived from the Government of India's Assam-specific unit table:
+ * 1 Lessa = 144 ft²; 1 Katha = 5 Lessa = 720 ft²;
+ * 1 Assam Bigha = 4 Katha = 2,880 ft².
+ * The exact international square-foot factor is 0.09290304 m².
+ */
+export const REGIONAL_AREA_UNIT_PROFILES = Object.freeze({
+  "assam-india": createRegionalAreaUnitProfile({
+    id: "assam-india",
+    jurisdiction: "Assam, India",
+    source: "https://docs.apisetu.gov.in/document-central/mdds/Annexure.html",
+    units: {
+      ...AREA_UNITS,
+      lessa: { label: "Lessa (Assam)", squareMetres: 144 * AREA_UNITS.sqft.squareMetres },
+      katha: { label: "Katha (Assam)", squareMetres: 720 * AREA_UNITS.sqft.squareMetres },
+      bigha: { label: "Bigha (Assam)", squareMetres: 2880 * AREA_UNITS.sqft.squareMetres }
+    }
+  })
+});
+
 /** Perimeter of a polygon from its ordered side lengths. */
 export function polygonPerimeter(sideLengths) {
   if (!Array.isArray(sideLengths) || sideLengths.length < 3) {
@@ -383,4 +404,44 @@ export function mapScaleGroundDistance(mapLengthCm, scaleDenominator) {
     throw new Error("Scale denominator must be a safe whole number.");
   }
   return multiplyDividePositive(mapLength, denominator, 100, "Map scale distance");
+}
+
+
+/** Area of a circle from its radius, in the same linear unit squared. */
+export function circleArea(radius) {
+  const r = positiveFinite(radius, "Radius");
+  return positiveFiniteResult((r * Math.PI) * r, "Circle area");
+}
+
+/**
+ * Area of a trapezoid from its two parallel sides and perpendicular height.
+ * All three measurements must use the same linear unit.
+ */
+export function trapezoidArea(parallelSideA, parallelSideB, height) {
+  const a = positiveFinite(parallelSideA, "Parallel side A");
+  const b = positiveFinite(parallelSideB, "Parallel side B");
+  const h = positiveFinite(height, "Height");
+  const area = (a / 2 + b / 2) * h;
+  return positiveFiniteResult(area, "Trapezoid area");
+}
+
+/**
+ * Sum 2–5 separately measured plot areas. Inputs must all be square metres.
+ * Compensated summation retains small plots beside much larger plots.
+ */
+export function aggregatePlotAreas(plotAreas) {
+  if (!Array.isArray(plotAreas) || plotAreas.length < 2 || plotAreas.length > 5) {
+    throw new Error("Enter between two and five plot areas.");
+  }
+  const areas = plotAreas.map((area, index) => positiveFinite(area, `Plot area ${index + 1}`));
+  let sum = 0;
+  let compensation = 0;
+  for (const area of areas) {
+    const next = sum + area;
+    compensation += Math.abs(sum) >= Math.abs(area)
+      ? (sum - next) + area
+      : (area - next) + sum;
+    sum = next;
+  }
+  return positiveFiniteResult(sum + compensation, "Combined plot area");
 }

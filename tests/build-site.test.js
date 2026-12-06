@@ -14,7 +14,7 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
   const outputDir = resolve(tempRoot, "dist");
   try {
     const result = await buildSite({ baseUrl, outputDir });
-    assert.equal(result.routeCount, 26);
+    assert.equal(result.routeCount, 32);
     assert.equal(result.baseUrl, baseUrl);
 
     for (const route of INDEXABLE_ROUTES) {
@@ -23,6 +23,15 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
       const canonical = [...html.matchAll(/<link\s+rel="canonical"\s+href="([^"]+)">/g)];
       assert.equal(canonical.length, 1, file + " must have exactly one canonical");
       assert.equal(canonical[0][1], new URL(route, baseUrl).href, file + " canonical must be self-referencing");
+      const isCalculatorRoute = route === "" || route === "en/" || route.startsWith("calculators/") || route.startsWith("en/calculators/");
+      if (isCalculatorRoute) {
+        assert.equal((html.match(/data-critical-css/g) || []).length, 0, file + " must not inline the experimental critical CSS while layout stability is restored");
+        const expectedStylesheetHref = route.startsWith("en/calculators/") ? "../../styles.css" : route.startsWith("calculators/") ? "../styles.css" : route === "en/" ? "../styles.css" : "styles.css";
+        assert.ok(html.includes(`href="${expectedStylesheetHref}"`) || html.includes(`href="./${expectedStylesheetHref}"`), file + " must load the stable full stylesheet in normal document flow");
+      } else {
+        assert.equal((html.match(/data-critical-css/g) || []).length, 0, file + " content pages must not receive calculator critical CSS");
+        assert.ok(html.includes("pages.css"), file + " must retain its content stylesheet");
+      }
       assert.equal((html.match(/hreflang=/g) || []).length, BILINGUAL_PAIRS.some(pair => pair.bn === route || pair.en === route) ? 2 : 0);
     }
 
@@ -44,7 +53,7 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
     }
 
     const sitemap = await readFile(join(outputDir, "sitemap.xml"), "utf8");
-    assert.equal((sitemap.match(/<loc>/g) || []).length, 26);
+    assert.equal((sitemap.match(/<loc>/g) || []).length, 32);
     await access(join(outputDir, "src/app.js"));
     await access(join(outputDir, "src/workspace.js"));
     await access(join(outputDir, "src/pwa.js"));
@@ -64,6 +73,12 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
     await access(join(outputDir, "en/calculators/plot-price-comparison.html"));
     await access(join(outputDir, "calculators/map-scale.html"));
     await access(join(outputDir, "en/calculators/map-scale.html"));
+    await access(join(outputDir, "calculators/circle-area.html"));
+    await access(join(outputDir, "en/calculators/circle-area.html"));
+    await access(join(outputDir, "calculators/trapezoid-area.html"));
+    await access(join(outputDir, "en/calculators/trapezoid-area.html"));
+    await access(join(outputDir, "calculators/multi-plot-area.html"));
+    await access(join(outputDir, "en/calculators/multi-plot-area.html"));
     await access(join(outputDir, "privacy.html"));
     await assert.rejects(access(join(outputDir, "docs")), /ENOENT/);
     await assert.rejects(access(join(outputDir, "tests")), /ENOENT/);
