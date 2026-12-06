@@ -340,20 +340,29 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   await page.locator("#result-value").waitFor();
   assert.match(await page.locator("#result-value").innerText(), /৪,০৪৬\.৮৫৬৪/);
 
-  // Bangladesh profile is separately opt-in and uses only the Ministry's nationally listed units.
+  // Bangladesh profile is separately opt-in and follows the Ministry page's 40-Shotok Kani chain.
   await page.locator("#field-profile").selectOption("bangladesh-standard");
   assert.match(await page.locator("#unit-profile-note").innerText(), /বাংলাদেশ ভূমি মন্ত্রণালয়|Bangladesh Ministry of Land/);
   assert.equal(await page.locator("#unit-profile-note a").getAttribute("href"), "https://minland.gov.bd/pages/static-pages/694032ae35ce18e1c0560717");
-  assert.equal(await page.locator("#field-from option[value=decimal]").count(), 1);
+  for (const unit of ["decimal","kani","gonda","kora","kranti","til"]) {
+    assert.equal(await page.locator(`#field-from option[value=${unit}]`).count(), 1, `${unit} should be available in the Bangladesh profile`);
+  }
   await page.locator("#field-amount").fill("1");
-  await page.locator("#field-from").selectOption("bigha");
+  await page.locator("#field-from").selectOption("kani");
   await page.locator("#field-to").selectOption("sqft");
   await page.locator('#calculator-form button[type="submit"]').click();
-  assert.match(await page.locator("#result-value").innerText(), /14,400|১৪,৪০০/);
-  assert.equal(await page.locator("#field-from option[value=kani]").count(), 0);
-  assert.equal(await page.locator("#field-from option[value=gonda]").count(), 0);
+  assert.match(await page.locator("#result-value").innerText(), /17,424|১৭,৪২৪/);
+  await page.locator("#field-from").selectOption("kani");
+  await page.locator("#field-to").selectOption("gonda");
+  await page.locator('#calculator-form button[type="submit"]').click();
+  assert.match(await page.locator("#result-value").innerText(), /20|২০/);
+  await page.locator("#field-from").selectOption("gonda");
+  await page.locator("#field-to").selectOption("sqft");
+  await page.locator('#calculator-form button[type="submit"]').click();
+  assert.match(await page.locator("#result-value").innerText(), /871\\.2|৮৭১\\.২/);
   await page.locator("#field-profile").selectOption("international");
   assert.equal(await page.locator("#field-from option[value=decimal]").count(), 0);
+  assert.equal(await page.locator("#field-from option[value=kani]").count(), 0);
 
   // Assam profile is opt-in, jurisdiction-labelled, and never leaks into the international list.
   await page.locator("#field-profile").selectOption("assam-india");
