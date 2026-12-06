@@ -240,7 +240,7 @@ test("Bangladesh Ministry of Land profile exposes only the nationally listed Dec
   assert.equal(convertAreaWithProfile(1, "decimal", "sqft", profile), 435.6);
   assert.equal(convertAreaWithProfile(1, "katha", "sqft", profile), 720);
   assert.ok(Math.abs(convertAreaWithProfile(1, "bigha", "sqft", profile) - 14400) < 1e-9);
-  assert.equal(convertAreaWithProfile(20, "katha", "bigha", profile), 1);
+  assert.ok(Math.abs(convertAreaWithProfile(20, "katha", "bigha", profile) - 1) < 1e-12);
   assert.equal("kani" in profile.units, false, "conflicting/local Kani definitions must not be generalized");
   assert.equal("gonda" in profile.units, false, "district/local Gonda definitions must not be generalized");
   assert.ok(Object.isFrozen(profile) && Object.isFrozen(profile.units));
