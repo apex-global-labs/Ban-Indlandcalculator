@@ -668,4 +668,4 @@ document.querySelector("#tool-tabs").addEventListener("click",event=>{
 document.querySelector("#language-toggle").addEventListener("click",async()=>{language=({bn:"en",en:"hi",hi:"bn"})[language];await applyLanguage();});
 document.querySelector("#theme-toggle").addEventListener("click",()=>document.body.classList.toggle("dark"));
 document.querySelector("#year").textContent=new Date().getFullYear();
-applyLanguage();
+await applyLanguage();
