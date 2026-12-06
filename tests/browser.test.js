@@ -11,7 +11,7 @@ let server;
 let browser;
 let baseUrl;
 
-test("browser smoke: all thirteen calculators, language, theme and mobile layout", async (t) => {
+test("browser smoke: all thirteen calculators, three languages, theme and mobile layout", async (t) => {
   server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
@@ -408,6 +408,15 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   const englishHomeDescription = await page.locator("#meta-description").getAttribute("content");
   assert.ok(englishHomeDescription.length >= 100 && !/[\u0980-\u09FF]/.test(englishHomeDescription),
     "Homepage should expose English SEO metadata when English is selected");
+  await page.locator("#language-toggle").click();
+  assert.equal(await page.locator("html").getAttribute("lang"), "hi");
+  assert.equal(await page.locator("#tool-title").innerText(), "भूमि स्वामित्व हिस्से की गणना");
+  assert.match(await page.title(), /भूमि क्षेत्रफल कैलकुलेटर/);
+  assert.match(await page.locator("#meta-description").getAttribute("content"), /भूमि/);
+  await page.locator("#language-toggle").click();
+  assert.equal(await page.locator("html").getAttribute("lang"), "bn");
+  await page.locator("#language-toggle").click();
+  assert.equal(await page.locator("html").getAttribute("lang"), "en");
   assert.doesNotMatch(await page.locator("footer").innerText(), /Mohsin|Tushar|মোহসিন|তুষার/i,
     "Homepage footer must not publish unapproved personal identity details");
 
@@ -822,7 +831,8 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     }
   }
 
-  // Earlier smoke checks leave the page in English; switch explicitly to Bengali for this assertion.
+  // Earlier smoke checks leave the page in English; cycle through Hindi to Bengali.
+  await page.locator("#language-toggle").click();
   await page.locator("#language-toggle").click();
   assert.equal(await page.locator("html").getAttribute("lang"), "bn");
 
@@ -894,7 +904,8 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.equal(await page.locator("#result-value").innerText(), "0.000000000001 m²",
     "A small positive rectangle area should remain visible instead of rounding to zero");
 
-  // Bengali language must use Bengali numerals; switching back restores English digits.
+  // Bengali language must use Bengali numerals; cycle from English through Hindi.
+  await page.locator("#language-toggle").click();
   await page.locator("#language-toggle").click();
   await page.locator("#field-length").fill("1234");
   await page.locator("#field-width").fill("1000");
@@ -1058,7 +1069,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     const response = await page.goto(target);
     assert.equal(response?.status(), 200, `Project-site route should return HTTP 200: ${route || "(homepage)"}`);
     const language = await page.locator("html").getAttribute("lang");
-    assert.ok(language === "bn" || language === "en", `Route should declare a supported language: ${route}`);
+    assert.ok(language === "bn" || language === "en" || language === "hi", `Route should declare a supported language: ${route}`);
     assert.ok((await page.title()).trim().length >= 12, `Route should have a useful title: ${route}`);
 
     const localAssets = await page.locator('link[rel="stylesheet"][href], script[src]').evaluateAll(nodes =>
