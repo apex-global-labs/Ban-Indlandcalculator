@@ -1,3 +1,32 @@
+## Latest authoritative checkpoint — PR #47 post-merge (2026-12-06)
+
+**Current main / deployed release candidate SHA:** `ae6255b231b88e7a6bedb7b9c5c52418e37ebfd0`  
+**Production URL:** https://apex-global-labs.github.io/Ban-Indlandcalculator/
+
+- PR #47 merged by squash after all exact-head required checks passed.
+- Exact-head PR #47 Core browser CI [47623357388](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47623357388): Chromium, Firefox and WebKit PASS.
+- Exact-head dependency audit [47623357401](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47623357401): PASS; retained audit JSON independently inspected, with zero info/low/moderate/high/critical vulnerabilities.
+- Exact-head baseline/candidate Lighthouse comparison [47623357412](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47623357412): PASS; artifact contains 48 JSON + 48 HTML reports. Baseline/candidate median summaries were inspected. Homepage mobile LCP 2,105.1 → 2,104.7 ms; Plot Perimeter mobile LCP 1,952.7 → 1,953.4 ms; CLS remained 0. Small desktop LCP deltas were observed and are retained as lab-measurement variance, not described as a broad performance improvement.
+- PR #47 merge commit: `ae6255b231b88e7a6bedb7b9c5c52418e37ebfd0`.
+- Post-merge Core CI [47624183559](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47624183559): PASS, Chromium/Firefox/WebKit.
+- Post-merge Pages deployment and release verification [47624183565](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47624183565): PASS. Deploy, npm ci, production build, all three release-verification browser jobs, and the public deployed routes/assets/SEO smoke-check step completed successfully.
+- Post-merge dependency audit [47624183578](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47624183578): PASS.
+- Main branch was independently read back and matched the merge commit SHA above.
+
+### Dependency/release gate disposition
+Reproducible npm installation is now implemented with committed npm lockfile and `npm ci` in Core CI, Pages deploy/release smoke and candidate Lighthouse workflows. Lockfile-backed npm audit is automated and the current audit reports zero known vulnerabilities. This closes the repository-side reproducible-install/SCA-control subtask for this checkpoint; it does **not** close provider-side logging/retention verification, independent infrastructure/security assessment, penetration testing, or qualified legal/privacy review. Gate A therefore remains PARTIAL / NOT VERIFIED.
+
+### Current blockers / next work
+1. Reconcile the weighted product tracker against already merged PR #32/#33 scope (13 calculator types, Plot Designer, local Workspace, exports/print, PWA, 32 indexable routes). The current Advanced table still shows 0 despite shipped features; do not invent points—define measurable subcriteria and map each to merged implementation + test/deployment evidence before changing the score.
+2. Regional unit accuracy: keep unsupported Bangladesh/West Bengal/Kani chains disabled. Review the shipped Assam-only profile and official factor chain against current source/tests; define exactly which subcriteria can earn partial Core credit without implying nationwide India coverage.
+3. Finish independent infrastructure/security review and qualified privacy/legal review; do not claim provider-side facts that cannot be inspected.
+4. Search Console ownership/property, sitemap submission and indexing status remain unverified until direct evidence exists.
+5. Expand detailed manual acceptance records (versions, routes, checklist IDs and outcomes). Existing Android/iPhone/keyboard/NVDA/VoiceOver results remain user-reported, not independently witnessed.
+
+**No weighted progress points are awarded by this documentation/CI/deployment update alone.** Existing authoritative implementation progress remains Core 24.5/60 = 40.83%, Full Product Vision 24.5/100 = 24.5%, Verified Release Gate 0 complete packages, pending a criteria-based audit of shipped Advanced work.
+
+---
+
 # QA Tracker
 
 ## Current authoritative checkpoint — PR #43 release + PR #44 provider disclosure candidate
