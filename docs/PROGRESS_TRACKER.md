@@ -1,3 +1,12 @@
+## Latest release evidence — PR #47 (2026-12-06; no score change)
+
+- PR #47 merged to main as `ae6255b231b88e7a6bedb7b9c5c52418e37ebfd0`.
+- Exact-head Core CI [47623357388](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47623357388), dependency audit [47623357401](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47623357401), and Lighthouse comparison [47623357412](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47623357412) all PASS. Lighthouse artifact inspected: 48 JSON + 48 HTML reports.
+- Post-merge Core CI [47624183559], Pages deploy/release smoke [47624183565], and dependency audit [47624183578] all PASS. Pages workflow completed npm ci, build, deploy, three-browser release verification and public route/assets/SEO smoke step.
+- Repository now has a committed npm lockfile, reproducible npm ci installs and automated lockfile-backed npm audit. The retained audit JSON had zero known vulnerabilities at this run.
+- This is QA/release/security-control evidence, not new calculator implementation credit. Keep Core 24.5/60 = 40.83%, Full Product Vision 24.5/100 = 24.5%, Verified Release Gate 0 until weighted implementation criteria are reconciled.
+- Important tracker audit finding: Advanced currently records 0 points although merged PR #32/#33 delivered substantial Advanced-scope features. Next step is a criteria-based evidence mapping (not automatic credit) before any progress recalculation.
+
 # Progress Tracker
 
 **Updated:** 2026-12-06  
