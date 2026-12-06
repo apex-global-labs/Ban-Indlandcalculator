@@ -1,6 +1,6 @@
 const DB_NAME = "ban-ind-land-workspace";
 const DB_VERSION = 2;
-const ALLOWED_TOOLS = new Set(["converter","rectangle","triangle","quadrilateral","ownership","polygon","perimeter","rectPerimeter","plotPrice","mapScale"]);
+const ALLOWED_TOOLS = new Set(["converter","rectangle","triangle","quadrilateral","ownership","polygon","perimeter","rectPerimeter","plotPrice","mapScale","circleArea","trapezoidArea","multiPlotArea"]);
 let dbPromise;
 let enabled = false;
 let lastResult = null;
