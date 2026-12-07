@@ -36,7 +36,7 @@ test("release accessibility and GitHub Pages asset-path regressions", async () =
       const html = await readFile(join(outputDir, relative), "utf8");
       const favicon = '<link rel="icon" type="image/svg+xml" href="https://apex-global-labs.github.io/Ban-Indlandcalculator/icons/icon.svg">';
       assert.equal(html.split(favicon).length - 1, 1, route + " must have exactly one project-scoped favicon");
-      assert.doesNotMatch(html, /<a\b(?=[^>]*\bclass=["'][^"']*\bbrand\b)[^>]*\baria-label=/i,
+      assert.doesNotMatch(html, /<a\b(?=[^>]*\bclass=["'][^"']*\bbrand\b)[^>]*\saria-label=/i,
         route + " brand must expose its visible text as its accessible name");
     }
     const faviconPath = join(outputDir, "icons", "icon.svg");

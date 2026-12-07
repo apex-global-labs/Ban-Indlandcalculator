@@ -21,19 +21,22 @@ test("sitemap base URL rejects missing, insecure, wrong-host and wrong-path valu
   assert.throws(() => normalizeSitemapBaseUrl(validBase + "?preview=1"), /query parameters/);
 });
 
-test("sitemap contains only the unique approved Bengali and English static routes", () => {
+test("sitemap contains only the unique approved Bengali, English, Hindi calculator and policy routes", () => {
   const xml = buildSitemapXml(validBase);
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
   assert.equal(locs.length, INDEXABLE_ROUTES.length);
   assert.equal(new Set(locs).size, locs.length);
   assert.ok(locs.includes(validBase));
   assert.ok(locs.includes(validBase + "en/"));
+  assert.ok(locs.includes(validBase + "hi/"));
   assert.ok(locs.includes(validBase + "calculators/area-converter.html"));
   assert.ok(locs.includes(validBase + "en/calculators/ownership-share.html"));
+  assert.ok(locs.includes(validBase + "hi/calculators/ownership-share.html"));
   assert.ok(locs.includes(validBase + "calculators/polygon-area.html"));
   assert.ok(locs.includes(validBase + "calculators/plot-perimeter.html"));
   assert.ok(locs.includes(validBase + "en/calculators/polygon-area.html"));
   assert.ok(locs.includes(validBase + "en/calculators/plot-perimeter.html"));
+  assert.ok(locs.includes(validBase + "hi/calculators/plot-perimeter.html"));
   assert.ok(locs.includes(validBase + "calculators/rect-perimeter.html"));
   assert.ok(locs.includes(validBase + "calculators/plot-price-comparison.html"));
   assert.ok(locs.includes(validBase + "calculators/map-scale.html"));
@@ -43,8 +46,10 @@ test("sitemap contains only the unique approved Bengali and English static route
   for (const slug of ["circle-area.html","trapezoid-area.html","multi-plot-area.html"]) {
     assert.ok(locs.includes(validBase + "calculators/" + slug));
     assert.ok(locs.includes(validBase + "en/calculators/" + slug));
+    assert.ok(locs.includes(validBase + "hi/calculators/" + slug));
   }
   assert.ok(locs.includes(validBase + "privacy.html"));
+  for (const slug of ["about.html", "contact.html", "privacy.html", "disclaimer.html"]) assert.ok(locs.includes(validBase + "hi/" + slug));
   for (const loc of locs) {
     const url = new URL(loc);
     assert.equal(url.protocol, "https:");

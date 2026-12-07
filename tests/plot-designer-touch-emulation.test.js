@@ -120,6 +120,8 @@ test("2D Plot Designer: mobile touch-pointer emulation updates canonical coordin
     await context.close();
   } finally {
     await browser?.close();
-    await new Promise(resolve => server.close(resolve));
+    const serverClosed = new Promise(resolve => server.close(resolve));
+    server.closeAllConnections?.();
+    await serverClosed;
   }
 });

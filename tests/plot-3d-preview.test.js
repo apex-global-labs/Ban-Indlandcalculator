@@ -7,7 +7,7 @@ import { chromium, firefox, webkit } from "playwright";
 
 const root = process.cwd();
 
-test("3D plot preview is lazy, interactive, bilingual and derived from valid polygon coordinates", async () => {
+test("3D plot preview is lazy, interactive, multilingual and derived from valid polygon coordinates", async () => {
   const server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
@@ -93,6 +93,8 @@ test("3D plot preview is lazy, interactive, bilingual and derived from valid pol
     assert.deepEqual(pageErrors, []);
   } finally {
     await browser?.close();
-    await new Promise(resolve => server.close(resolve));
+    const serverClosed = new Promise(resolve => server.close(resolve));
+    server.closeAllConnections?.();
+    await serverClosed;
   }
 });

@@ -22,7 +22,7 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=optional"></noscript>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./src/app.js"></script>
-  <script type="module" src="./src/workspace.js"></script>
+  <script type="module" src="./src/workspace-loader.js"></script>
   <script type="module" src="./src/pwa.js"></script>
   <script type="application/ld+json">
   {
@@ -38,9 +38,9 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">মূল কনটেন্টে যান</a>
+  <a class="skip-link" href="#main-content" data-i18n="skipLink">মূল কনটেন্টে যান</a>
   <header class="site-header">
-    <a class="brand" href="./" aria-label="Ban-Ind Land Calculator Pro home">
+    <a class="brand" href="./" aria-label="Ban-Ind Land Calculator Pro home" data-i18n-aria-label="brandHome">
       <span class="brand-mark" aria-hidden="true">ভূ</span>
       <span><strong>Ban-Ind Land Calculator</strong><small>জমির হিসাব, সহজ ও নির্ভুল</small></span>
     </a>
@@ -73,7 +73,7 @@
       <span class="tool-count" id="tool-count">১৩টি টুল</span>
     </section>
 
-    <nav class="tool-tabs" aria-label="Calculator tools" id="tool-tabs">
+    <nav class="tool-tabs" aria-label="Calculator tools" data-i18n-aria-label="toolNavLabel" id="tool-tabs">
       <button class="tool-tab active" data-tool="converter" type="button"><span>⇄</span><b data-i18n="tabConverter">একক রূপান্তর</b></button>
       <button class="tool-tab" data-tool="rectangle" type="button"><span>▱</span><b data-i18n="tabRectangle">আয়তাকার জমি</b></button>
       <button class="tool-tab" data-tool="triangle" type="button"><span>△</span><b data-i18n="tabTriangle">ত্রিভুজের ক্ষেত্রফল</b></button>
@@ -101,42 +101,42 @@
     </section>
 
     <section class="workspace-section" id="workspace" aria-labelledby="workspace-title">
-      <div class="workspace-heading"><div><p class="eyebrow">LOCAL • PRIVATE</p><h2 id="workspace-title">আমার জমির হিসাবের Workspace</h2></div><div class="workspace-heading-actions"><span class="workspace-local-badge">শুধু এই ব্রাউজারে</span><button class="secondary-button" id="pwa-install" type="button" hidden>App Install করুন</button></div></div>
-      <p class="workspace-intro">ঐচ্ছিকভাবে চালু করলে Saved Projects, History ও Favorites এই ডিভাইসের ব্রাউজারেই থাকবে। কোনো অ্যাকাউন্ট বা অ্যাপ-সার্ভারে আপলোড হবে না।</p><p id="pwa-status" class="workspace-message" role="status" aria-live="polite"></p>
-      <button class="primary-button" id="workspace-enable" type="button">Local Workspace চালু করুন</button>
+      <div class="workspace-heading"><div><p class="eyebrow" data-i18n="workspaceEyebrow">LOCAL • PRIVATE</p><h2 id="workspace-title" data-i18n="workspaceTitle">আমার জমির হিসাবের Workspace</h2></div><div class="workspace-heading-actions"><span class="workspace-local-badge" data-i18n="workspaceBadge">শুধু এই ব্রাউজারে</span><button class="secondary-button" id="pwa-install" type="button" hidden>App Install করুন</button></div></div>
+      <p class="workspace-intro" data-i18n="workspaceIntro">ঐচ্ছিকভাবে চালু করলে Saved Projects, History ও Favorites এই ডিভাইসের ব্রাউজারেই থাকবে। কোনো অ্যাকাউন্ট বা অ্যাপ-সার্ভারে আপলোড হবে না।</p><p id="pwa-status" class="workspace-message" role="status" aria-live="polite"></p>
+      <button class="primary-button" id="workspace-enable" type="button" data-i18n="workspaceEnable">Local Workspace চালু করুন</button>
       <div id="workspace-panel" hidden>
-        <div class="workspace-save-row"><label for="workspace-project-name">প্রজেক্টের নাম</label><input id="workspace-project-name" type="text" maxlength="120" placeholder="যেমন: উত্তর পাশের জমি"><button class="primary-button" id="workspace-save" type="button">বর্তমান হিসাব Save করুন</button></div>
+        <div class="workspace-save-row"><label for="workspace-project-name"><span data-i18n="workspaceProjectName">প্রজেক্টের নাম</span></label><input id="workspace-project-name" type="text" maxlength="120" placeholder="যেমন: উত্তর পাশের জমি" data-i18n-placeholder="workspaceProjectPlaceholder"><button class="primary-button" id="workspace-save" type="button" data-i18n="workspaceSaveProject">বর্তমান হিসাব Save করুন</button></div>
         <div class="workspace-stats" aria-label="Workspace summary">
-          <div><strong id="workspace-project-count">0</strong><span>Saved Projects</span></div><div><strong id="workspace-history-count">0</strong><span>History</span></div><div><strong id="workspace-favorite-count">0</strong><span>Favorites</span></div>
+          <div><strong id="workspace-project-count">0</strong><span data-i18n="workspaceProjectCount">Saved Projects</span></div><div><strong id="workspace-history-count">0</strong><span data-i18n="workspaceHistoryCount">History</span></div><div><strong id="workspace-favorite-count">0</strong><span data-i18n="workspaceFavoriteCount">Favorites</span></div>
         </div>
         <section class="workspace-land-dashboard" aria-labelledby="workspace-land-title">
-          <h3 id="workspace-land-title">আমার জমির রেকর্ড</h3>
-          <p class="workspace-intro">রেকর্ড, অবস্থান, ক্ষেত্রফল ও আপনার ভগ্নাংশের অংশ সংরক্ষণ করুন। সব তথ্য শুধু এই ব্রাউজারে থাকবে; এটি দলিল বা আইনি মালিকানা যাচাই করে না।</p>
+          <h3 id="workspace-land-title" data-i18n="workspaceLandTitle">আমার জমির রেকর্ড</h3>
+          <p class="workspace-intro" data-i18n="workspaceLandIntro">রেকর্ড, অবস্থান, ক্ষেত্রফল ও আপনার ভগ্নাংশের অংশ সংরক্ষণ করুন। সব তথ্য শুধু এই ব্রাউজারে থাকবে; এটি দলিল বা আইনি মালিকানা যাচাই করে না।</p>
           <div class="workspace-land-form">
             <input id="workspace-land-edit-id" type="hidden" value="">
-            <label for="workspace-land-name">রেকর্ডের নাম<input id="workspace-land-name" maxlength="120" required></label>
-            <label for="workspace-land-location">এলাকা / পরিচিতি<input id="workspace-land-location" maxlength="160"></label>
-            <label for="workspace-land-area">মোট ক্ষেত্রফল (m²)<input id="workspace-land-area" type="number" min="0.000001" max="1000000000000" step="any" required></label>
-            <label for="workspace-land-numerator">আপনার অংশের লব<input id="workspace-land-numerator" type="number" min="0" max="1000000000" step="1" value="1" required></label>
-            <label for="workspace-land-denominator">মোট অংশের হর<input id="workspace-land-denominator" type="number" min="1" max="1000000000" step="1" value="1" required></label>
-            <label for="workspace-land-notes">নোট (ঐচ্ছিক)<input id="workspace-land-notes" maxlength="500"></label>
-            <button class="primary-button" id="workspace-land-save" type="button">রেকর্ড সংরক্ষণ</button>
-            <button class="secondary-button" id="workspace-land-cancel" type="button" hidden>সম্পাদনা বাতিল</button>
+            <label for="workspace-land-name"><span data-i18n="workspaceLandName">রেকর্ডের নাম</span><input id="workspace-land-name" maxlength="120" required></label>
+            <label for="workspace-land-location"><span data-i18n="workspaceLandLocation">এলাকা / পরিচিতি</span><input id="workspace-land-location" maxlength="160"></label>
+            <label for="workspace-land-area"><span data-i18n="workspaceLandArea">মোট ক্ষেত্রফল (m²)</span><input id="workspace-land-area" type="number" min="0.000001" max="1000000000000" step="any" required></label>
+            <label for="workspace-land-numerator"><span data-i18n="workspaceLandNumerator">আপনার অংশের লব</span><input id="workspace-land-numerator" type="number" min="0" max="1000000000" step="1" value="1" required></label>
+            <label for="workspace-land-denominator"><span data-i18n="workspaceLandDenominator">মোট অংশের হর</span><input id="workspace-land-denominator" type="number" min="1" max="1000000000" step="1" value="1" required></label>
+            <label for="workspace-land-notes"><span data-i18n="workspaceLandNotes">নোট (ঐচ্ছিক)</span><input id="workspace-land-notes" maxlength="500"></label>
+            <button class="primary-button" id="workspace-land-save" type="button" data-i18n="workspaceLandSave">রেকর্ড সংরক্ষণ</button>
+            <button class="secondary-button" id="workspace-land-cancel" type="button" data-i18n="workspaceLandCancel" hidden>সম্পাদনা বাতিল</button>
           </div>
           <div class="workspace-land-stats" aria-label="Land record totals">
-            <div><strong id="workspace-land-count">0</strong><span>রেকর্ড</span></div>
-            <div><strong id="workspace-land-total">0 m²</strong><span>মোট ক্ষেত্রফল</span></div>
-            <div><strong id="workspace-owned-total">0 m²</strong><span>আপনার অংশের মোট ক্ষেত্রফল</span></div>
+            <div><strong id="workspace-land-count">0</strong><span data-i18n="workspaceLandCount">রেকর্ড</span></div>
+            <div><strong id="workspace-land-total">0 m²</strong><span data-i18n="workspaceLandTotal">মোট ক্ষেত্রফল</span></div>
+            <div><strong id="workspace-owned-total">0 m²</strong><span data-i18n="workspaceOwnedTotal">আপনার অংশের মোট ক্ষেত্রফল</span></div>
           </div>
-          <label class="workspace-land-search" for="workspace-land-search">রেকর্ড খুঁজুন<input id="workspace-land-search" type="search" maxlength="120" placeholder="নাম, এলাকা বা নোট"></label>
+          <label class="workspace-land-search" for="workspace-land-search"><span data-i18n="workspaceLandSearch">রেকর্ড খুঁজুন</span><input id="workspace-land-search" type="search" maxlength="120" placeholder="নাম, এলাকা বা নোট" data-i18n-placeholder="workspaceLandSearchPlaceholder"></label>
           <div id="workspace-land-records"></div>
         </section>
         <div class="workspace-grid">
-          <section><h3>Saved Projects</h3><div id="workspace-projects"></div></section>
-          <section><h3>Recent History</h3><div id="workspace-history"></div></section>
-          <section><h3>Favorites</h3><div id="workspace-favorites"></div></section>
+          <section><h3 data-i18n="workspaceSavedProjects">Saved Projects</h3><div id="workspace-projects"></div></section>
+          <section><h3 data-i18n="workspaceRecentHistory">Recent History</h3><div id="workspace-history"></div></section>
+          <section><h3 data-i18n="workspaceFavorites">Favorites</h3><div id="workspace-favorites"></div></section>
         </div>
-        <div class="workspace-tools"><button class="secondary-button" id="workspace-export-csv" type="button">Export CSV</button><button class="secondary-button" id="workspace-export-json" type="button">JSON Backup</button><label class="secondary-button workspace-file-label" for="workspace-import-json">Restore JSON<input id="workspace-import-json" type="file" accept="application/json,.json"></label><button class="secondary-button" id="workspace-export-report" type="button" disabled>Calculation Report / হিসাবের রিপোর্ট</button><button class="secondary-button" id="workspace-print" type="button">Print / Save PDF</button><button class="secondary-button" id="workspace-clear-history" type="button">Clear History</button></div>
+        <div class="workspace-tools"><button class="secondary-button" id="workspace-export-csv" type="button" data-i18n="workspaceExportCsv">Export CSV</button><button class="secondary-button" id="workspace-export-json" type="button" data-i18n="workspaceJsonBackup">JSON Backup</button><label class="secondary-button workspace-file-label" for="workspace-import-json"><span data-i18n="workspaceRestoreJson">Restore JSON</span><input id="workspace-import-json" type="file" accept="application/json,.json"></label><button class="secondary-button" id="workspace-export-report" type="button" data-i18n="workspaceReport" disabled>Calculation Report / হিসাবের রিপোর্ট</button><button class="secondary-button" id="workspace-print" type="button" data-i18n="workspacePrint">Print / Save PDF</button><button class="secondary-button" id="workspace-clear-history" type="button" data-i18n="workspaceClearHistory">Clear History</button></div>
       </div>
       <p id="workspace-message" class="workspace-message" role="status" aria-live="polite"></p>
     </section>
@@ -160,7 +160,7 @@
     <div><strong>Ban-Ind Land Calculator Pro</strong><p data-i18n="footerLine">বাংলাদেশ ও ভারতের জমির হিসাবের সহায়ক টুল।</p>
       <nav class="footer-links" aria-label="তথ্য ও নীতিমালা">
         <a href="./about.html">আমাদের সম্পর্কে</a><a href="./contact.html">যোগাযোগ</a>
-        <a href="./privacy.html">গোপনীয়তা নীতি</a><a href="./disclaimer.html">ব্যবহারের শর্ত ও দায়মুক্তি</a><a href="./en/">English</a>
+        <a href="./privacy.html">গোপনীয়তা নীতি</a><a href="./disclaimer.html">ব্যবহারের শর্ত ও দায়মুক্তি</a><a href="./en/">English</a><a href="./hi/">हिन्दी</a>
       </nav>
       <nav class="footer-links" aria-label="ক্যালকুলেটর"><a href="./calculators/area-converter.html">একক রূপান্তর</a><a href="./calculators/rectangle-area.html">আয়তক্ষেত্র</a><a href="./calculators/triangle-area.html">ত্রিভুজ</a><a href="./calculators/quadrilateral-area.html">চতুর্ভুজ</a><a href="./calculators/ownership-share.html">মালিকানার অংশ</a><a href="./calculators/polygon-area.html">বহুভুজের ক্ষেত্রফল</a><a href="./calculators/plot-perimeter.html">জমির পরিসীমা</a><a href="./calculators/rect-perimeter.html">আয়তক্ষেত্রের পরিসীমা</a><a href="./calculators/plot-price-comparison.html">প্লটের দাম তুলনা</a><a href="./calculators/map-scale.html">মানচিত্রের স্কেল</a><a href="./calculators/circle-area.html">বৃত্তাকার ক্ষেত্রফল</a><a href="./calculators/trapezoid-area.html">ট্রাপিজিয়াম</a><a href="./calculators/multi-plot-area.html">একাধিক প্লটের মোট ক্ষেত্রফল</a></nav>
     </div>

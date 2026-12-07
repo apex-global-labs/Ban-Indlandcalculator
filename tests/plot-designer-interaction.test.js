@@ -82,6 +82,8 @@ test("2D plot designer synchronizes SVG, keyboard, dynamic vertices and stale-re
     assert.deepEqual(pageErrors, []);
   } finally {
     await browser?.close();
-    await new Promise(resolve => server.close(resolve));
+    const serverClosed = new Promise(resolve => server.close(resolve));
+    server.closeAllConnections?.();
+    await serverClosed;
   }
 });

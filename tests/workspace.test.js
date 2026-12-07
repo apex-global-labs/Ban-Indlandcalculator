@@ -35,14 +35,41 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     browser = await browserType.launch({ headless: true });
     const context = await browser.newContext({ acceptDownloads: true });
     const page = await context.newPage();
+    await page.setViewportSize({ width: 390, height: 500 });
     const pageErrors = [];
+    const workspaceRequests = [];
+    page.on("request", request => { if (new URL(request.url()).pathname.endsWith("/src/workspace.js")) workspaceRequests.push(request.url()); });
     page.on("pageerror", error => pageErrors.push(error.message));
     page.on("dialog", dialog => dialog.accept());
     await page.goto(baseUrl);
     await page.locator("#workspace-enable").waitFor();
     assert.equal(await page.locator("#workspace-panel").isVisible(), false);
+    assert.ok(workspaceRequests.length <= 1, "workspace module should load at most once during initial startup");
+
+    await page.locator('.tool-tab[data-tool="rectPerimeter"]').click();
+    await page.locator("#field-length").fill("20");
+    await page.locator("#field-width").fill("10");
+    await page.locator('#calculator-form button[type="submit"]').click();
+    assert.ok(workspaceRequests.length <= 1, "calculator result should remain cached whether or not the near-viewport workspace module has loaded");
+    assert.equal(await page.evaluate(() => Boolean(window.__landcalcLastResult?.result)), true, "latest calculation must be cached before workspace initialization");
+
     await page.locator("#workspace-enable").click();
-    await page.locator("#workspace-panel").waitFor({state:"visible"});
+    await page.waitForFunction(() => {
+      const panel = document.querySelector("#workspace-panel");
+      const button = document.querySelector("#workspace-enable");
+      const status = document.querySelector("#workspace-message");
+      return !panel?.hidden || button?.disabled || status?.dataset.state === "error";
+    }, { timeout: 8000 }).catch(() => {});
+    const workspaceState = await page.evaluate(() => ({
+      ready: window.__landcalcWorkspaceReady === true,
+      panelHidden: document.querySelector("#workspace-panel")?.hidden,
+      buttonDisabled: document.querySelector("#workspace-enable")?.disabled,
+      message: document.querySelector("#workspace-message")?.textContent || ""
+    }));
+    assert.equal(workspaceState.panelHidden, false, "workspace activation did not open its panel: " + JSON.stringify(workspaceState));
+    await page.waitForFunction(() => window.__landcalcWorkspaceReady === true);
+    assert.equal(workspaceRequests.length, 1, "workspace module should load on explicit interaction");
+    assert.equal(await page.locator("#workspace-export-report").isEnabled(), true, "cached result must remain available to report export after lazy initialization");
 
     await page.locator('.tool-tab[data-tool="rectPerimeter"]').click();
     await page.locator("#field-length").fill("20");
@@ -161,6 +188,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     assert.ok(reportHtml.includes("does not establish legal boundaries") || reportHtml.includes("আইনি/দলিলগত সীমানা"));
 
     await page.reload();
+    await page.locator("#workspace").scrollIntoViewIfNeeded();
     await page.locator("#workspace-panel").waitFor({state:"visible"});
     await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "1",
       { timeout: 5000 });
@@ -192,6 +220,8 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     assert.deepEqual(pageErrors, []);
   } finally {
     await browser?.close();
-    await new Promise(resolve => server.close(resolve));
+    const serverClosed = new Promise(resolve => server.close(resolve));
+    server.closeAllConnections?.();
+    await serverClosed;
   }
 });

@@ -193,33 +193,28 @@ export function convertAreaWithProfile(value, fromUnit, toUnit, profile) {
 }
 
 /**
- * Source-backed profiles are deliberately locality-scoped. Assam values below
- * are derived from the Government of India's Assam-specific unit table:
- * 1 Lessa = 144 ft²; 1 Katha = 5 Lessa = 720 ft²;
- * 1 Assam Bigha = 4 Katha = 2,880 ft².
+ * Source-backed profiles are deliberately locality-scoped. The Assam profile
+ * follows the latest corroborated 14,400 ft² Bigha convention in the Assam
+ * Government AIRBMP Resettlement Policy Framework (2022), cross-checked against
+ * the 2025 Glossary of Revenue Terms for Assam:
+ * 1 Lessa = 144 ft²; 1 Katha = 20 Lessa = 2,880 ft²;
+ * 1 Assam Bigha = 5 Katha = 100 Lessa = 14,400 ft².
+ *
+ * A 2009 Assam metadata standard reports a conflicting 2,880 ft² Bigha.
+ * This profile intentionally selects the newer corroborated convention;
+ * users must still verify the B-K-L basis against their specific land record.
  * The exact international square-foot factor is 0.09290304 m².
  */
 export const REGIONAL_AREA_UNIT_PROFILES = Object.freeze({
   "assam-india": createRegionalAreaUnitProfile({
     id: "assam-india",
     jurisdiction: "Assam, India",
-    source: "https://docs.apisetu.gov.in/document-central/mdds/Annexure.html",
+    source: "https://igr.assam.gov.in/sites/default/files/swf_utility_folder/departments/asdma_revenue_uneecopscloud_com_oid_70/menu/document/airbmp_rpf_0.pdf",
     units: {
       ...AREA_UNITS,
       lessa: { label: "Lessa (Assam)", squareMetres: 144 * AREA_UNITS.sqft.squareMetres },
-      katha: { label: "Katha (Assam)", squareMetres: 720 * AREA_UNITS.sqft.squareMetres },
-      bigha: { label: "Bigha (Assam)", squareMetres: 2880 * AREA_UNITS.sqft.squareMetres }
-    }
-  }),
-  "bangladesh-standard": createRegionalAreaUnitProfile({
-    id: "bangladesh-standard",
-    jurisdiction: "Bangladesh (Ministry of Land standard table)",
-    source: "https://minland.gov.bd/pages/static-pages/694032ae35ce18e1c0560717",
-    units: {
-      ...AREA_UNITS,
-      decimal: { label: "Decimal / Shotok (Bangladesh standard)", squareMetres: 435.6 * AREA_UNITS.sqft.squareMetres },
-      katha: { label: "Katha (Bangladesh standard)", squareMetres: 720 * AREA_UNITS.sqft.squareMetres },
-      bigha: { label: "Bigha (Bangladesh standard)", squareMetres: 14400 * AREA_UNITS.sqft.squareMetres }
+      katha: { label: "Katha (Assam)", squareMetres: 2880 * AREA_UNITS.sqft.squareMetres },
+      bigha: { label: "Bigha (Assam)", squareMetres: 14400 * AREA_UNITS.sqft.squareMetres }
     }
   })
 });
