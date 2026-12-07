@@ -206,6 +206,16 @@ export function convertAreaWithProfile(value, fromUnit, toUnit, profile) {
  * The exact international square-foot factor is 0.09290304 m².
  */
 export const REGIONAL_AREA_UNIT_PROFILES = Object.freeze({
+  "bangladesh-decimal": createRegionalAreaUnitProfile({
+    id: "bangladesh-decimal",
+    jurisdiction: "Bangladesh (Decimal/Shotok only)",
+    source: "https://minland.gov.bd/pages/static-pages/694032ae35ce18e1c0560717",
+    units: {
+      ...AREA_UNITS,
+      decimal: { label: "Decimal (Bangladesh)", squareMetres: 435.6 * AREA_UNITS.sqft.squareMetres },
+      shotok: { label: "Shotok (Bangladesh)", squareMetres: 435.6 * AREA_UNITS.sqft.squareMetres }
+    }
+  }),
   "assam-india": createRegionalAreaUnitProfile({
     id: "assam-india",
     jurisdiction: "Assam, India",

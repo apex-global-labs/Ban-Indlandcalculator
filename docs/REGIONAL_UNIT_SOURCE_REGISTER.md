@@ -1,19 +1,30 @@
 # Regional Land-Unit Source Register and Audit
 
-**Status:** Assam-only profile is enabled with an explicit jurisdiction warning; Bangladesh local-unit profiles remain disabled pending resolution of conflicting sources.  
-**Updated:** 2026-12-06  
+**Status:** Opt-in Bangladesh Decimal/Shotok-only profile and Assam-only profile are enabled; Bangladesh Katha/Bigha/Kani and other local chains remain disabled pending locality-specific resolution.  
+**Updated:** 2026-12-07  
 **Scope:** Bangladesh and India; evidence register, not legal interpretation.
 
 ## Decision summary
 
 - International units (m², ft², acre and hectare) remain the default and universal baseline.
-- The only enabled regional profile is the explicitly opt-in **Assam, India** Bigha/Katha/Lessa profile. It follows the 2022 Assam Government AIRBMP project convention and is corroborated by the Government of India's 2025 Glossary of Revenue Terms for Assam. Users must still match their own deed/Jamabandi convention.
-- Bangladesh Decimal/Shotok, Katha, Bigha, Kani, Gonda, Kora, Kranti and Til are **not enabled**. The Ministry of Land page contains internally conflicting chains, and project reports do not establish one universal, locality-specific legal schedule for all of Bangladesh.
+- The explicitly opt-in **Bangladesh Decimal/Shotok-only** profile uses the published conventional 435.6 sq ft factor and does not enable Katha/Bigha/Kani.
+- The other enabled regional profile is the explicitly opt-in **Assam, India** Bigha/Katha/Lessa profile. It follows the 2022 Assam Government AIRBMP project convention and is corroborated by the Government of India's 2025 Glossary of Revenue Terms for Assam. Users must still match their own deed/Jamabandi convention.
+- Bangladesh Decimal/Shotok is enabled only through the limited BD-04 profile using the published conventional 435.6 sq ft factor. Bangladesh Katha, Bigha, Kani, Gonda, Kora, Kranti and Til remain **not enabled** because source chains conflict or depend on locality.
 - Do not enable one universal Katha, Bigha, Kani, Gonda, Biswa, Kanal, Marla or similar factor for either country.
 - Treat Indian local units as state/district/revenue-settlement specific. National metadata and statistical manuals are useful inventories, not current universal legal conversion schedules.
-- No additional conversion values from this register may be copied into runtime code until the approval checklist below is satisfied.
+- No other conversion values from this register may be copied into runtime code until the approval checklist below is satisfied; BD-04 is the sole limited Bangladesh exception recorded above.
 
 ## Source register
+
+### BD-04 — Bangladesh Decimal / Shotok limited profile (runtime enabled)
+
+- **Publisher:** Government of Bangladesh, Ministry of Land.
+- **Primary source:** [বাংলাদেশ ভূমি পরিমাপের আদর্শ এককসমূহ](https://minland.gov.bd/pages/static-pages/694032ae35ce18e1c0560717)
+- **Corroboration:** Bangladesh Public Works Department Schedule of Rates 2022 and Bangladesh Bank Economic Trends appendix, October 2026, both listed in the project evidence register.
+- **Selected factor:** 1 Decimal / Shotok = 435.6 sq ft (approximately / published conventional value).
+- **Arithmetic basis:** 435.6 sq ft × 0.09290304 m² per sq ft = 40.468564224 m².
+- **Runtime scope:** The profile exposes only Decimal and Shotok aliases. It deliberately does not expose Katha, Bigha, Kani, Gonda, Kora, Kranti or Til.
+- **Caveat:** The Ministry page contains conflicting traditional-unit chains and this profile is not a district-specific cadastral guarantee. Users must check the deed and local land record. Do not describe approximate/customary factors as legal certification.
 
 ### BD-01 — Bangladesh Ministry of Land
 
@@ -23,7 +34,7 @@
 - **Scope stated:** Land-area measurement in Bangladesh.
 - **Useful statements:** 1 Decimal = 1 Shotangsho/Shotok = approximately 435.6 sq ft; 1 Katha approximately 720 sq ft; 20 Katha = 1 Bigha; 1 Bigha = 33 Decimal; 1 Acre = 100 Shotok.
 - **Quality findings:** The same page contains material internal contradictions. It states 1 Acre = 43,560 sq ft in one section and 43,200 sq ft in another; it states 120 Decimal = 1 Kani in one place but later gives a 40-Decimal Kani basis; it also presents incompatible Kani/Gonda square-foot and square-metre figures. The page mixes several local measurement chains without consistently assigning a district or settlement scope.
-- **Decision:** Bangladesh regional profile remains disabled. Do not select one Kani chain or infer a universal Katha/Bigha factor from this internally inconsistent page.
+- **Decision:** The broad Bangladesh traditional-unit profile remains disabled. BD-04 enables only Decimal/Shotok and does not adopt any Katha, Bigha or Kani chain from this internally inconsistent page.
 
 ### BD-02 — Bangladesh Water Resources Ministry project reports
 

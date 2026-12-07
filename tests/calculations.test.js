@@ -235,10 +235,25 @@ test("Assam regional profile uses the latest corroborated 14,400-square-foot Big
   assert.throws(() => convertAreaWithProfile(1, "katha", "katha", null), /profile is required/);
 });
 
-test("Bangladesh regional units remain disabled while official source chains conflict", () => {
-  assert.equal(REGIONAL_AREA_UNIT_PROFILES["bangladesh-standard"], undefined);
-  assert.deepEqual(Object.keys(REGIONAL_AREA_UNIT_PROFILES), ["assam-india"]);
+test("Bangladesh Decimal and Shotok profile exposes only the corroborated conventional factor", () => {
+  const profile = REGIONAL_AREA_UNIT_PROFILES["bangladesh-decimal"];
+  assert.equal(profile.jurisdiction, "Bangladesh (Decimal/Shotok only)");
+  assert.equal(profile.source, "https://minland.gov.bd/pages/static-pages/694032ae35ce18e1c0560717");
+  assert.ok(Math.abs(convertAreaWithProfile(1, "decimal", "sqft", profile) - 435.6) < 1e-10);
+  assert.ok(Math.abs(convertAreaWithProfile(1, "shotok", "sqft", profile) - 435.6) < 1e-10);
+  assert.ok(Math.abs(convertAreaWithProfile(1, "decimal", "sqm", profile) - 40.468564224) < 1e-10);
+  assert.ok(Object.isFrozen(profile) && Object.isFrozen(profile.units));
+  for (const unit of ["katha", "bigha", "kani", "gonda", "kora", "kranti", "til"]) {
+    assert.throws(() => convertAreaWithProfile(1, unit, "sqft", profile), /Unsupported regional/);
+  }
+});
+
+test("Assam profile does not expose Bangladesh or unsupported local units", () => {
   const assam = REGIONAL_AREA_UNIT_PROFILES["assam-india"];
+  for (const unit of ["decimal", "shotok", "kani", "gonda", "kora", "kranti", "til"]) {
+    assert.throws(() => convertAreaWithProfile(1, unit, "sqft", assam), /Unsupported regional/);
+  }
+  assert.deepEqual(Object.keys(REGIONAL_AREA_UNIT_PROFILES), ["bangladesh-decimal", "assam-india"]);
   for (const unit of ["decimal", "kani", "gonda", "kora", "kranti", "til"]) {
     assert.throws(() => convertAreaWithProfile(1, unit, "sqft", assam), /Unsupported regional/);
   }
