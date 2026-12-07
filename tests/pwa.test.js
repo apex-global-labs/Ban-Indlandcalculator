@@ -1,4 +1,5 @@
 import test from "node:test";
+import { runInNewContext } from "node:vm";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
@@ -13,20 +14,21 @@ test("PWA manifest and service worker install, cache routes and serve offline pa
   assert.equal(manifest.start_url, "./index.html");
   assert.equal(manifest.display, "standalone");
   assert.ok(manifest.icons.some(icon => icon.src === "./icons/icon.svg" && icon.sizes === "any"));
-  const workerSource = await readFile(join(root, "service-worker.js"), "utf8");
+  const productionWorkerSource = await readFile(join(root, "service-worker.js"), "utf8");
+  const workerSource = productionWorkerSource.replace("ban-ind-land-shell-v5", "ban-ind-land-shell-v4");
+  const updatedWorkerSource = productionWorkerSource;
   assert.match(workerSource, /cache\.addAll\(SHELL/);
   assert.match(workerSource, /src\/workspace-loader\.js/, "the lazy loader must be available offline");
   assert.match(workerSource, /request\.mode === "navigate"/);
   assert.match(workerSource, /offline\.html/);
 
   let serveUpdatedWorker = false;
-  const updatedWorkerSource = (await readFile(join(root, "service-worker.js"), "utf8")).replace("ban-ind-land-shell-v4", "ban-ind-land-shell-v5");
   const server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
-      if (serveUpdatedWorker && pathname.endsWith("/service-worker.js")) {
+      if (pathname.endsWith("/service-worker.js")) {
         res.writeHead(200, { "content-type": "text/javascript; charset=utf-8", "cache-control": "no-cache" });
-        res.end(updatedWorkerSource);
+        res.end(serveUpdatedWorker ? updatedWorkerSource : workerSource);
         return;
       }
       const requestedPath = pathname.startsWith("/") ? pathname.slice(1) : pathname;
@@ -69,6 +71,7 @@ test("PWA manifest and service worker install, cache routes and serve offline pa
     await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
     const cacheKeys = await page.evaluate(() => caches.keys());
     assert.ok(cacheKeys.includes("ban-ind-land-shell-v4"));
+    assert.ok(!cacheKeys.includes("ban-ind-land-shell-v5"), "the v5 worker must remain waiting until an explicit user update");
     const hasOfflineFallback = await page.evaluate(async () => Boolean(await caches.match(new URL("offline.html", location.href).href)));
     assert.equal(hasOfflineFallback, true);
 
@@ -99,7 +102,10 @@ test("PWA manifest and service worker install, cache routes and serve offline pa
     await page.locator("#pwa-update-notice button").click();
     await reloadAfterApproval;
     assert.ok(pageLoadCount > loadCountBeforeUpdate, "the page reloads after user approval");
-    await page.waitForFunction(async () => (await caches.keys()).includes("ban-ind-land-shell-v5"));
+    await page.waitForFunction(async () => {
+      const keys=await caches.keys();
+      return keys.includes("ban-ind-land-shell-v5") && !keys.includes("ban-ind-land-shell-v4");
+    });
     assert.equal(await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).waiting), null);
     assert.deepEqual(errors, []);
   } finally {
@@ -117,7 +123,7 @@ test("service worker updates wait for an explicit user activation request", asyn
   const installHandler = workerSource.match(/self\.addEventListener\("install",[\s\S]*?\n\}\);/)?.[0] || "";
   assert.ok(installHandler, "service worker install handler must be present");
   assert.doesNotMatch(installHandler, /skipWaiting/, "new workers must not activate without user approval");
-  assert.match(workerSource, /ban-ind-land-shell-v4/, "new shell version must use an isolated cache");
+  assert.match(workerSource, /ban-ind-land-shell-v5/, "new shell version must use an isolated cache");
   assert.match(workerSource, /names\.filter\(name => name\.startsWith\("ban-ind-land-shell-"\) && name !== CACHE_NAME\)/);
   assert.match(pwaSource, /registration\.waiting/);
   assert.match(pwaSource, /navigator\.serviceWorker\.controller/);
@@ -126,4 +132,49 @@ test("service worker updates wait for an explicit user activation request", asyn
   assert.match(pwaSource, /window\.location\.reload\(\)/);
   assert.match(pwaSource, /aria-live/);
   for (const language of ["bn", "en", "hi"]) assert.ok(pwaSource.includes(language), language + " update copy must be present");
+});
+
+
+test("a simulated v6 activation removes both legacy v4 and active v5 shell caches", async () => {
+  const source = await readFile(join(root, "service-worker.js"), "utf8");
+  const simulatedV6 = source.replace(
+    'const CACHE_NAME = "ban-ind-land-shell-v5";',
+    'const CACHE_NAME = "ban-ind-land-shell-v6";'
+  );
+  assert.notEqual(simulatedV6, source, "the simulated worker must use a new v6 cache name");
+
+  const handlers = {};
+  let names = [
+    "ban-ind-land-shell-v4",
+    "ban-ind-land-shell-v5",
+    "ban-ind-land-shell-v6",
+    "unrelated-application-cache"
+  ];
+  const deleted = [];
+  const self = {
+    registration: { scope: "https://example.test/" },
+    location: { origin: "https://example.test" },
+    clients: { claim: async () => {} },
+    addEventListener: (type, handler) => { handlers[type] = handler; },
+    skipWaiting: () => {}
+  };
+  const caches = {
+    keys: async () => [...names],
+    delete: async name => {
+      deleted.push(name);
+      names = names.filter(existing => existing !== name);
+      return true;
+    },
+    open: async () => ({ addAll: async () => {} })
+  };
+
+  runInNewContext(simulatedV6, { self, caches, URL });
+  assert.equal(typeof handlers.activate, "function", "the worker must register an activate handler");
+
+  let activation;
+  handlers.activate({ waitUntil: promise => { activation = promise; } });
+  await activation;
+
+  assert.deepEqual(deleted.sort(), ["ban-ind-land-shell-v4", "ban-ind-land-shell-v5"]);
+  assert.deepEqual(names.sort(), ["ban-ind-land-shell-v6", "unrelated-application-cache"]);
 });
