@@ -668,7 +668,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.equal(await page.evaluate(() => document.activeElement?.id), "tool-search",
     "Keyboard Tab should reach calculator search before calculator tabs");
   await page.keyboard.press("Tab");
-  const keyboardToolOrder = ["converter", "rectangle", "triangle", "quadrilateral", "ownership"];
+  const keyboardToolOrder = ["converter", "rectangle", "triangle", "quadrilateral", "ownership", "polygon", "perimeter", "rectPerimeter", "plotPrice", "mapScale", "circleArea", "trapezoidArea", "multiPlotArea"];
   for (let index = 0; index < keyboardToolOrder.length; index++) {
     const tool = keyboardToolOrder[index];
     const focusedTool = await page.evaluate(() => document.activeElement?.dataset.tool || "");
@@ -1169,6 +1169,71 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
         `Project-site asset failed on ${route}: ${asset} returned ${assetResponse.status()}`);
     }
   }
+
+  // Phase C: browser-automated accessibility regression on the complete calculator set.
+  // This supplements, but does not replace, physical keyboard and screen-reader sessions.
+  await page.goto(projectSite);
+  await page.locator("#tool-title").waitFor();
+
+  const skipLink = page.locator(".skip-link");
+  assert.equal(await skipLink.count(), 1, "Each landing page must expose one skip link");
+  assert.equal(await skipLink.getAttribute("href"), "#main-content");
+  await page.keyboard.press("Tab");
+  assert.equal(await skipLink.evaluate(el => el === document.activeElement),
+    true, "The first keyboard stop must be the skip link");
+  const skipBounds = await skipLink.boundingBox();
+  assert.ok(skipBounds && skipBounds.y >= 0 && skipBounds.y < 80,
+    "The focused skip link must become visible within the viewport");
+  await page.keyboard.press("Enter");
+  assert.equal(await page.evaluate(() => document.activeElement?.id), "main-content",
+    "Activating the skip link must move focus to main content");
+
+  await page.goto(projectSite);
+  await page.locator("#tool-title").waitFor();
+  const allToolIds = ["converter", "rectangle", "triangle", "quadrilateral", "ownership", "polygon",
+    "perimeter", "rectPerimeter", "plotPrice", "mapScale", "circleArea", "trapezoidArea", "multiPlotArea"];
+  for (const tool of allToolIds) {
+    const tab = page.locator(`.tool-tab[data-tool="${tool}"]`);
+    assert.ok((await tab.innerText()).trim().length > 0, `${tool} tab must have a visible accessible name`);
+    await tab.click();
+    const fields = await page.locator("#calculator-form input:not([type=hidden]), #calculator-form select").evaluateAll(controls =>
+      controls.map(control => ({
+        id: control.id,
+        label: Array.from(control.labels || []).map(label => label.textContent.trim()).join(" ").trim()
+      }))
+    );
+    assert.ok(fields.length > 0, `${tool} must expose calculator inputs`);
+    for (const field of fields) {
+      assert.ok(field.id && field.label.length > 0,
+        `${tool} field ${field.id || "(missing id)"} must have a visible associated label`);
+    }
+    const unnamedButtons = await page.locator("#calculator-form button").evaluateAll(buttons =>
+      buttons.filter(button => !(
+        (button.getAttribute("aria-label") || button.getAttribute("title") || button.innerText || "").trim()
+      )).map(button => button.outerHTML)
+    );
+    assert.deepEqual(unnamedButtons, [], `${tool} must not contain unnamed calculator buttons`);
+  }
+
+  // The opt-in local workspace must expose labels and names after activation.
+  await page.locator("#workspace-enable").click();
+  await page.locator("#workspace-panel:not([hidden])").waitFor();
+  const workspaceFields = await page.locator("#workspace-panel input:not([type=hidden])").evaluateAll(inputs =>
+    inputs.map(input => ({
+      id: input.id,
+      label: Array.from(input.labels || []).map(label => label.textContent.trim()).join(" ").trim()
+    }))
+  );
+  for (const field of workspaceFields) {
+    assert.ok(field.id && field.label.length > 0,
+      `Workspace field ${field.id || "(missing id)"} must have a visible associated label`);
+  }
+  const unnamedWorkspaceButtons = await page.locator("#workspace-panel button").evaluateAll(buttons =>
+    buttons.filter(button => !(
+      (button.getAttribute("aria-label") || button.getAttribute("title") || button.innerText || "").trim()
+    )).map(button => button.outerHTML)
+  );
+  assert.deepEqual(unnamedWorkspaceButtons, [], "Workspace actions must have accessible names");
 
   assert.deepEqual(pageErrors, []);
 });
