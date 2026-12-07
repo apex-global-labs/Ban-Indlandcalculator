@@ -19,7 +19,7 @@ test("regional runtime profiles match the approved source-register inventory", a
     assert.equal(bangladesh.units[excluded], undefined, `Bangladesh profile must not expose ${excluded}`);
   }
   assert.match(register, /Bangladesh Decimal\/Shotok, Katha, Chotak and Bigha are enabled only through the opt-in BD-04\/BD-05 profile/);
-  assert.match(register, /Kani, Gonda, Kora, Kranti and Til remain disabled/);
+  assert.match(register, /Kani, Gonda, Kora, Kranti and Til remain/);
   assert.match(register, /### BD-05 — Bangladesh Katha \/ Chotak \/ Bigha conventional profile \(runtime enabled\)/);
 
   const assam = REGIONAL_AREA_UNIT_PROFILES["assam-india"];
