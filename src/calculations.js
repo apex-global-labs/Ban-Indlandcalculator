@@ -474,7 +474,10 @@ export function aggregatePlotAreas(plotAreas) {
  */
 export function splitPolygonByLine(vertices, lineStart, lineEnd) {
   const originalArea = polygonArea(vertices);
-  const finitePoint = point => point && Number.isFinite(Number(point.x)) && Number.isFinite(Number(point.y));
+  const finiteCoordinate = value =>
+    (typeof value === "number" || (typeof value === "string" && value.trim() !== "")) &&
+    Number.isFinite(Number(value));
+  const finitePoint = point => point && finiteCoordinate(point.x) && finiteCoordinate(point.y);
   if (!finitePoint(lineStart) || !finitePoint(lineEnd)) {
     throw new Error("Cut line needs two finite coordinate points.");
   }
