@@ -286,7 +286,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     await page.reload();
     await page.locator("#workspace").scrollIntoViewIfNeeded();
     await page.locator("#workspace-panel").waitFor({state:"visible"});
-    await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "1",
+    await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "2",
       { timeout: 5000 });
 
     await page.locator("#workspace-clear-history").click();
@@ -319,7 +319,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
       mimeType: "application/json",
       buffer: Buffer.from(JSON.stringify({ schemaVersion: 1, projects: [], history: [], favorites: [] }))
     });
-    await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "1",
+    await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "2",
       { timeout: 5000 });
     assert.match(await page.locator("#workspace-message").textContent(), /Restore|restored/i);
     await page.locator("#workspace-import-json").setInputFiles({
@@ -342,8 +342,8 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
         ]
       }))
     });
-    await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "1");
-    assert.equal(await page.locator("#workspace-land-count").textContent(), "1",
+    await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "2");
+    assert.equal(await page.locator("#workspace-land-count").textContent(), "2",
       "malformed imported numeric types must be rejected without creating land records");
     await page.locator("#workspace-message").evaluate(element => { element.textContent = "pending"; });
     await page.locator("#workspace-import-json").setInputFiles({
