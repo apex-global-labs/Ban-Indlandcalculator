@@ -13,7 +13,7 @@ A Bengali-first, mobile-first land calculation web app for Bangladesh and India.
 - **PR #78 is an open follow-up**, not merged: it adds strict subdivision tree/geometry validation, same-area boundary editing and expanded report/backup tests. Do not treat it as deployed until exact-head checks and post-merge release pass.
 - **Release readiness remains partial:** physical-device/AT evidence on the current build, independent security/legal/privacy review and Search Console indexing are still open.
 
-The app has 13 calculator types with dedicated Bengali and English pages:
+The app has 13 calculator types with dedicated Bengali, English and Hindi pages:
 
 1. Area unit converter
 2. Rectangle area
@@ -86,6 +86,8 @@ For a local static preview, serve the project with an HTTP server; do not open E
 - [Documentation reconciliation and remaining gate plan](docs/DOCUMENTATION_RECONCILIATION_2026-12-06.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Calculator inventory](docs/CALCULATOR_INVENTORY.md)
+- [Calculator formula and edge-case audit](docs/CALCULATOR_FORMULA_AUDIT_2026-12-07.md)
+- [Seven-step release roadmap audit](docs/RELEASE_ROADMAP_AUDIT_2026-12-07.md)
 - [Performance baseline](docs/PERFORMANCE_BASELINE_2026-12-05.md)
 - [Regional unit source register](docs/REGIONAL_UNIT_SOURCES.md)
 
