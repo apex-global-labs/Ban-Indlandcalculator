@@ -1,3 +1,18 @@
+# Bangladesh regional profile update — 2026-12-07 (PR #66)
+
+PR #66 supersedes the earlier implementation-decision wording below for the current Bangladesh runtime profile:
+
+- Enabled only in an explicit opt-in **Bangladesh Decimal/Shotok** profile.
+- 1 Decimal / Shotok = 435.6 sq ft (approximately) = 40.468564224 m² using the existing exact sq-ft-to-m² conversion constant.
+- International units remain the default.
+- Bangladesh Katha, Bigha, Kani, Gonda, Kora, Kranti and Til remain disabled/not included in this profile. No nationwide traditional-unit chain is inferred.
+- Assam remains a separate jurisdiction-specific profile; its source conflict and deed/local-record caveat remain.
+- PR #66 source, arithmetic and browser tests plus post-merge live release evidence are recorded in [POST_PR66_PROJECT_RECONCILIATION_2026-12-07.md](POST_PR66_PROJECT_RECONCILIATION_2026-12-07.md) and [PR #66](https://github.com/apex-global-labs/Ban-Indlandcalculator/pull/66).
+
+This overlay controls current implementation status; the older source research and its limitations remain relevant.
+
+---
+
 # Regional land-unit source audit — 2026-12-06
 
 ## Scope and decision
