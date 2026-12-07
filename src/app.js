@@ -560,9 +560,9 @@ form.addEventListener("click",async event=>{
       showResult(`${t("partitionA")}: ${number(split.parts[0].area)} m² • ${t("partitionB")}: ${number(split.parts[1].area)} m²`,`${t("partitionTotal")}: ${number(split.originalArea)} m² • ${t("area")}: ${number(split.parts[0].area+split.parts[1].area)} m²`);
       const status=form.querySelector("#partition-status");if(status)status.textContent=t("partitionTotal")+": "+number(split.originalArea)+" m²";
     }catch(err){
+      invalidatePolygonResult();
       if(error)error.textContent=t("partitionInvalid");
       const status=form.querySelector("#partition-status");if(status)status.textContent=t("partitionInvalid");
-      invalidatePolygonResult();
     }
   }else if(action==="reset"){
     form.reset();
