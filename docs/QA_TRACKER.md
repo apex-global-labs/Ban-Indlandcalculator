@@ -649,3 +649,13 @@ A visual preview or successful ZIP creation is not sufficient evidence for a QA 
 - Technical deployment/SEO smoke is PASS for 32 routes. Search Console processing, indexing and organic performance remain NOT VERIFIED.
 - QA-011 provider/privacy/legal review and QA-004 regional-unit source approval remain open.
 - Weighted progress remains Core 24.5/60 (40.83%), Full Product Vision 24.5/100 (24.5%), Verified Release Gate 0 complete packages.
+
+
+## 2026-12-07 — Bangladesh conventional area-unit expansion
+
+- The Bangladesh opt-in area profile now includes Decimal/Shotok (435.6 sq ft), Katha (720 sq ft), Chotak (45 sq ft) and Bigha (14,400 sq ft = 20 Katha).
+- Factors are cross-checked against the Bangladesh Ministry of Land, Bangladesh Bank Weights & Measures appendix and Bangladesh Public Works Department Schedule of Rates.
+- Calculation tests cover each factor, inverse conversions, Bigha-to-Katha, Katha-to-Chotak and Acre-to-Shotok. Browser regression checks localized Bengali labels, profile isolation and end-to-end results.
+- Kani, Gonda, Kora, Kranti and Til remain intentionally unsupported because official source chains conflict or vary by locality. No guessed national factor is shipped.
+- The profile is opt-in; international defaults and the separate Assam profile are unchanged.
+- This is a conventional unit aid, not cadastral/legal certification. Match deeds, Khatian and local land records.
