@@ -1,7 +1,7 @@
 import { HINDI_WORKSPACE } from "./hindi-content.js";
 
 const DB_NAME = "ban-ind-land-workspace";
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 const ALLOWED_TOOLS = new Set(["converter","rectangle","triangle","quadrilateral","ownership","polygon","perimeter","rectPerimeter","plotPrice","mapScale","circleArea","trapezoidArea","multiPlotArea"]);
 let dbPromise;
 let enabled = false;
@@ -27,6 +27,7 @@ function openDatabase() {
       if (!db.objectStoreNames.contains("favorites")) db.createObjectStore("favorites", { keyPath: "id" });
       if (!db.objectStoreNames.contains("settings")) db.createObjectStore("settings", { keyPath: "key" });
       if (!db.objectStoreNames.contains("landRecords")) db.createObjectStore("landRecords", { keyPath: "id" });
+      if (!db.objectStoreNames.contains("subdivisions")) db.createObjectStore("subdivisions", { keyPath: "id" });
     };
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error || new Error("Could not open local workspace."));
@@ -319,8 +320,8 @@ async function exportCsv() {
 }
 
 async function exportJson() {
-  const [projects, history, favorites, landRecords] = await Promise.all([getAll("projects"), getAll("history"), getAll("favorites"), getAll("landRecords")]);
-  const backup = { schemaVersion: 2, exportedAt: new Date().toISOString(), projects, history, favorites, landRecords };
+  const [projects, history, favorites, landRecords, subdivisions] = await Promise.all([getAll("projects"), getAll("history"), getAll("favorites"), getAll("landRecords"), getAll("subdivisions")]);
+  const backup = { schemaVersion: 3, exportedAt: new Date().toISOString(), projects, history, favorites, landRecords, subdivisions };
   downloadFile("ban-ind-land-workspace-backup.json", JSON.stringify(backup, null, 2), "application/json");
   setStatus(tr("JSON Backup ডাউনলোড হয়েছে। নিরাপদ স্থানে রাখুন।","JSON backup downloaded. Keep it somewhere safe."));
 }
@@ -328,10 +329,10 @@ async function exportJson() {
 async function restoreJson(file) {
   if (file.size > 5 * 1024 * 1024) throw new Error(tr("Backup ফাইল ৫ MB-এর বেশি হতে পারবে না।","Backup file must be 5 MB or smaller."));
   const parsed = JSON.parse(await file.text());
-  if (!parsed || ![1, 2].includes(parsed.schemaVersion) || !Array.isArray(parsed.projects) || !Array.isArray(parsed.history) || !Array.isArray(parsed.favorites) || (parsed.schemaVersion === 2 && !Array.isArray(parsed.landRecords))) {
+  if (!parsed || ![1, 2, 3].includes(parsed.schemaVersion) || !Array.isArray(parsed.projects) || !Array.isArray(parsed.history) || !Array.isArray(parsed.favorites) || (parsed.schemaVersion >= 2 && !Array.isArray(parsed.landRecords)) || (parsed.schemaVersion >= 3 && !Array.isArray(parsed.subdivisions))) {
     throw new Error(tr("এটি সমর্থিত Ban-Ind Land Calculator Backup নয়।","This is not a supported Ban-Ind Land Calculator backup."));
   }
-  if (parsed.projects.length > 2000 || parsed.history.length > 5000 || parsed.favorites.length > 2000 || (parsed.landRecords?.length || 0) > 2000) {
+  if (parsed.projects.length > 2000 || parsed.history.length > 5000 || parsed.favorites.length > 2000 || (parsed.landRecords?.length || 0) > 2000 || (parsed.subdivisions?.length || 0) > 500) {
     throw new Error(tr("Backup-এ অনুমোদিত সীমার চেয়ে বেশি রেকর্ড আছে।","The backup contains more records than this workspace accepts."));
   }
   const idMap = new Map();
@@ -357,7 +358,11 @@ async function restoreJson(file) {
     if (!plainObject(source)) continue;
     try { await put("landRecords", makeLandRecord(source)); } catch { /* Skip malformed optional records without blocking valid backup data. */ }
   }
+  for (const source of parsed.subdivisions || []) {
+    try { await put("subdivisions", validateSubdivisionPlan(source, true)); } catch { /* Ignore malformed optional subdivision records while preserving valid backup data. */ }
+  }
   await renderDashboard();
+  await renderSubdivisions();
   setStatus(parsed.schemaVersion === 1 ? tr("পুরোনো JSON Backup সফলভাবে Restore হয়েছে।","Legacy JSON backup restored successfully.") : tr("Backup এই ব্রাউজারে Restore হয়েছে। আগের রেকর্ড রাখা হয়েছে।","Backup restored into this browser. Existing records were kept."));
 }
 
@@ -370,12 +375,133 @@ async function enableWorkspace() {
   setStatus(tr("Local Workspace চালু হয়েছে। তথ্য এই ব্রাউজারেই থাকবে।","Local workspace enabled. Data stays in this browser profile."));
 }
 
+
+let activeSubdivisionPlanId = null;
+let activeSubdivisionPlotId = null;
+const subdivisionId = () => id();
+function validateSubdivisionPlan(source, importing = false) {
+  if (!plainObject(source) || !Array.isArray(source.plots) || source.plots.length > 200) throw new Error("Invalid subdivision plan.");
+  const plots = source.plots.map(plot => {
+    if (!plainObject(plot) || typeof plot.id !== "string" || !Array.isArray(plot.vertices) || plot.vertices.length < 3 || plot.vertices.length > 12) throw new Error("Invalid subdivision plot.");
+    const vertices = plot.vertices.map(point => ({x:strictNumber(point?.x),y:strictNumber(point?.y)}));
+    if (vertices.some(point => !Number.isFinite(point.x) || !Number.isFinite(point.y))) throw new Error("Invalid subdivision coordinates.");
+    return {id:safeText(plot.id,80),label:safeText(plot.label,80),parentId:safeText(plot.parentId,80),children:Array.isArray(plot.children)?plot.children.filter(x=>typeof x==="string").slice(0,2):[],vertices,areaM2:strictNumber(plot.areaM2),createdAt:boundedTimestamp(plot.createdAt)};
+  });
+  const rootAreaM2=strictNumber(source.rootAreaM2);
+  const rootPlotId=safeText(source.rootPlotId,80);
+  const ids=new Set(plots.map(plot=>plot.id));
+  if(plots.some(plot=>!Number.isFinite(plot.areaM2)||plot.areaM2<=0)||!Number.isFinite(rootAreaM2)||rootAreaM2<=0||ids.size!==plots.length||!ids.has(rootPlotId)) throw new Error("Invalid subdivision area or plot identity.");
+  for(const plot of plots){
+    if(plot.children.length!==0&&plot.children.length!==2)throw new Error("Invalid subdivision tree.");
+    if(plot.children.some(childId=>!ids.has(childId)||plots.find(child=>child.id===childId)?.parentId!==plot.id))throw new Error("Invalid subdivision parent-child link.");
+  }
+  const leaves=plots.filter(plot=>plot.children.length===0);
+  const leafArea=leaves.reduce((sum,plot)=>sum+plot.areaM2,0);
+  if(Math.abs(leafArea-rootAreaM2)>Math.max(1e-7,rootAreaM2*1e-8))throw new Error("Subdivision area does not reconcile.");
+  const cuts=Array.isArray(source.cuts)?source.cuts.map(cut=>({id:safeText(cut?.id,80),parentPlotId:safeText(cut?.parentPlotId,80),start:{x:strictNumber(cut?.start?.x),y:strictNumber(cut?.start?.y)},end:{x:strictNumber(cut?.end?.x),y:strictNumber(cut?.end?.y)},childIds:Array.isArray(cut?.childIds)?cut.childIds.filter(x=>typeof x==="string").slice(0,2):[],createdAt:boundedTimestamp(cut?.createdAt)})):[];
+  if(cuts.length>199||cuts.some(cut=>!ids.has(cut.parentPlotId)||!Number.isFinite(cut.start.x)||!Number.isFinite(cut.start.y)||!Number.isFinite(cut.end.x)||!Number.isFinite(cut.end.y)||cut.childIds.length!==2||cut.childIds.some(child=>!ids.has(child))))throw new Error("Invalid subdivision cut history.");
+  return {id:importing?subdivisionId():safeText(source.id,80),name:safeText(source.name,120)||"Subdivision plan",rootAreaM2,rootPlotId,plots,cuts,createdAt:boundedTimestamp(source.createdAt),updatedAt:Date.now()};
+}
+function subdivisionSection() {
+  let section = byId("workspace-subdivisions");
+  if (section) return section;
+  section = document.createElement("section");
+  section.id = "workspace-subdivisions";
+  section.className = "workspace-land-dashboard";
+  const heading = document.createElement("h3");
+  heading.textContent = tr("জমি ভাগের পরিকল্পনা","Subdivision plans");
+  const intro = document.createElement("p");
+  intro.className = "workspace-intro";
+  intro.textContent = tr("প্রতিটি ভাগ স্থানীয়ভাবে সংরক্ষণ করুন; কোনো অংশ খুলে আবার ভাগ করলে ধাপভিত্তিক নকশা তৈরি হবে।","Plans are stored locally. Load any plot and split it again to build a multi-stage subdivision.");
+  const nameLabel = document.createElement("label");
+  nameLabel.htmlFor = "workspace-subdivision-name";
+  nameLabel.textContent = tr("পরিকল্পনার নাম","Plan name");
+  const nameInput = document.createElement("input");
+  nameInput.id = "workspace-subdivision-name";
+  nameInput.maxLength = 120;
+  nameInput.placeholder = tr("যেমন: উত্তর পাশের জমি ভাগ","e.g. North plot division");
+  const list = document.createElement("div");
+  list.id = "workspace-subdivision-list";
+  section.append(heading,intro,nameLabel,nameInput,list);
+  byId("workspace-panel").append(section);
+  return section;
+}
+async function renderSubdivisions() {
+  const container = byId("workspace-subdivision-list");
+  if (!container) return;
+  const plans = await getAll("subdivisions");
+  plans.sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+  container.replaceChildren();
+  if (!plans.length) {
+    const empty=document.createElement("p");empty.className="workspace-empty";
+    empty.textContent=tr("এখনো কোনো ভাগের পরিকল্পনা নেই। Polygon Designer-এ প্রথম বৈধ ভাগ তৈরি করুন।","No subdivision plans yet. Create a valid first split in the Polygon Designer.");
+    container.append(empty);return;
+  }
+  for (const plan of plans) {
+    const article=document.createElement("article");article.className="workspace-subdivision-plan";
+    const title=document.createElement("h4");title.textContent=plan.name;
+    const summary=document.createElement("p");summary.textContent=tr("মূল ক্ষেত্রফল: ","Original area: ")+formatArea(plan.rootAreaM2)+" m² · "+tr("অংশ: ","Plots: ")+plan.plots.length;
+    article.append(title,summary);
+    for (const plot of plan.plots) {
+      const row=document.createElement("div");row.className="workspace-subdivision-plot";
+      const textNode=document.createElement("span");
+      const isSplit=plot.children.length===2;
+      textNode.textContent=(plot.label||tr("প্লট","Plot"))+" · "+formatArea(plot.areaM2)+" m²"+(isSplit?" · "+tr("আর ভাগ করা হয়েছে","split"):"");
+      row.append(textNode);
+      if (!isSplit) row.append(makeButton(tr("নকশায় খুলুন","Load in designer"),()=>{
+        activeSubdivisionPlanId=plan.id;activeSubdivisionPlotId=plot.id;
+        const inputs={};
+        plot.vertices.forEach((point,index)=>{inputs["x"+(index+1)]=String(point.x);inputs["y"+(index+1)]=String(point.y);});
+        window.dispatchEvent(new CustomEvent("landcalc:restore",{detail:{tool:"polygon",inputs}}));
+        setStatus(tr("নির্বাচিত অংশ Polygon Designer-এ খোলা হয়েছে। আবার ভাগ করলে এই পরিকল্পনায় নতুন ধাপ যোগ হবে।","Plot loaded in Polygon Designer. The next split will be added as another stage to this plan."));
+      }));
+      article.append(row);
+    }
+    article.append(makeButton(tr("পরিকল্পনা মুছুন","Delete plan"),async()=>{
+      if(!window.confirm(tr("এই ভাগের সম্পূর্ণ পরিকল্পনা মুছবেন?","Delete this entire subdivision plan?")))return;
+      await remove("subdivisions",plan.id);
+      if(activeSubdivisionPlanId===plan.id){activeSubdivisionPlanId=null;activeSubdivisionPlotId=null;}
+      await renderSubdivisions();
+      setStatus(tr("ভাগের পরিকল্পনা মুছে ফেলা হয়েছে।","Subdivision plan deleted."));
+    }));
+    container.append(article);
+  }
+}
+async function saveSubdivision(event) {
+  if(!enabled)return;
+  const detail=event.detail||{};
+  if(!Array.isArray(detail.vertices)||!Array.isArray(detail.parts)||detail.parts.length!==2)return;
+  let plan=activeSubdivisionPlanId?await get("subdivisions",activeSubdivisionPlanId):null;
+  if(!plan){
+    const rootId=subdivisionId();
+    plan={id:subdivisionId(),name:safeText(byId("workspace-subdivision-name")?.value,120)||tr("নতুন জমি ভাগ","New subdivision"),rootAreaM2:detail.originalArea,rootPlotId:rootId,plots:[{id:rootId,label:tr("মূল জমি","Original plot"),parentId:"",children:[],vertices:detail.vertices,areaM2:detail.originalArea,createdAt:Date.now()}],cuts:[],createdAt:Date.now(),updatedAt:Date.now()};
+    activeSubdivisionPlanId=plan.id;activeSubdivisionPlotId=rootId;
+  }
+  const parent=plan.plots.find(plot=>plot.id===activeSubdivisionPlotId)||plan.plots.find(plot=>plot.id===plan.rootPlotId);
+  if(!parent||parent.children.length===2){activeSubdivisionPlanId=null;activeSubdivisionPlotId=null;return saveSubdivision(event);}
+  const childIds=detail.parts.map(()=>subdivisionId());
+  parent.children=childIds;
+  plan.cuts=Array.isArray(plan.cuts)?plan.cuts:[];
+  plan.cuts.push({id:subdivisionId(),parentPlotId:parent.id,start:detail.lineStart,end:detail.lineEnd,childIds,createdAt:Date.now()});
+  detail.parts.forEach((part,index)=>plan.plots.push({id:childIds[index],label:tr("প্লট","Plot")+" "+(plan.plots.length+1),parentId:parent.id,children:[],vertices:part.vertices,areaM2:part.area,createdAt:Date.now()}));
+  const leafArea=plan.plots.filter(plot=>plot.children.length===0).reduce((sum,plot)=>sum+plot.areaM2,0);
+  if(Math.abs(leafArea-plan.rootAreaM2)>Math.max(1e-7,plan.rootAreaM2*1e-8))throw new Error("Subdivision area reconciliation failed.");
+  plan.updatedAt=Date.now();
+  plan=validateSubdivisionPlan(plan);
+  await put("subdivisions",plan);
+  activeSubdivisionPlotId=null;
+  await renderSubdivisions();
+  setStatus(tr("নতুন ভাগ এই পরিকল্পনায় সংরক্ষিত হয়েছে।","New subdivision stage saved to this plan."));
+}
+
 async function initWorkspace() {
   lastResult = window.__landcalcLastResult || lastResult;
   const root = byId("workspace");
   const cachedReportButton = byId("workspace-export-report");
+  if (byId("workspace-panel")) subdivisionSection();
   if (lastResult && cachedReportButton) cachedReportButton.disabled = false;
   if (!root) return;
+  window.addEventListener("landcalc:partition", event => saveSubdivision(event).catch(error=>setStatus(error.message,true)));
   window.addEventListener("landcalc:result", async event => {
     lastResult = event.detail;
     const reportButton = byId("workspace-export-report");
@@ -455,6 +581,7 @@ async function initWorkspace() {
       byId("workspace-enable").hidden = true;
       byId("workspace-panel").hidden = false;
       await renderDashboard();
+      await renderSubdivisions();
     }
   } catch (error) {
     byId("workspace-enable").disabled = true;
