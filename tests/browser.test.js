@@ -356,11 +356,27 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   await page.locator("#result-value").waitFor();
   assert.match(await page.locator("#result-value").innerText(), /৪,০৪৬\.৮৫৬৪/);
 
-  // Bangladesh regional units stay disabled until conflicting official chains are resolved.
-  assert.equal(await page.locator('#field-profile option[value="bangladesh-standard"]').count(), 0);
+  // Bangladesh profile is explicitly scoped to Decimal/Shotok only; unresolved local chains stay excluded.
+  await page.locator("#field-profile").selectOption("bangladesh-decimal");
+  assert.match(await page.locator("#unit-profile-note").innerText(), /শুধু Decimal ও Shotok/);
+  assert.equal(await page.locator("#unit-profile-note a").getAttribute("href"), "https://minland.gov.bd/pages/static-pages/694032ae35ce18e1c0560717");
+  await page.locator("#field-amount").fill("1");
+  await page.locator("#field-from").selectOption("decimal");
+  await page.locator("#field-to").selectOption("sqft");
+  await page.locator("#calculator-form button[type=submit]").click();
+  assert.match(await page.locator("#result-value").innerText(), /৪৩৫\.৬/);
+  assert.match(await page.locator("#result-detail").innerText(), /Bangladesh \(Decimal\/Shotok only\)/);
+  await page.locator("#field-from").selectOption("shotok");
+  await page.locator("#calculator-form button[type=submit]").click();
+  assert.match(await page.locator("#result-value").innerText(), /৪৩৫\.৬/);
+  for (const unit of ["katha", "bigha", "kani", "gonda", "kora", "kranti", "til"]) {
+    assert.equal(await page.locator("#field-from option[value=" + unit + "]").count(), 0, unit + " must remain unavailable without a validated Bangladesh locality profile");
+  }
+
+  // International remains isolated from all regional aliases.
   await page.locator("#field-profile").selectOption("international");
-  for (const unit of ["decimal", "kani", "gonda", "kora", "kranti", "til"]) {
-    assert.equal(await page.locator("#field-from option[value=" + unit + "]").count(), 0, unit + " must remain unavailable without an approved jurisdiction profile");
+  for (const unit of ["decimal", "shotok", "katha", "bigha", "lessa"]) {
+    assert.equal(await page.locator("#field-from option[value=" + unit + "]").count(), 0, unit + " must not leak into international units");
   }
 
   // Assam profile is opt-in, jurisdiction-labelled, and never leaks into the international list.
