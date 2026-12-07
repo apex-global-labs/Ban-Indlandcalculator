@@ -44,8 +44,8 @@ These checks run through the existing Core CI browser matrix; no duplicate engin
 | Work item | Status | Evidence |
 |---|---|---|
 | Existing automated accessibility regression inventory | AUDITED | Existing `tests/browser.test.js`, `tests/release-accessibility.test.js`, `tests/plot-designer-interaction.test.js` |
-| Phase C new browser assertions | IN PROGRESS | Branch `qa/phase-c-accessibility-manual-qa`; exact-head CI pending |
-| Existing reduced-motion, validation and focus regression | PRESENT | Existing browser tests; exact current-main CI to be confirmed |
+| Phase C new browser assertions | PASS | Exact-head Core CI run [47845473957](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47845473957) completed successfully |
+| Existing reduced-motion, validation and focus regression | PASS (automated suite) | Included in the exact-head Core CI browser matrix [47845473957](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47845473957) |
 | Physical Android/iPhone checklist on current app SHA | NOT VERIFIED | Requires actual device sessions and recorded versions/routes |
 | Hardware keyboard-only checklist on current app SHA | NOT VERIFIED | Requires physical keyboard session |
 | NVDA + Windows/browser announcement checks on current app SHA | NOT VERIFIED | Requires actual NVDA session and announcement observations |
@@ -71,4 +71,4 @@ Do not infer every checklist row passed from a general “all tests passed” st
 - No calculator formula, regional factor, production runtime or service-worker behavior is changed by this Phase C test/documentation batch.
 - No deployment is required for this test/documentation-only work; the application release SHA remains PR #73.
 - No weighted implementation points are awarded for audit documentation or test additions alone.
-- Phase C is **not complete** until exact-head CI passes and the required current-build manual evidence is recorded. The physical/assistive-technology sessions are the remaining closure gate.
+- **Automated Phase C scope: PASS. Overall manual accessibility acceptance: OPEN.** The physical-device, hardware-keyboard, NVDA/VoiceOver and 200%/400% zoom sessions remain the closure gate; they cannot be inferred from CI or emulation.
