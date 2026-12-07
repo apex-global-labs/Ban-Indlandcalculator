@@ -3,8 +3,8 @@
 **Project:** Ban-Ind Land Calculator Pro  
 **Maintainer:** Mohsin Islam Tushar  
 **Repository:** https://github.com/apex-global-labs/Ban-Indlandcalculator  
-**Plan status:** Draft  
-**Updated:** 2026-12-04
+**Plan status:** Active implementation and release acceptance  
+**Updated:** 2026-12-07
 
 ## Mission
 Build a trustworthy, mobile-first land calculation product for Bangladesh and India. Accuracy, clarity, privacy, and usability take priority over feature count.
