@@ -1,6 +1,7 @@
 # Authoritative current release state — 2026-12-07 (PR #72 / PR #73)
 
-**Current main SHA:** `f00d2949fa21899bb9a1b375665e6b2353d0b043`  
+**Current main SHA:** `eeb852dd5a50adc98768e1bf511b138de7c657bf` (PR #80 documentation reconciliation).  
+**Latest application release SHA:** `f00d2949fa21899bb9a1b375665e6b2353d0b043` (PR #73).  
 **Latest application merge:** PR #73, merge commit `f00d2949fa21899bb9a1b375665e6b2353d0b043`  
 **Production URL:** https://apex-global-labs.github.io/Ban-Indlandcalculator/
 
@@ -10,6 +11,8 @@
 - The current `main` service worker source declares `ban-ind-land-shell-v4`. The user independently tested the deployed live site on 2026-12-07 and confirmed Bengali unit selection and an actual conversion work correctly: **USER-REPORTED VERIFIED PASS**. The assistant did not independently witness this session; device/browser metadata was not supplied.
 - Bangladesh profile is opt-in; International remains default and Assam remains a separate jurisdiction profile. Kani, Gonda/Ganda, Kora/Kara, Kranti and Til remain excluded because source chains conflict or are locality-dependent. Users must match deeds, Khatian and local land records; this calculator is not survey/legal certification.
 - Weighted progress remains Core 29.5/60 (49.17%), Advanced 26.5/30 (88.33%), Full Product Vision 56/100 (56.00%), Future 0/10, four complete weighted packages. PR #72 adds feature scope already represented by the regional-unit partial-credit assessment; PR #73 is cache/QA maintenance. No extra weighted points are awarded by PR #73 or this documentation reconciliation.
+- PR #80 documentation reconciliation merged as `eeb852dd5a50adc98768e1bf511b138de7c657bf`; its exact-head three-browser CI passed. Post-merge Core CI is running; this docs-only merge does not change the deployed application SHA.  
+- Phase C is being executed as an Accessibility & Manual QA workstream based on the existing manual acceptance roadmap; no earlier repository document assigned a separate formal Phase C label.  
 - Phase A interactive live conversion acceptance is closed at user-reported evidence level. Phase B Android PWA acceptance PWA-01–04 is USER-REPORTED PASS (2026-12-07): the user reports installation, online launch, offline launch and offline calculation passed. Not independently witnessed; device metadata was not captured. PWA-05/06 remain unreported and PWA-07–11 remain open (newer-worker release needed for update lifecycle); automated coverage is recorded in `tests/pwa.test.js` and three-browser CI. Detailed checklist rows, independent security and qualified legal/privacy review, Search Console/indexing verification, and further regional source validation remain open.
 
 This checkpoint supersedes earlier current-state overlays below; historical records remain for traceability.
