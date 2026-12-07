@@ -1,3 +1,12 @@
+## Release acceptance update — 2026-12-07 (PR #73)
+
+- User independently reports that the deployed live site was tested and Bengali unit selection plus an actual conversion both work correctly: **USER-REPORTED VERIFIED PASS**.
+- This closes the Phase A interactive live smoke item at user-reported evidence level. It is not an independently witnessed browser/device test; no device, OS, browser version or detailed checklist metadata was captured.
+- PR #73 exact-head Core CI [47786863023](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47786863023), dependency audit [47786863094](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47786863094), Lighthouse [47786863124](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47786863124), post-merge Core CI [47788567770](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47788567770), and Pages release [47788567556](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47788567556) remain the release evidence.
+- **No weighted implementation points are added** for user acceptance or documentation reconciliation. Core 29.5/60, Advanced 26.5/30, Full Product Vision 56/100, Future 0/10 remain unchanged pending new implementation evidence.
+
+---
+
 # Latest weighted progress — 2026-12-07 (post PR #68 / PR #69)
 
 - **Core:** 29.5 / 60 = **49.17%**.
