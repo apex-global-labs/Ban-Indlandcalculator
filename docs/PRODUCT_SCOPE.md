@@ -1,10 +1,20 @@
 # Ban-Ind Land Calculator Pro — Product Scope
 
-**Document status:** Draft for product planning  
+**Document status:** Active scope baseline with implementation evidence  
 **Scope model:** Core → Advanced → Future  
 **Repository:** https://github.com/apex-global-labs/Ban-Indlandcalculator  
 **Maintainer:** Mohsin Islam Tushar  
-**Last updated:** 2026-12-04
+**Last updated:** 2026-12-07
+
+## Current implementation snapshot — 2026-12-07
+
+- 13 calculator experiences have Bengali, English and Hindi calculator routes.
+- PR #75–#77 implement 2D plot partition, multi-stage subdivision/local IndexedDB Workspace, and Bengali/English/Hindi subdivision HTML reports with SVG and Print / Save PDF.
+- My Land Dashboard, project/history/favorites, land records, CSV/JSON backup/restore, 3D preview and PWA shell/offline fallback are implemented.
+- Generated sitemap and live smoke currently verify 50 indexable URLs.
+- Bangladesh and Assam profiles are separate, opt-in conventions. No generic India-wide unit factor or unsupported local Kani/Gonda/Kora/Kranti/Til chain is enabled.
+- PR #78 is an open follow-up for stronger subdivision geometry/data integrity and same-area boundary editing; it is not part of main until merged/deployed.
+- Current-build physical/AT evidence, independent security/legal/privacy review and Search Console indexing remain external acceptance gates. Future scope remains research, not a release promise.
 
 ## 1. Product vision
 
@@ -154,7 +164,7 @@ Use only these evidence-based statuses in project tracking:
 
 A feature is not complete merely because a design, ZIP, or code draft exists.
 
-## 12. Initial scope status
+## 12. Initial scope status — historical snapshot (2026-12-04)
 
 | Area | Tier | Status |
 |---|---|---|
