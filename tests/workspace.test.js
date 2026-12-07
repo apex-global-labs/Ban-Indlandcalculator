@@ -138,12 +138,17 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     assert.equal(await reportPreview.evaluate(() => window.__printInvoked),true,"subdivision report must expose Print / Save PDF");
     await reportPreview.close();
     await page.locator("#language-toggle").click();
+    await page.waitForFunction(() => document.documentElement.lang === "en");
+    await page.locator("#language-toggle").click();
+    await page.waitForFunction(() => document.documentElement.lang === "hi");
     const hindiReportPromise=page.waitForEvent("download");
     await page.locator(".workspace-subdivision-plan").first().locator("button").nth(3).click();
     const hindiReportDownload=await hindiReportPromise;
     const hindiReportHtml=await readFile(await hindiReportDownload.path(),"utf8");
     assert.match(hindiReportHtml,/भूमि विभाजन की पूर्ण रिपोर्ट/);
     assert.match(hindiReportHtml,/क्षेत्रफल मिलान/);
+    await page.locator("#language-toggle").click();
+    await page.waitForFunction(() => document.documentElement.lang === "bn");
 
 
 
