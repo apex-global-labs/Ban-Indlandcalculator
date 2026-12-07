@@ -68,6 +68,10 @@ test("opt-in workspace uses browser-local IndexedDB only and does not transmit p
   const privacy = await readFile(join(root, "privacy.html"), "utf8");
   assert.ok(privacy.includes("IndexedDB"));
   assert.ok(privacy.includes("JSON Backup"));
+  assert.match(privacy, /Site data\/Storage/);
+  assert.match(privacy, /clear this site's storage\/site data/i);
+  const hindiPrivacy = await readFile(join(root, "hi/privacy.html"), "utf8");
+  assert.match(hindiPrivacy, /Site data\/Storage/);
 });
 
 test("PWA caches only same-origin public assets and does not persist calculator inputs", async () => {
@@ -103,4 +107,26 @@ test("privacy policy discloses GitHub Pages IP logging and Google Fonts requests
   for (const phrase of ["गोपनीयता नीति", "IndexedDB", "GitHub Pages", "IP पता", "Google Fonts", "Google की गोपनीयता नीति", "ऑफ़लाइन", "एनालिटिक्स"]) assert.ok(hindiPrivacy.includes(phrase), `Hindi privacy policy must disclose ${phrase}`);
   assert.match(hindiPrivacy, /docs\.github\.com\/en\/pages\/getting-started-with-github-pages\/what-is-github-pages/);
   assert.match(hindiPrivacy, /developers\.google\.com\/fonts\/faq/);
+});
+
+
+test("dependency security workflow uses a reproducible install, retains audit evidence and blocks vulnerabilities", async () => {
+  const workflow = await readFile(join(root, ".github/workflows/dependency-security.yml"), "utf8");
+  assert.match(workflow, /npm ci/);
+  assert.match(workflow, /npm audit --json/);
+  assert.match(workflow, /npm-audit\.json/);
+  assert.match(workflow, /npm-audit-summary\.json/);
+  assert.match(workflow, /if: always\(\)/);
+  assert.match(workflow, /summary\.vulnerabilities\.total > 0/);
+  assert.match(workflow, /exit 1/);
+  assert.match(workflow, /\.github\/workflows\/dependency-security\.yml/);
+});
+
+test("workspace import rejects coercive numeric types and bounds imported timestamps", async () => {
+  const source = await readFile(join(root, "src/workspace.js"), "utf8");
+  assert.match(source, /const strictNumber = value =>/);
+  assert.match(source, /typeof value === "number" \|\| typeof value === "string" && value\.trim\(\) !== ""/);
+  assert.match(source, /Math\.abs\(value\) <= 8\.64e15/);
+  assert.match(source, /createdAt: boundedTimestamp\(source\.createdAt\)/);
+  assert.match(source, /record\.createdAt = boundedTimestamp\(source\.createdAt\)/);
 });

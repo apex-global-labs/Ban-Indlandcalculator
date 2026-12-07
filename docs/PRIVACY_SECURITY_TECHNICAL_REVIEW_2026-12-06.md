@@ -1,96 +1,68 @@
 # Privacy and Security Technical Review — 2026-12-06
 
 **Repository:** apex-global-labs/Ban-Indlandcalculator  
-**Review base:** application and provider documentation reviewed; PR #44 merged and deployed at main `dce87dce3f2815cdc08abfbf1c4295bb66e8b2ef`  
-**Review type:** source-based technical review; not a penetration test, provider audit, or legal opinion  
-**Status:** source review and public provider-documentation assessment completed; PR #44 bilingual privacy disclosures are deployed and automated assertions pass. Dependency reproducibility, external security assurance and qualified legal review remain open. Overall Gate A remains **PARTIAL / NOT VERIFIED** Overall Gate A remains **PARTIAL / NOT VERIFIED**
+**Candidate branch:** `feat/pwa-update-lifecycle-security-audit`  
+**Review type:** source-based technical review and automated regression design  
+**Status:** PARTIAL / NOT VERIFIED. Candidate implementation and tests are committed, but exact-head CI and the fresh dependency audit have not yet passed. This is not a penetration test, provider audit, privacy certification, or legal opinion.
 
-## 1. Executive result
+## 1. Current repository and dependency controls
 
-The current application is a static GitHub Pages site. The reviewed application source has no application API, account system, analytics SDK, advertising tracker, or code path that sends calculator inputs or workspace records to an application backend. The optional workspace uses IndexedDB in the current browser profile. The service worker caches public same-origin GET resources for offline use.
+- `package-lock.json` is committed and the project uses `npm ci` in CI.
+- The direct development dependency is Playwright; the lockfile currently resolves Playwright and Playwright Core to version 1.65.2.
+- `.github/workflows/dependency-security.yml` performs a clean lockfile install, retains the full `npm audit --json` output plus a summary artifact, and fails the workflow on audit errors or any reported vulnerability.
+- The workflow runs on pull requests and main pushes that change package manifests/lockfiles or the workflow itself, and supports manual dispatch.
+- A fresh audit for this candidate SHA is pending. Do not infer zero vulnerabilities from the lockfile or an earlier audit snapshot.
 
-There is one explicit third-party frontend dependency: Bengali font CSS/font files from Google Fonts. The website also links users to GitHub Issues for public feedback. Public provider documentation has now been reviewed: GitHub Pages states that visitor IP addresses are logged and stored for security; GitHub's general privacy statement describes additional service-usage and website-usage data and purpose-dependent retention. Google says its Fonts API does not use cookies or use API request data to create end-user profiles or advertising, while its servers necessarily receive the requests (including IP routing information). These are provider statements, not an inspection of provider infrastructure, site-specific logs, or a legal determination.
+## 2. Data-flow findings
 
-This report records what the source does and does not establish. It does not certify the website as secure, determine provider data retention, or establish legal compliance.
-
-## 2. Source paths inspected
-
-- `index.html`, `privacy.html`, `contact.html`, `about.html`, `disclaimer.html`
-- `src/app.js`, `pages.js`
-- `src/workspace.js`
-- `src/pwa.js`, `service-worker.js`
-- `tests/privacy-boundary.test.js`, relevant browser tests
-- `package.json`
-
-## 3. Data-flow findings
-
-| Data/action | Observed behavior | Assessment |
+| Data/action | Current source behavior | Scope and limitation |
 |---|---|---|
-| Calculator form inputs and results | Calculations run in the browser through the local calculation module; no application API submission was found in the reviewed runtime | Source-level PASS, limited to reviewed code |
-| Clipboard | Result text is written only after the user activates the enabled copy action and Clipboard API availability is checked | User-initiated browser capability |
-| Local Workspace | IndexedDB stores projects, history, favorites and a workspace-enabled setting; records are written only when the user enables the workspace or invokes workspace actions | Local browser storage; opt-in data feature |
-| IndexedDB initialization | The workspace module opens the database at page startup to read the enabled setting; this may create an empty database/store shell before the user enables saving | Disclose accurately; no project/history record is written solely by this initialization |
-| JSON restore | Reads only a user-selected JSON file; checks schema, file size (5 MB), record-count limits and allowed calculator IDs; reconstructs records using bounded text/input fields | Input validation exists; no independent fuzz/security test performed in this review |
-| CSV/JSON export and Print/PDF | Generated in the browser after user activation; files are downloaded locally or passed to the browser print dialog | User-initiated export; user controls where downloaded files are kept |
-| PWA cache | Service worker handles GET requests only, limits interception to same-origin URLs under its registration base path, and caches public pages/assets; no calculator form or IndexedDB workspace records are intentionally placed in Cache Storage | Source-level PASS for inspected service-worker scope |
-| Google Fonts | Mobile stylesheet preload references `fonts.googleapis.com`; the no-JavaScript fallback also references Google Fonts; font files may load from `fonts.gstatic.com` | Provider documentation reviewed; IP/request transmission disclosed; Google states no API cookies and no profile/ad use of API request data; not independently audited |
-| Feedback | Contact page links to the repository's GitHub Issues page and warns that reports may be public | Users must not submit personal land records or sensitive details |
-| Analytics, ads, cookies | No first-party analytics/ad SDK, account system or cookie tracking was found in the reviewed public-page/runtime source | Scoped source finding only; not a provider-side statement |
+| Calculator inputs/results | Calculations run locally in browser modules | No app backend submission path was found in the reviewed source; this is not a provider-infrastructure claim |
+| Workspace | User-enabled IndexedDB stores projects, history, favorites, settings and land records | Local to the browser profile; users should avoid shared devices and keep backups secure |
+| Workspace initialization | Database open/read path can initialize the IndexedDB database before saving is enabled | No project/history record is written solely by checking the enabled setting |
+| JSON restore | User-selected JSON only; 5 MB file limit, per-collection record limits, supported schema versions and allowlisted tool IDs | Numeric land fields now reject booleans, arrays and empty strings; imported timestamps are bounded to valid JavaScript Date range; browser regression is pending |
+| CSV export | User-triggered local download; formula-prefix characters are prefixed to reduce spreadsheet formula injection | Continue testing new exported fields and spreadsheet import behavior |
+| HTML report | User-provided text is escaped before insertion into standalone report markup | Regression coverage exists; future HTML sinks require the same contextual encoding |
+| PWA cache | Same-origin GET requests under the worker scope; public shell assets only | No workspace database records or calculator form values are intentionally placed in Cache Storage |
+| PWA update | New worker waits for explicit user activation; page reload is triggered after controller change only when the user requested update | Candidate browser regression is pending |
+| Google Fonts | Public pages request Google Fonts CSS/font resources | Third-party request and provider handling are disclosed in privacy pages; requests necessarily expose network metadata to provider |
+| Feedback | GitHub Issues is linked as the public feedback channel | Users are warned not to submit personal land records or sensitive information |
 
-## 4. Existing safeguards and tests
+## 3. Security safeguards and regression coverage
 
-- `tests/privacy-boundary.test.js` checks reviewed app/page runtime files for selected network, tracking, persistent-storage, cookie and device-location APIs.
-- It checks public-page script sources remain first-party and the Google Fonts dependency remains explicit.
-- It checks clipboard access is tied to the enabled copy action.
-- It checks workspace IndexedDB use and the absence of selected network APIs in the workspace module.
-- It checks service-worker same-origin/public-resource boundaries and selected persistence APIs.
-- Existing browser regression exercises workspace save/restore/export and public trust-page content.
-- Workspace rendering uses DOM `textContent` for user-controlled names/results rather than inserting those values as HTML.
+- `tests/privacy-boundary.test.js` checks selected runtime modules for unexpected network, tracking, cookie, geolocation and persistent-storage APIs; checks public page script sources; and checks local Workspace and PWA boundaries.
+- Workspace import validates schema versions, file size, record counts, supported calculator IDs, object shapes, and bounded text/input fields.
+- Imported land-record area/share values now require numbers or non-empty numeric strings; boolean/array coercion is rejected.
+- Imported project and history timestamps outside the JavaScript Date range are replaced with a safe current timestamp; a regression test covers the history-import path.
+- CSV export neutralizes cells beginning with formula-trigger characters.
+- Bengali, English and Hindi privacy pages explain that clearing this site's browser storage/site data removes local Workspace data; exact menu labels vary by browser.
+- Standalone report output escapes user-controlled strings.
+- Workspace browser tests cover local save/restore, CSV/JSON export, report generation, ownership validation and malformed imported land records.
+- PWA tests cover precache/offline navigation, isolated cache versioning, waiting-worker notification, user-controlled activation and post-activation reload.
 
-These are targeted regression guards, not a complete static-analysis suite, dependency vulnerability audit, penetration test, or WCAG/security certification. The PR #43 release workflow's `npm install --no-package-lock` output reported 0 vulnerabilities for its then-resolved three-package dependency tree; this is a point-in-time npm audit result, not a lockfile-backed reproducible SCA report. The repository has no committed `package-lock.json`, uses a semver range for Playwright, and the listed workflow directory has no dedicated Dependabot, CodeQL or SCA workflow. Dependency reproducibility and continuous alert coverage remain open.
+These are targeted source and browser regression checks, not a full static-analysis suite, fuzzing campaign, penetration test, or security certification. Exact-head CI for the candidate branch remains required.
 
-## 5. Findings and required follow-up
+## 4. Provider and privacy limitations
 
-### F-01 — Third-party font request
-**Status: Provider documentation reviewed; request remains enabled and disclosed.** The site requests Bengali font CSS from `fonts.googleapis.com` on the mobile stylesheet path and has a Google Fonts no-JavaScript fallback; font files may be served from `fonts.gstatic.com`. Google's published FAQ says the API is unauthenticated and does not use cookies; Google's public statement says it does not use Google Fonts API data to create end-user profiles or for advertising. Google also acknowledges that its servers necessarily receive IP addresses to deliver font responses. The Privacy page now states this accurately in Bengali and English and links to the provider documentation. The project owner still needs to decide whether to retain this third-party dependency or self-host properly licensed font files; no runtime change was made.
+The public privacy pages disclose:
+- GitHub Pages visitor IP logging as described in GitHub's public documentation.
+- Google Fonts requests and links to Google's published Fonts FAQ.
+- Browser-local IndexedDB Workspace storage and local JSON/CSV/report exports.
+- The public nature of GitHub Issues feedback.
 
-### F-02 — Hosting and provider logs
-**Status: Public provider documentation reviewed; site-specific logs and retention not independently verified.** GitHub's current GitHub Pages documentation explicitly says visitor IP addresses are logged and stored for security purposes, whether or not the visitor is signed in. GitHub's General Privacy Statement (effective 27 April 2026) describes processing IP addresses, device/session information, request dates/times, and website usage such as pages viewed and links clicked. Its retention section says retention depends on purpose and legal obligations; it does not give this project a fixed, site-specific log-retention duration. The Privacy page now discloses the Pages IP logging and links both provider documents. Repository owners cannot inspect GitHub's infrastructure logs through the public repository; do not imply otherwise.
+Provider statements do not let repository maintainers inspect actual provider infrastructure, site-specific logs, account settings, or retention configuration. No site-specific retention duration should be claimed without provider evidence.
 
-### F-03 — Public feedback channel
-**Status: Disclosed; operational exposure remains.** Contact page links to GitHub Issues, where reports may be public. The Privacy and Contact pages warn users not to include deed numbers, identity numbers, private addresses, or sensitive land information. This is a public user-content surface; maintain the warning and review repository visibility/issue templates before wider promotion.
+## 5. Open reviews and release disposition
 
-### F-04 — Legal/privacy adequacy
-**Status: Not reviewed by qualified counsel.** The Privacy, Contact, About and Disclaimer pages describe current behavior and calculator limitations, but this repository review cannot determine jurisdiction-specific legal sufficiency, required disclosures, or enforceability. Obtain an appropriate legal review before treating this gate as complete.
+| ID | Review | State |
+|---|---|---|
+| SEC-01 | Fresh lockfile-backed npm audit for candidate/release SHA | PENDING |
+| SEC-02 | Source-level privacy boundary | Automated guards present; manual review remains |
+| SEC-03 | GitHub Pages configuration and deployment permissions | NOT INDEPENDENTLY VERIFIED |
+| SEC-04 | Browser-local storage and shared-device risk | IndexedDB boundary and clear-data guidance documented in Bengali/English/Hindi; shared-device risk remains disclosed |
+| SEC-05 | Import validation and HTML/CSV export safety | Numeric coercion and timestamp bounds hardened; CSV formula neutralization and report escaping covered; exact-head tests pending |
+| SEC-06 | Threat modelling / independent penetration test | OPEN |
+| SEC-07 | Qualified legal/privacy review for applicable jurisdictions | OPEN |
+| SEC-08 | Provider-side logging/retention verification | OUTSIDE REPOSITORY VISIBILITY |
 
-### F-05 — Security assurance beyond source guards
-**Status: PARTIAL / OPEN.** The PR #43 Pages smoke job ran `npm install --no-package-lock` and npm reported 0 vulnerabilities for the then-resolved three-package dependency tree. However, there is no committed lockfile, so the dependency tree is not reproducibly pinned; Playwright uses a semver range. No dedicated Dependabot, CodeQL or SCA workflow appears in the repository's listed workflow set. No independent penetration test, infrastructure configuration review, response-header assessment, or malicious-file fuzzing report was part of this task. Next technical task: commit a verified npm lockfile, use `npm ci`, and add an appropriate dependency/security alert workflow only after testing it on a PR.
-
-## 6. Release-gate disposition
-
-- **Completed in this task:** source-based data-flow review; current public documentation review for GitHub Pages, GitHub Privacy Statement and Google Fonts; Bengali/English Privacy page disclosure update and regression assertion in PR #44; PR #43 cross-browser regression repair and 32-route production smoke.
-- **Partially completed:** provider transparency assessment. Provider statements are documented, but provider infrastructure, actual site logs, site-specific retention and account-level settings cannot be independently inspected from repository access.
-- **Still open:** reproducible dependency/SCA controls (lockfile + `npm ci` + alerting), independent security testing/infrastructure review, and qualified jurisdiction-aware legal/privacy review.
-- **Overall Gate A:** **PARTIAL / NOT VERIFIED**. Do not mark the release privacy/security/legal gate PASS.
-
-## 7. PR #43 release evidence
-
-- PR #43 merged at `721b726bd544e45ce1c0dd3cd769c25f2144ece6`.
-- Post-merge Core CI [47621129770](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621129770): Chromium, Firefox and WebKit tests/builds PASS.
-- GitHub Pages deployment [47621129823](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621129823): all three browser gates PASS; deployment PASS.
-- Live smoke job confirmed `Live Pages smoke PASS: 32 routes, 5 assets, 32 sitemap URLs.`
-- The same smoke job's `npm install --no-package-lock` reported 0 vulnerabilities across the then-resolved three-package dependency tree; this is not a reproducible lockfile-backed dependency audit.
-- PR #44 adds provider transparency disclosures and automated content assertions; it must pass the full browser matrix and deployment smoke before its own merge.
-
-## 8. Browser regression incident — PR #42 post-merge CI
-
-Post-merge workflow [47620360332](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47620360332) had Chromium and Firefox pass. WebKit failed one trust-page test because the test read the URL immediately after clicking a language toggle that performs a full-page navigation. The application navigation behavior itself was not shown to be defective; the assertion did not wait for navigation completion.
-
-PR #43 changed the assertion to wait for the expected Bengali URL and document language before asserting. Exact-head PR CI [47620900935](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47620900935) and post-merge Core CI [47621129770](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621129770) both passed Chromium, Firefox and WebKit tests/builds; Pages deployment and 32-route live smoke passed in [47621129823](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621129823).
-
-## 9. Evidence limits
-
-- This review is based on source inspection at the stated base SHA and the named test suite.
-- Provider public documentation was reviewed, but no production network trace, provider console, actual hosting logs, site-specific data-retention record, legal opinion, reproducible lockfile-backed SCA report, external vulnerability scan, or penetration test was available.
-- A source scan cannot prove absence of behavior in third-party hosting infrastructure or future code.
-- User-provided manual acceptance remains USER-REPORTED VERIFIED PASS as separately recorded; this review does not reclassify it.
+**Decision:** overall security/privacy gate remains PARTIAL / NOT VERIFIED. Do not claim zero vulnerabilities until the new audit workflow and artifact are inspected. Do not claim independent security assurance, provider-side verification, or legal compliance.

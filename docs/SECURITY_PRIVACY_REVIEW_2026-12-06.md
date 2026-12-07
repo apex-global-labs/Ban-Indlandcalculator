@@ -38,3 +38,24 @@ Status: **Repository-level review PARTIAL; independent security and legal review
 ## Decision
 
 No external legal or independent security gate is marked PASS. The project may continue development, but production-readiness claims must preserve these limitations.
+
+
+## Follow-up implementation — PWA and import/export hardening
+
+**Candidate branch:** `feat/pwa-update-lifecycle-security-audit`  
+**Verification:** implementation and test changes are committed on a draft branch; exact-head CI and dependency audit evidence are still pending. This is not a release approval.
+
+- Service-worker updates now remain in the waiting state until the user activates the localized Bengali/English/Hindi update control. The worker receives an explicit `SKIP_WAITING` message; the page reloads only after the user action and a controller change.
+- The shell cache version is incremented to `ban-ind-land-shell-v3` so the installing worker populates an isolated cache; old caches are removed only after activation.
+- Browser regression coverage exercises a second worker version, confirms no reload before approval, then checks activation, reload and offline shell behavior. Cross-browser execution remains pending.
+- Workspace import now rejects booleans, arrays and empty values for numeric area/share fields rather than coercing them to numbers. Imported timestamps are bounded to the JavaScript Date range to avoid invalid dates reaching CSV/report exports.
+- The dependency workflow now preserves the full npm audit JSON and summary artifact and fails the gate on audit errors or any known vulnerability. It is configured to run when the workflow file itself changes, so this PR should trigger a fresh audit when opened.
+- Existing guards remain: 5 MB import limit, record-count limits, allowlisted calculator IDs, CSV formula-prefix neutralization, HTML escaping for report content, opt-in IndexedDB workspace, and same-origin GET-only service-worker caching.
+
+### Pending evidence
+1. Exact-head Core CI and PWA browser tests on the candidate branch.
+2. Fresh `npm ci` + `npm audit` workflow result and retained artifact.
+3. Review of actual artifact advisories and transitive dependency tree.
+4. Full source/data-flow review and external provider/legal/security checks listed above.
+
+Do not mark the dependency audit PASS until the workflow result and artifact are inspected. Do not mark independent security assessment or legal review complete.

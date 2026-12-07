@@ -1,4 +1,4 @@
-const CACHE_NAME = "ban-ind-land-shell-v2";
+const CACHE_NAME = "ban-ind-land-shell-v3";
 const BASE = new URL("./", self.registration.scope);
 const SHELL = [
   "", "index.html", "en/index.html", "hi/index.html", "offline.html",
@@ -38,8 +38,11 @@ self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
     await cache.addAll(SHELL.map(path => new URL(path, BASE).href));
-    await self.skipWaiting();
   })());
+});
+
+self.addEventListener("message", event => {
+  if (event.data?.type === "SKIP_WAITING") self.skipWaiting();
 });
 
 self.addEventListener("activate", event => {

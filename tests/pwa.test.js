@@ -19,9 +19,16 @@ test("PWA manifest and service worker install, cache routes and serve offline pa
   assert.match(workerSource, /request\.mode === "navigate"/);
   assert.match(workerSource, /offline\.html/);
 
+  let serveUpdatedWorker = false;
+  const updatedWorkerSource = (await readFile(join(root, "service-worker.js"), "utf8")).replace("ban-ind-land-shell-v3", "ban-ind-land-shell-v4");
   const server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+      if (serveUpdatedWorker && pathname.endsWith("/service-worker.js")) {
+        res.writeHead(200, { "content-type": "text/javascript; charset=utf-8", "cache-control": "no-cache" });
+        res.end(updatedWorkerSource);
+        return;
+      }
       const requestedPath = pathname.startsWith("/") ? pathname.slice(1) : pathname;
       const relativePath = !requestedPath ? "index.html" : requestedPath.endsWith("/") ? `${requestedPath}index.html` : requestedPath;
       const filePath = normalize(join(root, relativePath));
@@ -43,12 +50,16 @@ test("PWA manifest and service worker install, cache routes and serve offline pa
   });
   await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
   const baseUrl = `http://127.0.0.1:${server.address().port}/`;
+  const hindiDirectoryResponse = await fetch(new URL("hi/", baseUrl));
+  assert.equal(hindiDirectoryResponse.status, 200, "directory requests in the precache must resolve to index.html");
   const browserType = ({ chromium, firefox, webkit })[process.env.PLAYWRIGHT_BROWSER || "chromium"];
   let browser;
   try {
     browser = await browserType.launch({ headless: true });
     const context = await browser.newContext({ serviceWorkers: "allow" });
     const page = await context.newPage();
+    let pageLoadCount = 0;
+    page.on("load", () => { pageLoadCount += 1; });
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
     await page.goto(baseUrl);
@@ -57,7 +68,7 @@ test("PWA manifest and service worker install, cache routes and serve offline pa
     await page.reload();
     await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
     const cacheKeys = await page.evaluate(() => caches.keys());
-    assert.ok(cacheKeys.includes("ban-ind-land-shell-v2"));
+    assert.ok(cacheKeys.includes("ban-ind-land-shell-v3"));
     const hasOfflineFallback = await page.evaluate(async () => Boolean(await caches.match(new URL("offline.html", location.href).href)));
     assert.equal(hasOfflineFallback, true);
 
@@ -72,6 +83,24 @@ test("PWA manifest and service worker install, cache routes and serve offline pa
       assert.match(await page.locator("h1").innerText(), /You are offline/);
     }
     await context.setOffline(false);
+    await page.goto(new URL("calculators/rect-perimeter.html", baseUrl).href);
+    await page.waitForFunction(() => document.documentElement.dataset.pwaRegistered === "true");
+
+    const loadCountBeforeUpdate = pageLoadCount;
+    serveUpdatedWorker = true;
+    await page.evaluate(async () => {
+      const registration = await navigator.serviceWorker.getRegistration();
+      await registration.update();
+    });
+    await page.locator("#pwa-update-notice").waitFor({ state: "visible" });
+    assert.equal(await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).waiting?.state), "installed");
+    assert.equal(pageLoadCount, loadCountBeforeUpdate, "the page must remain loaded until the user approves the update");
+    const reloadAfterApproval = page.waitForEvent("load");
+    await page.locator("#pwa-update-notice button").click();
+    await reloadAfterApproval;
+    assert.ok(pageLoadCount > loadCountBeforeUpdate, "the page reloads after user approval");
+    await page.waitForFunction(async () => (await caches.keys()).includes("ban-ind-land-shell-v4"));
+    assert.equal(await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).waiting), null);
     assert.deepEqual(errors, []);
   } finally {
     await browser?.close();
@@ -79,4 +108,22 @@ test("PWA manifest and service worker install, cache routes and serve offline pa
     server.closeAllConnections?.();
     await serverClosed;
   }
+});
+
+test("service worker updates wait for an explicit user activation request", async () => {
+  const workerSource = await readFile(join(root, "service-worker.js"), "utf8");
+  const pwaSource = await readFile(join(root, "src/pwa.js"), "utf8");
+  assert.match(workerSource, /event\.data\?\.type === "SKIP_WAITING"/);
+  const installHandler = workerSource.match(/self\.addEventListener\("install",[\s\S]*?\n\}\);/)?.[0] || "";
+  assert.ok(installHandler, "service worker install handler must be present");
+  assert.doesNotMatch(installHandler, /skipWaiting/, "new workers must not activate without user approval");
+  assert.match(workerSource, /ban-ind-land-shell-v3/, "new shell version must use an isolated cache");
+  assert.match(workerSource, /names\.filter\(name => name\.startsWith\("ban-ind-land-shell-"\) && name !== CACHE_NAME\)/);
+  assert.match(pwaSource, /registration\.waiting/);
+  assert.match(pwaSource, /navigator\.serviceWorker\.controller/);
+  assert.match(pwaSource, /waiting\.postMessage\(\{ type: "SKIP_WAITING" \}\)/);
+  assert.match(pwaSource, /if \(!reloadAfterUpdate\) return/);
+  assert.match(pwaSource, /window\.location\.reload\(\)/);
+  assert.match(pwaSource, /aria-live/);
+  for (const language of ["bn", "en", "hi"]) assert.ok(pwaSource.includes(language), language + " update copy must be present");
 });

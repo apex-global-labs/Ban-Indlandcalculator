@@ -214,6 +214,48 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
       { timeout: 5000 });
     assert.match(await page.locator("#workspace-message").textContent(), /Restore|restored/i);
 
+    await page.locator("#workspace-land-count").evaluate(element => { element.textContent = "pending"; });
+    await page.locator("#workspace-import-json").setInputFiles({
+      name: "malformed-land-records.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify({
+        schemaVersion: 2, projects: [], history: [], favorites: [],
+        landRecords: [
+          { name: "Boolean values", areaM2: true, shareNumerator: true, shareDenominator: true },
+          { name: "Array values", areaM2: [], shareNumerator: 1, shareDenominator: 1 }
+        ]
+      }))
+    });
+    await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "2");
+    assert.equal(await page.locator("#workspace-land-count").textContent(), "2",
+      "malformed imported numeric types must be rejected without creating land records");
+
+    await page.locator("#workspace-import-json").setInputFiles({
+      name: "out-of-range-history-timestamp.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify({
+        schemaVersion: 1, projects: [],
+        history: [{ tool: "converter", inputs: {}, result: "test", createdAt: 9e15 }],
+        favorites: []
+      }))
+    });
+    await page.waitForFunction(async () => {
+      const request = indexedDB.open("ban-ind-land-workspace", 2);
+      const db = await new Promise((resolve, reject) => { request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
+      const records = await new Promise((resolve, reject) => { const get = db.transaction("history").objectStore("history").getAll(); get.onsuccess = () => resolve(get.result); get.onerror = () => reject(get.error); });
+      db.close();
+      return records.length === 2;
+    });
+    const importedHistoryTimestamps = await page.evaluate(async () => {
+      const request = indexedDB.open("ban-ind-land-workspace", 2);
+      const db = await new Promise((resolve, reject) => { request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
+      const records = await new Promise((resolve, reject) => { const get = db.transaction("history").objectStore("history").getAll(); get.onsuccess = () => resolve(get.result); get.onerror = () => reject(get.error); });
+      db.close();
+      return records.map(record => record.createdAt);
+    });
+    assert.ok(importedHistoryTimestamps.every(value => Number.isFinite(value) && Math.abs(value) <= 8.64e15),
+      "imported history timestamps must stay within the valid JavaScript Date range");
+
     await page.evaluate(() => { window.__printInvoked = false; window.print = () => { window.__printInvoked = true; }; });
     await page.locator("#workspace-print").click();
     assert.equal(await page.evaluate(() => window.__printInvoked), true);
