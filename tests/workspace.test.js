@@ -99,7 +99,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
         {vertices:[{x:11,y:10},{x:1,y:10},{x:0,y:0},{x:10,y:0}],area:100}
       ]
     }})));
-    await page.waitForFunction(() => document.querySelectorAll("#workspace-subdivision-list .workspace-subdivision-plan").length === 1);
+    await page.waitForFunction(() => document.querySelectorAll("#workspace-subdivision-list .workspace-subdivision-plan .workspace-subdivision-plot").length === 3);
     assert.equal(await page.locator(".workspace-subdivision-plan .workspace-subdivision-plot").count(),3);
     await page.locator("#workspace-subdivision-list button").first().click();
     await page.waitForFunction(() => document.querySelector("#field-x1")?.value === "10");
