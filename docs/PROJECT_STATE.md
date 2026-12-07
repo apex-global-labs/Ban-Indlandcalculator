@@ -1,18 +1,18 @@
-# Current authoritative project state — 2026-12-07 (post PR #66)
+# Current authoritative project state — 2026-12-07 (PR #68 / PR #69 reconciliation)
 
-**Current main / deployed SHA:** `fd754801661d95bcdf75bf0f034cf22e805e81a7`  
+**Application release commit:** `7580cacfd47fa5465484aac21bc384788ec5c663`  
 **Live site:** https://apex-global-labs.github.io/Ban-Indlandcalculator/  
-**Full evidence reconciliation:** [POST_PR66_PROJECT_RECONCILIATION_2026-12-07.md](POST_PR66_PROJECT_RECONCILIATION_2026-12-07.md)
+**Release evidence:** [PR68_PR69_RELEASE_EVIDENCE_2026-12-07.md](PR68_PR69_RELEASE_EVIDENCE_2026-12-07.md)
 
-- PR #66 Bangladesh Decimal/Shotok profile merged and deployed. Exact-head Core CI [47754051169](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47754051169) and Lighthouse [47754051165](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47754051165) PASS.
-- Merge commit: `fd754801661d95bcdf75bf0f034cf22e805e81a7`. Post-merge Core CI [47756207125](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47756207125) PASS; all three browsers report 122/122 tests and a 50-route production build.
-- Pages release [47756207084](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47756207084) PASS, including browser release matrix, deployment and live smoke: **50 routes, 6 assets, 50 sitemap URLs**.
-- Bangladesh regional profile is opt-in Decimal/Shotok only; International remains default and traditional local-unit chains remain excluded.
-- **Dashboard existing-record editing is implemented and browser-tested** in `src/workspace.js` / `tests/workspace.test.js`. Older statements that editing remains missing are superseded.
-- Current weighted totals: Core 29.5/60 (49.17%); Advanced 26.5/30 (88.33%); Future 0/10; Full Product Vision 56/100 (56.00%). Four complete weighted packages: Extended calculator suite, My Land Dashboard, Interactive 3D preview, Reports & exports.
-- Remaining blockers include physical-device/AT evidence, independent security and qualified legal/privacy review, Search Console/indexing, further regional source validation, third language, PWA manual acceptance and remaining roadmap work. Overall completion is not 100%.
+- PR #68 fixed the Lighthouse brand accessible-name mismatch. Exact-head Core CI [47761181231](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47761181231) and same-runner Lighthouse comparison [47761181096](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47761181096) PASS on `40dc5f18a122b121bdb1e12149944bd0af212483`. Candidate homepage label-content-name-mismatch passes all six samples; all eight route/viewport accessibility medians are 100 and CLS medians are 0.
+- PR #68 squash-merged as `7580cacfd47fa5465484aac21bc384788ec5c663`; main ref was independently read back and matched. Post-merge Core CI [47763363533](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47763363533) PASS across Chromium, Firefox and WebKit.
+- Post-merge Pages release [47763363486](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47763363486) is the release workflow for this application commit. See the evidence report for the current workflow disposition; do not infer deploy/live smoke completion from Core CI.
+- PR #69 merged regional-unit consistency guard; exact-head Core CI [47761449338](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47761449338), post-merge Core CI [47761958660](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47761958660), and Pages release [47761958626](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47761958626) PASS.
+- Regional policy: Bangladesh Decimal/Shotok is opt-in BD-04 only; traditional Bangladesh units remain excluded; Assam remains jurisdiction-isolated; International remains default.
+- Weighted totals remain Core 29.5/60 (49.17%), Advanced 26.5/30 (88.33%), Future 0/10, Full Product Vision 56/100 (56.00%). Four complete weighted packages. This documentation/QA work earns no extra implementation points.
+- Remaining blockers: physical-device/AT evidence, independent security and qualified legal/privacy review, Search Console/indexing, further regional source validation, PWA manual acceptance, third language and Future scope. Overall completion is not 100%.
 
-This checkpoint supersedes older dated snapshots below; they remain historical records.
+This checkpoint supersedes earlier dated snapshots below; they remain historical records.
 
 ---
 
