@@ -105,6 +105,21 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     assert.equal(subdivisionBackup.rootAreaM2, 200);
     const leafArea = subdivisionBackup.plots.filter(plot=>plot.children.length===0).reduce((sum,plot)=>sum+plot.areaM2,0);
     assert.equal(leafArea, 200, "multi-stage leaf plots must reconcile to the original area");
+    const subdivisionReportPromise = page.waitForEvent("download");
+    await page.locator(".workspace-subdivision-plan").first().locator("button").nth(3).click();
+    const subdivisionReportDownload = await subdivisionReportPromise;
+    assert.ok(subdivisionReportDownload.suggestedFilename().startsWith("ban-ind-land-subdivision-report-"));
+    const subdivisionReportHtml = await readFile(await subdivisionReportDownload.path(), "utf8");
+    assert.match(subdivisionReportHtml, /Complete Land Subdivision Report|জমি ভাগের পূর্ণাঙ্গ রিপোর্ট/);
+    assert.ok(subdivisionReportHtml.includes("<svg") && subdivisionReportHtml.includes("<polygon") && subdivisionReportHtml.indexOf("<svg") < subdivisionReportHtml.indexOf("<polygon"), "subdivision report must contain an SVG plot boundary");
+    assert.ok(subdivisionReportHtml.includes('<clipPath id="plot-boundary">') && subdivisionReportHtml.includes('clip-path="url(#plot-boundary)"'), "cut lines must be clipped to the original plot boundary");
+    assert.match(subdivisionReportHtml, /Cut lines and inputs|কাটার রেখা ও ইনপুট/);
+    assert.match(subdivisionReportHtml, /Area reconciliation|ক্ষেত্রফল মিল/);
+    assert.match(subdivisionReportHtml, /Important limitations|গুরুত্বপূর্ণ সীমাবদ্ধতা/);
+
+
+
+
 
 
     await page.locator('.tool-tab[data-tool="rectPerimeter"]').click();
