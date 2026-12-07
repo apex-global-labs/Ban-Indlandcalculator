@@ -352,6 +352,16 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   const lightTextContrast = await checkTextContrast();
   assert.ok(lightTextContrast.every(item => item.ratio >= 4.5), "Light theme text contrast below WCAG AA: " + JSON.stringify(lightTextContrast.filter(item => item.ratio < 4.5)));
 
+  // Bangladesh-friendly converter is the default and uses familiar labels.
+  await page.locator('.tool-tab[data-tool="converter"]').click();
+  assert.equal(await page.locator("#field-profile").inputValue(), "bangladesh-decimal");
+  assert.equal(await page.locator("#field-from").inputValue(), "shotok");
+  assert.equal(await page.locator("#field-to").inputValue(), "sqft");
+  assert.match(await page.locator("#field-profile option:checked").innerText(), /বাংলাদেশ/);
+  assert.match(await page.locator("#field-from option:checked").innerText(), /শতাংশ|শতক/);
+  assert.match(await page.locator("#unit-converter-help").innerText(), /যে একক থেকে মাপটি আছে/);
+  await page.locator("#field-profile").selectOption("international");
+
   // Converter: 1 acre -> 4046.8564 m².
   await page.locator('.tool-tab[data-tool="converter"]').click();
   await page.locator("#field-amount").fill("1");
