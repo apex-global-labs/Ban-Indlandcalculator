@@ -59,6 +59,7 @@ export const HINDI_TOOL_CONTENT = {
 
 export const HINDI_WORKSPACE = {
   "No saved projects yet.": "अभी कोई सहेजा गया प्रोजेक्ट नहीं है।",
+  "The land record is invalid.": "भूमि अभिलेख अमान्य है।",
   "No recent calculations yet.": "हाल की कोई गणना नहीं है।",
   "No favourites yet.": "अभी कोई पसंदीदा नहीं है।",
   "Saved calculation": "सहेजी गई गणना",
