@@ -1,12 +1,11 @@
 # Calculator Inventory
 
-**Current status (2026-12-06):** Main ships 13 calculator types across 26 dedicated Bengali/English calculator pages, plus two homepages and four trust/policy pages (32 indexable URLs). PR #32 and PR #33 are merged and deployed. PR #47 post-merge Pages run 47624183565 passed; its public smoke log confirms 32 routes, 5 assets and 32 sitemap URLs. PR #32 adds Map Scale, Rectangular Perimeter, Plot Price Comparison, 2D Plot Designer, local Workspace, exports/print and PWA; PR #33 adds Circle Area, Trapezoid Area and Multiple Plot Area. See docs/PR47_POST_MERGE_RELEASE_EVIDENCE_2026-12-06.md. Physical-device and detailed feature-specific manual checks remain qualified separately; regional conversions remain jurisdiction-limited and unsupported chains stay disabled.  
-**Source of initial names:** Earlier project scope notes; current implementation evidence is listed below.  
-**Rule:** IMPLEMENTED means code exists, not that the calculator has passed full QA.
+**Current status (2026-12-07):** Main ships **13 calculator types** with 13 Bengali, 13 English and 13 Hindi calculator landing pages (39 localized calculator routes). The generated sitemap and latest live smoke verify 50 indexable URLs, 6 assets and 50 sitemap URLs. PR #75–#77 are merged/deployed; PR #78 is an open data-integrity follow-up.
+**Rule:** IMPLEMENTED means code exists; PASS requires matching tests and release evidence. Device, legal and survey acceptance are separate.
 
 | ID | Calculator / feature | Known from prior archive notes | Tier proposal | Current verification |
 |---|---|---|---|---|
-| CALC-001 | Land Unit Converter | V2 | Core | SHIPPED — international units plus opt-in Assam, India profile (Lessa/Katha/Bigha); Bangladesh/West Bengal/Kani profiles remain disabled pending source resolution |
+| CALC-001 | Land Unit Converter | V2 | Core | SHIPPED — International units plus opt-in Bangladesh Decimal/Shotok, Katha, Chotak and Bigha; separate Assam Lessa/Katha/Bigha profile. Not legal/survey certification. |
 | CALC-002 | Length × Width Area | V2 | Core | IMPLEMENTED — unit and cross-browser regression covered; physical-device QA pending |
 | CALC-003 | Four Sides + Diagonal | V2 | Core, subject to geometry validation | IMPLEMENTED — Heron split; diagonal must be interior; automated regression passed |
 | CALC-004 | Triangle Area Calculator | V2 | Core | IMPLEMENTED — base/perpendicular height; unit and cross-browser regression passed |
