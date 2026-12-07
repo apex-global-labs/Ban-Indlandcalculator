@@ -213,7 +213,10 @@ export const REGIONAL_AREA_UNIT_PROFILES = Object.freeze({
     units: {
       ...AREA_UNITS,
       decimal: { label: "Decimal (Bangladesh)", squareMetres: 435.6 * AREA_UNITS.sqft.squareMetres },
-      shotok: { label: "Shotok (Bangladesh)", squareMetres: 435.6 * AREA_UNITS.sqft.squareMetres }
+      shotok: { label: "Shotok (Bangladesh)", squareMetres: 435.6 * AREA_UNITS.sqft.squareMetres },
+      katha: { label: "Katha (Bangladesh)", squareMetres: 720 * AREA_UNITS.sqft.squareMetres },
+      chotak: { label: "Chotak (Bangladesh)", squareMetres: 45 * AREA_UNITS.sqft.squareMetres },
+      bigha: { label: "Bigha (Bangladesh)", squareMetres: 14400 * AREA_UNITS.sqft.squareMetres }
     }
   }),
   "assam-india": createRegionalAreaUnitProfile({
