@@ -28,11 +28,11 @@ User report received 2026-12-07: the user states that all personally performed t
 | PWA-04 | Offline calculation | USER-REPORTED PASS | NOT RUN | Complete a representative calculation offline and confirm the result is usable. |
 | PWA-05 | Uncached navigation fallback | NOT REPORTED / NOT VERIFIED | NOT RUN | Navigate to a route/resource not cached; the offline fallback is clear and the app remains recoverable. |
 | PWA-06 | Return online | NOT REPORTED / NOT VERIFIED | NOT RUN | Restore network; reload and verify normal navigation/calculation resumes. |
-| PWA-07 | Update notification | NOT REPORTED / NOT VERIFIED | NOT RUN | With an older installed shell, make a newer release available; a localized update notice appears without forced reload. |
-| PWA-08 | User-controlled activation | NOT REPORTED / NOT VERIFIED | NOT RUN | Page remains usable until the user taps Update; then the waiting worker activates and the page safely reloads once. |
-| PWA-09 | Cache migration | NOT REPORTED / NOT VERIFIED | NOT RUN | New v4 shell becomes active and obsolete `ban-ind-land-shell-v*` caches are removed without breaking the current route. |
-| PWA-10 | Workspace persistence | NOT REPORTED / NOT VERIFIED | NOT RUN | Save a local workspace record online, perform the update/relaunch, and confirm the record remains available. |
-| PWA-11 | Recovery after interrupted update | NOT REPORTED / NOT VERIFIED | NOT RUN | Close/reopen during update or restore connectivity; the app recovers without a blank page or repeated reload loop. |
+| PWA-07 | Update notification | NOT RUN | NOT RUN | With an older installed shell, make a newer release available; a localized update notice appears without forced reload. |
+| PWA-08 | User-controlled activation | NOT RUN | NOT RUN | Page remains usable until the user taps Update; then the waiting worker activates and the page safely reloads once. |
+| PWA-09 | Cache migration | NOT RUN | NOT RUN | The newer worker shell becomes active and obsolete `ban-ind-land-shell-v*` caches are removed without breaking the current route. |
+| PWA-10 | Workspace persistence | NOT RUN | NOT RUN | Save a local workspace record online, perform the update/relaunch, and confirm the record remains available. |
+| PWA-11 | Recovery after interrupted update | NOT RUN | NOT RUN | Close/reopen during update or restore connectivity; the app recovers without a blank page or repeated reload loop. |
 
 ## Evidence required for each physical platform
 
