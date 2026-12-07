@@ -457,6 +457,7 @@ async function renderSubdivisions() {
       }));
       article.append(row);
     }
+    article.append(makeButton(tr("নাম সম্পাদনা","Rename"),async()=>{const next=window.prompt(tr("পরিকল্পনার নতুন নাম লিখুন","Enter a new plan name"),plan.name);if(next===null)return;const name=safeText(next,120).trim();if(!name){setStatus(tr("নাম খালি রাখা যাবে না।","Plan name cannot be empty."),true);return;}plan.name=name;plan.updatedAt=Date.now();await put("subdivisions",plan);await renderSubdivisions();setStatus(tr("পরিকল্পনার নাম পরিবর্তন হয়েছে।","Subdivision plan renamed."));}));
     article.append(makeButton(tr("পরিকল্পনা মুছুন","Delete plan"),async()=>{
       if(!window.confirm(tr("এই ভাগের সম্পূর্ণ পরিকল্পনা মুছবেন?","Delete this entire subdivision plan?")))return;
       await remove("subdivisions",plan.id);
