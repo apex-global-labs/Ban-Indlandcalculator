@@ -159,8 +159,8 @@ function currentAreaUnits(){
 }
 function unitLabel(key){const labels={bn:{sqm:"বর্গমিটার",sqft:"বর্গফুট",acre:"একর",hectare:"হেক্টর",decimal:"শতাংশ / শতক (ডেসিমেল)",shotok:"শতাংশ / শতক"},en:{sqm:"Square metres (m²)",sqft:"Square feet (ft²)",acre:"Acres",hectare:"Hectares",decimal:"Decimal / Shotok",shotok:"Shotok / Decimal"},hi:{sqm:"वर्ग मीटर",sqft:"वर्ग फुट",acre:"एकड़",hectare:"हेक्टेयर",decimal:"शतक / Decimal",shotok:"शतक / Decimal"}};return labels[language]?.[key]||currentAreaUnits()[key]?.label||key;}
 function profileLabel(key){
-  if(key === "assam-india") return language === "hi" ? "असम, भारत (केवल असम)" : t("profileAssam");
-  if(key === "bangladesh-decimal") return language === "hi" ? "बांग्लादेश (केवल Decimal / Shotok)" : t("profileBangladesh");
+  if(key === "assam-india") return t("profileAssam");
+  if(key === "bangladesh-decimal") return t("profileBangladesh");
   return t("profileInternational");
 }
 function number(value,maximumFractionDigits=12){return formatNumber(value,maximumFractionDigits,language==="bn"?"bn-BD":language==="hi"?"hi-IN-u-nu-deva":"en-IN");}
