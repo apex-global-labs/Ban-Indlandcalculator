@@ -1,3 +1,23 @@
+# Latest weighted progress — 2026-12-07 (post PR #75–#77, criteria reconciliation)
+
+**This is an implementation score, not release readiness or acceptance completion.**
+
+- **Core:** 29.5 / 60 = **49.17%**.
+- **Advanced:** 28.0 / 30 = **93.33%**.
+- **Full Product Vision:** 57.5 / 100 = **57.50%**.
+- **Future:** 0 / 10.
+- **Fully complete weighted packages:** 4 — Extended calculator suite (6/6), My Land Dashboard/local storage (5/5), Interactive 3D preview (4/4), Reports & exports (3/3).
+- Advanced breakdown: Extended calculator suite 6/6; Dashboard/local storage 5/5; 2D Plot Designer 3/4; Interactive 3D preview 4/4; Reports & exports 3/3; PWA/offline 1.5/2; additional languages 1.5/2; expanded SEO 4/4.
+- Third-language credit is partial: all 13 Hindi calculator routes, Hindi formula/example/FAQ content and Hindi Workspace copy exist; end-to-end report/edit acceptance is strengthened in open PR #78.
+- The 2D Plot Designer remains 3/4 until PR #78 data-integrity/edit workflow passes and merges. Editing an unsplit root plan is supported in the candidate. Independently changing a child of an already divided plot remains disallowed until an adjacent-plot rebalancing workflow exists.
+- Technical SEO scores reflect 50 generated/deployed URLs and metadata checks; they do not prove Google indexing. Search Console remains an external operational gate.
+- Current-main external blockers: current-build physical device/AT checklist, independent security and qualified privacy/legal review, and Search Console property/indexing evidence.
+- Historical 56.00% snapshot below predates the Hindi route coverage and PR #75–#77 scope; this new criteria reconciliation supersedes it. PR #78 earns no points before exact-head checks and merge/deploy evidence pass.
+
+**Current implementation/release evidence:** [Release Roadmap Audit](RELEASE_ROADMAP_AUDIT_2026-12-07.md) · [Calculator Formula Audit](CALCULATOR_FORMULA_AUDIT_2026-12-07.md) · [QA Tracker](QA_TRACKER.md)
+
+---
+
 # Latest weighted progress — 2026-12-07 (post PR #72 / PR #73)
 
 - **Core:** 29.5 / 60 = **49.17%**.
