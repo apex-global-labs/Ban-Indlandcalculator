@@ -491,9 +491,7 @@ export function splitPolygonByLine(vertices, lineStart, lineEnd) {
   if (signed.some(value => !Number.isFinite(value))) {
     throw new Error("Cut line coordinates exceed the supported numeric range.");
   }
-  const scale = Math.max(1, Math.abs(dx), Math.abs(dy),
-    ...points.flatMap(point => [Math.abs(point.x - start.x), Math.abs(point.y - start.y)]));
-  const tolerance = Number.EPSILON * 64 * scale * scale;
+  const tolerance = Number.EPSILON * 64 * Math.max(1, ...signed.map(value => Math.abs(value)));
   if (signed.some(value => Math.abs(value) <= tolerance)) {
     throw new Error("Cut line must not pass through a polygon vertex or overlap an edge.");
   }
