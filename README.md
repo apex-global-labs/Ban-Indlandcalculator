@@ -6,11 +6,12 @@ A Bengali-first, mobile-first land calculation web app for Bangladesh and India.
 
 ## Current release
 
-- **Latest application release commit:** `7580cacfd47fa5465484aac21bc384788ec5c663` (PR #68).
-- PR #68 exact-head Core CI and Lighthouse comparison PASS; post-merge Core CI [47763363533](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47763363533) PASS. Pages release [47763363486](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47763363486) is the associated deployment workflow; see the release evidence report for final disposition.
-- PR #69 regional-unit consistency audit merged; post-merge Core CI [47761958660](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47761958660) and Pages release [47761958626](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47761958626) PASS.
-- Full current evidence: [PR #68 / #69 release reconciliation](docs/PR68_PR69_RELEASE_EVIDENCE_2026-12-07.md).
-
+- **Current application release commit:** `f00d2949fa21899bb9a1b375665e6b2353d0b043` (PR #73).
+- PR #72 delivered the opt-in Bangladesh Decimal/Shotok, Katha, Chotak and Bigha profile; PR #73 corrected the PWA shell cache rollover from v3 to v4.
+- PR #73 exact-head Core CI [47786863023](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47786863023), dependency audit [47786863094](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47786863094), and Lighthouse comparison [47786863124](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47786863124) PASS.
+- PR #73 post-merge Core CI [47788567770](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47788567770) and Pages release [47788567556](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47788567556) PASS; the release workflow completed Chromium, Firefox and WebKit checks, deployment, and public route/asset/SEO smoke.
+- **Phase A live interactive acceptance: USER-REPORTED VERIFIED PASS (2026-12-07).** The user independently tested the production site and confirmed Bengali unit selection and a real conversion work correctly. This was not independently witnessed by the assistant.
+- **Phase B Android PWA acceptance (PWA-01–04): USER-REPORTED PASS (2026-12-07).** The user reports that the requested install, online launch, offline launch and offline calculation checks passed. This was not independently witnessed and device/OS/browser metadata was not supplied. PWA-05/06 remain unreported; update lifecycle checks PWA-07–11 remain open, with a genuine newer worker release required for update-prompt testing. See [Phase B PWA acceptance record](docs/PWA_PHASE_B_ACCEPTANCE_2026-12-07.md).
 The app has 13 calculator types with dedicated Bengali and English pages:
 
 1. Area unit converter
@@ -81,6 +82,7 @@ For a local static preview, serve the project with an HTTP server; do not open E
 - [QA tracker](docs/QA_TRACKER.md)
 - [Manual accessibility and real-device checklist](docs/MANUAL_ACCESSIBILITY_ACCEPTANCE.md)
 - [User-reported manual acceptance record](docs/USER_REPORTED_MANUAL_ACCEPTANCE_2026-12-06.md)
+- [Phase B PWA physical-device acceptance record](docs/PWA_PHASE_B_ACCEPTANCE_2026-12-07.md)
 - [Documentation reconciliation and remaining gate plan](docs/DOCUMENTATION_RECONCILIATION_2026-12-06.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Calculator inventory](docs/CALCULATOR_INVENTORY.md)
