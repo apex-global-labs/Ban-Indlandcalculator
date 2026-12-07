@@ -113,7 +113,7 @@ async function ensureHindiContent() {
 let language = ["en", "hi"].includes(document.documentElement.lang) ? document.documentElement.lang : "bn";
 const validTools = new Set(["converter","rectangle","triangle","quadrilateral","ownership","polygon","perimeter","rectPerimeter","plotPrice","mapScale","circleArea","trapezoidArea","multiPlotArea"]);
 let activeTool = validTools.has(document.body.dataset.tool) ? document.body.dataset.tool : "converter";
-let selectedAreaProfile = "bangladesh-decimal";
+let selectedAreaProfile = language === "bn" ? "bangladesh-decimal" : "international";
 const form = document.querySelector("#calculator-form");
 const resultValue = document.querySelector("#result-value");
 const resultDetail = document.querySelector("#result-detail");
@@ -263,6 +263,7 @@ async function applyLanguage(){
   updateToolSearch();
 }
 function renderTool(){
+  let converterSourceNote=null;
   if(plot3DUnmount){plot3DUnmount();plot3DUnmount=null;}
   currentResultText = "";
   const tool=tools[activeTool];
@@ -287,7 +288,7 @@ function renderTool(){
       input=document.createElement("select");
       const options = field.name === "profile" ? field.options : (field.name === "from" || field.name === "to") ? Object.keys(currentAreaUnits()) : field.options;
       for(const key of options){const option=document.createElement("option");option.value=key;option.textContent=field.name === "profile" ? profileLabel(key) : unitLabel(key);input.append(option);}
-      input.value=field.name === "profile" ? selectedAreaProfile : field.default || field.options[0];
+      input.value=field.name === "profile" ? selectedAreaProfile : field.name === "from" ? (field.default && currentAreaUnits()[field.default] ? field.default : options[0]) : field.default || options[0];
       for(const option of input.options) option.defaultSelected=option.value===input.value;
     }else{
       input=document.createElement("input");input.type="number";input.min=field.min;input.step=field.step;input.inputMode="decimal";input.placeholder=field.label;input.value=field.default||"";
@@ -318,7 +319,7 @@ function renderTool(){
       refreshProfileNote();
     };
     profileSelect.addEventListener("change",()=>{selectedAreaProfile=profileSelect.value;for(const option of profileSelect.options)option.defaultSelected=option.value===selectedAreaProfile;refreshUnitOptions();});
-    refreshProfileNote();form.append(sourceNote);
+    refreshProfileNote();converterSourceNote=sourceNote;
   }
   if(activeTool === "polygon"){
     const designer=document.createElement("section");designer.className="plot-designer";
@@ -406,7 +407,7 @@ function renderTool(){
   const button=document.createElement("button");button.type="submit";button.className="primary-button";button.textContent=t("calculate");actions.append(button);
   const reset=document.createElement("button");reset.type="button";reset.className="secondary-button";reset.dataset.action="reset";reset.textContent=t("reset");actions.append(reset);
   const copy=document.createElement("button");copy.type="button";copy.className="secondary-button";copy.dataset.action="copy";copy.textContent=t("copyResult");copy.disabled=true;actions.append(copy);
-  const error=document.createElement("span");error.className="form-error";error.id="form-error";error.setAttribute("role","alert");error.setAttribute("aria-atomic","true");actions.append(error);form.append(actions);
+  const error=document.createElement("span");error.className="form-error";error.id="form-error";error.setAttribute("role","alert");error.setAttribute("aria-atomic","true");actions.append(error);form.append(actions);if(converterSourceNote)form.append(converterSourceNote);
   resultValue.textContent="—";resultDetail.textContent=t("resultHint");
 }
 function invalidatePolygonResult(){
