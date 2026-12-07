@@ -143,7 +143,7 @@ See docs/DOCUMENTATION_RECONCILIATION_2026-12-06.md for the consolidated audit a
 | Keyboard/focus checks | Targeted checks PASS; full accessibility audit pending | `styles.css`, `tests/browser.test.js`, run `47327756945` |
 
 ## Deliberate limitations
-- Regional units such as Katha, Bigha and Decimal/Shotok are not enabled until jurisdiction-specific authoritative sources and test vectors are approved.
+- The opt-in Bangladesh profile enables source-corroborated conventional Decimal/Shotok (435.6 sq ft), Katha (720 sq ft), Chotak (45 sq ft) and Bigha (14,400 sq ft = 20 Katha). Kani/Gonda/Kora/Kranti/Til remain excluded because government references conflict or vary by locality. Assam units remain isolated in their own profile.
 - The quadrilateral diagonal must be an interior diagonal. The result is a mathematical estimate, not a survey or legal boundary certification.
 - No personal home address, workplace affiliation, personal contact details or maintainer identity is intentionally published in the public site UI.
 - The legacy V2/V3 ZIP recovery path is discontinued by user decision; new source will be written and maintained directly in GitHub.
