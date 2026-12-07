@@ -118,7 +118,7 @@ test("dependency security workflow uses a reproducible install, retains audit ev
   assert.match(workflow, /npm-audit-summary\.json/);
   assert.match(workflow, /if: always\(\)/);
   assert.match(workflow, /summary\.vulnerabilities\.total > 0/);
-  assert.match(workflow, /process\\.exit\\(1\\)/);
+  assert.ok(workflow.includes("process.exit(1)"), "The security gate must fail closed on audit errors");
   assert.match(workflow, /\.github\/workflows\/dependency-security\.yml/);
 });
 
