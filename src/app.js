@@ -252,7 +252,6 @@ async function applyLanguage(){
   }
   document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n);});
   document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{el.placeholder=t(el.dataset.i18nPlaceholder);});
-  document.querySelectorAll("[data-i18n-aria-label]").forEach(el=>{el.setAttribute("aria-label",t(el.dataset.i18nAriaLabel));});
   const languageButton = document.querySelector("#language-toggle");
   const languageLabel = language==="bn"?"English":language==="en"?"हिन्दी":"বাংলা";
   languageButton.textContent = languageLabel;
