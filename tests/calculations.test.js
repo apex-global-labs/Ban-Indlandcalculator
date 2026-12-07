@@ -235,15 +235,22 @@ test("Assam regional profile uses the latest corroborated 14,400-square-foot Big
   assert.throws(() => convertAreaWithProfile(1, "katha", "katha", null), /profile is required/);
 });
 
-test("Bangladesh Decimal and Shotok profile exposes only the corroborated conventional factor", () => {
+test("Bangladesh regional profile uses corroborated conventional Shotok, Katha, Chotak and Bigha factors", () => {
   const profile = REGIONAL_AREA_UNIT_PROFILES["bangladesh-decimal"];
-  assert.equal(profile.jurisdiction, "Bangladesh (Decimal/Shotok only)");
+  assert.equal(profile.jurisdiction, "Bangladesh (published conventional units)");
   assert.equal(profile.source, "https://minland.gov.bd/pages/static-pages/694032ae35ce18e1c0560717");
-  assert.ok(Math.abs(convertAreaWithProfile(1, "decimal", "sqft", profile) - 435.6) < 1e-10);
-  assert.ok(Math.abs(convertAreaWithProfile(1, "shotok", "sqft", profile) - 435.6) < 1e-10);
-  assert.ok(Math.abs(convertAreaWithProfile(1, "decimal", "sqm", profile) - 40.468564224) < 1e-10);
+  const expected = { decimal: 435.6, shotok: 435.6, katha: 720, chotak: 45, bigha: 14400 };
+  for (const [unit, squareFeet] of Object.entries(expected)) {
+    assert.ok(Math.abs(convertAreaWithProfile(1, unit, "sqft", profile) - squareFeet) < 1e-9,
+      unit + " should use the documented square-foot factor");
+    assert.ok(Math.abs(convertAreaWithProfile(squareFeet, "sqft", unit, profile) - 1) < 1e-10,
+      unit + " should round-trip from square feet");
+  }
+  assert.equal(convertAreaWithProfile(1, "bigha", "katha", profile), 20);
+  assert.equal(convertAreaWithProfile(1, "katha", "chotak", profile), 16);
+  assert.ok(Math.abs(convertAreaWithProfile(1, "acre", "shotok", profile) - 100) < 1e-10);
   assert.ok(Object.isFrozen(profile) && Object.isFrozen(profile.units));
-  for (const unit of ["katha", "bigha", "kani", "gonda", "kora", "kranti", "til"]) {
+  for (const unit of ["kani", "gonda", "kora", "kranti", "til"]) {
     assert.throws(() => convertAreaWithProfile(1, unit, "sqft", profile), /Unsupported regional/);
   }
 });
