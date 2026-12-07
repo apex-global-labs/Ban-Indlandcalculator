@@ -16,14 +16,14 @@
 
 ## Source register
 
-### BD-04 — Bangladesh Decimal / Shotok limited profile (runtime enabled)
+### BD-04 — Bangladesh Decimal / Shotok source basis (original limited profile; expanded by BD-05)
 
 - **Publisher:** Government of Bangladesh, Ministry of Land.
 - **Primary source:** [বাংলাদেশ ভূমি পরিমাপের আদর্শ এককসমূহ](https://minland.gov.bd/pages/static-pages/694032ae35ce18e1c0560717)
 - **Corroboration:** Bangladesh Public Works Department Schedule of Rates 2022 and Bangladesh Bank Economic Trends appendix, October 2026, both listed in the project evidence register.
 - **Selected factor:** 1 Decimal / Shotok = 435.6 sq ft (approximately / published conventional value).
 - **Arithmetic basis:** 435.6 sq ft × 0.09290304 m² per sq ft = 40.468564224 m².
-- **Runtime scope:** The profile exposes only Decimal and Shotok aliases. It deliberately does not expose Katha, Bigha, Kani, Gonda, Kora, Kranti or Til.
+- **Historical runtime scope:** The initial BD-04 release exposed only Decimal and Shotok. The current opt-in profile has since been expanded under BD-05 to include corroborated Katha, Chotak and Bigha factors. Kani, Gonda, Kora, Kranti and Til remain excluded.
 - **Caveat:** The Ministry page contains conflicting traditional-unit chains and this profile is not a district-specific cadastral guarantee. Users must check the deed and local land record. Do not describe approximate/customary factors as legal certification.
 
 ### BD-05 — Bangladesh Katha / Chotak / Bigha conventional profile (runtime enabled)
