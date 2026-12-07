@@ -1,3 +1,4 @@
+import { polygonArea } from "./calculations.js";
 import { HINDI_WORKSPACE } from "./hindi-content.js";
 
 const DB_NAME = "ban-ind-land-workspace";
@@ -378,28 +379,99 @@ async function enableWorkspace() {
 
 let activeSubdivisionPlanId = null;
 let activeSubdivisionPlotId = null;
+let subdivisionUpdateButton = null;
 const subdivisionId = () => id();
+const areaMatches = (a,b) => Number.isFinite(a) && Number.isFinite(b) && Math.abs(a-b) <= Math.max(1e-7,Math.abs(b)*1e-8);
 function validateSubdivisionPlan(source, importing = false) {
-  if (!plainObject(source) || !Array.isArray(source.plots) || source.plots.length > 200) throw new Error("Invalid subdivision plan.");
-  const plots = source.plots.map(plot => {
-    if (!plainObject(plot) || typeof plot.id !== "string" || !Array.isArray(plot.vertices) || plot.vertices.length < 3 || plot.vertices.length > 12) throw new Error("Invalid subdivision plot.");
-    const vertices = plot.vertices.map(point => ({x:strictNumber(point?.x),y:strictNumber(point?.y)}));
-    if (vertices.some(point => !Number.isFinite(point.x) || !Number.isFinite(point.y))) throw new Error("Invalid subdivision coordinates.");
-    return {id:safeText(plot.id,80),label:safeText(plot.label,80),parentId:safeText(plot.parentId,80),children:Array.isArray(plot.children)?plot.children.filter(x=>typeof x==="string").slice(0,2):[],vertices,areaM2:strictNumber(plot.areaM2),createdAt:boundedTimestamp(plot.createdAt)};
-  });
-  const rootAreaM2=strictNumber(source.rootAreaM2);
-  const rootPlotId=safeText(source.rootPlotId,80);
-  const ids=new Set(plots.map(plot=>plot.id));
-  if(plots.some(plot=>!Number.isFinite(plot.areaM2)||plot.areaM2<=0)||!Number.isFinite(rootAreaM2)||rootAreaM2<=0||ids.size!==plots.length||!ids.has(rootPlotId)) throw new Error("Invalid subdivision area or plot identity.");
-  for(const plot of plots){
-    if(plot.children.length!==0&&plot.children.length!==2)throw new Error("Invalid subdivision tree.");
-    if(plot.children.some(childId=>!ids.has(childId)||plots.find(child=>child.id===childId)?.parentId!==plot.id))throw new Error("Invalid subdivision parent-child link.");
+  if (!plainObject(source) || !Array.isArray(source.plots) || source.plots.length < 1 || source.plots.length > 200) {
+    throw new Error("Invalid subdivision plan.");
   }
+  const plots = source.plots.map(plot => {
+    if (!plainObject(plot) || typeof plot.id !== "string" || !plot.id.trim() ||
+        !Array.isArray(plot.vertices) || plot.vertices.length < 3 || plot.vertices.length > 12) {
+      throw new Error("Invalid subdivision plot.");
+    }
+    const vertices = plot.vertices.map(point => ({x:strictNumber(point?.x),y:strictNumber(point?.y)}));
+    if (vertices.some(point => !Number.isFinite(point.x) || !Number.isFinite(point.y))) {
+      throw new Error("Invalid subdivision coordinates.");
+    }
+    const areaM2 = strictNumber(plot.areaM2);
+    const measuredArea = polygonArea(vertices);
+    if (!Number.isFinite(areaM2) || areaM2 <= 0 || !areaMatches(measuredArea,areaM2)) {
+      throw new Error("Subdivision plot geometry and area do not match.");
+    }
+    const children = Array.isArray(plot.children) ? plot.children.filter(x=>typeof x==="string") : [];
+    if (children.length !== (plot.children?.length || 0)) throw new Error("Invalid subdivision child identity.");
+    return {id:safeText(plot.id,80),label:safeText(plot.label,80),parentId:safeText(plot.parentId,80),children,vertices,areaM2,createdAt:boundedTimestamp(plot.createdAt)};
+  });
+  const rootAreaM2 = strictNumber(source.rootAreaM2);
+  const rootPlotId = safeText(source.rootPlotId,80);
+  const ids = new Set(plots.map(plot=>plot.id));
+  if (plots.some(plot=>!plot.id) || ids.size !== plots.length || !Number.isFinite(rootAreaM2) || rootAreaM2 <= 0 || !ids.has(rootPlotId)) {
+    throw new Error("Invalid subdivision area or plot identity.");
+  }
+  const byId = new Map(plots.map(plot=>[plot.id,plot]));
+  const parentCounts = new Map(plots.map(plot=>[plot.id,0]));
+  const internalPlots = plots.filter(plot=>plot.children.length===2);
+  for (const plot of plots) {
+    if (plot.children.length !== 0 && plot.children.length !== 2) throw new Error("Invalid subdivision tree.");
+    if (plot.id === rootPlotId) {
+      if (plot.parentId) throw new Error("Subdivision root cannot have a parent.");
+    } else if (!plot.parentId || !byId.has(plot.parentId)) {
+      throw new Error("Subdivision plot has a missing parent.");
+    }
+    if (new Set(plot.children).size !== plot.children.length || plot.children.includes(plot.id)) {
+      throw new Error("Subdivision children must be unique.");
+    }
+    for (const childId of plot.children) {
+      const child = byId.get(childId);
+      if (!child || child.parentId !== plot.id) throw new Error("Invalid subdivision parent-child link.");
+      parentCounts.set(childId,parentCounts.get(childId)+1);
+    }
+    if (plot.children.length===2) {
+      const childArea=plot.children.reduce((sum,childId)=>sum+byId.get(childId).areaM2,0);
+      if(!areaMatches(childArea,plot.areaM2)) throw new Error("Child plot areas do not reconcile to their parent.");
+    }
+  }
+  if (plots.some(plot=>plot.id!==rootPlotId && parentCounts.get(plot.id)!==1) ||
+      parentCounts.get(rootPlotId)!==0 || !areaMatches(byId.get(rootPlotId).areaM2,rootAreaM2)) {
+    throw new Error("Subdivision tree has an orphan, duplicate parent, or inconsistent root area.");
+  }
+  const visited=new Set(),visiting=new Set();
+  const visit=plotId=>{
+    if(visiting.has(plotId)) throw new Error("Subdivision tree contains a cycle.");
+    if(visited.has(plotId)) throw new Error("Subdivision plot is referenced more than once.");
+    visiting.add(plotId);
+    for(const childId of byId.get(plotId).children) visit(childId);
+    visiting.delete(plotId);visited.add(plotId);
+  };
+  visit(rootPlotId);
+  if(visited.size!==plots.length) throw new Error("Subdivision tree contains unreachable plots.");
   const leaves=plots.filter(plot=>plot.children.length===0);
   const leafArea=leaves.reduce((sum,plot)=>sum+plot.areaM2,0);
-  if(Math.abs(leafArea-rootAreaM2)>Math.max(1e-7,rootAreaM2*1e-8))throw new Error("Subdivision area does not reconcile.");
-  const cuts=Array.isArray(source.cuts)?source.cuts.map(cut=>({id:safeText(cut?.id,80),parentPlotId:safeText(cut?.parentPlotId,80),start:{x:strictNumber(cut?.start?.x),y:strictNumber(cut?.start?.y)},end:{x:strictNumber(cut?.end?.x),y:strictNumber(cut?.end?.y)},childIds:Array.isArray(cut?.childIds)?cut.childIds.filter(x=>typeof x==="string").slice(0,2):[],createdAt:boundedTimestamp(cut?.createdAt)})):[];
-  if(cuts.length>199||cuts.some(cut=>!ids.has(cut.parentPlotId)||!Number.isFinite(cut.start.x)||!Number.isFinite(cut.start.y)||!Number.isFinite(cut.end.x)||!Number.isFinite(cut.end.y)||cut.childIds.length!==2||cut.childIds.some(child=>!ids.has(child))))throw new Error("Invalid subdivision cut history.");
+  if(!areaMatches(leafArea,rootAreaM2)) throw new Error("Subdivision area does not reconcile.");
+  const cuts=Array.isArray(source.cuts)?source.cuts.map(cut=>({
+    id:safeText(cut?.id,80),parentPlotId:safeText(cut?.parentPlotId,80),
+    start:{x:strictNumber(cut?.start?.x),y:strictNumber(cut?.start?.y)},
+    end:{x:strictNumber(cut?.end?.x),y:strictNumber(cut?.end?.y)},
+    childIds:Array.isArray(cut?.childIds)?cut.childIds.filter(x=>typeof x==="string"):[],
+    createdAt:boundedTimestamp(cut?.createdAt)
+  })): [];
+  const cutParents=new Set();
+  if(cuts.length!==internalPlots.length||cuts.length>199) throw new Error("Subdivision cut history is incomplete.");
+  for(const cut of cuts){
+    const parent=byId.get(cut.parentPlotId);
+    if(!cut.id||cutParents.has(cut.parentPlotId)||!parent||parent.children.length!==2||
+      !Number.isFinite(cut.start.x)||!Number.isFinite(cut.start.y)||
+      !Number.isFinite(cut.end.x)||!Number.isFinite(cut.end.y)||
+      (cut.start.x===cut.end.x&&cut.start.y===cut.end.y)||
+      cut.childIds.length!==2||new Set(cut.childIds).size!==2||
+      cut.childIds.some(childId=>!parent.children.includes(childId))) {
+      throw new Error("Invalid subdivision cut history.");
+    }
+    cutParents.add(cut.parentPlotId);
+  }
+  if(internalPlots.some(plot=>!cutParents.has(plot.id))) throw new Error("A subdivided plot is missing its cut-line record.");
   return {id:importing?subdivisionId():safeText(source.id,80),name:safeText(source.name,120)||"Subdivision plan",rootAreaM2,rootPlotId,plots,cuts,createdAt:boundedTimestamp(source.createdAt),updatedAt:Date.now()};
 }
 function subdivisionSection() {
