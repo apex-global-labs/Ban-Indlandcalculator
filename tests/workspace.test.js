@@ -79,7 +79,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
       ]
     }})));
     await page.waitForFunction(() => document.querySelectorAll("#workspace-subdivision-list .workspace-subdivision-plan").length === 1);
-    assert.equal(await page.locator(".workspace-subdivision-plan .workspace-subdivision-plot").count(), 2);
+    assert.equal(await page.locator(".workspace-subdivision-plan .workspace-subdivision-plot").count(), 3);
     await page.locator("#workspace-subdivision-list button").first().click();
     await page.waitForFunction(() => document.querySelector("#field-x1")?.value === "10");
     await page.evaluate(() => window.dispatchEvent(new CustomEvent("landcalc:partition", {detail:{
