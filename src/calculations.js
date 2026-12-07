@@ -208,7 +208,7 @@ export function convertAreaWithProfile(value, fromUnit, toUnit, profile) {
 export const REGIONAL_AREA_UNIT_PROFILES = Object.freeze({
   "bangladesh-decimal": createRegionalAreaUnitProfile({
     id: "bangladesh-decimal",
-    jurisdiction: "Bangladesh (Decimal/Shotok only)",
+    jurisdiction: "Bangladesh (published conventional units)",
     source: "https://minland.gov.bd/pages/static-pages/694032ae35ce18e1c0560717",
     units: {
       ...AREA_UNITS,
