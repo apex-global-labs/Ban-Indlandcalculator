@@ -1,5 +1,7 @@
 # Accessibility manual acceptance protocol
 
+> **Phase C current-build checkpoint:** See [Phase C accessibility audit](PHASE_C_ACCESSIBILITY_AUDIT_2026-12-07.md) for the current application SHA, automated regression scope, and outstanding physical-device/assistive-technology evidence. Older user-reported results are not silently promoted to current-build PASS.
+
 Status: **OPEN — evidence collection required**  
 Automated checks and Lighthouse scores do not replace keyboard, screen-reader, touch and physical-device testing. Previously reported Android/iPhone/NVDA/VoiceOver PASS results are user-reported; exact device/OS/browser/AT versions and repeatable flow records are not present in the repository.
 
