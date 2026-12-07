@@ -12,6 +12,8 @@ const tr = (bn, en) => document.documentElement.lang === "bn" ? bn : document.do
 const id = () => globalThis.crypto?.randomUUID?.() || `local-${Date.now()}-${Math.random().toString(16).slice(2)}`;
 const safeText = (value, max = 10000) => typeof value === "string" ? value.slice(0, max) : "";
 const plainObject = value => value && typeof value === "object" && !Array.isArray(value) && Object.getPrototypeOf(value) === Object.prototype;
+const boundedTimestamp = value => typeof value === "number" && Number.isFinite(value) && Math.abs(value) <= 8.64e15 ? value : Date.now();
+const strictNumber = value => (typeof value === "number" || typeof value === "string" && value.trim() !== "") ? Number(value) : NaN;
 
 function openDatabase() {
   if (!("indexedDB" in globalThis)) return Promise.reject(new Error("This browser does not support local workspace storage."));
@@ -124,9 +126,10 @@ function formatArea(value) {
 }
 
 function makeLandRecord(source) {
-  const areaM2 = Number(source.areaM2);
-  const numerator = Number(source.shareNumerator);
-  const denominator = Number(source.shareDenominator);
+  if (!plainObject(source)) throw new Error(tr("রেকর্ডের তথ্য সঠিক নয়।","The land record is invalid."));
+  const areaM2 = strictNumber(source.areaM2);
+  const numerator = strictNumber(source.shareNumerator);
+  const denominator = strictNumber(source.shareDenominator);
   if (!Number.isFinite(areaM2) || areaM2 <= 0 || areaM2 > 1e12) throw new Error(tr("ক্ষেত্রফল ০-এর বেশি এবং অনুমোদিত সীমার মধ্যে দিন।","Enter an area greater than zero and within the supported limit."));
   if (!Number.isSafeInteger(numerator) || !Number.isSafeInteger(denominator) || numerator < 0 || denominator <= 0 || numerator > denominator || denominator > 1e9) {
     throw new Error(tr("মালিকানার অংশের লব ও হর সঠিক পূর্ণসংখ্যা হতে হবে; লব হরের বেশি হতে পারবে না।","Enter valid whole-number ownership shares; the numerator cannot exceed the denominator."));
@@ -139,7 +142,7 @@ function makeLandRecord(source) {
     shareNumerator: numerator,
     shareDenominator: denominator,
     notes: safeText(source.notes, 500).trim(),
-    createdAt: Number.isFinite(source.createdAt) ? source.createdAt : Date.now(),
+    createdAt: boundedTimestamp(source.createdAt),
     updatedAt: Date.now()
   };
 }
@@ -246,7 +249,7 @@ function makeRecord(detail, name = "") {
     result: safeText(detail.result, 500),
     detail: safeText(detail.detail, 2000),
     language: detail.language === "en" ? "en" : "bn",
-    createdAt: Number.isFinite(detail.createdAt) ? detail.createdAt : Date.now(),
+    createdAt: boundedTimestamp(detail.createdAt),
     updatedAt: Date.now(),
     favorite: false
   };
@@ -335,7 +338,7 @@ async function restoreJson(file) {
   for (const source of parsed.projects) {
     if (!plainObject(source) || !ALLOWED_TOOLS.has(source.tool) || !plainObject(source.inputs)) continue;
     const record = makeRecord(source, safeText(source.name, 120));
-    record.createdAt = Number.isFinite(source.createdAt) ? source.createdAt : Date.now();
+    record.createdAt = boundedTimestamp(source.createdAt);
     record.updatedAt = Date.now();
     idMap.set(source.id, record.id);
     await put("projects", record);
@@ -343,7 +346,7 @@ async function restoreJson(file) {
   for (const source of parsed.history) {
     if (!plainObject(source) || !ALLOWED_TOOLS.has(source.tool) || !plainObject(source.inputs)) continue;
     const record = makeRecord(source, safeText(source.title, 120));
-    record.createdAt = Number.isFinite(source.createdAt) ? source.createdAt : Date.now();
+    record.createdAt = boundedTimestamp(source.createdAt);
     await put("history", record);
   }
   for (const source of parsed.favorites) {

@@ -6,6 +6,14 @@ on:
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/dependency-security.yml"
+      - "src/pwa.js"
+      - "service-worker.js"
+      - "src/workspace.js"
+      - "src/workspace-loader.js"
+      - "tests/pwa.test.js"
+      - "tests/privacy-boundary.test.js"
+      - "tests/workspace.test.js"
+      - "docs/PRIVACY_SECURITY_TECHNICAL_REVIEW_2026-12-06.md"
   push:
     branches: [main]
     paths:
@@ -29,18 +37,28 @@ jobs:
       - name: Verify clean lockfile install
         run: npm ci
       - name: Run npm dependency audit and retain complete JSON evidence
+        id: audit
         shell: bash
         run: |
           set +e
           npm audit --json > npm-audit.json
           audit_status=$?
           set -e
+          echo "exit_code=$audit_status" >> "$GITHUB_OUTPUT"
           AUDIT_STATUS="$audit_status" node --input-type=module <<'NODE'
           import fs from 'node:fs';
-          const report = JSON.parse(fs.readFileSync('npm-audit.json', 'utf8'));
+          let report;
+          let parseError = null;
+          try {
+            report = JSON.parse(fs.readFileSync('npm-audit.json', 'utf8'));
+          } catch (error) {
+            parseError = String(error);
+            report = { error: 'npm audit did not return valid JSON', details: parseError };
+          }
           const v = report.metadata?.vulnerabilities ?? {};
-          console.log(JSON.stringify({
+          const summary = {
             auditExitCode: Number(process.env.AUDIT_STATUS ?? 0),
+            parseError,
             vulnerabilities: {
               info: v.info ?? 0,
               low: v.low ?? 0,
@@ -51,12 +69,38 @@ jobs:
             },
             dependencyCounts: report.metadata?.dependencies ?? null,
             advisories: Object.keys(report.vulnerabilities ?? {})
-          }, null, 2));
+          };
+          fs.writeFileSync('npm-audit-summary.json', JSON.stringify(summary, null, 2));
+          console.log(JSON.stringify(summary, null, 2));
           NODE
-          echo "npm audit exit code: $audit_status"
-      - uses: actions/upload-artifact@v6
+      - name: Upload complete dependency audit evidence
+        if: always()
+        uses: actions/upload-artifact@v6
         with:
           name: npm-dependency-audit-json
-          path: npm-audit.json
+          path: |
+            npm-audit.json
+            npm-audit-summary.json
           if-no-files-found: error
           retention-days: 30
+      - name: Fail the security gate on audit errors or known vulnerabilities
+        if: always()
+        env:
+          AUDIT_EXIT_CODE: ${{ steps.audit.outputs.exit_code }}
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          let summary;
+          try {
+            summary = JSON.parse(fs.readFileSync('npm-audit-summary.json', 'utf8'));
+          } catch {
+            console.error('Dependency audit summary is missing or invalid.');
+            process.exit(1);
+          }
+          const exitCode = Number(process.env.AUDIT_EXIT_CODE);
+          if (!Number.isFinite(exitCode) || exitCode !== 0 || summary.parseError || summary.vulnerabilities.total > 0) {
+            console.error('Dependency security gate failed. Inspect the uploaded audit artifact.');
+            process.exit(1);
+          }
+          console.log('Dependency security gate PASS: zero known vulnerabilities.');
+          NODE
