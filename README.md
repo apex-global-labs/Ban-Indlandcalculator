@@ -51,7 +51,7 @@ The live Privacy page now explains GitHub Pages visitor-IP logging and Google Fo
 
 ## Important regional-unit policy
 
-Katha, Bigha, Decimal/Shotok and other jurisdiction-dependent regional units remain disabled until their definitions have documented authoritative sources and verified test vectors. Do not assume a single conversion factor applies across all regions.
+Bangladesh Decimal/Shotok is available only through the opt-in BD-04 profile; it is not the default. Bangladesh Katha, Bigha, Kani, Gonda, Kora, Kranti and Til remain disabled. The Assam profile is separately jurisdiction-labelled. Do not assume one regional conversion factor applies across Bangladesh, India or all localities.
 
 ## Calculation limitations
 
