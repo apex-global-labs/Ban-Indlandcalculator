@@ -82,12 +82,25 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     assert.equal(await page.locator(".workspace-subdivision-plan .workspace-subdivision-plot").count(), 3);
     await page.locator("#workspace-subdivision-list button").first().click();
     await page.waitForFunction(() => document.querySelector("#field-x1")?.value === "10");
+    await page.locator("#field-x3").fill("21");
+    await page.locator("#workspace-subdivision-update-plot").click();
+    await page.waitForFunction(() => /area|ক্ষেত্রফল/i.test(document.querySelector("#workspace-message")?.textContent || ""));
+    await page.locator("#field-x4").fill("11");
+    await page.locator("#workspace-subdivision-update-plot").click();
+    await page.waitForFunction(() => /boundary saved|সীমানা সংরক্ষিত/i.test(document.querySelector("#workspace-message")?.textContent || ""));
+    const editedPlotVertices = await page.evaluate(async () => {
+      const request=indexedDB.open("ban-ind-land-workspace",3);
+      const db=await new Promise((resolve,reject)=>{request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});
+      const plots=await new Promise((resolve,reject)=>{const get=db.transaction("subdivisions","readonly").objectStore("subdivisions").getAll();get.onsuccess=()=>resolve(get.result[0].plots);get.onerror=()=>reject(get.error);});
+      db.close();return plots[1].vertices;
+    });
+    assert.deepEqual(editedPlotVertices,[{x:10,y:0},{x:20,y:0},{x:21,y:10},{x:11,y:10}]);
     await page.evaluate(() => window.dispatchEvent(new CustomEvent("landcalc:partition", {detail:{
-      vertices:[{x:10,y:0},{x:20,y:0},{x:20,y:10},{x:10,y:10}],
+      vertices:[{x:10,y:0},{x:20,y:0},{x:21,y:10},{x:11,y:10}],
       lineStart:{x:15,y:-5},lineEnd:{x:15,y:15},originalArea:100,
       parts:[
-        {vertices:[{x:15,y:0},{x:20,y:0},{x:20,y:10},{x:15,y:10}],area:50},
-        {vertices:[{x:15,y:10},{x:10,y:10},{x:10,y:0},{x:15,y:0}],area:50}
+        {vertices:[{x:15,y:0},{x:20,y:0},{x:21,y:10},{x:16,y:10}],area:50},
+        {vertices:[{x:16,y:10},{x:11,y:10},{x:10,y:0},{x:15,y:0}],area:50}
       ]
     }})));
     await page.waitForFunction(() => document.querySelector("#workspace-subdivision-list")?.textContent.includes("5"));
@@ -100,6 +113,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
       return plans[0];
     });
     assert.equal(subdivisionBackup.plots.length, 5);
+    assert.deepEqual(subdivisionBackup.plots[1].vertices,[{x:10,y:0},{x:20,y:0},{x:21,y:10},{x:11,y:10}]);
     assert.equal(subdivisionBackup.cuts.length, 2);
     assert.equal(subdivisionBackup.cuts[1].parentPlotId, subdivisionBackup.plots[1].id);
     assert.equal(subdivisionBackup.rootAreaM2, 200);
@@ -116,6 +130,20 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     assert.match(subdivisionReportHtml, /Cut lines and inputs|কাটার রেখা ও ইনপুট/);
     assert.match(subdivisionReportHtml, /Area reconciliation|ক্ষেত্রফল মিল/);
     assert.match(subdivisionReportHtml, /Important limitations|গুরুত্বপূর্ণ সীমাবদ্ধতা/);
+    assert.match(subdivisionReportHtml, /Plot 1|Plot 2|प्लॉट 1|প্লট 1/, "report parent references should be readable plot labels rather than internal IDs");
+    const reportPreview = await page.context().newPage();
+    await reportPreview.setContent(subdivisionReportHtml);
+    await reportPreview.evaluate(() => { window.__printInvoked=false;window.print=()=>{window.__printInvoked=true;}; });
+    await reportPreview.locator(".toolbar button").click();
+    assert.equal(await reportPreview.evaluate(() => window.__printInvoked),true,"subdivision report must expose Print / Save PDF");
+    await reportPreview.close();
+    await page.locator("#language-toggle").click();
+    const hindiReportPromise=page.waitForEvent("download");
+    await page.locator(".workspace-subdivision-plan").first().locator("button").nth(3).click();
+    const hindiReportDownload=await hindiReportPromise;
+    const hindiReportHtml=await readFile(await hindiReportDownload.path(),"utf8");
+    assert.match(hindiReportHtml,/भूमि विभाजन की पूर्ण रिपोर्ट/);
+    assert.match(hindiReportHtml,/क्षेत्रफल मिलान/);
 
 
 
@@ -267,6 +295,13 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "2",
       { timeout: 5000 });
     assert.match(await page.locator("#workspace-message").textContent(), /Restore|restored/i);
+    await page.locator("#workspace-import-json").setInputFiles({
+      name: "legacy-workspace-v2.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify({schemaVersion:2,projects:[],history:[],favorites:[],landRecords:[]}))
+    });
+    await page.waitForFunction(() => document.querySelectorAll("#workspace-subdivision-list .workspace-subdivision-plan").length === 2);
+    assert.match(await page.locator("#workspace-message").textContent(), /Restore|restored/i);
 
     await page.locator("#workspace-land-count").evaluate(element => { element.textContent = "pending"; });
     await page.locator("#workspace-import-json").setInputFiles({
@@ -283,6 +318,20 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "2");
     assert.equal(await page.locator("#workspace-land-count").textContent(), "2",
       "malformed imported numeric types must be rejected without creating land records");
+    await page.locator("#workspace-message").evaluate(element => { element.textContent = "pending"; });
+    await page.locator("#workspace-import-json").setInputFiles({
+      name: "malformed-subdivision-tree.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify({
+        schemaVersion:3,projects:[],history:[],favorites:[],landRecords:[],
+        subdivisions:[{id:"bad",name:"Broken tree",rootAreaM2:200,rootPlotId:"root",plots:[
+          {id:"root",label:"Root",parentId:"",children:["missing","missing"],vertices:[{x:0,y:0},{x:20,y:0},{x:20,y:10},{x:0,y:10}],areaM2:200,createdAt:1}
+        ],cuts:[]}]
+      }))
+    });
+    await page.waitForFunction(() => document.querySelector("#workspace-message")?.textContent !== "pending");
+    assert.equal(await page.locator("#workspace-subdivision-list .workspace-subdivision-plan").count(),2,
+      "malformed subdivision trees must be rejected without damaging existing saved plans");
 
     await page.locator("#workspace-import-json").setInputFiles({
       name: "out-of-range-history-timestamp.json",
