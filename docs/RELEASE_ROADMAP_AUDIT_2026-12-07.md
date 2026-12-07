@@ -70,10 +70,11 @@ Automated tests do not replace independent professional geometry/survey review. 
 ## Search Console gate
 
 - Technical crawl readiness is verified by generated 50-URL sitemap, route/asset smoke and metadata tests.
-- Search Console ownership, sitemap submission/processing, indexing coverage and organic performance are **NOT VERIFIED** because the Ban-Ind site property is not connected to an authorized Search Console account.
+- The intended Search Console property is the URL-prefix property `https://apex-global-labs.github.io/Ban-Indlandcalculator/`; the sitemap to submit is `https://apex-global-labs.github.io/Ban-Indlandcalculator/sitemap.xml`.
+- Search Console ownership, sitemap submission/processing, indexing coverage and organic performance are **NOT VERIFIED** because the Ban-Ind site property is not connected to an authorized Search Console account. Google requires the site owner to add a property and prove ownership before it can be managed. See [Add a property to Search Console](https://support.google.com/webmasters/answer/34592?hl=en) and [Verify ownership](https://support.google.com/webmasters/answer/9008080?hl=en).
 - The connected OpenSEO project named FinPulse Hub is unrelated and must not be used for this site's data.
-- Windsor Search Console authorization reports that the connected Free plan has reached its one-account limit (GA4 and YouTube are already connected). No account was removed or replaced. Site-owner verification and an available Search Console connection are required.
-- Once connected, submit `https://apex-global-labs.github.io/Ban-Indlandcalculator/sitemap.xml`, inspect representative Bengali/English/Hindi calculator URLs, and record coverage/excluded reasons. Google controls indexing; sitemap submission cannot guarantee indexing.
+- The current Windsor Search Console connector is constrained by the connected Free-plan account limit (GA4 and YouTube already consume the available slots). No existing connection was removed or replaced. Site-owner verification and an available authorized Search Console connection are required.
+- After verification, submit the sitemap in the Search Console Sitemaps report, inspect representative Bengali/English/Hindi calculator URLs with URL Inspection, and record "last crawl", user-selected/Google-selected canonical, indexing reason and excluded coverage. Google's URL Inspection data describes its indexed view; the live test is separate, and a request for indexing is not a guarantee. See [URL Inspection](https://support.google.com/webmasters/answer/12482179?hl=en) and [Sitemaps report](https://support.google.com/webmasters/answer/7451001?hl=en).
 
 ## Weighted progress — implementation only
 
