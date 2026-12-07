@@ -157,7 +157,7 @@ test("all thirteen calculators calculate known answers on every Bengali and Engl
         const result = await page.locator("#result-value").innerText();
         assert.equal(normalizedNumber(result), fixture.expected,
           `${route} expected ${fixture.expected} ${fixture.unit}; got "${result}"`);
-        const expectedUnit = language === "hi" && fixture.slug === "area-converter" ? "वर्ग फुट" : fixture.unit;
+        const expectedUnit = fixture.slug === "area-converter" ? (language === "bn" ? "বর্গফুট" : language === "hi" ? "वर्ग फुट" : "Square feet (ft²)") : fixture.unit;
         assert.ok(result.includes(expectedUnit), `${route} should display ${expectedUnit}`);
         assert.equal(normalizedNumber(result), fixture.expected,
           route + " numeric result must be locale-independent");
@@ -327,7 +327,7 @@ test("all twenty-six bilingual calculator routes validate invalid input and keep
             `${route} reset restores the default for ${name}`);
         }
         if (fixture.tool === "converter") {
-          assert.equal(await page.locator("#field-from").inputValue(), "sqm", `${route} reset restores source unit`);
+          assert.equal(await page.locator("#field-from").inputValue(), language === "bn" ? "shotok" : "sqm", `${route} reset restores source unit`);
           assert.equal(await page.locator("#field-to").inputValue(), "sqft", `${route} reset restores target unit`);
         }
       }
