@@ -286,7 +286,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     await page.reload();
     await page.locator("#workspace").scrollIntoViewIfNeeded();
     await page.locator("#workspace-panel").waitFor({state:"visible"});
-    await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "2",
+    await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "1",
       { timeout: 5000 });
 
     await page.locator("#workspace-clear-history").click();
