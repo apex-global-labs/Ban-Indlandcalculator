@@ -70,6 +70,42 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     await page.waitForFunction(() => window.__landcalcWorkspaceReady === true);
     assert.equal(workspaceRequests.length, 1, "workspace module should load on explicit interaction");
     assert.equal(await page.locator("#workspace-export-report").isEnabled(), true, "cached result must remain available to report export after lazy initialization");
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent("landcalc:partition", {detail:{
+      vertices:[{x:0,y:0},{x:20,y:0},{x:20,y:10},{x:0,y:10}],
+      lineStart:{x:10,y:-5},lineEnd:{x:10,y:15},originalArea:200,
+      parts:[
+        {vertices:[{x:10,y:0},{x:20,y:0},{x:20,y:10},{x:10,y:10}],area:100},
+        {vertices:[{x:10,y:10},{x:0,y:10},{x:0,y:0},{x:10,y:0}],area:100}
+      ]
+    }})));
+    await page.waitForFunction(() => document.querySelectorAll("#workspace-subdivision-list .workspace-subdivision-plan").length === 1);
+    assert.equal(await page.locator(".workspace-subdivision-plan .workspace-subdivision-plot").count(), 3);
+    await page.locator("#workspace-subdivision-list button").first().click();
+    await page.waitForFunction(() => document.querySelector("#field-x1")?.value === "10");
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent("landcalc:partition", {detail:{
+      vertices:[{x:10,y:0},{x:20,y:0},{x:20,y:10},{x:10,y:10}],
+      lineStart:{x:15,y:-5},lineEnd:{x:15,y:15},originalArea:100,
+      parts:[
+        {vertices:[{x:15,y:0},{x:20,y:0},{x:20,y:10},{x:15,y:10}],area:50},
+        {vertices:[{x:15,y:10},{x:10,y:10},{x:10,y:0},{x:15,y:0}],area:50}
+      ]
+    }})));
+    await page.waitForFunction(() => document.querySelector("#workspace-subdivision-list")?.textContent.includes("5"));
+    const subdivisionBackup = await page.evaluate(async () => {
+      const request = indexedDB.open("ban-ind-land-workspace", 3);
+      const db = await new Promise((resolve,reject)=>{request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});
+      const tx=db.transaction("subdivisions","readonly");
+      const plans=await new Promise((resolve,reject)=>{const get=tx.objectStore("subdivisions").getAll();get.onsuccess=()=>resolve(get.result);get.onerror=()=>reject(get.error);});
+      db.close();
+      return plans[0];
+    });
+    assert.equal(subdivisionBackup.plots.length, 5);
+    assert.equal(subdivisionBackup.cuts.length, 2);
+    assert.equal(subdivisionBackup.cuts[1].parentPlotId, subdivisionBackup.plots[1].id);
+    assert.equal(subdivisionBackup.rootAreaM2, 200);
+    const leafArea = subdivisionBackup.plots.filter(plot=>plot.children.length===0).reduce((sum,plot)=>sum+plot.areaM2,0);
+    assert.equal(leafArea, 200, "multi-stage leaf plots must reconcile to the original area");
+
 
     await page.locator('.tool-tab[data-tool="rectPerimeter"]').click();
     await page.locator("#field-length").fill("20");
@@ -104,7 +140,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     await page.locator("#workspace-land-search").fill("");
 
     const beforeEdit = await page.evaluate(async () => {
-      const request = indexedDB.open("ban-ind-land-workspace", 2);
+      const request = indexedDB.open("ban-ind-land-workspace", 3);
       const db = await new Promise((resolve, reject) => { request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
       const record = await new Promise((resolve, reject) => { const get = db.transaction("landRecords").objectStore("landRecords").getAll(); get.onsuccess = () => resolve(get.result[0]); get.onerror = () => reject(get.error); });
       db.close();
@@ -122,7 +158,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "1" && /1,600|১,৬০০/.test(document.querySelector("#workspace-land-total")?.textContent || ""));
     assert.equal(await page.locator("#workspace-land-cancel").isVisible(), false);
     const afterEdit = await page.evaluate(async () => {
-      const request = indexedDB.open("ban-ind-land-workspace", 2);
+      const request = indexedDB.open("ban-ind-land-workspace", 3);
       const db = await new Promise((resolve, reject) => { request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
       const record = await new Promise((resolve, reject) => { const get = db.transaction("landRecords").objectStore("landRecords").getAll(); get.onsuccess = () => resolve(get.result[0]); get.onerror = () => reject(get.error); });
       db.close();
@@ -164,11 +200,13 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     assert.equal(jsonDownload.suggestedFilename(), "ban-ind-land-workspace-backup.json");
     const backupPath = await jsonDownload.path();
     const backup = JSON.parse(await readFile(backupPath, "utf8"));
-    assert.equal(backup.schemaVersion, 2);
+    assert.equal(backup.schemaVersion, 3);
     assert.equal(backup.landRecords.length, 1);
     assert.equal(backup.landRecords[0].areaM2, 1600);
     assert.equal(backup.landRecords[0].shareNumerator, 1);
     assert.equal(backup.landRecords[0].shareDenominator, 2);
+    assert.equal(backup.subdivisions.length, 1);
+    assert.equal(backup.subdivisions[0].plots.length, 5);
     assert.equal(backup.projects.length, 1);
     assert.equal(backup.history.length, 1);
     assert.equal(backup.favorites.length, 1);
@@ -204,6 +242,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     await page.waitForFunction(() => document.querySelector("#workspace-history-count")?.textContent === "1");
     await page.waitForFunction(() => document.querySelector("#workspace-favorite-count")?.textContent === "2");
     await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "2");
+    await page.waitForFunction(() => document.querySelectorAll("#workspace-subdivision-list .workspace-subdivision-plan").length === 2);
 
     await page.locator("#workspace-import-json").setInputFiles({
       name: "legacy-workspace-v1.json",
@@ -240,14 +279,14 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
       }))
     });
     await page.waitForFunction(async () => {
-      const request = indexedDB.open("ban-ind-land-workspace", 2);
+      const request = indexedDB.open("ban-ind-land-workspace", 3);
       const db = await new Promise((resolve, reject) => { request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
       const records = await new Promise((resolve, reject) => { const get = db.transaction("history").objectStore("history").getAll(); get.onsuccess = () => resolve(get.result); get.onerror = () => reject(get.error); });
       db.close();
       return records.length === 2;
     });
     const importedHistoryTimestamps = await page.evaluate(async () => {
-      const request = indexedDB.open("ban-ind-land-workspace", 2);
+      const request = indexedDB.open("ban-ind-land-workspace", 3);
       const db = await new Promise((resolve, reject) => { request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
       const records = await new Promise((resolve, reject) => { const get = db.transaction("history").objectStore("history").getAll(); get.onsuccess = () => resolve(get.result); get.onerror = () => reject(get.error); });
       db.close();

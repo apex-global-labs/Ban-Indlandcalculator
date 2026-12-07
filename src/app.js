@@ -562,6 +562,7 @@ form.addEventListener("click",async event=>{
       const split=splitPolygonByLine(points,{x:Number(values[0]),y:Number(values[1])},{x:Number(values[2]),y:Number(values[3])});
       showResult(`${t("partitionA")}: ${number(split.parts[0].area)} m² • ${t("partitionB")}: ${number(split.parts[1].area)} m²`,`${t("partitionTotal")}: ${number(split.originalArea)} m² • ${t("area")}: ${number(split.parts[0].area+split.parts[1].area)} m²`);
       const status=form.querySelector("#partition-status");if(status)status.textContent=t("partitionTotal")+": "+number(split.originalArea)+" m²";
+      window.dispatchEvent(new CustomEvent("landcalc:partition",{detail:{vertices:points.map(point=>({x:point.x,y:point.y})),lineStart:{x:Number(values[0]),y:Number(values[1])},lineEnd:{x:Number(values[2]),y:Number(values[3])},originalArea:split.originalArea,parts:split.parts.map(part=>({vertices:part.vertices.map(point=>({x:point.x,y:point.y})),area:part.area}))}}));
     }catch(err){
       invalidatePolygonResult();
       if(error)error.textContent=t("partitionInvalid");
