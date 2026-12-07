@@ -40,3 +40,8 @@ The user explicitly reported both physical-device acceptance and hardware-keyboa
 - Verified release gate packages: **0 complete**
 
 These percentages represent weighted implementation work, not the manual acceptance status or a release-readiness score.
+
+
+## Applicability to the 2026-12-07 release
+
+The reported PASS remains a user-reported record for application commit `ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d`. It does not automatically cover the later PR #75–#77 partition/subdivision/report features or the PR #78 boundary-edit workflow. Current-build physical-device and assistive-technology checks must be recorded as a separate session; no new session is claimed here.

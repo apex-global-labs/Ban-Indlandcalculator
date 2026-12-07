@@ -592,6 +592,14 @@ form.addEventListener("click",async event=>{
     }
   }
 });
+window.addEventListener("landcalc:read-polygon-geometry",event=>{
+  const {resolve,reject}=event.detail||{};
+  try{
+    const vertices=readPolygonEditorInputs();
+    if(vertices.length<3) throw new Error("Enter a valid polygon before saving its boundary.");
+    resolve?.({vertices,area:polygonArea(vertices)});
+  }catch(error){reject?.(error);}
+});
 window.addEventListener("landcalc:restore",event=>{
   const record=event.detail||{};
   if(!validTools.has(record.tool))return;

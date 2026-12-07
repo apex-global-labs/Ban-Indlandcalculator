@@ -1,8 +1,34 @@
 # Regional Unit Sources Register
 
-**Status:** Initial official-source research recorded; no regional conversion factor is approved for implementation yet.  
+**Current implementation status (2026-12-07):** Bangladesh and Assam profiles are opt-in and implemented; international units remain the default. Older “no factors approved” entries below are historical research snapshots and must not override the current profile overlay.
 **Purpose:** Prevent inaccurate or over-generalized regional land-unit conversions.
 
+## Current profile decision
+
+| Jurisdiction | Unit | Current selected factor | Evidence/status |
+|---|---|---:|---|
+| Bangladesh | Decimal / Shotok | 435.6 sq ft | Ministry of Land and Bangladesh Bank; conventional value, locality deed takes precedence |
+| Bangladesh | Katha | 720 sq ft | Ministry of Land and PWD SoR 2022 |
+| Bangladesh | Chotak / Chattak | 45 sq ft | PWD SoR 2022: 16 Chattak = 1 Katha |
+| Bangladesh | Bigha | 14,400 sq ft | Ministry/PWD: 20 Katha; 33 Decimal is only an approximation |
+| Assam, India | Lessa | 144 sq ft | AIRBMP RPF 2022 and Glossary of Revenue Terms for Assam (2025) |
+| Assam, India | Katha | 2,880 sq ft | Assam-specific 20 Lessa convention |
+| Assam, India | Bigha | 14,400 sq ft | Assam-specific 5 Katha / 100 Lessa convention |
+
+Bangladesh profile ID is `bangladesh-decimal`; Assam profile ID is `assam-india`. They are user-selected, opt-in profiles. Do not imply that these ratios are legal cadastral standards or valid for every district/Mouza. The selected Bangladesh factors imply 1 Bigha=20 Katha=14,400 sq ft; 33 × 435.6=14,374.8 sq ft, so 33 Decimal/Bigha is approximate only. Ministry source itself contains conflicting Acre/Shotok and Kani/Gonda chains.
+
+Assam's 2022 AIRBMP Resettlement Policy Framework and 2025 Glossary of Revenue Terms for Assam corroborate 14,400 sq ft/Bigha, 2,880 sq ft/Katha and 144 sq ft/Lessa. Keep this profile Assam-only; no generic India or West Bengal chain is approved.
+
+Unsupported: Kani, Gonda, Kora, Kranti, Til, West Bengal Katha/Bigha and additional Indian state profiles remain disabled until current state/revenue/survey sources and district applicability are cross-checked.
+
+Primary sources:
+- Bangladesh Ministry of Land: https://minland.gov.bd/pages/static-pages/694032ae35ce18e1c0560717
+- Bangladesh PWD SoR 2022: https://ss.pwd.gov.bd/document/sor/Subhead-21%20Miscellaneous%20Fan%2C%20IPS%2C%20Dehumidifier%2C%20Geyser%2C%20Energy%20Meter%2C%20UPS%20.pdf
+- Bangladesh Bank October 2026 appendix: https://www.bb.org.bd/pub/monthly/econtrds/etoct26.pdf#page=134
+- Assam AIRBMP RPF 2022: https://igr.assam.gov.in/sites/default/files/swf_utility_folder/departments/asdma_revenue_uneecopscloud_com_oid_70/menu/document/airbmp_rpf_0.pdf
+- Glossary of Revenue Terms for Assam (2025): https://www.lbsnaa.gov.in/pdfs/1770357039_Glossary%20of%20Revenue%20Terms.pdf
+
+---
 ## Rules
 - Bangladesh and India must be treated as separate jurisdiction contexts.
 - Katha, Bigha, and similar traditional units can vary by region and historical convention.

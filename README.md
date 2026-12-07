@@ -6,12 +6,14 @@ A Bengali-first, mobile-first land calculation web app for Bangladesh and India.
 
 ## Current release
 
-- **Latest application release commit:** `7580cacfd47fa5465484aac21bc384788ec5c663` (PR #68).
-- PR #68 exact-head Core CI and Lighthouse comparison PASS; post-merge Core CI [47763363533](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47763363533) PASS. Pages release [47763363486](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47763363486) is the associated deployment workflow; see the release evidence report for final disposition.
-- PR #69 regional-unit consistency audit merged; post-merge Core CI [47761958660](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47761958660) and Pages release [47761958626](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47761958626) PASS.
-- Full current evidence: [PR #68 / #69 release reconciliation](docs/PR68_PR69_RELEASE_EVIDENCE_2026-12-07.md).
+- **Current deployed commit:** `b0ee8f5d9b077e7457de0488b354d1149400351e` (PR #77).
+- PR #75–#77 are merged: Plot Partition Engine, Multi-stage Subdivision/Workspace, and Complete Subdivision Reports.
+- Post-merge Core CI [47804905514](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47804905514), Pages deployment/live smoke [47804905523](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47804905523), and post-deploy Lighthouse [47805577750](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47805577750) PASS.
+- Live smoke verified **50 routes, 6 assets and 50 sitemap URLs**. Lighthouse artifact 16054490480 contains 24 JSON + 24 HTML reports for four representative routes and two viewports; medians A11y/BP/SEO 100, Performance 99 mobile/100 desktop, TBT/CLS 0. One mobile sample had TBT 180 ms; lab only, not field CWV.
+- **PR #78 is an open follow-up**, not merged: it adds strict subdivision tree/geometry validation, same-area boundary editing and expanded report/backup tests. Do not treat it as deployed until exact-head checks and post-merge release pass.
+- **Release readiness remains partial:** physical-device/AT evidence on the current build, independent security/legal/privacy review and Search Console indexing are still open.
 
-The app has 13 calculator types with dedicated Bengali and English pages:
+The app has 13 calculator types with dedicated Bengali, English and Hindi pages:
 
 1. Area unit converter
 2. Rectangle area
@@ -84,6 +86,8 @@ For a local static preview, serve the project with an HTTP server; do not open E
 - [Documentation reconciliation and remaining gate plan](docs/DOCUMENTATION_RECONCILIATION_2026-12-06.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Calculator inventory](docs/CALCULATOR_INVENTORY.md)
+- [Calculator formula and edge-case audit](docs/CALCULATOR_FORMULA_AUDIT_2026-12-07.md)
+- [Seven-step release roadmap audit](docs/RELEASE_ROADMAP_AUDIT_2026-12-07.md)
 - [Performance baseline](docs/PERFORMANCE_BASELINE_2026-12-05.md)
 - [Regional unit source register](docs/REGIONAL_UNIT_SOURCES.md)
 

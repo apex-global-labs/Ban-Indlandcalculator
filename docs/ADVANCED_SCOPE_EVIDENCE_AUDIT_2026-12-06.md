@@ -1,3 +1,15 @@
+# Latest Advanced evidence reconciliation — 2026-12-07 (post PR #75–#77)
+
+- Core: **29.5/60 = 49.17%**; Advanced: **28.0/30 = 93.33%**; Future: **0/10**; Full Product Vision: **57.5/100 = 57.50%**.
+- This is weighted implementation progress, not a release-readiness score.
+- Advanced breakdown: Extended calculator suite 6/6; My Land Dashboard/local storage 5/5; 2D Plot Designer 3/4; Interactive 3D preview 4/4; Reports & exports 3/3; PWA/offline 1.5/2; additional languages 1.5/2; expanded SEO 4/4.
+- Four fully credited packages: Extended calculator suite, My Land Dashboard/local storage, Interactive 3D preview and Reports & exports.
+- Third-language credit is partial: 13 Hindi calculator routes, Hindi SEO/formula/example/FAQ content, Hindi UI dictionary and Hindi Workspace translations are implemented and tested; the current report/edit flows still need the open PR #78 end-to-end tests to pass.
+- 2D Plot Designer remains partial until the safe geometry Edit/Update follow-up is merged and tested. Same-area reshaping can preserve parent/leaf reconciliation; changing an already subdivided leaf's area requires a future adjacent-plot rebalancing workflow.
+- PR #75–#77 have merged and deployed. Their post-merge Core, Pages release and live Lighthouse evidence is recorded in the current QA Tracker.
+- PR #78 remains open and uncredited until exact-head Core CI, Lighthouse and security pass, then merge and post-merge deployment evidence.
+
+---
 # Latest Advanced evidence reconciliation — 2026-12-07
 
 The dashboard score in the earlier PR #55 overlay was understated because the edit path was already present in current main and had browser regression coverage.

@@ -3,8 +3,8 @@
 **Project:** Ban-Ind Land Calculator Pro  
 **Maintainer:** Mohsin Islam Tushar  
 **Repository:** https://github.com/apex-global-labs/Ban-Indlandcalculator  
-**Plan status:** Draft  
-**Updated:** 2026-12-04
+**Plan status:** Active implementation and release acceptance  
+**Updated:** 2026-12-07
 
 ## Mission
 Build a trustworthy, mobile-first land calculation product for Bangladesh and India. Accuracy, clarity, privacy, and usability take priority over feature count.
@@ -44,5 +44,9 @@ The dashboard must show numerator, denominator, PASS count, blocked count, and n
 ## Change control
 Any new feature, scope-tier change, formula change, or release target must be recorded with reason, impact, dependencies, and approval status before implementation.
 
-## Current gate
-Documentation foundation is complete. The clean Core rebuild has started on `feat/core-calculator-rebuild`; seven calculator interfaces and calculation functions have initial code. Polygon and perimeter now have dedicated Bengali/English static routes; sitemap and build inventory target 20 indexable routes. Browser/SEO QA and regional unit sourcing remain in progress. No live deployment has been performed.
+## Current gate — 2026-12-07
+PR #77 is merged and deployed on `main` at `b0ee8f5d9b077e7457de0488b354d1149400351e`. Its post-merge Core CI, GitHub Pages deployment, 50-route/6-asset/50-sitemap live smoke and post-deploy Lighthouse evidence are recorded in `docs/PROJECT_STATE.md`, `docs/QA_TRACKER.md` and `docs/RELEASE_ROADMAP_AUDIT_2026-12-07.md`. The production URL is `https://apex-global-labs.github.io/Ban-Indlandcalculator/`.
+
+PR #78 (`feat/release-gates-data-integrity-audit`) is the active unmerged candidate. It strengthens subdivision geometry/tree/cut validation, standalone unsplit-plan editing, Bengali/English/Hindi report and backup regression coverage, and Service Worker cache migration v4→v5. Merge is blocked until exact-head Core CI, Lighthouse comparison and dependency audit all pass; then post-merge Core CI, Pages deployment/live smoke and post-deploy Lighthouse must pass. Do not describe PR #78 or cache v5 as deployed before those gates pass.
+
+The seven-step acceptance roadmap is tracked in `docs/RELEASE_ROADMAP_AUDIT_2026-12-07.md`. Physical-device/current-build assistive-technology acceptance, independent security and qualified legal/privacy review, and Search Console property ownership/indexing remain external gates. Unsupported locality-dependent land-unit factors remain disabled. Implementation progress, release verification and external acceptance are reported separately.

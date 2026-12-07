@@ -70,28 +70,51 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     await page.waitForFunction(() => window.__landcalcWorkspaceReady === true);
     assert.equal(workspaceRequests.length, 1, "workspace module should load on explicit interaction");
     assert.equal(await page.locator("#workspace-export-report").isEnabled(), true, "cached result must remain available to report export after lazy initialization");
+    await page.locator('.tool-tab[data-tool="polygon"]').click();
+    for (const [name,value] of Object.entries({x1:"0",y1:"0",x2:"20",y2:"0",x3:"20",y3:"10",x4:"0",y4:"10"})) {
+      await page.locator("#field-"+name).fill(value);
+    }
+    await page.locator("#workspace-subdivision-create-plan").click();
+    await page.waitForFunction(() => document.querySelectorAll("#workspace-subdivision-list .workspace-subdivision-plan .workspace-subdivision-plot").length === 1);
+    assert.equal(await page.locator("#workspace-subdivision-update-plot").isEnabled(),true,
+      "a standalone root plot can be edited before subdivision");
+    await page.locator("#workspace-subdivision-list button").first().click();
+    await page.waitForFunction(() => document.querySelector("#field-x1")?.value === "0");
+    await page.locator("#field-x3").fill("21");
+    await page.locator("#field-x4").fill("1");
+    await page.locator("#workspace-subdivision-update-plot").click();
+    await page.waitForFunction(() => /boundary saved|সীমানা সংরক্ষিত/i.test(document.querySelector("#workspace-message")?.textContent || ""));
+    const updatedRootVertices = await page.evaluate(async () => {
+      const request=indexedDB.open("ban-ind-land-workspace",3);
+      const db=await new Promise((resolve,reject)=>{request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});
+      const plans=await new Promise((resolve,reject)=>{const get=db.transaction("subdivisions","readonly").objectStore("subdivisions").getAll();get.onsuccess=()=>resolve(get.result);get.onerror=()=>reject(get.error);});
+      db.close();return plans[0].plots[0].vertices;
+    });
+    assert.deepEqual(updatedRootVertices,[{x:0,y:0},{x:20,y:0},{x:21,y:10},{x:1,y:10}]);
     await page.evaluate(() => window.dispatchEvent(new CustomEvent("landcalc:partition", {detail:{
-      vertices:[{x:0,y:0},{x:20,y:0},{x:20,y:10},{x:0,y:10}],
-      lineStart:{x:10,y:-5},lineEnd:{x:10,y:15},originalArea:200,
+      vertices:[{x:0,y:0},{x:20,y:0},{x:21,y:10},{x:1,y:10}],
+      lineStart:{x:9.5,y:-5},lineEnd:{x:11.5,y:15},originalArea:200,
       parts:[
-        {vertices:[{x:10,y:0},{x:20,y:0},{x:20,y:10},{x:10,y:10}],area:100},
-        {vertices:[{x:10,y:10},{x:0,y:10},{x:0,y:0},{x:10,y:0}],area:100}
+        {vertices:[{x:10,y:0},{x:20,y:0},{x:21,y:10},{x:11,y:10}],area:100},
+        {vertices:[{x:11,y:10},{x:1,y:10},{x:0,y:0},{x:10,y:0}],area:100}
       ]
     }})));
-    await page.waitForFunction(() => document.querySelectorAll("#workspace-subdivision-list .workspace-subdivision-plan").length === 1);
-    assert.equal(await page.locator(".workspace-subdivision-plan .workspace-subdivision-plot").count(), 3);
+    await page.waitForFunction(() => document.querySelectorAll("#workspace-subdivision-list .workspace-subdivision-plan .workspace-subdivision-plot").length === 3);
+    assert.equal(await page.locator(".workspace-subdivision-plan .workspace-subdivision-plot").count(),3);
     await page.locator("#workspace-subdivision-list button").first().click();
     await page.waitForFunction(() => document.querySelector("#field-x1")?.value === "10");
+    assert.equal(await page.locator("#workspace-subdivision-update-plot").isDisabled(),true,
+      "child plots cannot be edited independently without adjacent-plot rebalancing");
     await page.evaluate(() => window.dispatchEvent(new CustomEvent("landcalc:partition", {detail:{
-      vertices:[{x:10,y:0},{x:20,y:0},{x:20,y:10},{x:10,y:10}],
-      lineStart:{x:15,y:-5},lineEnd:{x:15,y:15},originalArea:100,
+      vertices:[{x:10,y:0},{x:20,y:0},{x:21,y:10},{x:11,y:10}],
+      lineStart:{x:14.5,y:-5},lineEnd:{x:16.5,y:15},originalArea:100,
       parts:[
-        {vertices:[{x:15,y:0},{x:20,y:0},{x:20,y:10},{x:15,y:10}],area:50},
-        {vertices:[{x:15,y:10},{x:10,y:10},{x:10,y:0},{x:15,y:0}],area:50}
+        {vertices:[{x:15,y:0},{x:20,y:0},{x:21,y:10},{x:16,y:10}],area:50},
+        {vertices:[{x:16,y:10},{x:11,y:10},{x:10,y:0},{x:15,y:0}],area:50}
       ]
     }})));
-    await page.waitForFunction(() => document.querySelector("#workspace-subdivision-list")?.textContent.includes("5"));
-    const subdivisionBackup = await page.evaluate(async () => {
+    await page.waitForFunction(() => document.querySelectorAll("#workspace-subdivision-list .workspace-subdivision-plot").length === 5);
+        const subdivisionBackup = await page.evaluate(async () => {
       const request = indexedDB.open("ban-ind-land-workspace", 3);
       const db = await new Promise((resolve,reject)=>{request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});
       const tx=db.transaction("subdivisions","readonly");
@@ -100,13 +123,14 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
       return plans[0];
     });
     assert.equal(subdivisionBackup.plots.length, 5);
+    assert.deepEqual(subdivisionBackup.plots[0].vertices,[{x:0,y:0},{x:20,y:0},{x:21,y:10},{x:1,y:10}]);
     assert.equal(subdivisionBackup.cuts.length, 2);
     assert.equal(subdivisionBackup.cuts[1].parentPlotId, subdivisionBackup.plots[1].id);
     assert.equal(subdivisionBackup.rootAreaM2, 200);
     const leafArea = subdivisionBackup.plots.filter(plot=>plot.children.length===0).reduce((sum,plot)=>sum+plot.areaM2,0);
     assert.equal(leafArea, 200, "multi-stage leaf plots must reconcile to the original area");
     const subdivisionReportPromise = page.waitForEvent("download");
-    await page.locator(".workspace-subdivision-plan").first().locator("button").nth(3).click();
+    await page.locator(".workspace-subdivision-plan").first().getByRole("button", { name: /Export complete report|পূর্ণাঙ্গ রিপোর্ট Export/ }).click();
     const subdivisionReportDownload = await subdivisionReportPromise;
     assert.ok(subdivisionReportDownload.suggestedFilename().startsWith("ban-ind-land-subdivision-report-"));
     const subdivisionReportHtml = await readFile(await subdivisionReportDownload.path(), "utf8");
@@ -116,6 +140,25 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     assert.match(subdivisionReportHtml, /Cut lines and inputs|কাটার রেখা ও ইনপুট/);
     assert.match(subdivisionReportHtml, /Area reconciliation|ক্ষেত্রফল মিল/);
     assert.match(subdivisionReportHtml, /Important limitations|গুরুত্বপূর্ণ সীমাবদ্ধতা/);
+    assert.match(subdivisionReportHtml, /Plot 2|Plot 3|प्लॉट 2|প্লট 3|প্লট 2|প্লট 3/, "report parent references should be readable plot labels rather than internal IDs");
+    const reportPreview = await page.context().newPage();
+    await reportPreview.setContent(subdivisionReportHtml);
+    await reportPreview.evaluate(() => { window.__printInvoked=false;window.print=()=>{window.__printInvoked=true;}; });
+    await reportPreview.locator(".toolbar button").click();
+    assert.equal(await reportPreview.evaluate(() => window.__printInvoked),true,"subdivision report must expose Print / Save PDF");
+    await reportPreview.close();
+    await page.locator("#language-toggle").click();
+    await page.waitForFunction(() => document.documentElement.lang === "en");
+    await page.locator("#language-toggle").click();
+    await page.waitForFunction(() => document.documentElement.lang === "hi");
+    const hindiReportPromise=page.waitForEvent("download");
+    await page.locator(".workspace-subdivision-plan").first().getByRole("button", { name: /Export complete report|পূর্ণাঙ্গ রিপোর্ট Export/ }).click();
+    const hindiReportDownload=await hindiReportPromise;
+    const hindiReportHtml=await readFile(await hindiReportDownload.path(),"utf8");
+    assert.match(hindiReportHtml,/भूमि विभाजन की पूर्ण रिपोर्ट/);
+    assert.match(hindiReportHtml,/क्षेत्रफल मिलान/);
+    await page.locator("#language-toggle").click();
+    await page.waitForFunction(() => document.documentElement.lang === "bn");
 
 
 
@@ -258,6 +301,18 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     await page.waitForFunction(() => document.querySelector("#workspace-favorite-count")?.textContent === "2");
     await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "2");
     await page.waitForFunction(() => document.querySelectorAll("#workspace-subdivision-list .workspace-subdivision-plan").length === 2);
+    const mismatchedCutBackup=JSON.parse(JSON.stringify(backup));
+    mismatchedCutBackup.subdivisions[0].cuts[0].start.x=15;
+    mismatchedCutBackup.subdivisions[0].cuts[0].end.x=15;
+    await page.locator("#workspace-message").evaluate(element=>{element.textContent="pending";});
+    await page.locator("#workspace-import-json").setInputFiles({
+      name:"subdivision-cut-geometry-mismatch.json",
+      mimeType:"application/json",
+      buffer:Buffer.from(JSON.stringify(mismatchedCutBackup))
+    });
+    await page.waitForFunction(()=>document.querySelector("#workspace-message")?.textContent!=="pending");
+    assert.equal(await page.locator("#workspace-subdivision-list .workspace-subdivision-plan").count(),2,
+      "a cut line that does not reproduce the saved child polygons must not be imported");
 
     await page.locator("#workspace-import-json").setInputFiles({
       name: "legacy-workspace-v1.json",
@@ -266,6 +321,13 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     });
     await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "2",
       { timeout: 5000 });
+    assert.match(await page.locator("#workspace-message").textContent(), /Restore|restored/i);
+    await page.locator("#workspace-import-json").setInputFiles({
+      name: "legacy-workspace-v2.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify({schemaVersion:2,projects:[],history:[],favorites:[],landRecords:[]}))
+    });
+    await page.waitForFunction(() => document.querySelectorAll("#workspace-subdivision-list .workspace-subdivision-plan").length === 2);
     assert.match(await page.locator("#workspace-message").textContent(), /Restore|restored/i);
 
     await page.locator("#workspace-land-count").evaluate(element => { element.textContent = "pending"; });
@@ -283,6 +345,20 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "2");
     assert.equal(await page.locator("#workspace-land-count").textContent(), "2",
       "malformed imported numeric types must be rejected without creating land records");
+    await page.locator("#workspace-message").evaluate(element => { element.textContent = "pending"; });
+    await page.locator("#workspace-import-json").setInputFiles({
+      name: "malformed-subdivision-tree.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify({
+        schemaVersion:3,projects:[],history:[],favorites:[],landRecords:[],
+        subdivisions:[{id:"bad",name:"Broken tree",rootAreaM2:200,rootPlotId:"root",plots:[
+          {id:"root",label:"Root",parentId:"",children:["missing","missing"],vertices:[{x:0,y:0},{x:20,y:0},{x:20,y:10},{x:0,y:10}],areaM2:200,createdAt:1}
+        ],cuts:[]}]
+      }))
+    });
+    await page.waitForFunction(() => document.querySelector("#workspace-message")?.textContent !== "pending");
+    assert.equal(await page.locator("#workspace-subdivision-list .workspace-subdivision-plan").count(),2,
+      "malformed subdivision trees must be rejected without damaging existing saved plans");
 
     await page.locator("#workspace-import-json").setInputFiles({
       name: "out-of-range-history-timestamp.json",

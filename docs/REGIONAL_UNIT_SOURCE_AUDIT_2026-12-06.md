@@ -1,3 +1,22 @@
+# Current regional profile and source audit — 2026-12-07 (supersedes PR #66 overlay)
+
+The runtime now ships two separately labelled, opt-in profiles; International units remain the default.
+
+### Bangladesh `bangladesh-decimal`
+- Decimal/Shotok = 435.6 sq ft.
+- Katha = 720 sq ft; Chotak = 45 sq ft; Bigha = 14,400 sq ft.
+- Selected exact chain: 1 Katha = 16 Chotak; 1 Bigha = 20 Katha. 33 Decimal per Bigha is approximate: 33 × 435.6 = 14,374.8 sq ft, not 14,400 sq ft.
+- Ministry of Land publishes the units but also has contradictory Acre/Shotok and Kani/Gonda chains. PWD SoR 2022 corroborates 1 Chattak=45 sq ft, 16 Chattak=720 sq ft Katha, and 20 Katha=1 Bigha; Bangladesh Bank appendix corroborates common Decimal/Katha values. Do not imply the rounded ratios are exact.
+- Kani, Gonda, Kora, Kranti and Til remain disabled.
+
+### Assam `assam-india`
+- Lessa=144 sq ft; Katha=2,880 sq ft; Bigha=14,400 sq ft (5 Katha, 100 Lessa).
+- Government of Assam AIRBMP Resettlement Policy Framework (2022) and the 2025 Glossary of Revenue Terms for Assam corroborate the 14,400/2,880/144 sq ft convention. A historical 2009 metadata value differs; this profile is Assam-only and local Jamabandi/Patta records take precedence.
+- No generic India-wide or West Bengal profile is enabled.
+
+Primary references are listed below. Conversion factors are customary calculation aids, not survey/legal certification.
+
+---
 # Bangladesh regional profile update — 2026-12-07 (PR #66)
 
 PR #66 supersedes the earlier implementation-decision wording below for the current Bangladesh runtime profile:

@@ -1,3 +1,22 @@
+# Current QA / release checkpoint — 2026-12-07 (post PR #77; PR #78 candidate in progress)
+
+**Current deployed main SHA:** `b0ee8f5d9b077e7457de0488b354d1149400351e`  
+**Current deployed PWA cache:** `ban-ind-land-shell-v4`  
+**PR #78 candidate branch:** `feat/release-gates-data-integrity-audit`; latest head to verify from PR page before relying on the run list.
+
+- PR #75 exact-head Core/Lighthouse PASS; merged as `2144c80b414c4479cf5e220848caac07b75fe304`.
+- PR #76 exact-head Core CI, Lighthouse and dependency audit PASS; merged as `9e1ac9f38dd4a486484ee64a722e9f265ae9a273`. Post-merge Core [47800725341](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47800725341), Pages release [47800725299](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47800725299), Lighthouse [47801441591](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47801441591) PASS.
+- PR #77 exact-head Core [47802399991](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47802399991), Lighthouse [47802400086](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47802400086), dependency audit [47802400088](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47802400088) PASS; merged as `b0ee8f5d9b077e7457de0488b354d1149400351e`.
+- PR #77 post-merge Core [47804905514](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47804905514), Pages release/live smoke [47804905523](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47804905523) PASS: 50 routes, 6 assets, 50 sitemap URLs.
+- Post-deploy Lighthouse [47805577750](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47805577750), artifact 16054490480: 24 JSON + 24 HTML; A11y/BP/SEO medians 100, Performance medians 99 mobile/100 desktop, TBT/CLS medians 0; one mobile Homepage sample TBT 180 ms. Lab data only.
+- Calculation test inventory: 64 pure-calculation cases; browser smoke covers 13 calculators, language/theme/mobile; Hindi suite covers all 13 Hindi calculator content entries and Workspace translations; PWA suite covers offline routes and user-approved activation/cache rollover.
+- PR #78 candidate now includes: standalone plot plan creation, safe edit/update of an unsplit root, disabling independent child-boundary edits until an adjacent-plot rebalancing model exists, stricter tree/area validation, cut-line-to-child-geometry reproduction, Hindi report/Print and schema v1/v2/v3 backup tests, and PWA cache v4→v5 with old-cache cleanup coverage.
+- PR #78 candidate exact-head Core CI, Lighthouse and dependency audit must all PASS. Do not mark candidate code or cache v5 as deployed until merge, post-merge Core, Pages deploy/live smoke and live Lighthouse pass.
+- External / NOT VERIFIED: current-build physical device and row-level assistive-technology session, independent security/penetration review, qualified legal/privacy review, Search Console ownership/sitemap processing/indexing/organic results. Old Android/iPhone/keyboard/NVDA/VoiceOver record is user-reported for an earlier SHA.
+
+Historical release ledgers remain below.
+---
+
 # Current QA / release checkpoint — 2026-12-07 (PR #72 / PR #73)
 
 - **Current main SHA:** `f00d2949fa21899bb9a1b375665e6b2353d0b043`.
