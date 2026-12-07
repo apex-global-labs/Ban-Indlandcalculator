@@ -52,7 +52,7 @@ The live Privacy page now explains GitHub Pages visitor-IP logging and Google Fo
 
 ## Important regional-unit policy
 
-Bangladesh Decimal/Shotok is available only through the opt-in BD-04 profile; it is not the default. Bangladesh Katha, Bigha, Kani, Gonda, Kora, Kranti and Til remain disabled. The Assam profile is separately jurisdiction-labelled. Do not assume one regional conversion factor applies across Bangladesh, India or all localities.
+The opt-in Bangladesh profile supports published conventional factors for Decimal/Shotok (435.6 sq ft), Katha (720 sq ft), Chotak (45 sq ft) and Bigha (14,400 sq ft = 20 Katha). Kani, Gonda, Kora, Kranti and Til remain disabled because government references contain conflicting chains or locality-specific conventions. The Assam profile is separately jurisdiction-labelled. Check deeds and local land records before relying on traditional-unit conversions.
 
 ## Calculation limitations
 
