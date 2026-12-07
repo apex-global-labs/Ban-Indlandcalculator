@@ -1,4 +1,4 @@
-const CACHE_NAME = "ban-ind-land-shell-v4";
+const CACHE_NAME = "ban-ind-land-shell-v5";
 const BASE = new URL("./", self.registration.scope);
 const SHELL = [
   "", "index.html", "en/index.html", "hi/index.html", "offline.html",
