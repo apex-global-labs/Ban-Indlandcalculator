@@ -1,4 +1,5 @@
 import test from "node:test";
+import { runInNewContext } from "node:vm";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
@@ -131,4 +132,49 @@ test("service worker updates wait for an explicit user activation request", asyn
   assert.match(pwaSource, /window\.location\.reload\(\)/);
   assert.match(pwaSource, /aria-live/);
   for (const language of ["bn", "en", "hi"]) assert.ok(pwaSource.includes(language), language + " update copy must be present");
+});
+
+
+test("a simulated v6 activation removes both legacy v4 and active v5 shell caches", async () => {
+  const source = await readFile(join(root, "service-worker.js"), "utf8");
+  const simulatedV6 = source.replace(
+    'const CACHE_NAME = "ban-ind-land-shell-v5";',
+    'const CACHE_NAME = "ban-ind-land-shell-v6";'
+  );
+  assert.notEqual(simulatedV6, source, "the simulated worker must use a new v6 cache name");
+
+  const handlers = {};
+  let names = [
+    "ban-ind-land-shell-v4",
+    "ban-ind-land-shell-v5",
+    "ban-ind-land-shell-v6",
+    "unrelated-application-cache"
+  ];
+  const deleted = [];
+  const self = {
+    registration: { scope: "https://example.test/" },
+    location: { origin: "https://example.test" },
+    clients: { claim: async () => {} },
+    addEventListener: (type, handler) => { handlers[type] = handler; },
+    skipWaiting: () => {}
+  };
+  const caches = {
+    keys: async () => [...names],
+    delete: async name => {
+      deleted.push(name);
+      names = names.filter(existing => existing !== name);
+      return true;
+    },
+    open: async () => ({ addAll: async () => {} })
+  };
+
+  runInNewContext(simulatedV6, { self, caches, URL });
+  assert.equal(typeof handlers.activate, "function", "the worker must register an activate handler");
+
+  let activation;
+  handlers.activate({ waitUntil: promise => { activation = promise; } });
+  await activation;
+
+  assert.deepEqual(deleted.sort(), ["ban-ind-land-shell-v4", "ban-ind-land-shell-v5"]);
+  assert.deepEqual(names.sort(), ["ban-ind-land-shell-v6", "unrelated-application-cache"]);
 });
