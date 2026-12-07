@@ -1,4 +1,4 @@
-import { polygonArea } from "./calculations.js";
+import { polygonArea, splitPolygonByLine } from "./calculations.js";
 import { HINDI_WORKSPACE } from "./hindi-content.js";
 
 const DB_NAME = "ban-ind-land-workspace";
@@ -382,6 +382,21 @@ let activeSubdivisionPlotId = null;
 let subdivisionUpdateButton = null;
 const subdivisionId = () => id();
 const areaMatches = (a,b) => Number.isFinite(a) && Number.isFinite(b) && Math.abs(a-b) <= Math.max(1e-7,Math.abs(b)*1e-8);
+const sameVertexSet = (left,right) => {
+  if (!Array.isArray(left) || !Array.isArray(right) || left.length !== right.length) return false;
+  const remaining = [...right];
+  const scale = Math.max(1, ...left.flatMap(point => [Math.abs(point.x), Math.abs(point.y)]),
+    ...right.flatMap(point => [Math.abs(point.x), Math.abs(point.y)]));
+  const tolerance = Math.max(1e-9, scale * 1e-12);
+  for (const point of left) {
+    const index = remaining.findIndex(candidate =>
+      Math.abs(point.x - candidate.x) <= tolerance && Math.abs(point.y - candidate.y) <= tolerance);
+    if (index < 0) return false;
+    remaining.splice(index, 1);
+  }
+  return remaining.length === 0;
+};
+
 function validateSubdivisionPlan(source, importing = false) {
   if (!plainObject(source) || !Array.isArray(source.plots) || source.plots.length < 1 || source.plots.length > 200) {
     throw new Error("Invalid subdivision plan.");
@@ -495,6 +510,8 @@ function subdivisionSection() {
   nameInput.id = "workspace-subdivision-name";
   nameInput.maxLength = 120;
   nameInput.placeholder = tr("যেমন: উত্তর পাশের জমি ভাগ","e.g. North plot division");
+  const createButton = makeButton(tr("বর্তমান নকশা থেকে পরিকল্পনা তৈরি","Create plan from current polygon"),()=>createSubdivisionPlanFromCurrentPolygon().catch(error=>setStatus(error.message||"Could not create subdivision plan.",true)));
+  createButton.id = "workspace-subdivision-create-plan";
   const updateButton = makeButton(tr("সম্পাদিত সীমানা সংরক্ষণ","Save edited boundary"),()=>updateLoadedSubdivisionGeometry().catch(error=>setStatus(error.message||"Could not update plot geometry.",true)));
   updateButton.id = "workspace-subdivision-update-plot";
   updateButton.disabled = true;
@@ -507,7 +524,7 @@ function subdivisionSection() {
   );
   const list = document.createElement("div");
   list.id = "workspace-subdivision-list";
-  section.append(heading,intro,nameLabel,nameInput,updateButton,updateHint,list);
+  section.append(heading,intro,nameLabel,nameInput,createButton,updateButton,updateHint,list);
   byId("workspace-panel").append(section);
   return section;
 }
@@ -567,7 +584,8 @@ async function renderSubdivisions() {
       row.append(textNode);
       if (!isSplit) row.append(makeButton(tr("নকশায় খুলুন","Load in designer"),()=>{
         activeSubdivisionPlanId=plan.id;activeSubdivisionPlotId=plot.id;
-        if (subdivisionUpdateButton) subdivisionUpdateButton.disabled = false;
+        const canEditBoundary = plan.plots.length === 1 && plot.id === plan.rootPlotId;
+        if (subdivisionUpdateButton) subdivisionUpdateButton.disabled = !canEditBoundary;
         const inputs={};
         plot.vertices.forEach((point,index)=>{inputs["x"+(index+1)]=String(point.x);inputs["y"+(index+1)]=String(point.y);});
         window.dispatchEvent(new CustomEvent("landcalc:restore",{detail:{tool:"polygon",inputs}}));
@@ -587,30 +605,52 @@ async function renderSubdivisions() {
     container.append(article);
   }
 }
+async function createSubdivisionPlanFromCurrentPolygon() {
+  if (!enabled) throw new Error(tr("আগে Local Workspace চালু করুন।","Enable Local Workspace first."));
+  const geometry = await new Promise((resolve,reject)=>{
+    window.dispatchEvent(new CustomEvent("landcalc:read-polygon-geometry",{detail:{resolve,reject}}));
+  });
+  if (!Array.isArray(geometry.vertices) || geometry.vertices.length < 3) throw new Error("A valid polygon needs at least three vertices.");
+  const measuredArea = polygonArea(geometry.vertices);
+  if (!areaMatches(measuredArea,geometry.area)) throw new Error("The current polygon area could not be verified.");
+  const rootId = subdivisionId();
+  const plan = validateSubdivisionPlan({
+    id:subdivisionId(),
+    name:safeText(byId("workspace-subdivision-name")?.value,120)||tr("নতুন জমি ভাগ","New subdivision"),
+    rootAreaM2:measuredArea,
+    rootPlotId:rootId,
+    plots:[{id:rootId,label:tr("মূল জমি","Original plot"),parentId:"",children:[],
+      vertices:geometry.vertices.map(point=>({x:point.x,y:point.y})),areaM2:measuredArea,createdAt:Date.now()}],
+    cuts:[],createdAt:Date.now(),updatedAt:Date.now()
+  });
+  await put("subdivisions",plan);
+  activeSubdivisionPlanId=plan.id;
+  activeSubdivisionPlotId=rootId;
+  await renderSubdivisions();
+  if (subdivisionUpdateButton) subdivisionUpdateButton.disabled = false;
+  setStatus(tr("অবিভক্ত জমির পরিকল্পনা তৈরি হয়েছে। এখন সীমানা সম্পাদনা বা ভাগ করতে পারবেন।","Standalone plot plan created. You can now edit its boundary or split it."));
+}
+
 async function updateLoadedSubdivisionGeometry() {
   if (!enabled || !activeSubdivisionPlanId || !activeSubdivisionPlotId) {
     throw new Error(tr("আগে একটি অবিভক্ত প্লট নকশায় খুলুন।","Load an unsplit plot in the designer first."));
   }
   const plan = await get("subdivisions",activeSubdivisionPlanId);
   const plot = plan?.plots.find(item=>item.id===activeSubdivisionPlotId);
-  if (!plot || plot.children.length) {
-    throw new Error(tr("শুধু অবিভক্ত প্লটের সীমানা সরাসরি সম্পাদনা করা যায়।","Only an unsplit plot boundary can be edited directly."));
+  if (!plot || plot.children.length || plan.plots.length !== 1 || plot.id !== plan.rootPlotId) {
+    throw new Error(tr(
+      "ভাগ করা পরিকল্পনার একটি অংশ আলাদাভাবে সম্পাদনা করা নিরাপদ নয়। আগে নতুন অবিভক্ত পরিকল্পনা তৈরি করুন।",
+      "A child plot in a subdivided plan cannot be edited independently without rebalancing adjacent geometry. Create a standalone unsplit plan to edit its boundary."
+    ));
   }
   const geometry = await new Promise((resolve,reject)=>{
     window.dispatchEvent(new CustomEvent("landcalc:read-polygon-geometry",{detail:{resolve,reject}}));
   });
   const measuredArea = polygonArea(geometry.vertices);
   if (!areaMatches(measuredArea,geometry.area)) throw new Error("The edited polygon area could not be verified.");
-  const isUnsplitRoot = plot.id===plan.rootPlotId && plan.plots.length===1;
-  if (!isUnsplitRoot && !areaMatches(measuredArea,plot.areaM2)) {
-    throw new Error(tr(
-      "ভাগ করা পরিকল্পনায় এই অংশের ক্ষেত্রফল বদলালে মূল জমির যোগফল নষ্ট হবে। একই ক্ষেত্রফল রেখে সীমানা সম্পাদনা করুন।",
-      "Changing this plot's area would break the original total. Keep the edited boundary at the saved area."
-    ));
-  }
   plot.vertices = geometry.vertices.map(point=>({x:point.x,y:point.y}));
   plot.areaM2 = measuredArea;
-  if (isUnsplitRoot) plan.rootAreaM2 = measuredArea;
+  plan.rootAreaM2 = measuredArea;
   plan.updatedAt = Date.now();
   const validated = validateSubdivisionPlan(plan);
   await put("subdivisions",validated);
@@ -646,10 +686,16 @@ async function saveSubdivision(event) {
   const parent=plan.plots.find(plot=>plot.id===activeSubdivisionPlotId);
   if(!parent) throw new Error("The selected subdivision plot no longer exists. Reload the plan and try again.");
   if(parent.children.length) throw new Error("This plot has already been subdivided. Load one of its final child plots.");
+  if(!sameVertexSet(detail.vertices,parent.vertices)) {
+    throw new Error(tr(
+      "সংরক্ষিত সীমানা বদলেছে। ভাগ করা পরিকল্পনার child plot পুনর্বিন্যাস ছাড়া আলাদাভাবে সীমানা বদলানো যাবে না।",
+      "The loaded boundary differs from the saved plot. A child plot in a subdivided plan cannot be reshaped without rebalancing its parent and adjacent plot."
+    ));
+  }
   if(!areaMatches(originalArea,parent.areaM2)) {
     throw new Error(tr(
-      "ভাগ করার আগে সম্পাদিত সীমানা সংরক্ষণ করুন। ক্ষেত্রফল সংরক্ষিত অংশের সঙ্গে মিলতে হবে।",
-      "Save the edited boundary before splitting. Its area must match the selected saved plot."
+      "সংরক্ষিত অংশের ক্ষেত্রফল বদলেছে। আগে বৈধ standalone পরিকল্পনায় সীমানা সংরক্ষণ করুন।",
+      "The edited area differs from the saved plot. Save the boundary in a valid standalone plan before splitting."
     ));
   }
   const childIds=detail.parts.map(()=>subdivisionId());
