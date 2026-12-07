@@ -83,6 +83,7 @@ For a local static preview, serve the project with an HTTP server; do not open E
 - [Manual accessibility and real-device checklist](docs/MANUAL_ACCESSIBILITY_ACCEPTANCE.md)
 - [User-reported manual acceptance record](docs/USER_REPORTED_MANUAL_ACCEPTANCE_2026-12-06.md)
 - [Phase B PWA physical-device acceptance record](docs/PWA_PHASE_B_ACCEPTANCE_2026-12-07.md)
+- [Phase C accessibility audit and manual QA](docs/PHASE_C_ACCESSIBILITY_AUDIT_2026-12-07.md)
 - [Documentation reconciliation and remaining gate plan](docs/DOCUMENTATION_RECONCILIATION_2026-12-06.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Calculator inventory](docs/CALCULATOR_INVENTORY.md)
