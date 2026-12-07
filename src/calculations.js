@@ -208,12 +208,15 @@ export function convertAreaWithProfile(value, fromUnit, toUnit, profile) {
 export const REGIONAL_AREA_UNIT_PROFILES = Object.freeze({
   "bangladesh-decimal": createRegionalAreaUnitProfile({
     id: "bangladesh-decimal",
-    jurisdiction: "Bangladesh (Decimal/Shotok only)",
+    jurisdiction: "Bangladesh (published conventional units)",
     source: "https://minland.gov.bd/pages/static-pages/694032ae35ce18e1c0560717",
     units: {
       ...AREA_UNITS,
       decimal: { label: "Decimal (Bangladesh)", squareMetres: 435.6 * AREA_UNITS.sqft.squareMetres },
-      shotok: { label: "Shotok (Bangladesh)", squareMetres: 435.6 * AREA_UNITS.sqft.squareMetres }
+      shotok: { label: "Shotok (Bangladesh)", squareMetres: 435.6 * AREA_UNITS.sqft.squareMetres },
+      katha: { label: "Katha (Bangladesh)", squareMetres: 720 * AREA_UNITS.sqft.squareMetres },
+      chotak: { label: "Chotak (Bangladesh)", squareMetres: 45 * AREA_UNITS.sqft.squareMetres },
+      bigha: { label: "Bigha (Bangladesh)", squareMetres: 14400 * AREA_UNITS.sqft.squareMetres }
     }
   }),
   "assam-india": createRegionalAreaUnitProfile({

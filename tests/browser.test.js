@@ -76,7 +76,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.ok((await page.title()).includes("Land Area Calculators"));
   assert.match(await page.locator('meta[name="description"]').getAttribute("content"), /Calculate land area/);
   assert.ok((await page.locator("#worked-example").innerText()).startsWith("Example:"));
-  assert.match(await page.locator("#faq-question").innerText(), /Katha, Bigha or Kani/);
+  assert.match(await page.locator("#faq-question").innerText(), /Katha, Chotak and Bigha/);
   assert.match(await page.locator("#formula-explanation").innerText(), /m²/);
   const englishHomeSchema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
   assert.equal(englishHomeSchema["@type"], "WebApplication");
@@ -371,21 +371,29 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   await page.locator("#result-value").waitFor();
   assert.match(await page.locator("#result-value").innerText(), /৪,০৪৬\.৮৫৬৪/);
 
-  // Bangladesh profile is explicitly scoped to Decimal/Shotok only; unresolved local chains stay excluded.
+  // Bangladesh profile exposes only government-corroborated conventional units; uncertain chains remain excluded.
   await page.locator("#field-profile").selectOption("bangladesh-decimal");
-  assert.match(await page.locator("#unit-profile-note").innerText(), /শুধু Decimal ও Shotok/);
+  assert.match(await page.locator("#unit-profile-note").innerText(), /১ কাঠা = ৭২০/);
   assert.equal(await page.locator("#unit-profile-note a").getAttribute("href"), "https://minland.gov.bd/pages/static-pages/694032ae35ce18e1c0560717");
-  await page.locator("#field-amount").fill("1");
-  await page.locator("#field-from").selectOption("decimal");
-  await page.locator("#field-to").selectOption("sqft");
-  await page.locator("#calculator-form button[type=submit]").click();
-  assert.match(await page.locator("#result-value").innerText(), /৪৩৫\.৬/);
-  assert.match(await page.locator("#result-detail").innerText(), /Bangladesh \(Decimal\/Shotok only\)/);
-  await page.locator("#field-from").selectOption("shotok");
-  await page.locator("#calculator-form button[type=submit]").click();
-  assert.match(await page.locator("#result-value").innerText(), /৪৩৫\.৬/);
-  for (const unit of ["katha", "bigha", "kani", "gonda", "kora", "kranti", "til"]) {
-    assert.equal(await page.locator("#field-from option[value=" + unit + "]").count(), 0, unit + " must remain unavailable without a validated Bangladesh locality profile");
+  for (const [from, to, expected] of [
+    ["decimal", "sqft", /৪৩৫\.৬/],
+    ["shotok", "sqft", /৪৩৫\.৬/],
+    ["katha", "sqft", /৭২০/],
+    ["bigha", "sqft", /১৪,৪০০/],
+    ["chotak", "sqft", /৪৫/],
+    ["bigha", "katha", /২০/],
+    ["katha", "chotak", /১৬/],
+    ["acre", "shotok", /১০০/]
+  ]) {
+    await page.locator("#field-amount").fill("1");
+    await page.locator("#field-from").selectOption(from);
+    await page.locator("#field-to").selectOption(to);
+    await page.locator("#calculator-form button[type=submit]").click();
+    assert.match(await page.locator("#result-value").innerText(), expected, from + " to " + to);
+  }
+  for (const unit of ["kani", "gonda", "kora", "kranti", "til"]) {
+    assert.equal(await page.locator("#field-from option[value=" + unit + "]").count(), 0,
+      unit + " must remain excluded because authoritative sources conflict or vary by locality");
   }
 
   // International remains isolated from all regional aliases.
