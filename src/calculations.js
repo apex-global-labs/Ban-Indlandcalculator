@@ -464,3 +464,93 @@ export function aggregatePlotAreas(plotAreas) {
   }
   return positiveFiniteResult(sum + compensation, "Combined plot area");
 }
+
+
+/**
+ * Split a simple polygon into two pieces using an infinite cut line.
+ * The line must cross the polygon boundary at exactly two non-vertex points.
+ * This deliberately rejects tangencies, vertex hits, edge overlap and multi-crossing
+ * cuts rather than returning ambiguous/disconnected pieces.
+ */
+export function splitPolygonByLine(vertices, lineStart, lineEnd) {
+  const originalArea = polygonArea(vertices);
+  const finitePoint = point => point && Number.isFinite(Number(point.x)) && Number.isFinite(Number(point.y));
+  if (!finitePoint(lineStart) || !finitePoint(lineEnd)) {
+    throw new Error("Cut line needs two finite coordinate points.");
+  }
+  const start = { x: Number(lineStart.x), y: Number(lineStart.y) };
+  const end = { x: Number(lineEnd.x), y: Number(lineEnd.y) };
+  const dx = end.x - start.x;
+  const dy = end.y - start.y;
+  if (!Number.isFinite(dx) || !Number.isFinite(dy) || (dx === 0 && dy === 0)) {
+    throw new Error("Cut line points must be distinct and within the supported numeric range.");
+  }
+
+  const points = vertices.map(point => ({ x: Number(point.x), y: Number(point.y) }));
+  const signed = points.map(point => dx * (point.y - start.y) - dy * (point.x - start.x));
+  if (signed.some(value => !Number.isFinite(value))) {
+    throw new Error("Cut line coordinates exceed the supported numeric range.");
+  }
+  const scale = Math.max(1, Math.abs(dx), Math.abs(dy),
+    ...points.flatMap(point => [Math.abs(point.x - start.x), Math.abs(point.y - start.y)]));
+  const tolerance = Number.EPSILON * 64 * scale * scale;
+  if (signed.some(value => Math.abs(value) <= tolerance)) {
+    throw new Error("Cut line must not pass through a polygon vertex or overlap an edge.");
+  }
+
+  const crossings = [];
+  for (let i = 0; i < points.length; i += 1) {
+    const next = (i + 1) % points.length;
+    const firstSide = signed[i];
+    const secondSide = signed[next];
+    if ((firstSide < 0 && secondSide > 0) || (firstSide > 0 && secondSide < 0)) {
+      const fraction = firstSide / (firstSide - secondSide);
+      const point = {
+        x: points[i].x + fraction * (points[next].x - points[i].x),
+        y: points[i].y + fraction * (points[next].y - points[i].y)
+      };
+      if (!Number.isFinite(point.x) || !Number.isFinite(point.y)) {
+        throw new Error("Cut intersection exceeds the supported numeric range.");
+      }
+      crossings.push({ edgeIndex: i, point });
+    }
+  }
+  if (crossings.length !== 2) {
+    throw new Error("Cut line must cross the plot boundary at exactly two points.");
+  }
+
+  const [first, second] = crossings;
+  const walkBoundary = (from, to) => {
+    const ring = [from.point];
+    let index = (from.edgeIndex + 1) % points.length;
+    while (index !== (to.edgeIndex + 1) % points.length) {
+      ring.push(points[index]);
+      index = (index + 1) % points.length;
+    }
+    ring.push(to.point);
+    return ring;
+  };
+
+  const firstPart = walkBoundary(first, second);
+  const secondPart = walkBoundary(second, first);
+  let firstArea;
+  let secondArea;
+  try {
+    firstArea = polygonArea(firstPart);
+    secondArea = polygonArea(secondPart);
+  } catch {
+    throw new Error("The cut does not create two valid, non-zero-area plots.");
+  }
+  const areaDifference = Math.abs((firstArea + secondArea) - originalArea);
+  if (areaDifference > Math.max(1, originalArea) * 1e-9) {
+    throw new Error("The split could not preserve the original plot area.");
+  }
+  return Object.freeze({
+    originalArea,
+    parts: Object.freeze([
+      Object.freeze({ vertices: Object.freeze(firstPart), area: firstArea }),
+      Object.freeze({ vertices: Object.freeze(secondPart), area: secondArea })
+    ]),
+    cutIntersections: Object.freeze(crossings.map(crossing => Object.freeze(crossing.point)))
+  });
+}
