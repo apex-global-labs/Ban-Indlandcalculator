@@ -10,7 +10,7 @@
 - PR #75, #76 and #77 are merged and deployed.
 - Post-merge Core CI, Pages deployment and 50-route live smoke pass.
 - PR #77 post-deploy Lighthouse completed successfully (24 JSON + 24 HTML reports).
-- PR #78 is an open, unmerged follow-up for subdivision geometry/data integrity, safe boundary edit/update and stronger report/backup regression coverage.
+- PR #78 is an open, unmerged follow-up for subdivision geometry/data integrity, standalone root-plan creation, safe boundary edit/update, exact cut-line/child-geometry validation, PWA cache v4→v5 migration and stronger report/backup regression coverage.
 - The site is deployed, but the seven-step program is **not fully closed**. Current-build physical-device/assistive-technology evidence, independent security and qualified legal/privacy reviews, and Search Console ownership/indexing evidence remain external gates.
 
 ## Seven-step status
