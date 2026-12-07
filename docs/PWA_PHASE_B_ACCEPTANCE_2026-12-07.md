@@ -45,5 +45,4 @@ Record date/time, tester, device model, OS version, browser/version, app install
 - Phase B Android PWA install/online/offline/calculation (PWA-01–04): **USER-REPORTED PASS**; not independently witnessed and platform metadata not captured.
 - Phase B PWA-05/06: **NOT REPORTED / NOT VERIFIED**; PWA-07–11: **NOT RUN**, with PWA-07–09/11 dependent on a later release containing a newer worker.
 - No application code change or deployment is included in this documentation record.
-- Exact-head PR #80 Core CI [47839214703](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47839214703) passed Chromium, Firefox and WebKit.
 - Weighted product progress is unchanged; the existing PWA allocation remains partial until physical acceptance and the already-defined package criteria are satisfied.
