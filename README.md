@@ -10,7 +10,7 @@ A Bengali-first, mobile-first land calculation web app for Bangladesh and India.
 - PR #72 delivered the opt-in Bangladesh Decimal/Shotok, Katha, Chotak and Bigha profile; PR #73 fixed service-worker shell cache rollover from v3 to v4.
 - PR #73 exact-head Core CI [47786863023](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47786863023), dependency audit [47786863094](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47786863094), and Lighthouse comparison [47786863124](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47786863124) PASS.
 - PR #73 post-merge Core CI [47788567770](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47788567770) and Pages release [47788567556](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47788567556) PASS. The Pages workflow completed three-browser release checks, deployment, and public route/asset/SEO smoke.
-- **Phase A interactive live acceptance remains NOT VERIFIED:** the deployment smoke does not test Bengali unit selection and a real conversion after the service-worker update. See [Project State](docs/PROJECT_STATE.md) and [QA Tracker](docs/QA_TRACKER.md) for the explicit gate status.
+- **Phase A interactive live acceptance: USER-REPORTED VERIFIED PASS (2026-12-07).** The user independently tested the deployed site and confirmed Bengali unit selection and a real conversion work correctly. This is user-reported evidence, not an independently witnessed browser session. See [Project State](docs/PROJECT_STATE.md) and [QA Tracker](docs/QA_TRACKER.md).
 
 The app has 13 calculator types with dedicated Bengali and English pages:
 
