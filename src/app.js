@@ -537,7 +537,10 @@ form.addEventListener("input", event=>{
     currentResultText = "";
     resultValue.textContent="—";
     resultDetail.textContent=t("resultHint");
-    if(activeTool==="polygon"){polygonEditorVertices=readPolygonEditorInputs();drawPolygonEditor();}
+    if(activeTool==="polygon"){
+      polygonEditorVertices=readPolygonEditorInputs();drawPolygonEditor();
+      const partitionStatus=form.querySelector("#partition-status");if(partitionStatus)partitionStatus.textContent="";
+    }
   }
 });
 form.addEventListener("click",async event=>{
@@ -570,6 +573,7 @@ form.addEventListener("click",async event=>{
       field.removeAttribute("aria-invalid");field.removeAttribute("aria-describedby");
     });
     const error=document.querySelector("#form-error");if(error)error.textContent="";
+    const partitionStatus=form.querySelector("#partition-status");if(partitionStatus)partitionStatus.textContent="";
     const copyButton=form.querySelector('[data-action="copy"]');if(copyButton)copyButton.disabled=true;
     currentResultText = "";
     resultValue.textContent="—";resultDetail.textContent=t("resultHint");
