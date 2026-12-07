@@ -6,9 +6,10 @@ A Bengali-first, mobile-first land calculation web app for Bangladesh and India.
 
 ## Current release
 
-- **Current main:** dce87dce3f2815cdc08abfbf1c4295bb66e8b2ef (PR #44 merged).
-- **Latest deployment workflow head:** dce87dce3f2815cdc08abfbf1c4295bb66e8b2ef (PR #44).
-- **Latest app/runtime change:** PR #43 only corrected a browser-test navigation wait; it did not change calculator formulas or product runtime. Earlier application features remain as documented.
+- **Latest application release commit:** `7580cacfd47fa5465484aac21bc384788ec5c663` (PR #68).
+- PR #68 exact-head Core CI and Lighthouse comparison PASS; post-merge Core CI [47763363533](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47763363533) PASS. Pages release [47763363486](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47763363486) is the associated deployment workflow; see the release evidence report for final disposition.
+- PR #69 regional-unit consistency audit merged; post-merge Core CI [47761958660](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47761958660) and Pages release [47761958626](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47761958626) PASS.
+- Full current evidence: [PR #68 / #69 release reconciliation](docs/PR68_PR69_RELEASE_EVIDENCE_2026-12-07.md).
 
 The app has 13 calculator types with dedicated Bengali and English pages:
 
@@ -30,28 +31,28 @@ The app also includes the 2D Plot Designer, opt-in browser-local workspace, proj
 
 ## Latest release evidence
 
-- [Post-merge Core CI for PR #44](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47622189520) — Chromium, Firefox and WebKit tests/builds PASS.
-- [PR #44 GitHub Pages deployment and live smoke](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47622189642) — browser release gates, deployment and live smoke PASS; 32 routes, 5 assets and 32 sitemap URLs PASS.
-- [PR #43 three-sample live Lighthouse audit](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47621369968) — 24 JSON + 24 HTML reports verified; all 8 route/viewport medians Performance 100, Accessibility 100, Best Practices 100, SEO 100, TBT 0 and CLS 0. See [full report](docs/PR43_LIVE_LIGHTHOUSE_2026-12-06.md).
-- PR #43 corrected the WebKit test-navigation race. Its exact-head CI and post-merge Core CI passed all three browsers.
-- Full metrics and artifact integrity: [Three-sample Lighthouse verification](docs/THREE_SAMPLE_LIVE_LIGHTHOUSE_2026-12-06.md).
+- [PR #68 exact-head Core CI](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47761181231) and [same-runner Lighthouse comparison](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47761181096) PASS. The candidate resolves the homepage visible-label mismatch in all six samples; all eight accessibility medians are 100 and CLS medians are 0. Mobile performance metrics are reported without claiming an improvement.
+- [PR #68 post-merge Core CI](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47763363533) PASS across Chromium, Firefox and WebKit.
+- [PR #68 post-deploy three-sample Lighthouse audit](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47763922553) PASS: all eight route/viewport medians Performance/Accessibility/Best Practices/SEO 100; TBT/CLS 0.
+- [PR #69 post-merge Core CI](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47761958660) and [Pages release](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47761958626) PASS.
+- [PR #68 Pages deployment and live smoke](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47763363486) PASS: 50 routes, 6 assets and 50 sitemap URLs.
 - Android, iPhone 17, hardware keyboard, NVDA and VoiceOver acceptance is **USER-REPORTED VERIFIED PASS**. OS/browser/AT versions and detailed route/checklist logs were not supplied; not independently witnessed. See [user-reported manual acceptance](docs/USER_REPORTED_MANUAL_ACCEPTANCE_2026-12-06.md).
 
 ## Remaining release and product gates
 
 1. Complete Gate A: dependency reproducibility/SCA controls, infrastructure/security review and qualified legal/privacy review. GitHub Pages and Google Fonts public provider documentation is now assessed and disclosed in the Bengali/English Privacy page; see [Privacy/Security Technical Review](docs/PRIVACY_SECURITY_TECHNICAL_REVIEW_2026-12-06.md).
-2. Approve jurisdiction-specific authoritative sources and test vectors before enabling Katha, Bigha, Decimal/Shotok or other regional units.
+2. Approve further jurisdiction-specific authoritative sources and test vectors before enabling additional regional units. Bangladesh Decimal/Shotok is already enabled only through the opt-in BD-04 profile; traditional Bangladesh units remain excluded.
 3. Verify Google Search Console URL-prefix ownership, sitemap submission/processing, indexing coverage and representative URL inspection. Lighthouse SEO scores are not indexing evidence.
 4. Enrich the manual session record with device/OS/browser/AT versions, checklist IDs, routes and observed outcomes if an auditable record is required; preserve the user-reported status without overstating independent verification.
 5. Continue the product roadmap after release-gate review; see [documentation reconciliation and remaining gate plan](docs/DOCUMENTATION_RECONCILIATION_2026-12-06.md).
 
 ## Privacy and security disclosure
 
-The live Privacy page now explains GitHub Pages visitor-IP logging and Google Fonts request handling in Bengali and English (PR #44). This improves transparency but does not close Gate A: site-specific provider logs/retention are not accessible to the project, dependency reproducibility/SCA and qualified legal review remain open. See [PR #44 final release evidence](docs/PR44_FINAL_RELEASE_EVIDENCE_2026-12-06.md).
+The live Privacy page now explains GitHub Pages visitor-IP logging and Google Fonts request handling in Bengali and English (PR #44). This improves transparency but does not close Gate A: site-specific provider logs/retention are not accessible to the project, independent infrastructure/security assessment and qualified legal review remain open. See [PR #44 final release evidence](docs/PR44_FINAL_RELEASE_EVIDENCE_2026-12-06.md).
 
 ## Important regional-unit policy
 
-Katha, Bigha, Decimal/Shotok and other jurisdiction-dependent regional units remain disabled until their definitions have documented authoritative sources and verified test vectors. Do not assume a single conversion factor applies across all regions.
+Bangladesh Decimal/Shotok is available only through the opt-in BD-04 profile; it is not the default. Bangladesh Katha, Bigha, Kani, Gonda, Kora, Kranti and Til remain disabled. The Assam profile is separately jurisdiction-labelled. Do not assume one regional conversion factor applies across Bangladesh, India or all localities.
 
 ## Calculation limitations
 

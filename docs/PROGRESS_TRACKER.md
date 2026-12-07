@@ -1,17 +1,17 @@
-# Latest weighted progress — 2026-12-07 (post PR #66 and dashboard evidence audit)
-
-See [POST_PR66_PROJECT_RECONCILIATION_2026-12-07.md](POST_PR66_PROJECT_RECONCILIATION_2026-12-07.md) for evidence and limitations.
+# Latest weighted progress — 2026-12-07 (post PR #68 / PR #69)
 
 - **Core:** 29.5 / 60 = **49.17%**.
 - **Advanced:** 26.5 / 30 = **88.33%**.
 - **Full Product Vision:** 56 / 100 = **56.00%**.
 - **Future:** 0 / 10.
 - **Complete weighted packages:** **4** — Extended calculator suite (6/6), My Land Dashboard (5/5), Interactive 3D preview (4/4), Reports & exports (3/3).
-- **Dashboard correction:** Existing land-record editing was already implemented in `src/workspace.js` and tested in `tests/workspace.test.js`; post-PR66 Chromium/Firefox/WebKit each passed 122 tests. Dashboard is 5/5, not 4.5/5.
-- PR #66 merged as `fd754801661d95bcdf75bf0f034cf22e805e81a7`; exact-head Core CI and Lighthouse PASS; post-merge Core CI [47756207125](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47756207125) PASS; deployment/live smoke [47756207084](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47756207084) PASS: 50 routes, 6 assets, 50 sitemap URLs.
+- PR #68 accessible-name fix merged as application commit `7580cacfd47fa5465484aac21bc384788ec5c663`. Exact-head Core CI and Lighthouse comparison PASS; post-merge Core CI [47763363533](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47763363533) PASS.
+- PR #69 regional-unit consistency guard merged as `5d4747a0e07e5c8009778f1e0e7a072d89a6d318`; exact-head and post-merge three-browser CI plus Pages release PASS.
+- PR #68 Lighthouse candidate resolves the sampled homepage visible-label mismatch; all eight route/viewport accessibility medians are 100 and CLS medians 0. Mobile LCP/TBT medians varied upward in this comparison, so no performance improvement is claimed.
 - Overall product completion remains **NOT 100%**. Physical-device/AT records, independent security/legal review, Search Console/indexing, additional regional profiles, third language, manual PWA acceptance and Future scope remain open.
+- Evidence and caveats: [PR #68 / #69 release reconciliation](PR68_PR69_RELEASE_EVIDENCE_2026-12-07.md).
 
-This current snapshot supersedes earlier PR #55 progress blocks below; historical ledgers remain unchanged.
+This current snapshot supersedes earlier PR #66 progress blocks below; historical ledgers remain unchanged.
 
 ---
 
