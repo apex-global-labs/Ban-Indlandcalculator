@@ -64,6 +64,11 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   page.on("pageerror", error => pageErrors.push(error.message));
   await page.goto(baseUrl);
   await page.locator("#tool-title").waitFor();
+  assert.equal(await page.locator("a.brand").getAttribute("aria-label"), null,
+    "brand accessible name must be provided by its visible text");
+  await clickLanguageAndWait(page);
+  assert.equal(await page.locator("a.brand").getAttribute("aria-label"), null,
+    "changing language must not restore an overriding brand aria-label");
   // The English landing page is a separate crawlable URL with English source metadata and content.
   await page.goto(new URL("en/index.html", baseUrl).toString());
   await page.locator("#tool-title").waitFor();
