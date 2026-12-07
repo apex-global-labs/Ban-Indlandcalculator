@@ -75,7 +75,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
       await page.locator("#field-"+name).fill(value);
     }
     await page.locator("#workspace-subdivision-create-plan").click();
-    await page.waitForFunction(() => document.querySelectorAll("#workspace-subdivision-list .workspace-subdivision-plan").length === 1);
+    await page.waitForFunction(() => document.querySelectorAll("#workspace-subdivision-list .workspace-subdivision-plan .workspace-subdivision-plot").length === 3);
     assert.equal(await page.locator("#workspace-subdivision-update-plot").isEnabled(),true,
       "a standalone root plot can be edited before subdivision");
     await page.locator("#workspace-subdivision-list button").first().click();
