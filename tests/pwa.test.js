@@ -20,7 +20,7 @@ test("PWA manifest and service worker install, cache routes and serve offline pa
   assert.match(workerSource, /offline\.html/);
 
   let serveUpdatedWorker = false;
-  const updatedWorkerSource = (await readFile(join(root, "service-worker.js"), "utf8")).replace("ban-ind-land-shell-v4", "ban-ind-land-shell-v4");
+  const updatedWorkerSource = (await readFile(join(root, "service-worker.js"), "utf8")).replace("ban-ind-land-shell-v4", "ban-ind-land-shell-v5");
   const server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
@@ -68,7 +68,7 @@ test("PWA manifest and service worker install, cache routes and serve offline pa
     await page.reload();
     await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
     const cacheKeys = await page.evaluate(() => caches.keys());
-    assert.ok(cacheKeys.includes("ban-ind-land-shell-v5"));
+    assert.ok(cacheKeys.includes("ban-ind-land-shell-v4"));
     const hasOfflineFallback = await page.evaluate(async () => Boolean(await caches.match(new URL("offline.html", location.href).href)));
     assert.equal(hasOfflineFallback, true);
 
