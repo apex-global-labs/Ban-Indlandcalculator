@@ -19,7 +19,7 @@ This overlay controls current implementation status; the older source research a
 
 Regional factors must remain opt-in, jurisdiction-labelled, source-linked, tested and excluded from the international unit list. No district-specific or family/deed-specific convention is inferred from a national or neighbouring-region table.
 
-### Bangladesh — limited national-table profile
+### Bangladesh — historical pre-PR #66 research proposal (superseded; not runtime scope)
 
 Primary source: Bangladesh Ministry of Land, “বাংলাদেশ ভূমি পরিমাপের আদর্শ এককসমূহ”  
 https://minland.gov.bd/pages/static-pages/694032ae35ce18e1c0560717
@@ -33,10 +33,10 @@ The Ministry page lists:
 The Public Works Department Schedule of Rates appendix independently lists 1 Katha = 16 Chattak = 720 ft², 1 Bigha = 20 Katha = 33 Decimal, and 1 Acre = 43,560 ft² / 100 Decimal:
 https://ss.pwd.gov.bd/document/sor/Subhead-21%20Miscellaneous%20Fan%2C%20IPS%2C%20Dehumidifier%2C%20Geyser%2C%20Energy%20Meter%2C%20UPS%20.pdf
 
-Implementation decision:
-- Add only Decimal, Katha and Bigha to the explicit “Bangladesh standard” profile.
-- Keep the profile opt-in; international remains the default.
-- Display the Ministry source and state that the user must check the deed/local record.
+Historical proposal recorded on 2026-12-06 (superseded by the PR #66 implementation decision at the top of this document):
+- The earlier audit proposed adding Decimal, Katha and Bigha to an opt-in “Bangladesh standard” profile.
+- That proposal was narrowed before runtime release: PR #66 enables only Decimal/Shotok; Katha and Bigha remain excluded.
+- The historical source analysis below remains useful evidence, but must not be interpreted as the current runtime unit inventory.
 - Do not add Kani, Gonda, Kora, Kranti or district variants. The Ministry page itself contains multiple Kani/Gonda conversion chains (including 40-Decimal and other square-foot/square-metre figures) and inconsistent secondary arithmetic elsewhere on the page. Those cannot safely be collapsed into one nationwide factor.
 - The values are conversion conventions, not proof of ownership, survey boundary or legal area.
 
