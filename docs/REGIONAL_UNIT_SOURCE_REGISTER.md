@@ -109,5 +109,5 @@ A factor can move from research to implementation only when all items are record
 
 - Runtime includes an opt-in Assam-only Bigha/Katha/Lessa profile using the 2022 AIRBMP convention, corroborated by the 2025 Glossary of Revenue Terms. The older 2009 MDDS conflict is disclosed in the UI and must be checked against each land record.
 - International units remain available independently of the Assam profile.
-- Bangladesh Decimal/Shotok, Katha, Bigha, Kani, Gonda, Kora, Kranti and Til remain disabled; the available official source chains are not internally consistent enough to support runtime conversion.
+- Bangladesh Decimal/Shotok is enabled only through the opt-in BD-04 profile. Bangladesh Katha, Bigha, Kani, Gonda, Kora, Kranti and Til remain disabled because the available traditional-unit source chains are internally inconsistent or locality-dependent.
 - No other regional factor is approved by this register. New local units require the full approval checklist and separate regression evidence.
