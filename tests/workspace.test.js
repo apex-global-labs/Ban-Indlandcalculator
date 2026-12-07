@@ -301,6 +301,18 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     await page.waitForFunction(() => document.querySelector("#workspace-favorite-count")?.textContent === "2");
     await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "2");
     await page.waitForFunction(() => document.querySelectorAll("#workspace-subdivision-list .workspace-subdivision-plan").length === 2);
+    const mismatchedCutBackup=JSON.parse(JSON.stringify(backup));
+    mismatchedCutBackup.subdivisions[0].cuts[0].start.x=15;
+    mismatchedCutBackup.subdivisions[0].cuts[0].end.x=15;
+    await page.locator("#workspace-message").evaluate(element=>{element.textContent="pending";});
+    await page.locator("#workspace-import-json").setInputFiles({
+      name:"subdivision-cut-geometry-mismatch.json",
+      mimeType:"application/json",
+      buffer:Buffer.from(JSON.stringify(mismatchedCutBackup))
+    });
+    await page.waitForFunction(()=>document.querySelector("#workspace-message")?.textContent!=="pending");
+    assert.equal(await page.locator("#workspace-subdivision-list .workspace-subdivision-plan").count(),2,
+      "a cut line that does not reproduce the saved child polygons must not be imported");
 
     await page.locator("#workspace-import-json").setInputFiles({
       name: "legacy-workspace-v1.json",
