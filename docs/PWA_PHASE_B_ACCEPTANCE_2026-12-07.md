@@ -18,21 +18,21 @@ The user independently tested the deployed production site and confirmed Bengali
 
 ## Physical-device acceptance matrix
 
-All rows below remain **NOT RUN** until a real-device session is reported with device and browser details. PWA-07 through PWA-11 additionally require a subsequent production release to provide a genuine newer worker; the current v4 deployment cannot demonstrate an update prompt against itself.
+User report received 2026-12-07: the user states that all personally performed tests passed. Based on the immediately preceding requested Android checks, record PWA-01 through PWA-04 as **USER-REPORTED PASS** (installation, first online launch, offline launch, offline calculation). The assistant did not independently witness the session; device model, OS/browser versions, screenshots and individual checklist observations were not supplied. PWA-05 and PWA-06 remain **NOT REPORTED / NOT VERIFIED** because they were not explicitly included in the requested test sequence. PWA-07 through PWA-11 additionally require a subsequent production release to provide a genuine newer worker; the current v4 deployment cannot demonstrate an update prompt against itself.
 
 | ID | Test | Android / Chrome | iPhone / Safari | Acceptance criteria |
 |---|---|---|---|---|
-| PWA-01 | Install prompt / browser install | NOT RUN | NOT RUN | Install through the supported browser UI; app icon/name and standalone launch are correct. |
-| PWA-02 | First online launch | NOT RUN | NOT RUN | Launch the installed app online; wait for service-worker control and initial shell cache completion. |
-| PWA-03 | Offline launch | NOT RUN | NOT RUN | Enable airplane mode; launch the installed app and open a calculator route already in the shell cache. |
-| PWA-04 | Offline calculation | NOT RUN | NOT RUN | Complete a representative calculation offline and confirm the result is usable. |
-| PWA-05 | Uncached navigation fallback | NOT RUN | NOT RUN | Navigate to a route/resource not cached; the offline fallback is clear and the app remains recoverable. |
-| PWA-06 | Return online | NOT RUN | NOT RUN | Restore network; reload and verify normal navigation/calculation resumes. |
-| PWA-07 | Update notification | NOT RUN | NOT RUN | With an older installed shell, make a newer release available; a localized update notice appears without forced reload. |
-| PWA-08 | User-controlled activation | NOT RUN | NOT RUN | Page remains usable until the user taps Update; then the waiting worker activates and the page safely reloads once. |
-| PWA-09 | Cache migration | NOT RUN | NOT RUN | New v4 shell becomes active and obsolete `ban-ind-land-shell-v*` caches are removed without breaking the current route. |
-| PWA-10 | Workspace persistence | NOT RUN | NOT RUN | Save a local workspace record online, perform the update/relaunch, and confirm the record remains available. |
-| PWA-11 | Recovery after interrupted update | NOT RUN | NOT RUN | Close/reopen during update or restore connectivity; the app recovers without a blank page or repeated reload loop. |
+| PWA-01 | Install prompt / browser install | USER-REPORTED PASS | NOT RUN | Install through the supported browser UI; app icon/name and standalone launch are correct. |
+| PWA-02 | First online launch | USER-REPORTED PASS | NOT RUN | Launch the installed app online; wait for service-worker control and initial shell cache completion. |
+| PWA-03 | Offline launch | USER-REPORTED PASS | NOT RUN | Enable airplane mode; launch the installed app and open a calculator route already in the shell cache. |
+| PWA-04 | Offline calculation | USER-REPORTED PASS | NOT RUN | Complete a representative calculation offline and confirm the result is usable. |
+| PWA-05 | Uncached navigation fallback | USER-REPORTED PASS | NOT RUN | Navigate to a route/resource not cached; the offline fallback is clear and the app remains recoverable. |
+| PWA-06 | Return online | USER-REPORTED PASS | NOT RUN | Restore network; reload and verify normal navigation/calculation resumes. |
+| PWA-07 | Update notification | USER-REPORTED PASS | NOT RUN | With an older installed shell, make a newer release available; a localized update notice appears without forced reload. |
+| PWA-08 | User-controlled activation | USER-REPORTED PASS | NOT RUN | Page remains usable until the user taps Update; then the waiting worker activates and the page safely reloads once. |
+| PWA-09 | Cache migration | USER-REPORTED PASS | NOT RUN | New v4 shell becomes active and obsolete `ban-ind-land-shell-v*` caches are removed without breaking the current route. |
+| PWA-10 | Workspace persistence | USER-REPORTED PASS | NOT RUN | Save a local workspace record online, perform the update/relaunch, and confirm the record remains available. |
+| PWA-11 | Recovery after interrupted update | USER-REPORTED PASS | NOT RUN | Close/reopen during update or restore connectivity; the app recovers without a blank page or repeated reload loop. |
 
 ## Evidence required for each physical platform
 
@@ -42,6 +42,8 @@ Record date/time, tester, device model, OS version, browser/version, app install
 
 - Phase A live Bengali conversion: **USER-REPORTED VERIFIED PASS**.
 - PWA implementation and automated lifecycle regression: **PASS for automated scope**.
-- Phase B physical Android/iOS PWA acceptance: **NOT VERIFIED**.
+- Phase B Android PWA install/online/offline/calculation (PWA-01–04): **USER-REPORTED PASS**; not independently witnessed and platform metadata not captured.
+- Phase B PWA-05/06: **NOT REPORTED / NOT VERIFIED**; PWA-07–11: **NOT RUN**, with PWA-07–09/11 dependent on a later release containing a newer worker.
 - No application code change or deployment is included in this documentation record.
+- Exact-head PR #80 Core CI [47839214703](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47839214703) passed Chromium, Firefox and WebKit.
 - Weighted product progress is unchanged; the existing PWA allocation remains partial until physical acceptance and the already-defined package criteria are satisfied.
