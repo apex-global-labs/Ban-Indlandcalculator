@@ -93,6 +93,14 @@
 - **Quality findings:** This is a 2011 manual and an agricultural-statistics workflow, not a current cadastral/legal conversion authority. It is incomplete for a present-day consumer calculator and includes historical/state-specific context.
 - **Decision:** Strong evidence against a single India-wide Bigha/Katha factor. Not sufficient alone to activate local factors.
 
+### BD-06 — Historical land-record share units and conflicting area chains
+
+- **Primary government reference:** [Ministry of Land — Record of Rights / Khatiyan](https://minland.gov.bd/pages/static-pages/694032dc35ce18e1c056393d). The page identifies the Mouza and survey-specific Khatian as the relevant land-record context, but its “important assessments” also gives a separate set of figures (including Katha = 715 sq ft and Decimal = 432 sq ft) that conflicts with the Ministry's published conventional conversion page (Katha ≈ 720 sq ft; Decimal = 435.6 sq ft).
+- **Historical survey reference:** [The Bengal Survey and Settlement Manual (1935), section 324](https://allowb.org/assets/pdfs/survey/The-Bengal-Survey-And-Settlement-Manual-1935.pdf#page=93) records a share-accounting chain: 1 anna = 20 gandas, 1 ganda = 4 karas, 1 kara = 3 krantis, and 1 kranti = 20 tilas. It describes notation of shares in records of rights, not a standalone modern square-foot conversion table.
+- **Government local-administration reference:** [Amdia Union land information](https://amdiaup.narsingdi.gov.bd/pages/static-pages/6995de7f35ce18e1c07ae7a2) explicitly says local area-measurement systems vary by region and that official land measurement uses Acre/Shotok. Its displayed Kani/Gonda chain itself contains conflicting figures in different sections.
+- **Finding:** These sources corroborate the historical presence of Ganda/Gonda, Kara/Kora, Kranti and Til in land records, but do not establish one current nationwide area factor for each unit. The Ministry's 8-Hat-Nol chain gives Kani 17,280 sq ft, Gonda 864 sq ft, Kora 216 sq ft, Kranti 72 sq ft and Til 3.6 sq ft; a different chain on the same page gives Kani 17,424 sq ft (40 Decimal), Gonda 871.2 sq ft, Kora 217.8 sq ft, Kranti 72.6 sq ft and Til 3.63 sq ft. Another Ministry page uses still different values. Without an explicit current district/Mouza scope, the calculator must not select one chain.
+- **Decision:** Keep Kani, Gonda, Ganda, Kora, Kara, Kranti and Til out of the general Bangladesh runtime profile. A future local profile needs a current district/Mouza-specific primary land-record or settlement source and a corroborating official source. Historical share ratios must not be misrepresented as physical area ratios.
+
 ## Cross-source conclusions
 
 1. **International units remain the safe baseline.** SI area units and internationally defined acre/square-foot relationships remain separate from locally variable land-record units.
