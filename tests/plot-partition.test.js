@@ -16,7 +16,7 @@ test("splits a rectangular plot into two equal areas and preserves total area", 
 });
 
 test("supports an oblique cut and unequal resulting areas", () => {
-  const result = splitPolygonByLine(square, { x: -2, y: 1 }, { x: 10, y: 5 });
+  const result = splitPolygonByLine(square, { x: -2, y: 0 }, { x: 10, y: 2 });
   assert.ok(result.parts.every(part => part.area > 0));
   assert.ok(Math.abs(result.parts[0].area + result.parts[1].area - 48) < 1e-9);
   assert.notEqual(result.parts[0].area, result.parts[1].area);
