@@ -130,7 +130,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     const leafArea = subdivisionBackup.plots.filter(plot=>plot.children.length===0).reduce((sum,plot)=>sum+plot.areaM2,0);
     assert.equal(leafArea, 200, "multi-stage leaf plots must reconcile to the original area");
     const subdivisionReportPromise = page.waitForEvent("download");
-    await page.locator(".workspace-subdivision-plan").first().locator("button").nth(3).click();
+    await page.locator(".workspace-subdivision-plan").first().locator("button").nth(2).click();
     const subdivisionReportDownload = await subdivisionReportPromise;
     assert.ok(subdivisionReportDownload.suggestedFilename().startsWith("ban-ind-land-subdivision-report-"));
     const subdivisionReportHtml = await readFile(await subdivisionReportDownload.path(), "utf8");
@@ -152,7 +152,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     await page.locator("#language-toggle").click();
     await page.waitForFunction(() => document.documentElement.lang === "hi");
     const hindiReportPromise=page.waitForEvent("download");
-    await page.locator(".workspace-subdivision-plan").first().locator("button").nth(3).click();
+    await page.locator(".workspace-subdivision-plan").first().locator("button").nth(2).click();
     const hindiReportDownload=await hindiReportPromise;
     const hindiReportHtml=await readFile(await hindiReportDownload.path(),"utf8");
     assert.match(hindiReportHtml,/भूमि विभाजन की पूर्ण रिपोर्ट/);
