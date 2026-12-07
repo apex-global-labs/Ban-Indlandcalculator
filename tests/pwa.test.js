@@ -20,7 +20,7 @@ test("PWA manifest and service worker install, cache routes and serve offline pa
   assert.match(workerSource, /offline\.html/);
 
   let serveUpdatedWorker = false;
-  const updatedWorkerSource = (await readFile(join(root, "service-worker.js"), "utf8")).replace("ban-ind-land-shell-v3", "ban-ind-land-shell-v4");
+  const updatedWorkerSource = (await readFile(join(root, "service-worker.js"), "utf8")).replace("ban-ind-land-shell-v4", "ban-ind-land-shell-v5");
   const server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
@@ -68,7 +68,7 @@ test("PWA manifest and service worker install, cache routes and serve offline pa
     await page.reload();
     await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
     const cacheKeys = await page.evaluate(() => caches.keys());
-    assert.ok(cacheKeys.includes("ban-ind-land-shell-v3"));
+    assert.ok(cacheKeys.includes("ban-ind-land-shell-v4"));
     const hasOfflineFallback = await page.evaluate(async () => Boolean(await caches.match(new URL("offline.html", location.href).href)));
     assert.equal(hasOfflineFallback, true);
 
@@ -99,7 +99,7 @@ test("PWA manifest and service worker install, cache routes and serve offline pa
     await page.locator("#pwa-update-notice button").click();
     await reloadAfterApproval;
     assert.ok(pageLoadCount > loadCountBeforeUpdate, "the page reloads after user approval");
-    await page.waitForFunction(async () => (await caches.keys()).includes("ban-ind-land-shell-v4"));
+    await page.waitForFunction(async () => (await caches.keys()).includes("ban-ind-land-shell-v5"));
     assert.equal(await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).waiting), null);
     assert.deepEqual(errors, []);
   } finally {
@@ -117,7 +117,7 @@ test("service worker updates wait for an explicit user activation request", asyn
   const installHandler = workerSource.match(/self\.addEventListener\("install",[\s\S]*?\n\}\);/)?.[0] || "";
   assert.ok(installHandler, "service worker install handler must be present");
   assert.doesNotMatch(installHandler, /skipWaiting/, "new workers must not activate without user approval");
-  assert.match(workerSource, /ban-ind-land-shell-v3/, "new shell version must use an isolated cache");
+  assert.match(workerSource, /ban-ind-land-shell-v4/, "new shell version must use an isolated cache");
   assert.match(workerSource, /names\.filter\(name => name\.startsWith\("ban-ind-land-shell-"\) && name !== CACHE_NAME\)/);
   assert.match(pwaSource, /registration\.waiting/);
   assert.match(pwaSource, /navigator\.serviceWorker\.controller/);
