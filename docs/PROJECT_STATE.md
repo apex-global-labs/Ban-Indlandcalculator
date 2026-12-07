@@ -11,8 +11,8 @@
 - Post-deploy Lighthouse [47805577750](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47805577750), artifact 16054490480: 24 JSON + 24 HTML; category medians A11y/BP/SEO 100, Performance 99 mobile/100 desktop; median TBT/CLS 0. One mobile Homepage sample had TBT 180 ms; lab results only.
 - Main contains 13 calculator types with Bengali, English and Hindi routes (39 calculator landing URLs); sitemap has 50 indexable URLs.
 - Bangladesh opt-in profile has Decimal/Shotok, Katha, Chotak and Bigha; Assam is a separate Lessa/Katha/Bigha profile. Factors are local conversion conventions, not legal certification.
-- PR #78 is an open, unmerged follow-up for polygon-derived geometry validation, parent/child and cut-history integrity, area-preserving boundary edit/update, and more report/backup tests. No merge/deploy credit until all exact-head checks pass.
-- Current-build physical-device/AT checklist, independent security and qualified legal/privacy review, and Search Console ownership/indexing remain NOT VERIFIED.
+- PR #78 is an open, unmerged follow-up for polygon-derived geometry validation, single-root plan creation and safe boundary edit/update, exact cut-line-to-child geometry checks, report/backup regression coverage, and a Service Worker cache v4→v5 migration. Current deployed main remains v4 until merge/deploy; no merge/deploy credit until all exact-head checks pass.
+- Current-build physical-device/AT checklist, independent security and qualified legal/privacy review, and Search Console ownership/indexing remain NOT VERIFIED. Formula/test inventory: [Calculator Formula Audit](CALCULATOR_FORMULA_AUDIT_2026-12-07.md); seven-step evidence ledger: [Release Roadmap Audit](RELEASE_ROADMAP_AUDIT_2026-12-07.md).
 
 Earlier PR #72/#73 and older snapshots are retained below for historical traceability.
 ---
