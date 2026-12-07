@@ -12,6 +12,14 @@
 
 **Baseline implementation:** PR #28 merge commit `7ddde0f6106b27b1ab6d34392205b9506673f8e1`. Re-check the deployed commit before testing; do not assume the current site still serves this commit.
 
+## Current deployed build status — 2026-12-07
+
+- Current deployed main: `b0ee8f5d9b077e7457de0488b354d1149400351e` (PR #77).
+- Automated browser, deployment and 50-route live smoke checks pass; see `docs/QA_TRACKER.md`.
+- The previous Android/iPhone 17/hardware-keyboard/NVDA/VoiceOver report is user-reported against application SHA `ab29ecf9d5c1b06b89d17b12ffe446d672a33d8d`. It does not independently establish acceptance of the PR #75–#77 partition, subdivision and report workflows.
+- Current-main physical-device and assistive-technology checklist rows remain NOT RUN / NOT DOCUMENTED until a new dated test session is recorded. Automated Playwright and Lighthouse do not substitute for actual-device or screen-reader operation.
+- PR #78 adds automated edit/update, report and backup tests; these still do not constitute physical-device acceptance.
+
 ## 1. Rules for valid evidence
 
 For every test session record:
