@@ -1,3 +1,20 @@
+## Latest authoritative release acceptance — PR #73 (2026-12-07)
+
+| Area | Status | Evidence / limitation |
+|---|---|---|
+| PR #73 exact-head Core CI | PASS | [47786863023](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47786863023) |
+| Dependency audit | PASS | [47786863094](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47786863094) |
+| Lighthouse comparison | PASS | [47786863124](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47786863124) |
+| Post-merge Core CI | PASS | [47788567770](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47788567770) |
+| Pages deployment / public route, asset and SEO smoke | PASS | [47788567556](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47788567556); release workflow completed three-browser release checks and deployment. |
+| Live Bengali unit selection + actual conversion | **USER-REPORTED VERIFIED PASS** | User independently tested the production site on 2026-12-07 and confirmed both work. Not independently witnessed by this assistant; device/OS/browser versions and detailed checklist were not recorded. |
+| PWA physical-device install/offline/update lifecycle | NOT VERIFIED | Separate manual acceptance gate; not implied by this live conversion check. |
+| Security/privacy/legal, Search Console/indexing, expanded regional source approval | OPEN / NOT VERIFIED | Remain separate gates. |
+
+**Phase A interactive live smoke:** closed at user-reported evidence level. Do not describe it as independently witnessed. Overall project/release readiness is not 100%; no implementation progress points are awarded by this documentation/acceptance update.
+
+---
+
 # Current QA / release checkpoint — 2026-12-07 (PR #68 / PR #69)
 
 - Application release commit: `7580cacfd47fa5465484aac21bc384788ec5c663`.
