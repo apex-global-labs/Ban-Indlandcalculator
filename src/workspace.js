@@ -484,6 +484,13 @@ function validateSubdivisionPlan(source, importing = false) {
       cut.childIds.some(childId=>!parent.children.includes(childId))) {
       throw new Error("Invalid subdivision cut history.");
     }
+    const reproduced=splitPolygonByLine(parent.vertices,cut.start,cut.end);
+    const firstChild=byId.get(cut.childIds[0]);
+    const secondChild=byId.get(cut.childIds[1]);
+    if(!sameVertexSet(reproduced.parts[0].vertices,firstChild.vertices)||
+       !sameVertexSet(reproduced.parts[1].vertices,secondChild.vertices)){
+      throw new Error("Saved cut line does not reproduce its two child plot geometries.");
+    }
     cutParents.add(cut.parentPlotId);
   }
   if(internalPlots.some(plot=>!cutParents.has(plot.id))) throw new Error("A subdivided plot is missing its cut-line record.");

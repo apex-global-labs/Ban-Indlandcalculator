@@ -70,31 +70,41 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     await page.waitForFunction(() => window.__landcalcWorkspaceReady === true);
     assert.equal(workspaceRequests.length, 1, "workspace module should load on explicit interaction");
     assert.equal(await page.locator("#workspace-export-report").isEnabled(), true, "cached result must remain available to report export after lazy initialization");
+    await page.locator('.tool-tab[data-tool="polygon"]').click();
+    for (const [name,value] of Object.entries({x1:"0",y1:"0",x2:"20",y2:"0",x3:"20",y3:"10",x4:"0",y4:"10"})) {
+      await page.locator("#field-"+name).fill(value);
+    }
+    await page.locator("#workspace-subdivision-create-plan").click();
+    await page.waitForFunction(() => document.querySelectorAll("#workspace-subdivision-list .workspace-subdivision-plan").length === 1);
+    assert.equal(await page.locator("#workspace-subdivision-update-plot").isEnabled(),true,
+      "a standalone root plot can be edited before subdivision");
+    await page.locator("#workspace-subdivision-list button").first().click();
+    await page.waitForFunction(() => document.querySelector("#field-x1")?.value === "0");
+    await page.locator("#field-x3").fill("21");
+    await page.locator("#field-x4").fill("1");
+    await page.locator("#workspace-subdivision-update-plot").click();
+    await page.waitForFunction(() => /boundary saved|সীমানা সংরক্ষিত/i.test(document.querySelector("#workspace-message")?.textContent || ""));
+    const updatedRootVertices = await page.evaluate(async () => {
+      const request=indexedDB.open("ban-ind-land-workspace",3);
+      const db=await new Promise((resolve,reject)=>{request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});
+      const plans=await new Promise((resolve,reject)=>{const get=db.transaction("subdivisions","readonly").objectStore("subdivisions").getAll();get.onsuccess=()=>resolve(get.result);get.onerror=()=>reject(get.error);});
+      db.close();return plans[0].plots[0].vertices;
+    });
+    assert.deepEqual(updatedRootVertices,[{x:0,y:0},{x:20,y:0},{x:21,y:10},{x:1,y:10}]);
     await page.evaluate(() => window.dispatchEvent(new CustomEvent("landcalc:partition", {detail:{
-      vertices:[{x:0,y:0},{x:20,y:0},{x:20,y:10},{x:0,y:10}],
+      vertices:[{x:0,y:0},{x:20,y:0},{x:21,y:10},{x:1,y:10}],
       lineStart:{x:10,y:-5},lineEnd:{x:10,y:15},originalArea:200,
       parts:[
-        {vertices:[{x:10,y:0},{x:20,y:0},{x:20,y:10},{x:10,y:10}],area:100},
-        {vertices:[{x:10,y:10},{x:0,y:10},{x:0,y:0},{x:10,y:0}],area:100}
+        {vertices:[{x:10,y:0},{x:20,y:0},{x:21,y:10},{x:11,y:10}],area:100},
+        {vertices:[{x:11,y:10},{x:1,y:10},{x:0,y:0},{x:10,y:0}],area:100}
       ]
     }})));
     await page.waitForFunction(() => document.querySelectorAll("#workspace-subdivision-list .workspace-subdivision-plan").length === 1);
-    assert.equal(await page.locator(".workspace-subdivision-plan .workspace-subdivision-plot").count(), 3);
+    assert.equal(await page.locator(".workspace-subdivision-plan .workspace-subdivision-plot").count(),3);
     await page.locator("#workspace-subdivision-list button").first().click();
     await page.waitForFunction(() => document.querySelector("#field-x1")?.value === "10");
-    await page.locator("#field-x3").fill("21");
-    await page.locator("#workspace-subdivision-update-plot").click();
-    await page.waitForFunction(() => /area|ক্ষেত্রফল/i.test(document.querySelector("#workspace-message")?.textContent || ""));
-    await page.locator("#field-x4").fill("11");
-    await page.locator("#workspace-subdivision-update-plot").click();
-    await page.waitForFunction(() => /boundary saved|সীমানা সংরক্ষিত/i.test(document.querySelector("#workspace-message")?.textContent || ""));
-    const editedPlotVertices = await page.evaluate(async () => {
-      const request=indexedDB.open("ban-ind-land-workspace",3);
-      const db=await new Promise((resolve,reject)=>{request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});
-      const plots=await new Promise((resolve,reject)=>{const get=db.transaction("subdivisions","readonly").objectStore("subdivisions").getAll();get.onsuccess=()=>resolve(get.result[0].plots);get.onerror=()=>reject(get.error);});
-      db.close();return plots[1].vertices;
-    });
-    assert.deepEqual(editedPlotVertices,[{x:10,y:0},{x:20,y:0},{x:21,y:10},{x:11,y:10}]);
+    assert.equal(await page.locator("#workspace-subdivision-update-plot").isDisabled(),true,
+      "child plots cannot be edited independently without adjacent-plot rebalancing");
     await page.evaluate(() => window.dispatchEvent(new CustomEvent("landcalc:partition", {detail:{
       vertices:[{x:10,y:0},{x:20,y:0},{x:21,y:10},{x:11,y:10}],
       lineStart:{x:15,y:-5},lineEnd:{x:15,y:15},originalArea:100,
@@ -104,7 +114,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
       ]
     }})));
     await page.waitForFunction(() => document.querySelector("#workspace-subdivision-list")?.textContent.includes("5"));
-    const subdivisionBackup = await page.evaluate(async () => {
+        const subdivisionBackup = await page.evaluate(async () => {
       const request = indexedDB.open("ban-ind-land-workspace", 3);
       const db = await new Promise((resolve,reject)=>{request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});
       const tx=db.transaction("subdivisions","readonly");
@@ -113,7 +123,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
       return plans[0];
     });
     assert.equal(subdivisionBackup.plots.length, 5);
-    assert.deepEqual(subdivisionBackup.plots[1].vertices,[{x:10,y:0},{x:20,y:0},{x:21,y:10},{x:11,y:10}]);
+    assert.deepEqual(subdivisionBackup.plots[0].vertices,[{x:0,y:0},{x:20,y:0},{x:21,y:10},{x:1,y:10}]);
     assert.equal(subdivisionBackup.cuts.length, 2);
     assert.equal(subdivisionBackup.cuts[1].parentPlotId, subdivisionBackup.plots[1].id);
     assert.equal(subdivisionBackup.rootAreaM2, 200);
