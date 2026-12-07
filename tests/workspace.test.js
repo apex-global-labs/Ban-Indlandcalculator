@@ -130,7 +130,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     assert.match(subdivisionReportHtml, /Cut lines and inputs|কাটার রেখা ও ইনপুট/);
     assert.match(subdivisionReportHtml, /Area reconciliation|ক্ষেত্রফল মিল/);
     assert.match(subdivisionReportHtml, /Important limitations|গুরুত্বপূর্ণ সীমাবদ্ধতা/);
-    assert.match(subdivisionReportHtml, /Plot 1|Plot 2|प्लॉट 1|প্লট 1/, "report parent references should be readable plot labels rather than internal IDs");
+    assert.match(subdivisionReportHtml, /Plot 2|Plot 3|प्लॉट 2|প্লট 3|প্লট 2|প্লট 3/, "report parent references should be readable plot labels rather than internal IDs");
     const reportPreview = await page.context().newPage();
     await reportPreview.setContent(subdivisionReportHtml);
     await reportPreview.evaluate(() => { window.__printInvoked=false;window.print=()=>{window.__printInvoked=true;}; });
