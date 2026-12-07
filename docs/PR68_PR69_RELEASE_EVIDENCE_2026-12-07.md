@@ -23,6 +23,7 @@
 - Merge commit: `7580cacfd47fa5465484aac21bc384788ec5c663`; main ref was read back and matched.
 - Post-merge Core CI [run 47763363533](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47763363533): PASS on the merge commit, all Chromium/Firefox/WebKit jobs.
 - Post-merge Pages release workflow [run 47763363486](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47763363486): PASS on the same merge commit. Chromium, Firefox and WebKit release-verification jobs passed; deployment passed; public live smoke output: **50 routes, 6 assets, 50 sitemap URLs**.
+- Post-deploy three-sample Lighthouse audit [run 47763922553](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47763922553): PASS; artifact ID `16035696578` contains 24 JSON + 24 HTML reports (4 routes × 2 viewports × 3 samples). All eight route/viewport medians scored **Performance 100, Accessibility 100, Best Practices 100 and SEO 100**. TBT and CLS medians were 0 throughout. Mobile LCP medians: homepage 1,533 ms, area converter 1,531 ms, polygon area 1,531 ms and plot perimeter 1,531 ms. Desktop LCP medians: 282, 281, 283 and 282 ms respectively. The homepage `label-content-name-mismatch` audit passes all six live samples. These are lab snapshots, not field Core Web Vitals or Google indexing evidence.
 
 ## PR #69 regional-unit audit
 
