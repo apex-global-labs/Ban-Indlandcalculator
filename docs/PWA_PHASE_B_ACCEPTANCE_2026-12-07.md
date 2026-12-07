@@ -14,11 +14,11 @@ The user independently tested the deployed production site and confirmed Bengali
 - PR #73 exact-head Core CI [47786863023](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47786863023) and post-merge Core CI [47788567770](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47788567770) passed Chromium, Firefox and WebKit.
 - PR #73 changed the service-worker shell cache from v3 to v4 to prevent stale shell assets and added cache-rollover regression coverage.
 - `tests/pwa.test.js` checks the manifest scope/start URL/display/icons; service-worker shell installation; precached route and offline fallback; offline navigation; a waiting update; no automatic activation before user approval; explicit `SKIP_WAITING`; reload after approval; old cache cleanup; and localized update notice copy.
-- These are automated browser/emulation results. They do not prove installation from Android/iOS browser UI or offline/update behavior on a physical phone.
+- These are automated browser/emulation results. They do not prove installation from Android/iOS browser UI or offline/update behavior on a physical phone. The currently deployed worker is already v4; a real-device update-notification/activation test requires a later production release with a newer worker version. Do not deploy a dummy version solely to force an update prompt on production.
 
 ## Physical-device acceptance matrix
 
-All rows below remain **NOT RUN** until a real-device session is reported with device and browser details.
+All rows below remain **NOT RUN** until a real-device session is reported with device and browser details. PWA-07 through PWA-11 additionally require a subsequent production release to provide a genuine newer worker; the current v4 deployment cannot demonstrate an update prompt against itself.
 
 | ID | Test | Android / Chrome | iPhone / Safari | Acceptance criteria |
 |---|---|---|---|---|
