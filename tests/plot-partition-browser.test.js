@@ -32,6 +32,7 @@ test("2D plot partition calculates two valid areas and rejects ambiguous cuts", 
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
     await page.goto(`http://127.0.0.1:${server.address().port}`);
+    await page.locator("#language-toggle").click();
     await page.locator('.tool-tab[data-tool="polygon"]').click();
     for (const [name,value] of Object.entries({x1:"0",y1:"0",x2:"8",y2:"0",x3:"8",y3:"6",x4:"0",y4:"6"})) {
       await page.locator("#field-"+name).fill(value);
