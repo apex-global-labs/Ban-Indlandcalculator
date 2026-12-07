@@ -34,7 +34,7 @@ The app also includes the 2D Plot Designer, opt-in browser-local workspace, proj
 - [PR #68 exact-head Core CI](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47761181231) and [same-runner Lighthouse comparison](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47761181096) PASS. The candidate resolves the homepage visible-label mismatch in all six samples; all eight accessibility medians are 100 and CLS medians are 0. Mobile performance metrics are reported without claiming an improvement.
 - [PR #68 post-merge Core CI](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47763363533) PASS across Chromium, Firefox and WebKit.
 - [PR #69 post-merge Core CI](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47761958660) and [Pages release](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47761958626) PASS.
-- PR #68 Pages deployment/live smoke: see [release evidence](docs/PR68_PR69_RELEASE_EVIDENCE_2026-12-07.md) for the verified final result.
+- [PR #68 Pages deployment and live smoke](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47763363486) PASS: 50 routes, 6 assets and 50 sitemap URLs.
 - Android, iPhone 17, hardware keyboard, NVDA and VoiceOver acceptance is **USER-REPORTED VERIFIED PASS**. OS/browser/AT versions and detailed route/checklist logs were not supplied; not independently witnessed. See [user-reported manual acceptance](docs/USER_REPORTED_MANUAL_ACCEPTANCE_2026-12-06.md).
 
 ## Remaining release and product gates
