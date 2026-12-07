@@ -113,7 +113,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
         {vertices:[{x:16,y:10},{x:11,y:10},{x:10,y:0},{x:15,y:0}],area:50}
       ]
     }})));
-    await page.waitForFunction(() => document.querySelector("#workspace-subdivision-list")?.textContent.includes("5"));
+    await page.waitForFunction(() => document.querySelectorAll("#workspace-subdivision-list .workspace-subdivision-plot").length === 5);
         const subdivisionBackup = await page.evaluate(async () => {
       const request = indexedDB.open("ban-ind-land-workspace", 3);
       const db = await new Promise((resolve,reject)=>{request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});
