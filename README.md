@@ -6,10 +6,11 @@ A Bengali-first, mobile-first land calculation web app for Bangladesh and India.
 
 ## Current release
 
-- **Latest application release commit:** `7580cacfd47fa5465484aac21bc384788ec5c663` (PR #68).
-- PR #68 exact-head Core CI and Lighthouse comparison PASS; post-merge Core CI [47763363533](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47763363533) PASS. Pages release [47763363486](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47763363486) is the associated deployment workflow; see the release evidence report for final disposition.
-- PR #69 regional-unit consistency audit merged; post-merge Core CI [47761958660](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47761958660) and Pages release [47761958626](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47761958626) PASS.
-- Full current evidence: [PR #68 / #69 release reconciliation](docs/PR68_PR69_RELEASE_EVIDENCE_2026-12-07.md).
+- **Current main / latest application release commit:** `f00d2949fa21899bb9a1b375665e6b2353d0b043` (PR #73).
+- PR #72 delivered the opt-in Bangladesh Decimal/Shotok, Katha, Chotak and Bigha profile; PR #73 fixed service-worker shell cache rollover from v3 to v4.
+- PR #73 exact-head Core CI [47786863023](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47786863023), dependency audit [47786863094](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47786863094), and Lighthouse comparison [47786863124](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47786863124) PASS.
+- PR #73 post-merge Core CI [47788567770](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47788567770) and Pages release [47788567556](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47788567556) PASS. The Pages workflow completed three-browser release checks, deployment, and public route/asset/SEO smoke.
+- **Phase A interactive live acceptance remains NOT VERIFIED:** the deployment smoke does not test Bengali unit selection and a real conversion after the service-worker update. See [Project State](docs/PROJECT_STATE.md) and [QA Tracker](docs/QA_TRACKER.md) for the explicit gate status.
 
 The app has 13 calculator types with dedicated Bengali and English pages:
 
