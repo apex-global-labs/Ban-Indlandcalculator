@@ -1,3 +1,19 @@
+# Current QA / release checkpoint — 2026-12-07 (PR #72 / PR #73)
+
+- **Current main SHA:** `f00d2949fa21899bb9a1b375665e6b2353d0b043`.
+- **PR #72 exact-head Core CI:** [47781500716](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47781500716) PASS; Chromium, Firefox and WebKit.
+- **PR #72 exact-head Lighthouse comparison:** [47781500762](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47781500762) PASS; same-runner baseline/candidate artifact uploaded.
+- **PR #72 merge commit:** `06d24b0a5437c30fe34cf7fb53d5ae2ee21b5626`. Post-merge Core CI [47785252381](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47785252381) PASS. Pages deployment/release [47785252241](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47785252241) PASS: browser release verification and deployed route/asset/sitemap smoke (50 routes, 6 assets, 50 sitemap URLs).
+- **PR #73 exact-head Core CI:** [47786863023](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47786863023) PASS; dependency audit [47786863094](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47786863094) PASS; Lighthouse comparison [47786863124](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47786863124) PASS, artifact 16045134568.
+- **PR #73 merge commit:** `f00d2949fa21899bb9a1b375665e6b2353d0b043`. Post-merge Core CI [47788567770](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47788567770) PASS in Chromium, Firefox and WebKit. Pages release [47788567556](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47788567556) PASS: all three release browser jobs, deployment, and public deployed route/asset/SEO smoke checks.
+- **Service-worker cache:** current `main` source declares `ban-ind-land-shell-v4`; PR #73's regression test covers cache rollover. This is source + CI evidence. A separate live interactive browser test confirming the Bengali labels and a real conversion after the update is **NOT RUN / NOT VERIFIED**.
+- **Bangladesh unit coverage:** opt-in Decimal/Shotok 435.6 sq ft, Katha 720 sq ft, Chotak 45 sq ft and Bigha 14,400 sq ft; tests cover factor/inverse conversion, Bigha:Katha, Katha:Chotak and Acre:Shotok. Kani, Gonda/Ganda, Kora/Kara, Kranti and Til remain intentionally excluded.
+- **Release limitations:** route/asset/SEO smoke is not a substitute for interactive conversion, physical PWA install/offline testing, physical-device/assistive-technology acceptance, field Core Web Vitals, Search Console indexing, or independent legal/security review.
+
+The previous PR #68/#69 checkpoint remains historical below; this section is the current release evidence overlay.
+
+---
+
 # Current QA / release checkpoint — 2026-12-07 (PR #68 / PR #69)
 
 - Application release commit: `7580cacfd47fa5465484aac21bc384788ec5c663`.

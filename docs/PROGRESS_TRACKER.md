@@ -1,3 +1,19 @@
+# Latest weighted progress — 2026-12-07 (post PR #72 / PR #73)
+
+- **Core:** 29.5 / 60 = **49.17%**.
+- **Advanced:** 26.5 / 30 = **88.33%**.
+- **Full Product Vision:** 56 / 100 = **56.00%**.
+- **Future:** 0 / 10.
+- **Complete weighted packages:** **4** — Extended calculator suite, My Land Dashboard, Interactive 3D preview, Reports & exports.
+- PR #72 delivered the opt-in Bangladesh Decimal/Shotok, Katha, Chotak and Bigha factors with source register and regression coverage. Its regional-unit contribution is represented in the existing partial Core score; no duplicate credit is added.
+- PR #73 invalidated the stale service-worker shell cache (v3 → v4). Exact-head Core CI, dependency audit and Lighthouse comparison passed; post-merge Core CI and Pages deployment/release smoke also passed. Cache maintenance and QA evidence earn no additional feature points.
+- **Acceptance still open:** a separate interactive live browser run must confirm Bengali labels and at least one real conversion after the service-worker update. Pages route/asset smoke does not prove that behavior.
+- Product completion remains **NOT 100%**. Physical PWA install/offline acceptance, detailed manual accessibility records, independent security/legal/privacy review, Search Console/indexing, further regional source validation and remaining Future scope are open.
+
+This snapshot supersedes the earlier PR #68/#69 top-level snapshot below; historical ledgers remain.
+
+---
+
 # Latest weighted progress — 2026-12-07 (post PR #68 / PR #69)
 
 - **Core:** 29.5 / 60 = **49.17%**.
