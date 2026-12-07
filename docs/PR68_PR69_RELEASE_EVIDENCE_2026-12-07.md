@@ -22,7 +22,7 @@
 - PR #68 marked Ready and squash-merged after exact-head CI and Lighthouse PASS.
 - Merge commit: `7580cacfd47fa5465484aac21bc384788ec5c663`; main ref was read back and matched.
 - Post-merge Core CI [run 47763363533](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47763363533): PASS on the merge commit, all Chromium/Firefox/WebKit jobs.
-- Post-merge Pages release workflow [run 47763363486](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47763363486): initiated on the same merge commit. At the time this report was drafted, Firefox and WebKit release-verification jobs had passed; Chromium release verification and the deploy/live-smoke stages were still running. Update this disposition only after inspecting the completed run and its public smoke result.
+- Post-merge Pages release workflow [run 47763363486](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47763363486): PASS on the same merge commit. Chromium, Firefox and WebKit release-verification jobs passed; deployment passed; public live smoke output: **50 routes, 6 assets, 50 sitemap URLs**.
 
 ## PR #69 regional-unit audit
 
