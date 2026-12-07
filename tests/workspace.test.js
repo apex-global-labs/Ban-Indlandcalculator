@@ -93,7 +93,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     assert.deepEqual(updatedRootVertices,[{x:0,y:0},{x:20,y:0},{x:21,y:10},{x:1,y:10}]);
     await page.evaluate(() => window.dispatchEvent(new CustomEvent("landcalc:partition", {detail:{
       vertices:[{x:0,y:0},{x:20,y:0},{x:21,y:10},{x:1,y:10}],
-      lineStart:{x:10,y:-5},lineEnd:{x:10,y:15},originalArea:200,
+      lineStart:{x:9.5,y:-5},lineEnd:{x:11.5,y:15},originalArea:200,
       parts:[
         {vertices:[{x:10,y:0},{x:20,y:0},{x:21,y:10},{x:11,y:10}],area:100},
         {vertices:[{x:11,y:10},{x:1,y:10},{x:0,y:0},{x:10,y:0}],area:100}
@@ -107,7 +107,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
       "child plots cannot be edited independently without adjacent-plot rebalancing");
     await page.evaluate(() => window.dispatchEvent(new CustomEvent("landcalc:partition", {detail:{
       vertices:[{x:10,y:0},{x:20,y:0},{x:21,y:10},{x:11,y:10}],
-      lineStart:{x:15,y:-5},lineEnd:{x:15,y:15},originalArea:100,
+      lineStart:{x:14.5,y:-5},lineEnd:{x:16.5,y:15},originalArea:100,
       parts:[
         {vertices:[{x:15,y:0},{x:20,y:0},{x:21,y:10},{x:16,y:10}],area:50},
         {vertices:[{x:16,y:10},{x:11,y:10},{x:10,y:0},{x:15,y:0}],area:50}
