@@ -434,7 +434,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     "Homepage should expose English SEO metadata when English is selected");
   await clickLanguageAndWait(page);
   assert.equal(await page.locator("html").getAttribute("lang"), "hi");
-  assert.equal(await page.locator("#tool-title").innerText(), "भूमि स्वामित्व हिस्सा");
+  assert.equal(await page.locator("#tool-title").innerText(), "भूमि स्वामित्व हिस्से की गणना");
   assert.match(await page.locator("#meta-description").getAttribute("content"), /भूमि क्षेत्रफल|हिस्से/);
   assert.equal(await page.locator("#workspace-title").innerText(), "मेरी भूमि गणना Workspace");
   const hindiHomeSchema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
