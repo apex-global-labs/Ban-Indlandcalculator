@@ -1,3 +1,14 @@
+## Latest authoritative checkpoint — PR #73 + user-confirmed live acceptance (2026-12-07)
+
+**Current application main SHA:** `f00d2949fa21899bb9a1b375665e6b2353d0b043` (PR #73).  
+**Production URL:** https://apex-global-labs.github.io/Ban-Indlandcalculator/  
+**Live interactive acceptance:** **USER-REPORTED VERIFIED PASS** — on 2026-12-07 the user independently tested the deployed site and confirmed the Bengali unit selection and actual conversion work correctly. This is a user-reported result; no independent browser session or device/browser metadata was captured by this assistant.  
+**Release evidence:** PR #73 exact-head Core CI [47786863023](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47786863023), dependency audit [47786863094](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47786863094), Lighthouse [47786863124](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47786863124), post-merge Core CI [47788567770](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47788567770), and Pages release [47788567556](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47788567556) PASS.
+
+PR #73 Pages release completed Chromium, Firefox and WebKit release checks, deployment, and public route/asset/SEO smoke. The user's live test closes the previously open Phase A interactive smoke-test item at user-reported evidence level. It does not independently verify PWA install/offline/update lifecycle on physical devices, nor close security/legal, Search Console/indexing, or regional source gates. No implementation progress points are added by this acceptance or documentation-only update.
+
+---
+
 # Current authoritative project state — 2026-12-07 (PR #68 / PR #69 reconciliation)
 
 **Application release commit:** `7580cacfd47fa5465484aac21bc384788ec5c663`  
