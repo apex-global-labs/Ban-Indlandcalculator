@@ -1,3 +1,20 @@
+# Current QA / release checkpoint — 2026-12-07 (PR #66)
+
+- Current deployed main SHA: `fd754801661d95bcdf75bf0f034cf22e805e81a7`.
+- Exact PR #66 Core CI [47754051169](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47754051169): PASS, Chromium/Firefox/WebKit.
+- Exact PR #66 Lighthouse comparison [47754051165](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47754051165): PASS.
+- Post-merge Core CI [47756207125](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47756207125): PASS; Chromium, Firefox and WebKit each passed 122 tests; build generated 50 indexable routes.
+- Pages deployment and live verification [47756207084](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47756207084): PASS. Public smoke exact output: `Live Pages smoke PASS: 50 routes, 6 assets, 50 sitemap URLs.`
+- Land-record editing: source and browser tests confirm Edit prefill, update persistence, stable ID and createdAt preservation, updatedAt change, field updates and cancel/reset. This closes the dashboard edit QA sub-scope; it does not replace physical-device/AT testing.
+- Bangladesh Decimal/Shotok profile is opt-in and narrowly scoped. Traditional Bangladesh unit chains remain unapproved.
+- Physical-device/AT versioned records, independent security and legal/privacy review, Search Console/indexing, PWA physical install/offline, field CWV and broader regional-source approval remain NOT VERIFIED.
+
+Full release evidence: [POST_PR66_PROJECT_RECONCILIATION_2026-12-07.md](POST_PR66_PROJECT_RECONCILIATION_2026-12-07.md).
+
+This checkpoint supersedes older status overlays below; historical run ledgers remain.
+
+---
+
 ## Latest authoritative checkpoint — PR #47 post-merge (2026-12-06)
 
 **Current main / deployed release candidate SHA:** `ae6255b231b88e7a6bedb7b9c5c52418e37ebfd0`  

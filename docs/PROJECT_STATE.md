@@ -1,3 +1,21 @@
+# Current authoritative project state — 2026-12-07 (post PR #66)
+
+**Current main / deployed SHA:** `fd754801661d95bcdf75bf0f034cf22e805e81a7`  
+**Live site:** https://apex-global-labs.github.io/Ban-Indlandcalculator/  
+**Full evidence reconciliation:** [POST_PR66_PROJECT_RECONCILIATION_2026-12-07.md](POST_PR66_PROJECT_RECONCILIATION_2026-12-07.md)
+
+- PR #66 Bangladesh Decimal/Shotok profile merged and deployed. Exact-head Core CI [47754051169](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47754051169) and Lighthouse [47754051165](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47754051165) PASS.
+- Merge commit: `fd754801661d95bcdf75bf0f034cf22e805e81a7`. Post-merge Core CI [47756207125](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47756207125) PASS; all three browsers report 122/122 tests and a 50-route production build.
+- Pages release [47756207084](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47756207084) PASS, including browser release matrix, deployment and live smoke: **50 routes, 6 assets, 50 sitemap URLs**.
+- Bangladesh regional profile is opt-in Decimal/Shotok only; International remains default and traditional local-unit chains remain excluded.
+- **Dashboard existing-record editing is implemented and browser-tested** in `src/workspace.js` / `tests/workspace.test.js`. Older statements that editing remains missing are superseded.
+- Current weighted totals: Core 29.5/60 (49.17%); Advanced 26.5/30 (88.33%); Future 0/10; Full Product Vision 56/100 (56.00%). Four complete weighted packages: Extended calculator suite, My Land Dashboard, Interactive 3D preview, Reports & exports.
+- Remaining blockers include physical-device/AT evidence, independent security and qualified legal/privacy review, Search Console/indexing, further regional source validation, third language, PWA manual acceptance and remaining roadmap work. Overall completion is not 100%.
+
+This checkpoint supersedes older dated snapshots below; they remain historical records.
+
+---
+
 ## Latest authoritative checkpoint — post PR #55 (2026-12-06)
 
 **Current main SHA:** 2ad4f3f76fab477b46b20e86322822418e4c21bc (PR #55).  

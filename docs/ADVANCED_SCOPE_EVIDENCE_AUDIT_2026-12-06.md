@@ -1,3 +1,20 @@
+# Latest Advanced evidence reconciliation — 2026-12-07
+
+The dashboard score in the earlier PR #55 overlay was understated because the edit path was already present in current main and had browser regression coverage.
+
+- My Land Dashboard and local storage: **5/5**. `src/workspace.js` provides Edit, prefilled fields, update persistence preserving ID and original creation timestamp, and Cancel/reset. `tests/workspace.test.js` verifies edit/update/cancel semantics. Post-PR66 three-browser run [47756207125](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47756207125) passed 122 tests per browser.
+- Advanced total: **26.5/30 = 88.33%**.
+- Core remains 29.5/60 = 49.17%; Future remains 0/10.
+- Full Product Vision: **56/100 = 56.00%**.
+- Four complete packages: Extended calculator suite, My Land Dashboard, Interactive 3D preview, Reports & exports.
+- PR #66 release: exact-head Core [47754051169](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47754051169) and Lighthouse [47754051165](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47754051165) PASS; merge `fd754801661d95bcdf75bf0f034cf22e805e81a7`; post-merge deployment/live smoke [47756207084](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47756207084) PASS with 50 routes, 6 assets and 50 sitemap URLs.
+- Bangladesh profile is limited to opt-in Decimal/Shotok; no universal traditional-unit conversion is claimed.
+- Manual device/AT, security/legal, Search Console, further regional-source, PWA acceptance, third-language and Future gates remain open. This is not an overall 100% completion claim.
+
+Full evidence: [POST_PR66_PROJECT_RECONCILIATION_2026-12-07.md](POST_PR66_PROJECT_RECONCILIATION_2026-12-07.md).
+
+---
+
 # Post-PR55 Advanced Evidence Reconciliation — 2026-12-06
 
 **Audited main SHA:** 2ad4f3f76fab477b46b20e86322822418e4c21bc. This update supersedes the PR #54 score table below; prior audit evidence remains historical.
