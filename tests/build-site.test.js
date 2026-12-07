@@ -26,6 +26,8 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
       assert.equal(canonical[0][1], new URL(route, baseUrl).href, file + " canonical must be self-referencing");
       const isCalculatorRoute = route === "" || route === "en/" || route === "hi/" || route.startsWith("calculators/") || route.startsWith("en/calculators/") || route.startsWith("hi/calculators/");
       if (isCalculatorRoute) {
+        assert.doesNotMatch(html, /<a\\b(?=[^>]*\\bclass=["'][^"']*\\bbrand\\b)[^>]*\\baria-label=/i, file + " brand accessible name must come from visible brand text");
+        assert.doesNotMatch(html, /<a\\b(?=[^>]*\\bclass=["'][^"']*\\bbrand\\b)[^>]*\\bdata-i18n-aria-label=/i, file + " brand must not reintroduce a conflicting translated aria-label");
         assert.equal((html.match(/data-critical-css/g) || []).length, 0, file + " must not inline the experimental critical CSS while layout stability is restored");
         const expectedStylesheetHref = route.startsWith("en/calculators/") || route.startsWith("hi/calculators/") ? "../../styles.css" : route.startsWith("calculators/") ? "../styles.css" : route === "en/" || route === "hi/" ? "../styles.css" : "styles.css";
         assert.ok(html.includes(`href="${expectedStylesheetHref}"`) || html.includes(`href="./${expectedStylesheetHref}"`), file + " must load the stable full stylesheet in normal document flow");
