@@ -476,7 +476,10 @@ function validateSubdivisionPlan(source, importing = false) {
 }
 function subdivisionSection() {
   let section = byId("workspace-subdivisions");
-  if (section) return section;
+  if (section) {
+    subdivisionUpdateButton = byId("workspace-subdivision-update-plot");
+    return section;
+  }
   section = document.createElement("section");
   section.id = "workspace-subdivisions";
   section.className = "workspace-land-dashboard";
@@ -492,9 +495,19 @@ function subdivisionSection() {
   nameInput.id = "workspace-subdivision-name";
   nameInput.maxLength = 120;
   nameInput.placeholder = tr("যেমন: উত্তর পাশের জমি ভাগ","e.g. North plot division");
+  const updateButton = makeButton(tr("সম্পাদিত সীমানা সংরক্ষণ","Save edited boundary"),()=>updateLoadedSubdivisionGeometry().catch(error=>setStatus(error.message||"Could not update plot geometry.",true)));
+  updateButton.id = "workspace-subdivision-update-plot";
+  updateButton.disabled = true;
+  subdivisionUpdateButton = updateButton;
+  const updateHint = document.createElement("p");
+  updateHint.className = "workspace-intro";
+  updateHint.textContent = tr(
+    "নকশায় খোলা অবিভক্ত অংশের স্থানাঙ্ক বদলে এখানে সংরক্ষণ করুন। ভাগ করা পরিকল্পনায় মোট ক্ষেত্রফল অক্ষুণ্ণ রাখতে অংশের ক্ষেত্রফল অপরিবর্তিত থাকতে হবে।",
+    "Edit the loaded unsplit plot coordinates, then save here. In an existing subdivision, the plot area must remain unchanged so the original total stays reconciled."
+  );
   const list = document.createElement("div");
   list.id = "workspace-subdivision-list";
-  section.append(heading,intro,nameLabel,nameInput,list);
+  section.append(heading,intro,nameLabel,nameInput,updateButton,updateHint,list);
   byId("workspace-panel").append(section);
   return section;
 }
@@ -519,8 +532,9 @@ function exportSubdivisionReport(plan) {
   const leaves=plan.plots.filter(plot=>plot.children.length===0);
   const leafArea=leaves.reduce((sum,plot)=>sum+plot.areaM2,0);
   const difference=leafArea-plan.rootAreaM2;
-  const plotRows=plan.plots.map(plot=>'<tr><td>'+escapeHtml(plot.label||labels.plot)+'</td><td>'+escapeHtml(plot.parentId||"—")+'</td><td>'+fmt(plot.areaM2)+' m²</td><td>'+escapeHtml(plot.children.length===2?labels.split:labels.leaf)+'</td></tr>').join("");
-  const cutRows=(plan.cuts||[]).map((cut,index)=>'<tr><td>'+(index+1)+'</td><td>'+escapeHtml(cut.parentPlotId)+'</td><td>('+fmt(cut.start.x)+', '+fmt(cut.start.y)+')</td><td>('+fmt(cut.end.x)+', '+fmt(cut.end.y)+')</td></tr>').join("");
+  const plotById=new Map(plan.plots.map(plot=>[plot.id,plot]));
+  const plotRows=plan.plots.map(plot=>'<tr><td>'+escapeHtml(plot.label||labels.plot)+'</td><td>'+escapeHtml(plot.parentId?(plotById.get(plot.parentId)?.label||labels.plot):"—")+'</td><td>'+fmt(plot.areaM2)+' m²</td><td>'+escapeHtml(plot.children.length===2?labels.split:labels.leaf)+'</td></tr>').join("");
+  const cutRows=(plan.cuts||[]).map((cut,index)=>'<tr><td>'+(index+1)+'</td><td>'+escapeHtml(plotById.get(cut.parentPlotId)?.label||labels.plot)+'</td><td>('+fmt(cut.start.x)+', '+fmt(cut.start.y)+')</td><td>('+fmt(cut.end.x)+', '+fmt(cut.end.y)+')</td></tr>').join("");
   const vertexRows=root.vertices.map((point,index)=>'<tr><td>'+(index+1)+'</td><td>'+fmt(point.x)+'</td><td>'+fmt(point.y)+'</td></tr>').join("");
   const html='<!doctype html><html lang="'+language+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeHtml(labels.title)+'</title><style>body{font:15px/1.6 system-ui,sans-serif;max-width:1000px;margin:28px auto;padding:0 18px;color:#18251d}h1,h2{color:#174b35}h2{font-size:1.15rem;border-bottom:1px solid #ccd8cf;padding-bottom:5px;margin-top:28px}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{text-align:start;padding:8px;border:1px solid #d5ded8;overflow-wrap:anywhere}th{background:#f2f6f3}svg{display:block;width:100%;height:auto;max-height:520px;border:1px solid #d5ded8;border-radius:12px;background:#f8fbf9}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.toolbar button{padding:10px 14px;border:1px solid #285a3e;border-radius:8px;background:#174b35;color:white;font:inherit;cursor:pointer}.notice{padding:14px;border-left:4px solid #b45309;background:#fff8eb}footer{margin:28px 0;color:#526258;border-top:1px solid #ccd8cf;padding-top:12px}@media print{body{margin:0;max-width:none}.toolbar{display:none}h2{break-after:avoid}table,svg{break-inside:avoid}}</style></head><body><h1>'+escapeHtml(labels.title)+'</h1><p><strong>'+escapeHtml(plan.name)+'</strong></p><p>'+escapeHtml(labels.generated)+': '+escapeHtml(new Date().toLocaleString(language==="bn"?"bn-BD":language==="hi"?"hi-IN":"en-IN"))+'</p><div class="toolbar"><button type="button" onclick="window.print()">'+escapeHtml(labels.print)+'</button></div><h2>'+escapeHtml(labels.overview)+'</h2><p>'+escapeHtml(labels.original)+': <strong>'+fmt(plan.rootAreaM2)+' m²</strong></p><h2>'+escapeHtml(labels.diagram)+'</h2><svg viewBox="0 0 770 460" role="img" aria-label="'+escapeHtml(labels.diagram)+'"><defs><clipPath id="plot-boundary"><polygon points="'+polygonPoints+'"/></clipPath></defs><polygon points="'+polygonPoints+'" fill="#d9eadf" stroke="#24543a" stroke-width="3"/><g clip-path="url(#plot-boundary)">'+cutLines+'</g></svg><h2>'+escapeHtml(labels.plots)+'</h2><table><thead><tr><th>'+escapeHtml(labels.plot)+'</th><th>'+escapeHtml(labels.parent)+'</th><th>'+escapeHtml(labels.area)+'</th><th>'+escapeHtml(labels.status)+'</th></tr></thead><tbody>'+plotRows+'</tbody></table><h2>'+escapeHtml(labels.cuts)+'</h2><table><thead><tr><th>#</th><th>'+escapeHtml(labels.parent)+'</th><th>'+escapeHtml(labels.start)+'</th><th>'+escapeHtml(labels.end)+'</th></tr></thead><tbody>'+cutRows+'</tbody></table><h2>'+escapeHtml(labels.vertices)+'</h2><table><thead><tr><th>#</th><th>X (m)</th><th>Y (m)</th></tr></thead><tbody>'+vertexRows+'</tbody></table><h2>'+escapeHtml(labels.reconcile)+'</h2><p>'+escapeHtml(labels.original)+': '+fmt(plan.rootAreaM2)+' m²</p><p>'+escapeHtml(labels.total)+': '+fmt(leafArea)+' m²</p><p>'+escapeHtml(labels.difference)+': '+fmt(difference)+' m²</p><h2>'+escapeHtml(labels.limitations)+'</h2><p class="notice">'+escapeHtml(labels.disclaimer)+'</p><footer>'+escapeHtml(labels.back)+'</footer></body></html>';
   downloadFile("ban-ind-land-subdivision-report-"+new Date().toISOString().slice(0,10)+".html",html,"text/html;charset=utf-8");
@@ -553,6 +567,7 @@ async function renderSubdivisions() {
       row.append(textNode);
       if (!isSplit) row.append(makeButton(tr("নকশায় খুলুন","Load in designer"),()=>{
         activeSubdivisionPlanId=plan.id;activeSubdivisionPlotId=plot.id;
+        if (subdivisionUpdateButton) subdivisionUpdateButton.disabled = false;
         const inputs={};
         plot.vertices.forEach((point,index)=>{inputs["x"+(index+1)]=String(point.x);inputs["y"+(index+1)]=String(point.y);});
         window.dispatchEvent(new CustomEvent("landcalc:restore",{detail:{tool:"polygon",inputs}}));
@@ -565,36 +580,100 @@ async function renderSubdivisions() {
     article.append(makeButton(tr("পরিকল্পনা মুছুন","Delete plan"),async()=>{
       if(!window.confirm(tr("এই ভাগের সম্পূর্ণ পরিকল্পনা মুছবেন?","Delete this entire subdivision plan?")))return;
       await remove("subdivisions",plan.id);
-      if(activeSubdivisionPlanId===plan.id){activeSubdivisionPlanId=null;activeSubdivisionPlotId=null;}
+      if(activeSubdivisionPlanId===plan.id){activeSubdivisionPlanId=null;activeSubdivisionPlotId=null;if(subdivisionUpdateButton)subdivisionUpdateButton.disabled=true;}
       await renderSubdivisions();
       setStatus(tr("ভাগের পরিকল্পনা মুছে ফেলা হয়েছে।","Subdivision plan deleted."));
     }));
     container.append(article);
   }
 }
+async function updateLoadedSubdivisionGeometry() {
+  if (!enabled || !activeSubdivisionPlanId || !activeSubdivisionPlotId) {
+    throw new Error(tr("আগে একটি অবিভক্ত প্লট নকশায় খুলুন।","Load an unsplit plot in the designer first."));
+  }
+  const plan = await get("subdivisions",activeSubdivisionPlanId);
+  const plot = plan?.plots.find(item=>item.id===activeSubdivisionPlotId);
+  if (!plot || plot.children.length) {
+    throw new Error(tr("শুধু অবিভক্ত প্লটের সীমানা সরাসরি সম্পাদনা করা যায়।","Only an unsplit plot boundary can be edited directly."));
+  }
+  const geometry = await new Promise((resolve,reject)=>{
+    window.dispatchEvent(new CustomEvent("landcalc:read-polygon-geometry",{detail:{resolve,reject}}));
+  });
+  const measuredArea = polygonArea(geometry.vertices);
+  if (!areaMatches(measuredArea,geometry.area)) throw new Error("The edited polygon area could not be verified.");
+  const isUnsplitRoot = plot.id===plan.rootPlotId && plan.plots.length===1;
+  if (!isUnsplitRoot && !areaMatches(measuredArea,plot.areaM2)) {
+    throw new Error(tr(
+      "ভাগ করা পরিকল্পনায় এই অংশের ক্ষেত্রফল বদলালে মূল জমির যোগফল নষ্ট হবে। একই ক্ষেত্রফল রেখে সীমানা সম্পাদনা করুন।",
+      "Changing this plot's area would break the original total. Keep the edited boundary at the saved area."
+    ));
+  }
+  plot.vertices = geometry.vertices.map(point=>({x:point.x,y:point.y}));
+  plot.areaM2 = measuredArea;
+  if (isUnsplitRoot) plan.rootAreaM2 = measuredArea;
+  plan.updatedAt = Date.now();
+  const validated = validateSubdivisionPlan(plan);
+  await put("subdivisions",validated);
+  await renderSubdivisions();
+  if (subdivisionUpdateButton) subdivisionUpdateButton.disabled = false;
+  setStatus(tr("প্লটের সম্পাদিত সীমানা সংরক্ষিত হয়েছে।","Edited plot boundary saved."));
+}
+
 async function saveSubdivision(event) {
   if(!enabled)return;
   const detail=event.detail||{};
-  if(!Array.isArray(detail.vertices)||!Array.isArray(detail.parts)||detail.parts.length!==2)return;
+  if(!Array.isArray(detail.vertices)||detail.vertices.length<3||!Array.isArray(detail.parts)||detail.parts.length!==2||!detail.lineStart||!detail.lineEnd)return;
+  const originalArea = polygonArea(detail.vertices);
+  if(!areaMatches(originalArea,strictNumber(detail.originalArea))) throw new Error("The partition's original area does not match its polygon.");
+  const partAreas = detail.parts.map(part=>{
+    if(!part||!Array.isArray(part.vertices)) throw new Error("Invalid subdivision part geometry.");
+    const area=polygonArea(part.vertices);
+    if(!areaMatches(area,strictNumber(part.area))) throw new Error("A subdivision part area does not match its geometry.");
+    return area;
+  });
+  if(!areaMatches(partAreas[0]+partAreas[1],originalArea)) throw new Error("The two subdivision parts do not reconcile to the original plot.");
   let plan=activeSubdivisionPlanId?await get("subdivisions",activeSubdivisionPlanId):null;
   if(!plan){
     const rootId=subdivisionId();
-    plan={id:subdivisionId(),name:safeText(byId("workspace-subdivision-name")?.value,120)||tr("নতুন জমি ভাগ","New subdivision"),rootAreaM2:detail.originalArea,rootPlotId:rootId,plots:[{id:rootId,label:tr("মূল জমি","Original plot"),parentId:"",children:[],vertices:detail.vertices,areaM2:detail.originalArea,createdAt:Date.now()}],cuts:[],createdAt:Date.now(),updatedAt:Date.now()};
+    plan={
+      id:subdivisionId(),name:safeText(byId("workspace-subdivision-name")?.value,120)||tr("নতুন জমি ভাগ","New subdivision"),
+      rootAreaM2:originalArea,rootPlotId:rootId,
+      plots:[{id:rootId,label:tr("মূল জমি","Original plot"),parentId:"",children:[],vertices:detail.vertices,areaM2:originalArea,createdAt:Date.now()}],
+      cuts:[],createdAt:Date.now(),updatedAt:Date.now()
+    };
     activeSubdivisionPlanId=plan.id;activeSubdivisionPlotId=rootId;
   }
-  const parent=plan.plots.find(plot=>plot.id===activeSubdivisionPlotId)||plan.plots.find(plot=>plot.id===plan.rootPlotId);
-  if(!parent||parent.children.length===2){activeSubdivisionPlanId=null;activeSubdivisionPlotId=null;return saveSubdivision(event);}
+  const parent=plan.plots.find(plot=>plot.id===activeSubdivisionPlotId);
+  if(!parent) throw new Error("The selected subdivision plot no longer exists. Reload the plan and try again.");
+  if(parent.children.length) throw new Error("This plot has already been subdivided. Load one of its final child plots.");
+  if(!areaMatches(originalArea,parent.areaM2)) {
+    throw new Error(tr(
+      "ভাগ করার আগে সম্পাদিত সীমানা সংরক্ষণ করুন। ক্ষেত্রফল সংরক্ষিত অংশের সঙ্গে মিলতে হবে।",
+      "Save the edited boundary before splitting. Its area must match the selected saved plot."
+    ));
+  }
   const childIds=detail.parts.map(()=>subdivisionId());
+  parent.vertices=detail.vertices.map(point=>({x:point.x,y:point.y}));
+  parent.areaM2=originalArea;
   parent.children=childIds;
   plan.cuts=Array.isArray(plan.cuts)?plan.cuts:[];
-  plan.cuts.push({id:subdivisionId(),parentPlotId:parent.id,start:detail.lineStart,end:detail.lineEnd,childIds,createdAt:Date.now()});
-  detail.parts.forEach((part,index)=>plan.plots.push({id:childIds[index],label:tr("প্লট","Plot")+" "+(plan.plots.length+1),parentId:parent.id,children:[],vertices:part.vertices,areaM2:part.area,createdAt:Date.now()}));
-  const leafArea=plan.plots.filter(plot=>plot.children.length===0).reduce((sum,plot)=>sum+plot.areaM2,0);
-  if(Math.abs(leafArea-plan.rootAreaM2)>Math.max(1e-7,plan.rootAreaM2*1e-8))throw new Error("Subdivision area reconciliation failed.");
+  plan.cuts.push({
+    id:subdivisionId(),parentPlotId:parent.id,
+    start:{x:strictNumber(detail.lineStart.x),y:strictNumber(detail.lineStart.y)},
+    end:{x:strictNumber(detail.lineEnd.x),y:strictNumber(detail.lineEnd.y)},
+    childIds,createdAt:Date.now()
+  });
+  detail.parts.forEach((part,index)=>plan.plots.push({
+    id:childIds[index],label:tr("প্লট","Plot")+" "+(plan.plots.length+1),
+    parentId:parent.id,children:[],vertices:part.vertices.map(point=>({x:point.x,y:point.y})),
+    areaM2:partAreas[index],createdAt:Date.now()
+  }));
+  if(plan.plots.length>200) throw new Error("A subdivision plan cannot contain more than 200 plots.");
   plan.updatedAt=Date.now();
   plan=validateSubdivisionPlan(plan);
   await put("subdivisions",plan);
   activeSubdivisionPlotId=null;
+  if(subdivisionUpdateButton)subdivisionUpdateButton.disabled=true;
   await renderSubdivisions();
   setStatus(tr("নতুন ভাগ এই পরিকল্পনায় সংরক্ষিত হয়েছে।","New subdivision stage saved to this plan."));
 }
