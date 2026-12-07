@@ -1,6 +1,8 @@
 # Current QA / release checkpoint — 2026-12-07 (PR #72 / PR #73)
 
-- **Current main SHA:** `f00d2949fa21899bb9a1b375665e6b2353d0b043`.
+- **Current main SHA:** `eeb852dd5a50adc98768e1bf511b138de7c657bf` (PR #80 docs-only merge); **current application release SHA:** `f00d2949fa21899bb9a1b375665e6b2353d0b043`.
+- **PR #80:** merged as `eeb852dd5a50adc98768e1bf511b138de7c657bf`; exact-head CI [47843445987](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47843445987) passed Chromium, Firefox and WebKit (`npm test` + `npm run build`). Post-merge Core CI [47844942871](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47844942871) is running; no result is claimed yet.  
+- **Phase C accessibility automation:** expanded keyboard tab traversal to all 13 calculator tools; added skip-link keyboard activation and label/name assertions across all 13 calculator forms and Workspace. Exact-head PR CI pending. Physical keyboard, Android/iPhone and NVDA/VoiceOver results on the current app SHA remain NOT VERIFIED; older user reports are retained with their original SHA/date qualification.  
 - **PR #72 exact-head Core CI:** [47781500716](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47781500716) PASS; Chromium, Firefox and WebKit.
 - **PR #72 exact-head Lighthouse comparison:** [47781500762](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47781500762) PASS; same-runner baseline/candidate artifact uploaded.
 - **PR #72 merge commit:** `06d24b0a5437c30fe34cf7fb53d5ae2ee21b5626`. Post-merge Core CI [47785252381](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47785252381) PASS. Pages deployment/release [47785252241](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47785252241) PASS: browser release verification and deployed route/asset/sitemap smoke (50 routes, 6 assets, 50 sitemap URLs).
