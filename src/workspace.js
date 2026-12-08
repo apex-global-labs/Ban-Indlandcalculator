@@ -59,6 +59,18 @@ const remove = (store, key) => storeRequest(store, "readwrite", objectStore => o
 const clear = store => storeRequest(store, "readwrite", objectStore => objectStore.clear());
 const get = (store, key) => storeRequest(store, "readonly", objectStore => objectStore.get(key));
 
+async function clearAllWorkspaceRecords() {
+  const storeNames = ["projects", "history", "favorites", "landRecords", "subdivisions"];
+  const db = await openDatabase();
+  await new Promise((resolve, reject) => {
+    const tx = db.transaction(storeNames, "readwrite");
+    for (const storeName of storeNames) tx.objectStore(storeName).clear();
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(tx.error || new Error("Could not clear local workspace data."));
+    tx.onabort = () => reject(tx.error || new Error("Local workspace clear was rolled back."));
+  });
+}
+
 function setStatus(message, error = false) {
   const status = byId("workspace-message");
   if (!status) return;
@@ -980,6 +992,59 @@ async function initWorkspace() {
     await clear("history");
     await renderDashboard();
     setStatus(tr("স্থানীয় History মুছে ফেলা হয়েছে।","Local calculation history cleared."));
+  });
+  const clearAllDialog = byId("workspace-clear-all-dialog");
+  const clearAllInput = byId("workspace-clear-all-confirmation");
+  const clearAllConfirm = byId("workspace-clear-all-confirm");
+  const clearAllButton = byId("workspace-clear-all");
+  const clearAllCancel = byId("workspace-clear-all-cancel");
+  const setClearAllDialogText = () => {
+    byId("workspace-clear-all-title").textContent = tr("সব স্থানীয় Workspace তথ্য মুছবেন?","Clear all local workspace data?");
+    byId("workspace-clear-all-warning").textContent = tr(
+      "এতে এই ব্রাউজারের Saved Projects, History, Favorites, Land Records এবং Subdivision Plans স্থায়ীভাবে মুছে যাবে। আগে Backup Export করুন। এই কাজ Undo করা যাবে না। App settings এবং Workspace চালু থাকার সেটিং থাকবে।",
+      "This permanently removes saved projects, calculation history, favourites, land records and subdivision plans from this browser profile. Export a backup first. This cannot be undone. Your app settings and the workspace-enabled setting will remain."
+    );
+    byId("workspace-clear-all-label").textContent = tr("নিশ্চিত করতে DELETE লিখুন","Type DELETE to confirm");
+    clearAllCancel.textContent = tr("বাতিল","Cancel");
+    clearAllConfirm.textContent = tr("সব স্থানীয় তথ্য মুছুন","Delete all local data");
+  };
+  clearAllButton.textContent = tr("সব স্থানীয় তথ্য মুছুন","Clear all local data");
+  clearAllButton.addEventListener("click", () => {
+    setClearAllDialogText();
+    clearAllInput.value = "";
+    clearAllConfirm.disabled = true;
+    if (typeof clearAllDialog.showModal === "function") {
+      clearAllDialog.showModal();
+      clearAllInput.focus();
+    } else if (window.confirm(tr("এই ব্রাউজারের সব Workspace তথ্য স্থায়ীভাবে মুছে যাবে। আগে Backup Export করুন। চালিয়ে যাবেন?","All workspace data in this browser will be permanently deleted. Export a backup first. Continue?")) &&
+      window.prompt(tr("নিশ্চিত করতে DELETE লিখুন","Type DELETE to confirm")) === "DELETE") {
+      clearAllWorkspaceRecords().then(async () => {
+        await renderDashboard();
+        await renderSubdivisions();
+        resetLandForm();
+        setStatus(tr("এই ব্রাউজারের সব Workspace তথ্য মুছে ফেলা হয়েছে।","All workspace data in this browser has been cleared."));
+      }).catch(error => setStatus(error.message, true));
+    }
+  });
+  clearAllInput.addEventListener("input", () => { clearAllConfirm.disabled = clearAllInput.value !== "DELETE"; });
+  clearAllCancel.addEventListener("click", () => clearAllDialog.close());
+  clearAllConfirm.addEventListener("click", async () => {
+    if (clearAllInput.value !== "DELETE") return;
+    clearAllConfirm.disabled = true;
+    clearAllButton.disabled = true;
+    try {
+      await clearAllWorkspaceRecords();
+      clearAllDialog.close();
+      await renderDashboard();
+      await renderSubdivisions();
+      resetLandForm();
+      setStatus(tr("এই ব্রাউজারের সব Workspace তথ্য মুছে ফেলা হয়েছে।","All workspace data in this browser has been cleared."));
+    } catch (error) {
+      setStatus(error.message || "Could not clear local workspace data.", true);
+    } finally {
+      clearAllButton.disabled = false;
+      clearAllInput.value = "";
+    }
   });
   try {
     await openDatabase();
