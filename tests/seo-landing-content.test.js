@@ -28,7 +28,7 @@ test("all 39 localized calculator landing pages have complete, substantive on-pa
       assert.match(html, new RegExp('<html\\s+lang="' + language + '"'), file + " must declare its page language");
       assert.match(html, new RegExp('data-tool="' + pair.tool + '"'), file + " must map to the correct calculator");
 
-      const title = html.match(/<title>([\\s\\S]*?)<\/title>/i)?.[1]?.trim() ?? "";
+      const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim() ?? "";
       const description = html.match(/<meta[^>]+name="description"[^>]+content="([^"]*)"/i)?.[1]?.trim() ?? "";
       assert.ok(title.length >= 20 && title.length <= 70, file + " title must be useful and concise");
       assert.ok(description.length >= 100 && description.length <= 170, file + " meta description must be substantive and snippet-sized");
