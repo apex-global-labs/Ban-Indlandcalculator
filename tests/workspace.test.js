@@ -43,9 +43,9 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     const promptAnswers = [];
     const dialogMessages = [];
     page.on("dialog", async dialog => {
-      dialogMessages.push({ type: dialog.type, message: dialog.message });
-      const answer = dialog.type === "prompt"
-        ? (promptAnswers.length ? promptAnswers.shift() : dialog.message.includes("Unlock method") ? "password" : "a sufficiently long test password")
+      dialogMessages.push({ type: dialog.type(), message: dialog.message() });
+      const answer = dialog.type() === "prompt"
+        ? (promptAnswers.length ? promptAnswers.shift() : dialog.message().includes("Unlock method") ? "password" : "a sufficiently long test password")
         : undefined;
       await dialog.accept(answer);
     });
