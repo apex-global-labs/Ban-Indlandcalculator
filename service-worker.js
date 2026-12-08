@@ -1,10 +1,10 @@
-const CACHE_NAME = "ban-ind-land-shell-v5";
+const CACHE_NAME = "ban-ind-land-shell-v6";
 const BASE = new URL("./", self.registration.scope);
 const SHELL = [
   "", "index.html", "en/index.html", "hi/index.html", "offline.html",
   "about.html", "contact.html", "privacy.html", "disclaimer.html",
   "styles.css", "pages.css", "pages.js", "robots.txt",
-  "src/app.js", "src/calculations.js", "src/workspace-loader.js", "src/workspace.js", "src/hindi-content.js", "src/pwa.js",
+  "src/app.js", "src/calculations.js", "src/geo-tools.js", "src/geo.js", "src/geolocation.js", "src/workspace-loader.js", "src/workspace.js", "src/hindi-content.js", "src/pwa.js",
   "manifest.webmanifest", "icons/icon.svg",
   "calculators/area-converter.html", "calculators/rectangle-area.html",
   "calculators/triangle-area.html", "calculators/quadrilateral-area.html",
