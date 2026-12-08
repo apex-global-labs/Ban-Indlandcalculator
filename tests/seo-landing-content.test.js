@@ -32,7 +32,7 @@ test("built output for all 39 calculator pages has localized content and complet
         for (const id of ["tool-title", "tool-description", "formula-explanation", "worked-example", "faq-question", "faq-answer"]) {
           assert.ok(textForId(html, id).length >= 12, file + " must contain meaningful visible content in #" + id);
         }
-        assert.equal((html.match(/<h1\\b/gi) ?? []).length, 1, file + " must contain exactly one primary heading");
+        assert.equal((html.match(/<h1\b/gi) ?? []).length, 1, file + " must contain exactly one primary heading");
         const canonical = [...html.matchAll(/<link rel="canonical" href="([^"]+)">/g)];
         assert.equal(canonical.length, 1, file + " must have exactly one canonical URL");
         assert.equal(canonical[0][1], new URL(route, baseUrl).href, file + " canonical must match its own route");
