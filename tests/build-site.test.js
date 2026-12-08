@@ -24,6 +24,7 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
       const canonical = [...html.matchAll(/<link\s+rel="canonical"\s+href="([^"]+)">/g)];
       assert.equal(canonical.length, 1, file + " must have exactly one canonical");
       assert.equal(canonical[0][1], new URL(route, baseUrl).href, file + " canonical must be self-referencing");
+      assert.match(html, /data-authority-guides/, file + " must link to the four public authority guides");
       const isCalculatorRoute = route === "" || route === "en/" || route === "hi/" || route.startsWith("calculators/") || route.startsWith("en/calculators/") || route.startsWith("hi/calculators/");
       if (isCalculatorRoute) {
         assert.doesNotMatch(html, /<a class="brand"[^>]*(?:aria-label|data-i18n-aria-label)=/i, file + " brand accessible name must come from visible text without a conflicting aria-label");
