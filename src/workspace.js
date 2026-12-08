@@ -334,6 +334,9 @@ function showRestorePreview(summary) {
   if (!dialog || typeof dialog.showModal !== "function") {
     return Promise.resolve(window.confirm(summary.text + "\n\n" + summary.warning));
   }
+  // Keep the modal at document level: workspace-panel can be hidden during
+  // lazy initialization, and a dialog inside a hidden ancestor cannot render.
+  if (dialog.parentElement !== document.body) document.body.append(dialog);
   summaryNode.textContent = summary.text;
   warningNode.textContent = summary.warning;
   return new Promise(resolve => {
