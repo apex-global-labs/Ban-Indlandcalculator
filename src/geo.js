@@ -108,6 +108,7 @@ export function projectWgs84Polygon(positions) {
 function geometryFromGeoJSON(input) {
   let data = input;
   if (typeof data === "string") {
+    if (data.length > 2 * 1024 * 1024) throw new Error("GeoJSON text must not exceed 2 MB.");
     try { data = JSON.parse(data); }
     catch { throw new Error("GeoJSON text is not valid JSON."); }
   }
