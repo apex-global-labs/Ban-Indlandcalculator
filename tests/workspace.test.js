@@ -305,6 +305,17 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     assert.equal(await page.locator("#workspace-project-count").textContent(), "1",
       "cancelling the import preview must leave existing workspace records untouched");
 
+    // Subsequent import cases in this regression suite exercise validation and
+    // rollback behavior; explicitly accept each preview so they reach restore.
+    await page.evaluate(() => {
+      const dialog = document.querySelector("#workspace-restore-preview");
+      const observer = new MutationObserver(() => {
+        if (dialog.open) document.querySelector("#workspace-restore-confirm")?.click();
+      });
+      observer.observe(dialog, { attributes: true, attributeFilter: ["open"] });
+      window.__restorePreviewAutoConfirm = observer;
+    });
+
     await page.locator("#workspace-import-json").setInputFiles({
       name: "workspace-backup-confirmed.json",
       mimeType: "application/json",
