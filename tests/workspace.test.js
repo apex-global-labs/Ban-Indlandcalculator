@@ -296,6 +296,22 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
       mimeType: "application/json",
       buffer: await readFile(backupPath)
     });
+    await page.locator("#workspace-restore-preview").waitFor({ state: "visible" });
+    const previewText = await page.locator("#workspace-restore-preview-summary").textContent();
+    assert.match(previewText, /Projects: 1/);
+    assert.match(previewText, /History: 1/);
+    await page.locator("#workspace-restore-cancel").click();
+    await page.waitForFunction(() => document.querySelector("#workspace-message")?.textContent.includes("Restore cancelled"));
+    assert.equal(await page.locator("#workspace-project-count").textContent(), "1",
+      "cancelling the import preview must leave existing workspace records untouched");
+
+    await page.locator("#workspace-import-json").setInputFiles({
+      name: "workspace-backup-confirmed.json",
+      mimeType: "application/json",
+      buffer: await readFile(backupPath)
+    });
+    await page.locator("#workspace-restore-preview").waitFor({ state: "visible" });
+    await page.locator("#workspace-restore-confirm").click();
     await page.waitForFunction(() => document.querySelector("#workspace-project-count")?.textContent === "2");
     await page.waitForFunction(() => document.querySelector("#workspace-history-count")?.textContent === "1");
     await page.waitForFunction(() => document.querySelector("#workspace-favorite-count")?.textContent === "2");
@@ -330,6 +346,8 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
       mimeType: "application/json",
       buffer: await readFile(backupPath)
     });
+    await page.locator("#workspace-restore-preview").waitFor({ state: "visible" });
+    await page.locator("#workspace-restore-confirm").click();
     await page.waitForFunction(() => /Injected restore write failure/.test(document.querySelector("#workspace-message")?.textContent || ""));
     const countsAfterInjectedFailure = await page.evaluate(async () => {
       IDBObjectStore.prototype.put = window.__restorePutOriginal;
