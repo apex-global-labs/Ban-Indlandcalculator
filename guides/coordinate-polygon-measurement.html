@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="৩–১২টি সীমানা-ক্রমিক X/Y স্থানাঙ্ক দিয়ে জমির বহুভুজ ক্ষেত্রফল বের করার নিয়ম, Shoelace সূত্র, উদাহরণ এবং coordinate-system সীমাবদ্ধতা জানুন.">
+<meta name="theme-color" content="#12372a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" media="(max-width: 700px)" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="../pages.css"></noscript>
+<link rel="stylesheet" href="../pages.css">
+<title>স্থানাঙ্ক দিয়ে জমির বহুভুজ ক্ষেত্রফল | Ban-Ind Land Calculator</title>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="../index.html">Ban-Ind Land Calculator Pro<small>জমির হিসাব, সহজ ও নির্ভরযোগ্য</small></a><nav class="site-nav" aria-label="প্রধান নেভিগেশন"><a href="../index.html">হোম</a><a href="../calculators/area-converter.html">একক রূপান্তর</a><a href="../calculators/polygon-area.html">বহুভুজের ক্ষেত্রফল</a></nav></header>
+<main><p class="eyebrow">MEASUREMENT AUTHORITY GUIDE • COORDINATES</p><h1>স্থানাঙ্ক দিয়ে জমির বহুভুজ ক্ষেত্রফল</h1><p class="lead">অনিয়মিত আকৃতির জমিকে সীমানা-ক্রমিক বিন্দু দিয়ে প্রকাশ করা যায়। Ban-Ind polygon calculator ৩ থেকে ১২টি X/Y vertex নেয় এবং সব স্থানাঙ্ক মিটারে প্রত্যাশা করে।</p><section class="panel"><h2>Shoelace সূত্র</h2><p>বিন্দুগুলো (x₁,y₁), (x₂,y₂), …, (xₙ,yₙ) হলে:</p><p><strong>ক্ষেত্রফল = ½ × |Σ(xᵢyᵢ₊₁ − xᵢ₊₁yᵢ)|</strong></p><p>শেষ বিন্দুর পর গণনায় প্রথম বিন্দুর সঙ্গে সংযোগ ধরা হয়। ঘড়ির কাঁটার দিকে বা বিপরীত দিকে সীমানা অনুসারে বিন্দু সাজানো যায়।</p></section><h2>সহজ worked example</h2><p>৪ মিটার × ৩ মিটার আয়তক্ষেত্রের বিন্দু (০,০), (৪,০), (৪,৩), (০,৩) হলে ক্ষেত্রফল ১২ বর্গমিটার।</p><h2>সঠিক স্থানাঙ্ক বাছাই</h2><ul><li>কমপক্ষে ৩টি ও সর্বোচ্চ ১২টি স্বতন্ত্র vertex দিন।</li><li>প্রতিটি বিন্দু জমির সীমানা ধরে ধারাবাহিকভাবে লিখুন।</li><li>সব X ও Y একই স্থানীয় projected/grid coordinate system-এ এবং মিটারে হতে হবে।</li><li>Latitude/longitude-এর degree সরাসরি মিটার হিসেবে দেবেন না। Geographic coordinates-কে উপযুক্ত projected coordinate system-এ রূপান্তর না করে এই planar formula ব্যবহার করবেন না।</li><li>সীমানা নিজেকে ছেদ করলে, পরপর vertex একই হলে বা ক্ষেত্রফল শূন্য হলে ফল অবৈধ হতে পারে।</li></ul><h2>ক্যালকুলেটরে হিসাব</h2><ol><li><a href="../calculators/polygon-area.html">বহুভুজের ক্ষেত্রফল ক্যালকুলেটর</a> খুলুন।</li><li>সীমানার ক্রমানুসারে ৩–১২টি বিন্দুর X/Y মিটার মান লিখুন।</li><li>নকশার preview দেখে বিন্দুর ক্রম ও আকৃতি যাচাই করুন।</li><li>ফলাফলকে প্রাথমিক গণনা হিসেবে নিন; জরিপ বা আইনি সীমানার প্রমাণ হিসেবে নয়।</li></ol><h2>পরিমাপের নির্ভরযোগ্যতা</h2><p>ভুল coordinate reference system, datum, একক বা বিন্দুর ভুল ক্রমে বড় পার্থক্য হতে পারে। আইনি বা লেনদেন-সংক্রান্ত প্রয়োজনে অনুমোদিত surveyor এবং প্রযোজ্য cadastral map/land record ব্যবহার করুন।</p><p class="lead">এই সূত্র planar polygon-এর ক্ষেত্রফল গণনা করে; এটি GPS accuracy, parcel boundary বা ownership যাচাই করে না।</p></main>
+<footer class="site-footer"><p>Ban-Ind Land Calculator Pro — জমির প্রাথমিক হিসাবের সহায়ক টুল। আইনি বা জরিপ-সংক্রান্ত সিদ্ধান্তের আগে সরকারি রেকর্ড ও যোগ্য সার্ভেয়ারের মাধ্যমে যাচাই করুন।</p></footer>
+</body></html>
