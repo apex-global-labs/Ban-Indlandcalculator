@@ -8,7 +8,7 @@
 
 ## Scope of truth
 
-The repository contains 13 calculator tools with Bengali, English and Hindi landing pages: 39 calculator routes in total. The sitemap allowlist contains 49 indexable routes when the three homepages and public trust/policy routes are included. Do not use the unrelated FinPulse Hub count of 220.
+The repository contains 13 calculator tools with Bengali, English and Hindi landing pages: 39 calculator routes in total. The pre-guide sitemap allowlist contains 50 indexable routes (3 homepages + 39 calculator pages + 8 policy/trust routes). Four new public authority guides expand the approved release allowlist to 54 URLs; the guide additions are counted separately from the original 50. Do not use the unrelated FinPulse Hub count of 220.
 
 The project already has a static-site build that generates canonical URLs, reciprocal bn/en/hi hreflang links, x-default links and the sitemap from the existing route registry. Reuse this system; do not add duplicate route registries or calculation engines.
 
@@ -36,7 +36,7 @@ These figures are a proposed allocation, not purchases, invoices or permission t
 - A crawler fetched 50 pages (the configured crawl limit); 7 discovered URLs remained beyond that limit.
 - The crawl reported 19 short meta descriptions, 6 titles over 60 characters, 8 multiple-H1 warnings on trust/policy pages, 5 canonicalized duplicate URL warnings and a crawl-limit warning.
 - The crawl marked the 50 fetched pages HTTP 200 and indexable. This is crawler evidence, not proof of Google indexing.
-- The crawler did not associate sampled pages with a sitemap. The repository's build source has a 49-URL indexable sitemap allowlist; live Google processing remains unverified.
+- The crawler did not associate sampled pages with a sitemap. The repository build source currently has a 50-URL allowlist before the four authority-guide additions; live Google processing remains unverified.
 - The connected Search Console query for 2026-09-05 through 2026-12-05 returned zero page and query rows. This does not prove deindexing.
 - Qualitative competitor review covered Bangladesh, India and global results. Search volumes, keyword difficulty and exact organic positions were not established.
 - A 13-calculator intent map was drafted. No paid keyword research or backlink service was purchased.
@@ -63,13 +63,13 @@ These figures are a proposed allocation, not purchases, invoices or permission t
 - All 39 calculator pages have localized meta descriptions updated on the branch (the first 10 pages were updated in the initial commits; the remaining 29 were updated in a single tree commit).
 - A regression test was added to check all 39 localized calculator pages for language/tool mapping, one H1, title/description presence and visible formula, worked-example and FAQ sections.
 - Existing formula, example and FAQ sections were reused; calculation logic was not changed.
-- The branch is not merged and has not been deployed.
+- The branch is not merged and has not been deployed. Four new Bengali authority guides are being added as public routes, expanding the sitemap from 50 to 54 URLs.
 - Exact-head Core CI and Lighthouse checks are required before considering the implementation release-ready.
 
 ### Remaining acceptance criteria
 - Review titles and descriptions for uniqueness, natural language, search intent and snippet fit.
 - Editorially validate formula explanations, examples, FAQs, assumptions and limitations against the existing calculation implementation.
-- Check internal links and related-tool links across all 39 routes.
+- Check internal links and related-tool links across all 39 calculator routes and add footer navigation to four public authority guides.
 - Verify rendered metadata, structured data, canonical/hreflang and sitemap in the built output.
 - Pass exact-head CI, browser regression and Lighthouse; then merge and verify the resulting production deployment and live routes.
 - Check Google Search Console separately when its property/data is available; do not equate Lighthouse or HTTP 200 with indexing.
