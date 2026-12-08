@@ -34,7 +34,7 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
         assert.equal((html.match(/data-critical-css/g) || []).length, 0, file + " content pages must not receive calculator critical CSS");
         assert.ok(html.includes("pages.css"), file + " must retain its content stylesheet");
       }
-      assert.equal((html.match(/hreflang=/g) || []).length, (BILINGUAL_PAIRS.some(pair => pair.bn === route || pair.en === route || pair.hi === route) || POLICY_PAGE_PAIRS.some(pair => pair.bn === route || pair.hi === route)) ? 3 : 0);
+      assert.equal((html.match(/hreflang=/g) || []).length, (BILINGUAL_PAIRS.some(pair => pair.bn === route || pair.en === route || pair.hi === route) || POLICY_PAGE_PAIRS.some(pair => pair.bn === route || pair.hi === route)) ? 4 : 0);
     }
 
     for (const pair of [...BILINGUAL_PAIRS, ...POLICY_PAGE_PAIRS]) {
