@@ -40,3 +40,15 @@ test("encrypted backup enforces password and payload size limits", async () => {
   await assert.rejects(encryptBackup({ ok: true }, "short"), /12 and 1024/);
   await assert.rejects(encryptBackup({ data: "x".repeat(5 * 1024 * 1024) }, "a sufficiently long test password"), /5 MB or smaller/);
 });
+
+
+test("separate exports use fresh salts, IVs, and recovery keys", async () => {
+  const source = { schemaVersion: 3, projects: [], history: [], favorites: [], landRecords: [], subdivisions: [] };
+  const first = await encryptBackup(source, "a sufficiently long test password");
+  const second = await encryptBackup(source, "a sufficiently long test password");
+  assert.notEqual(first.envelope.iv, second.envelope.iv);
+  assert.notEqual(first.envelope.passwordWrap.salt, second.envelope.passwordWrap.salt);
+  assert.notEqual(first.envelope.recoveryWrap.salt, second.envelope.recoveryWrap.salt);
+  assert.notEqual(first.recoveryKey, second.recoveryKey);
+  assert.deepEqual(await decryptBackup(first.envelope, first.recoveryKey, "recovery"), source);
+});
