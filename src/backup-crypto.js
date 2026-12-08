@@ -44,13 +44,17 @@ async function passwordWrappingKey(password, salt) {
   if (typeof password !== "string" || password.length < 12 || password.length > 1024) {
     throw new Error("Use a backup password between 12 and 1024 characters.");
   }
-  const material = await webCrypto().subtle.importKey("raw", encoder.encode(password), "PBKDF2", false, ["deriveKey"]);
-  return webCrypto().subtle.deriveKey(
-    { name: "PBKDF2", hash: "SHA-256", salt, iterations: PBKDF2_ITERATIONS },
-    material, { name: "AES-GCM", length: 256 }, false, ["wrapKey", "unwrapKey"]
-  );
+  const passwordBytes = encoder.encode(password);
+  try {
+    const material = await webCrypto().subtle.importKey("raw", passwordBytes, "PBKDF2", false, ["deriveKey"]);
+    return await webCrypto().subtle.deriveKey(
+      { name: "PBKDF2", hash: "SHA-256", salt, iterations: PBKDF2_ITERATIONS },
+      material, { name: "AES-GCM", length: 256 }, false, ["wrapKey", "unwrapKey"]
+    );
+  } finally {
+    passwordBytes.fill(0);
+  }
 }
-
 async function recoveryWrappingKey(recoveryBytes, salt) {
   const material = await webCrypto().subtle.importKey("raw", recoveryBytes, "HKDF", false, ["deriveKey"]);
   return webCrypto().subtle.deriveKey(
@@ -93,53 +97,58 @@ export async function encryptBackup(backup, password) {
   const api = webCrypto();
   const plaintext = encoder.encode(JSON.stringify(backup));
   if (!plaintext.length || plaintext.length > MAX_PLAINTEXT_BYTES) {
+    plaintext.fill(0);
     throw new Error("Backup data must be non-empty and 5 MB or smaller.");
   }
   if (typeof password !== "string" || password.length < 12 || password.length > 1024) {
+    plaintext.fill(0);
     throw new Error("Use a backup password between 12 and 1024 characters.");
   }
 
   const dekBytes = randomBytes(32);
-  const dek = await api.subtle.importKey("raw", dekBytes, { name: "AES-GCM" }, true, ["encrypt", "decrypt"]);
-  const payloadIv = randomBytes(12);
-  const ciphertext = await api.subtle.encrypt(
-    { name: "AES-GCM", iv: payloadIv, additionalData: additionalData("payload"), tagLength: 128 },
-    dek, plaintext
-  );
+  let recoveryBytes;
+  try {
+    const dek = await api.subtle.importKey("raw", dekBytes, { name: "AES-GCM" }, true, ["encrypt", "decrypt"]);
+    const payloadIv = randomBytes(12);
+    const ciphertext = await api.subtle.encrypt(
+      { name: "AES-GCM", iv: payloadIv, additionalData: additionalData("payload"), tagLength: 128 },
+      dek, plaintext
+    );
 
-  const passwordSalt = randomBytes(16);
-  const passwordIv = randomBytes(12);
-  const passwordKey = await passwordWrappingKey(password, passwordSalt);
-  const passwordWrapped = await api.subtle.wrapKey("raw", dek, passwordKey, {
-    name: "AES-GCM", iv: passwordIv, additionalData: additionalData("password-wrap"), tagLength: 128
-  });
+    const passwordSalt = randomBytes(16);
+    const passwordIv = randomBytes(12);
+    const passwordKey = await passwordWrappingKey(password, passwordSalt);
+    const passwordWrapped = await api.subtle.wrapKey("raw", dek, passwordKey, {
+      name: "AES-GCM", iv: passwordIv, additionalData: additionalData("password-wrap"), tagLength: 128
+    });
 
-  const recoveryBytes = randomBytes(32);
-  const recoverySalt = randomBytes(16);
-  const recoveryIv = randomBytes(12);
-  const recoveryKey = await recoveryWrappingKey(recoveryBytes, recoverySalt);
-  const recoveryWrapped = await api.subtle.wrapKey("raw", dek, recoveryKey, {
-    name: "AES-GCM", iv: recoveryIv, additionalData: additionalData("recovery-wrap"), tagLength: 128
-  });
+    recoveryBytes = randomBytes(32);
+    const recoverySalt = randomBytes(16);
+    const recoveryIv = randomBytes(12);
+    const recoveryKey = await recoveryWrappingKey(recoveryBytes, recoverySalt);
+    const recoveryWrapped = await api.subtle.wrapKey("raw", dek, recoveryKey, {
+      name: "AES-GCM", iv: recoveryIv, additionalData: additionalData("recovery-wrap"), tagLength: 128
+    });
 
-  const result = {
-    recoveryKey: bytesToBase64(recoveryBytes).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, ""),
-    envelope: {
-      format: FORMAT,
-      version: VERSION,
-      cipher: "AES-256-GCM",
-      kdf: { password: "PBKDF2-SHA-256", recovery: "HKDF-SHA-256", iterations: PBKDF2_ITERATIONS },
-      iv: bytesToBase64(payloadIv),
-      ciphertext: bytesToBase64(new Uint8Array(ciphertext)),
-      passwordWrap: { salt: bytesToBase64(passwordSalt), iv: bytesToBase64(passwordIv), wrappedKey: bytesToBase64(new Uint8Array(passwordWrapped)) },
-      recoveryWrap: { salt: bytesToBase64(recoverySalt), iv: bytesToBase64(recoveryIv), wrappedKey: bytesToBase64(new Uint8Array(recoveryWrapped)) }
-    }
-  };
-  dekBytes.fill(0);
-  recoveryBytes.fill(0);
-  return result;
+    return {
+      recoveryKey: bytesToBase64(recoveryBytes).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, ""),
+      envelope: {
+        format: FORMAT,
+        version: VERSION,
+        cipher: "AES-256-GCM",
+        kdf: { password: "PBKDF2-SHA-256", recovery: "HKDF-SHA-256", iterations: PBKDF2_ITERATIONS },
+        iv: bytesToBase64(payloadIv),
+        ciphertext: bytesToBase64(new Uint8Array(ciphertext)),
+        passwordWrap: { salt: bytesToBase64(passwordSalt), iv: bytesToBase64(passwordIv), wrappedKey: bytesToBase64(new Uint8Array(passwordWrapped)) },
+        recoveryWrap: { salt: bytesToBase64(recoverySalt), iv: bytesToBase64(recoveryIv), wrappedKey: bytesToBase64(new Uint8Array(recoveryWrapped)) }
+      }
+    };
+  } finally {
+    plaintext.fill(0);
+    dekBytes.fill(0);
+    recoveryBytes?.fill(0);
+  }
 }
-
 export async function decryptBackup(envelope, credential, method = "password") {
   const api = webCrypto();
   const { ciphertext, payloadIv } = validateEnvelope(envelope);
@@ -148,15 +157,18 @@ export async function decryptBackup(envelope, credential, method = "password") {
     if (method === "password") {
       slot = envelope.passwordWrap;
       purpose = "password-wrap";
-      const salt = base64ToBytes(slot.salt, 16);
-      wrappingKey = await passwordWrappingKey(credential, salt);
+      wrappingKey = await passwordWrappingKey(credential, base64ToBytes(slot.salt, 16));
     } else if (method === "recovery") {
       slot = envelope.recoveryWrap;
       purpose = "recovery-wrap";
       const recovery = typeof credential === "string" ?
         base64ToBytes(credential.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - credential.length % 4) % 4), 32) : new Uint8Array();
-      if (recovery.length !== 32) throw new Error("invalid recovery key");
-      wrappingKey = await recoveryWrappingKey(recovery, base64ToBytes(slot.salt, 16));
+      try {
+        if (recovery.length !== 32) throw new Error("invalid recovery key");
+        wrappingKey = await recoveryWrappingKey(recovery, base64ToBytes(slot.salt, 16));
+      } finally {
+        recovery.fill(0);
+      }
     } else {
       throw new Error("invalid credential method");
     }
@@ -169,12 +181,16 @@ export async function decryptBackup(envelope, credential, method = "password") {
       { name: "AES-GCM", iv: payloadIv, additionalData: additionalData("payload"), tagLength: 128 },
       dek, ciphertext
     );
-    return JSON.parse(decoder.decode(plaintext));
+    const plaintextBytes = new Uint8Array(plaintext);
+    try {
+      return JSON.parse(decoder.decode(plaintextBytes));
+    } finally {
+      plaintextBytes.fill(0);
+    }
   } catch {
     throw new Error("Could not unlock this backup. Check the password or recovery key, or verify that the file is intact.");
   }
 }
-
 export function isEncryptedBackup(value) {
   return Boolean(value && typeof value === "object" && value.format === FORMAT);
 }
