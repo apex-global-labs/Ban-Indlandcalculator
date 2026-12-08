@@ -10,7 +10,7 @@ const square = [
 
 test("WGS84 positions enforce longitude-latitude order and geographic bounds", () => {
   assert.deepEqual(validateWgs84Position([90, 23]), [90, 23]);
-  assert.throws(() => validateWgs84Position([23, 90]), /latitude/);
+  assert.throws(() => validateWgs84Position([23, 91]), /latitude/);
   assert.throws(() => validateWgs84Position([181, 23]), /longitude/);
   assert.throws(() => validateWgs84Position(["90", 23]), /finite decimal degrees/);
   assert.throws(() => validateWgs84Position([90, 23, 12]), /2D longitude-latitude/);
@@ -28,7 +28,7 @@ test("local metric projection calculates a small WGS84 plot with explicit CRS me
 
 test("projection rejects duplicate, degenerate, and oversized plot boundaries", () => {
   assert.throws(() => projectWgs84Polygon([[90, 23], [90, 23], [91, 23]]), /distinct/);
-  assert.throws(() => projectWgs84Polygon([[90, 23], [91, 23], [92, 23]]), /Self-intersecting|area/);
+  assert.throws(() => projectWgs84Polygon([[90, 23], [90, 23.001], [90, 23.002]]), /Self-intersecting|area/);
   assert.throws(() => projectWgs84Polygon([[0, 0], [1, 0], [1, 1]]), /20 km/);
 });
 
