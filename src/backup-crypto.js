@@ -119,7 +119,7 @@ export async function encryptBackup(backup, password) {
   });
 
   return {
-    recoveryKey: bytesToBase64(recoveryBytes).replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/g, ""),
+    recoveryKey: bytesToBase64(recoveryBytes).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, ""),
     envelope: {
       format: FORMAT,
       version: VERSION,
