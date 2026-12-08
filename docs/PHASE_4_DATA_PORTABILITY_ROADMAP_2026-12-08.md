@@ -109,7 +109,7 @@ Phase 4 is not limited to JSON backup/restore. It includes four workstreams:
 - Verify import on a separate browser profile/device; record whether the test is user-confirmed or independently observed.
 - Preserve privacy: no background upload, remote copy or tracking.
 
-**First implementation slice:** Draft PR #95 — https://github.com/apex-global-labs/Ban-Indlandcalculator/pull/95  
+**First implementation slice:** Draft PR #95 — https://github.com/apex-global-labs/Ban-Indlandcalculator/pull/95. Its code is re-stacked on the latest P4.2 head in integrated Draft PR #96 — https://github.com/apex-global-labs/Ban-Indlandcalculator/pull/96. 
 - Manual file-based device transfer guidance in the Workspace.
 - Accessible confirmation dialog requiring exact `DELETE` before clearing local user records.
 - Single IndexedDB read-write transaction clears projects, history, favorites, land records and subdivisions; preserves settings and workspace-enabled preference.
@@ -134,7 +134,7 @@ Phase 4 is not limited to JSON backup/restore. It includes four workstreams:
 - Survey-oriented exports must preserve coordinate reference and metadata; never label outputs as official survey evidence.
 - Keep local/file-based collaboration as the default unless P4.4 receives separate approval.
 
-**Implementation/audit:** `docs/P4_5_ADVANCED_SURVEY_AND_COLLABORATION.md` inventories the existing multi-record workspace, multi-stage subdivision history, JSON/CSV and HTML report features. The subdivision report now includes coordinate basis, method, provenance and uncertainty disclosures. Exact-head report-content tests are pending. Live multi-user collaboration remains out of scope without Cloud Sync approval.
+**Implementation/audit:** Integrated code in Draft PR #96 — https://github.com/apex-global-labs/Ban-Indlandcalculator/pull/96. `docs/P4_5_ADVANCED_SURVEY_AND_COLLABORATION.md` inventories the existing multi-record workspace, multi-stage subdivision history, JSON/CSV and HTML report features. The subdivision report now includes coordinate basis, method, provenance and uncertainty disclosures. Exact-head report-content tests are pending. Live multi-user collaboration remains out of scope without Cloud Sync approval.
 
 ### P4.6 — Existing 3D feature expansion
 - Audit current 3D implementation before changing it.
@@ -143,7 +143,7 @@ Phase 4 is not limited to JSON backup/restore. It includes four workstreams:
 - Add no second 3D renderer, duplicate geometry engine or duplicated registry.
 - Ensure 3D output remains a visualization, not a survey-grade or legal boundary assertion.
 
-**Implementation:** Draft PR #95 extends the existing `src/plot-3d.js` preview with keyboard rotation/zoom/depth controls, Home reset, visible X/Y coordinate-span labels, localized keyboard instructions and visible focus styling. Playwright coverage was added for keyboard interaction and dimensions. Exact-head cross-browser, mobile and Lighthouse QA is pending.
+**Implementation:** Draft PR #96 extends the existing `src/plot-3d.js` preview with keyboard rotation/zoom/depth controls, Home reset, visible X/Y coordinate-span labels, localized keyboard instructions and visible focus styling. Playwright coverage was added for keyboard interaction and dimensions. Exact-head cross-browser, mobile and Lighthouse QA is pending.
 
 ### P4.7 — Final security, privacy, data-loss and regression QA
 - Threat-model review and independent cryptographic/security review.
@@ -155,6 +155,8 @@ Phase 4 is not limited to JSON backup/restore. It includes four workstreams:
 - Core browser tests in Chromium, Firefox and WebKit; dependency audit; build; Lighthouse comparison.
 - Confirm calculation, GIS, partition and 3D regression suites.
 - Only report PASS with exact-head workflow evidence or explicitly labelled user-confirmed outcomes.
+
+**Evidence ledger:** `docs/P4_7_FINAL_QA_EVIDENCE.md` records verified run IDs, exact commits, current pending gates and the honest completion rule. Integrated candidate PR #96 is awaiting fresh exact-head CI/audit/Lighthouse.
 
 ## 5. Global acceptance criteria
 
