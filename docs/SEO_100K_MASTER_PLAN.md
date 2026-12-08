@@ -59,22 +59,22 @@ These figures are a proposed allocation, not purchases, invoices or permission t
 - Validate localized structured data, canonical/hreflang and the sitemap using the existing build pipeline.
 
 ### Current implementation record
-- Work is isolated on feat/seo-landing-pages-phase-2 and tracked by draft PR #98.
+- SEO Phase 2 was merged via PR #98 and deployed to GitHub Pages at commit `dcf1a5836ae337f4784f0b7ebdc5baf9137089c4`.
 - All 39 calculator pages have localized meta descriptions updated on the branch (the first 10 pages were updated in the initial commits; the remaining 29 were updated in a single tree commit).
 - A regression test was added to check all 39 localized calculator pages for language/tool mapping, one H1, title/description presence and visible formula, worked-example and FAQ sections.
 - The full 39-page editorial review is recorded in [SEO_EDITORIAL_AUDIT_2026-12-08.md](SEO_EDITORIAL_AUDIT_2026-12-08.md). It cross-checks formulas/examples against the existing calculation functions and checks Bengali, English and generated Hindi content.
 - Corrected material copy mismatches: regional Area Converter profile claims and the English Polygon Area 3–12 vertex range. Visible Ministry of Land, Bangladesh Bank and Assam glossary source links are included on the converter pages.
 - Four public Bengali authority guides are created: Bangladesh units, Assam units, coordinate/polygon measurement and land measurement checklist. The build copies them, links them from all allowlisted page footers, and includes them in the existing sitemap allowlist.
-- The original 50-route allowlist is now 54 (50 existing routes + 4 guide routes). The branch is not merged and has not been deployed.
-- Exact-head Core CI, browser regression, Lighthouse and post-deployment 54-route live smoke checks are required before release completion.
+- The original 50-route allowlist is now 54 (50 existing routes + 4 guide routes); the 54-route release is live.
+- Release evidence: Core/browser workflow `48133851329` PASS; GitHub Pages deployment and 54-route live smoke workflow `48133850995` PASS; post-deployment Lighthouse audit `48134674824` PASS. These prove release/technical checks, not Google indexing.
 
-### Remaining acceptance criteria
-- Confirm the unique title/description and content-integrity tests pass across the 54-route allowlist.
-- Confirm the semantic editorial checks and guide navigation/source tests pass on the exact final head.
-- Check internal links and related-tool links across all 39 calculator routes and the four public authority guides.
-- Verify rendered metadata, structured data, canonical/hreflang and sitemap in the built output.
-- Pass exact-head CI, browser regression and Lighthouse; then merge and verify the resulting production deployment and live routes.
-- Check Google Search Console separately when its property/data is available; do not equate Lighthouse or HTTP 200 with indexing.
+### Post-release indexing and growth work
+- Audit Google Search Console URL Inspection and Page Indexing reports for all 54 sitemap URLs; record indexed, crawled-not-indexed, discovered-not-indexed, duplicate/canonical and blocked/error states separately.
+- Confirm the submitted sitemap's latest read/status in the correct verified Search Console property. A successful HTTP sitemap smoke check is not proof Google processed it.
+- Strengthen internal link discovery and crawl guidance; keep all 13 calculator links directly available from each localized homepage.
+- Keep the 39 calculator routes as the primary localized tool set; guides are supporting resources, not substitutes for tool pages.
+- Review language-specific guide UX: the current four authority guides are Bengali pages linked from all locale footers, so English/Hindi labels should not imply those guides are translated.
+- Monitor Search Console impressions, clicks, queries and page-level indexing over time. Do not report indexing or rankings without Search Console evidence.
 
 ## Step 3 — Authority Building & Growth (৳35,000)
 
