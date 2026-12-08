@@ -553,6 +553,40 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     await page.evaluate(() => { window.__printInvoked = false; window.print = () => { window.__printInvoked = true; }; });
     await page.locator("#workspace-print").click();
     assert.equal(await page.evaluate(() => window.__printInvoked), true);
+
+    const readWorkspaceSnapshot = async () => page.evaluate(async () => {
+      const names = ["projects","history","favorites","landRecords","subdivisions","settings"];
+      const request = indexedDB.open("ban-ind-land-workspace",3);
+      const db = await new Promise((resolve,reject)=>{request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});
+      const tx = db.transaction(names,"readonly");
+      const values = await Promise.all(names.map(name => new Promise((resolve,reject) => {
+        const get = tx.objectStore(name).getAll();
+        get.onsuccess=()=>resolve(get.result);get.onerror=()=>reject(get.error);
+      })));
+      db.close();
+      const records = Object.fromEntries(names.map((name,index)=>[name,values[index]]));
+      return { counts: Object.fromEntries(names.slice(0,5).map(name=>[name,records[name].length])), enabled: records.settings.some(item=>item.key==="enabled"&&item.value===true) };
+    });
+    const beforeClear = await readWorkspaceSnapshot();
+    await page.locator("#workspace-clear-all").click();
+    await page.locator("#workspace-clear-all-dialog").waitFor({state:"visible"});
+    assert.equal(await page.locator("#workspace-clear-all-confirm").isDisabled(), true);
+    await page.locator("#workspace-clear-all-confirmation").fill("delete");
+    assert.equal(await page.locator("#workspace-clear-all-confirm").isDisabled(), true,
+      "the destructive action must require the exact confirmation phrase");
+    await page.locator("#workspace-clear-all-cancel").click();
+    await page.locator("#workspace-clear-all-dialog").waitFor({state:"hidden"});
+    assert.deepEqual(await readWorkspaceSnapshot(), beforeClear,
+      "cancelling the data lifecycle dialog must leave all records and settings unchanged");
+
+    await page.locator("#workspace-clear-all").click();
+    await page.locator("#workspace-clear-all-confirmation").fill("DELETE");
+    assert.equal(await page.locator("#workspace-clear-all-confirm").isDisabled(), false);
+    await page.locator("#workspace-clear-all-confirm").click();
+    await page.waitForFunction(() => /All workspace data in this browser has been cleared|এই ব্রাউজারের সব Workspace তথ্য মুছে ফেলা হয়েছে/.test(document.querySelector("#workspace-message")?.textContent || ""));
+    const afterClear = await readWorkspaceSnapshot();
+    assert.deepEqual(afterClear.counts, {projects:0,history:0,favorites:0,landRecords:0,subdivisions:0});
+    assert.equal(afterClear.enabled, true, "clearing user records must preserve the workspace-enabled setting");
     assert.deepEqual(pageErrors, []);
   } finally {
     await browser?.close();
