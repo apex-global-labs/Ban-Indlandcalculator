@@ -142,6 +142,8 @@ body.dark .workspace-heading .eyebrow{color:#f1d58b}
 .plot-3d-control input { width: 100%; min-height: 36px; }
 .plot-3d-toggle { display: flex; gap: 8px; align-items: center; min-height: 36px; }
 .plot-3d-stage { width: 100%; overflow: hidden; border-radius: 10px; background: linear-gradient(180deg,#f4f8f5,#e8f0eb); }
+.plot-3d-stage:focus-visible { outline: 3px solid var(--focus, #1f6f4a); outline-offset: 3px; }
+.plot-3d-dimension-label { fill: #173a2b; font: 600 12px system-ui,sans-serif; }
 .plot-3d-stage svg { display: block; width: 100%; height: auto; min-height: 190px; }
 .plot-3d-shadow { fill: #173a2b; opacity: .12; }
 .plot-3d-bottom { fill: #9aab9f; stroke: #52685b; stroke-width: 1.5; }
