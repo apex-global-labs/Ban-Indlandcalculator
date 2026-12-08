@@ -23,6 +23,9 @@ test("calculator and public-page runtime do not add network, tracking, or persis
   for (const file of runtimeFiles) {
     const source = await readFile(join(root, file), "utf8");
     for (const [api, pattern] of forbiddenApis) {
+      // The GIS UI may call the isolated one-shot helper; the helper itself
+      // is separately constrained below to getCurrentPosition only.
+      if (file === "src/geo-tools.js" && api === "geolocation") continue;
       assert.doesNotMatch(source, pattern, `${file} must not use ${api}`);
     }
   }
