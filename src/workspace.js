@@ -1008,6 +1008,10 @@ async function initWorkspace() {
     clearAllCancel.textContent = tr("বাতিল","Cancel");
     clearAllConfirm.textContent = tr("সব স্থানীয় তথ্য মুছুন","Delete all local data");
   };
+  byId("workspace-portability-note").textContent = tr(
+    "আপনার তথ্য এই Browser Profile-এই থাকে। অন্য Device-এ নিতে Backup Export করে ফাইলটি নিজে Transfer করুন, তারপর অন্য Device-এ Restore করুন। Automatic Cloud Sync নেই।",
+    "Your data stays in this browser profile. To move devices, export a backup and transfer the file yourself, then restore it on the other device. There is no automatic cloud sync."
+  );
   clearAllButton.textContent = tr("সব স্থানীয় তথ্য মুছুন","Clear all local data");
   clearAllButton.addEventListener("click", () => {
     setClearAllDialogText();
