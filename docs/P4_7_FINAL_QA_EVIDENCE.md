@@ -11,7 +11,7 @@
 | P4.1 atomic restore | `647f5506f82687de0c51dd47800acca7052abbf2`; Core `48070057023`, audit `48070057035`, Lighthouse `48070057026` | PASS | Does not establish manual screen-reader/device behavior |
 | P4.2 encrypted backup | `fd53f08009443c5c5d30599024954f1a49caad47`; Core `48074685495` | PASS | Exact-head Lighthouse and dependency audit not recorded on this isolated head |
 | P4.3 lifecycle/transfer | `0a9ede50947e91c48dfd3563c533191cd5bf4c08`; Core `48074662571`, audit `48074662786`, Lighthouse `48074662412` | PASS | Branch ancestry was stale relative to latest P4.2 head; superseded by integrated PR #96 |
-| Integrated candidate | PR #96 head `f10494f4288fbaad04464acec26328aa8b892e36`; audit run `48080555654` | Dependency audit PASS; Core CI and Lighthouse in progress at last check | Fresh exact-head Core/Lighthouse results still required |
+| Integrated candidate | PR #96 latest head `6224a6c5c052b1a5173f4e9fa9b465a0ff9ffa41`; audit run `48081272254` | Exact-head dependency audit PASS; Core CI run `48081271984` queued; Lighthouse run `48081271973` in progress | Core browser matrix/build and Lighthouse still required |
 
 ## Security controls present in source
 
