@@ -109,6 +109,15 @@ Phase 4 is not limited to JSON backup/restore. It includes four workstreams:
 - Verify import on a separate browser profile/device; record whether the test is user-confirmed or independently observed.
 - Preserve privacy: no background upload, remote copy or tracking.
 
+**First implementation slice:** Draft PR #95 — https://github.com/apex-global-labs/Ban-Indlandcalculator/pull/95  
+- Manual file-based device transfer guidance in the Workspace.
+- Accessible confirmation dialog requiring exact `DELETE` before clearing local user records.
+- Single IndexedDB read-write transaction clears projects, history, favorites, land records and subdivisions; preserves settings and workspace-enabled preference.
+- Cancel/no-write and retained-settings browser regression tests added.
+- Hindi translations and responsive dialog styles included.
+- No automatic sync, account, server or paid service.
+
+**Verification:** Exact-head Chromium/Firefox/WebKit, dependency audit and Lighthouse are running/pending. Do not mark P4.3 complete until all checks and manual accessibility review pass.
 ### P4.4 — Cloud sync architecture and feasibility (research only)
 - Evaluate optional account architecture, multi-device sync, conflict resolution, encryption in transit/at rest, user-controlled export/deletion, retention, account recovery, security and abuse protection.
 - Compare zero-cost sustainability and total cost/risk; do not assume free tiers are permanent or suitable.
