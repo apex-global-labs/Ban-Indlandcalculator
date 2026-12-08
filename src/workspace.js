@@ -920,7 +920,8 @@ async function initWorkspace() {
   });
   byId("workspace-export-csv").addEventListener("click", () => exportCsv().catch(error => setStatus(error.message, true)));
   byId("workspace-export-json").addEventListener("click", () => exportJson().catch(error => setStatus(error.message, true)));
-  byId("workspace-export-encrypted").addEventListener("click", () => exportEncryptedJson().catch(error => setStatus(error.message, true)));
+  const encryptedExportButton = byId("workspace-export-encrypted");
+  if (encryptedExportButton) encryptedExportButton.addEventListener("click", () => exportEncryptedJson().catch(error => setStatus(error.message, true)));
   byId("workspace-import-json").addEventListener("change", async event => {
     const file = event.target.files?.[0];
     if (!file) return;
