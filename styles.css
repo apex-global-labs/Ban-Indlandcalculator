@@ -142,6 +142,8 @@ body.dark .workspace-heading .eyebrow{color:#f1d58b}
 .plot-3d-control input { width: 100%; min-height: 36px; }
 .plot-3d-toggle { display: flex; gap: 8px; align-items: center; min-height: 36px; }
 .plot-3d-stage { width: 100%; overflow: hidden; border-radius: 10px; background: linear-gradient(180deg,#f4f8f5,#e8f0eb); }
+.plot-3d-stage:focus-visible { outline: 3px solid var(--focus, #1f6f4a); outline-offset: 3px; }
+.plot-3d-dimension-label { fill: #173a2b; font: 600 12px system-ui,sans-serif; }
 .plot-3d-stage svg { display: block; width: 100%; height: auto; min-height: 190px; }
 .plot-3d-shadow { fill: #173a2b; opacity: .12; }
 .plot-3d-bottom { fill: #9aab9f; stroke: #52685b; stroke-width: 1.5; }
@@ -207,3 +209,16 @@ html[lang="hi"] body { font-family:"Noto Sans Devanagari","Noto Sans",system-ui,
 .workspace-subdivision-plot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--border,#d7dee8)}
 .workspace-subdivision-plot span{overflow-wrap:anywhere}
 #workspace-subdivision-name{display:block;width:100%;max-width:460px;margin:6px 0 12px;min-height:40px}
+
+
+#workspace-clear-all-dialog{width:min(520px,calc(100vw - 32px));max-width:calc(100vw - 32px);padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);box-shadow:0 18px 60px #0003}
+#workspace-clear-all-dialog::backdrop{background:#0008}
+#workspace-clear-all-dialog h3{margin:0 0 10px;font-size:18px}
+#workspace-clear-all-dialog p{color:var(--muted);line-height:1.6}
+#workspace-clear-all-dialog label{display:block;margin:14px 0 6px;font-size:13px;font-weight:700}
+#workspace-clear-all-confirmation{width:100%;min-height:42px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--ink);font:inherit}
+#workspace-clear-all-confirmation:focus-visible,#workspace-clear-all-dialog button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+#workspace-clear-all-dialog button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:560px){#workspace-clear-all-dialog{padding:16px}#workspace-clear-all-dialog .workspace-tools{display:grid;grid-template-columns:1fr 1fr}}
+
+.workspace-portability-note{margin:12px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:12px;line-height:1.6;background:var(--surface-2)}
