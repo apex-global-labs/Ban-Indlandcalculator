@@ -170,5 +170,6 @@ export const HINDI_WORKSPACE = {
   "All workspace data in this browser will be permanently deleted. Export a backup first. Continue?": "इस ब्राउज़र का सभी Workspace डेटा स्थायी रूप से हट जाएगा। पहले Backup Export करें। क्या जारी रखें?",
   "এই ব্রাউজারের সব Workspace তথ্য মুছে ফেলা হয়েছে।": "इस ब्राउज़र का सभी Workspace डेटा हटा दिया गया है।",
   "All workspace data in this browser has been cleared.": "इस ब्राउज़र का सभी Workspace डेटा हटा दिया गया है।",
+  "Clear all local data": "सभी स्थानीय डेटा हटाएँ",
   "Export complete report": "पूरी रिपोर्ट निर्यात करें"
 };
