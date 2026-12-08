@@ -1,4 +1,5 @@
 import { polygonArea, splitPolygonByLine } from "./calculations.js";
+import { encryptBackup, decryptBackup, isEncryptedBackup } from "./backup-crypto.js";
 import { HINDI_WORKSPACE } from "./hindi-content.js";
 
 const DB_NAME = "ban-ind-land-workspace";
@@ -320,11 +321,27 @@ async function exportCsv() {
   setStatus(tr("CSV ফাইল তৈরি হয়েছে।","CSV export prepared."));
 }
 
-async function exportJson() {
+async function createBackupSnapshot() {
   const [projects, history, favorites, landRecords, subdivisions] = await Promise.all([getAll("projects"), getAll("history"), getAll("favorites"), getAll("landRecords"), getAll("subdivisions")]);
-  const backup = { schemaVersion: 3, exportedAt: new Date().toISOString(), projects, history, favorites, landRecords, subdivisions };
+  return { schemaVersion: 3, exportedAt: new Date().toISOString(), projects, history, favorites, landRecords, subdivisions };
+}
+
+async function exportJson() {
+  const backup = await createBackupSnapshot();
   downloadFile("ban-ind-land-workspace-backup.json", JSON.stringify(backup, null, 2), "application/json");
   setStatus(tr("JSON Backup ডাউনলোড হয়েছে। নিরাপদ স্থানে রাখুন।","JSON backup downloaded. Keep it somewhere safe."));
+}
+
+async function exportEncryptedJson() {
+  const password = window.prompt(tr("Encrypted Backup-এর জন্য কমপক্ষে ১২ অক্ষরের একটি পাসওয়ার্ড দিন। এটি কোথাও সংরক্ষণ করা হবে না।","Set a backup password of at least 12 characters. It will not be stored."));
+  if (password === null) return;
+  const confirmation = window.prompt(tr("একই পাসওয়ার্ড আবার লিখুন।","Enter the same password again."));
+  if (confirmation === null) return;
+  if (password !== confirmation) throw new Error(tr("দুইবার দেওয়া পাসওয়ার্ড মেলেনি।","The passwords do not match."));
+  const { envelope, recoveryKey } = await encryptBackup(await createBackupSnapshot(), password);
+  downloadFile("ban-ind-land-workspace-encrypted-backup.json", JSON.stringify(envelope, null, 2), "application/json");
+  window.alert(tr("আপনার Recovery Key (আলাদা নিরাপদ স্থানে লিখে রাখুন):\\n\\n","Your recovery key (store it separately in a safe place):\\n\\n") + recoveryKey + "\\n\\n" + tr("এই key হারালে এবং password ভুলে গেলে ব্যাকআপ আর খোলা যাবে না। Recovery Key কাউকে দেবেন না।","If you lose this key and forget the password, the backup cannot be unlocked. Do not share the recovery key."));
+  setStatus(tr("Encrypted Backup তৈরি হয়েছে। Recovery Key আলাদা করে সংরক্ষণ করুন।","Encrypted backup created. Store the recovery key separately."));
 }
 
 function showRestorePreview(summary) {
@@ -362,9 +379,9 @@ function showRestorePreview(summary) {
   });
 }
 
-async function restoreJson(file) {
-  if (file.size > 5 * 1024 * 1024) throw new Error(tr("Backup ফাইল ৫ MB-এর বেশি হতে পারবে না।","Backup file must be 5 MB or smaller."));
-  const parsed = JSON.parse(await file.text());
+async function restoreJson(file, parsedOverride = null) {
+  if (!parsedOverride && file.size > 5 * 1024 * 1024) throw new Error(tr("Backup ফাইল ৫ MB-এর বেশি হতে পারবে না।","Backup file must be 5 MB or smaller."));
+  const parsed = parsedOverride || JSON.parse(await file.text());
   if (!parsed || ![1, 2, 3].includes(parsed.schemaVersion) || !Array.isArray(parsed.projects) || !Array.isArray(parsed.history) || !Array.isArray(parsed.favorites) || (parsed.schemaVersion >= 2 && !Array.isArray(parsed.landRecords)) || (parsed.schemaVersion >= 3 && !Array.isArray(parsed.subdivisions))) {
     throw new Error(tr("এটি সমর্থিত Ban-Ind Land Calculator Backup নয়।","This is not a supported Ban-Ind Land Calculator backup."));
   }
@@ -903,11 +920,25 @@ async function initWorkspace() {
   });
   byId("workspace-export-csv").addEventListener("click", () => exportCsv().catch(error => setStatus(error.message, true)));
   byId("workspace-export-json").addEventListener("click", () => exportJson().catch(error => setStatus(error.message, true)));
+  byId("workspace-export-encrypted").addEventListener("click", () => exportEncryptedJson().catch(error => setStatus(error.message, true)));
   byId("workspace-import-json").addEventListener("change", async event => {
     const file = event.target.files?.[0];
     if (!file) return;
-    try { await restoreJson(file); }
-    catch (error) { setStatus(error.message || "Could not restore this backup.", true); }
+    try {
+      if (file.size > 7 * 1024 * 1024) throw new Error(tr("Encrypted Backup ৭ MB-এর বেশি হতে পারবে না।","Encrypted backup must be 7 MB or smaller."));
+      const parsed = JSON.parse(await file.text());
+      if (isEncryptedBackup(parsed)) {
+        const method = window.prompt(tr("Unlock পদ্ধতি লিখুন: password অথবা recovery","Unlock method: type password or recovery"), "password");
+        if (method === null) return;
+        if (method !== "password" && method !== "recovery") throw new Error(tr("Unlock পদ্ধতি password অথবা recovery হতে হবে।","Unlock method must be password or recovery."));
+        const credential = window.prompt(method === "password" ? tr("Backup password দিন।","Enter the backup password.") : tr("৩২-byte Recovery Key দিন।","Enter the 32-byte recovery key."));
+        if (credential === null) return;
+        const backup = await decryptBackup(parsed, credential, method);
+        await restoreJson(file, backup);
+      } else {
+        await restoreJson(file, parsed);
+      }
+    } catch (error) { setStatus(error.message || "Could not restore this backup.", true); }
     finally { event.target.value = ""; }
   });
   const reportExportButton = byId("workspace-export-report");
