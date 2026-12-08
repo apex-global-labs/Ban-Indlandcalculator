@@ -48,6 +48,10 @@ test("GeoJSON Polygon and MultiPolygon import/export preserve WGS84 coordinate o
   assert.equal(JSON.parse(exportGeoJSON(multi.map(item => item.coordinates))).geometry.type, "MultiPolygon");
 });
 
+test("GeoJSON text import rejects oversized pasted payloads", () => {
+  assert.throws(() => importGeoJSON(" ".repeat(2 * 1024 * 1024 + 1)), /must not exceed 2 MB/);
+});
+
 test("GeoJSON import rejects unsupported CRS, holes, and malformed JSON", () => {
   assert.throws(() => importGeoJSON("{bad"), /valid JSON/);
   assert.throws(() => importGeoJSON({ type: "Point", coordinates: [90, 23] }), /Polygon/);
