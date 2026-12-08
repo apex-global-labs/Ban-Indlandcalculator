@@ -321,8 +321,8 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
       mimeType: "application/json",
       buffer: await readFile(backupPath)
     });
-    await page.locator("#workspace-restore-preview").waitFor({ state: "visible" });
-    // The MutationObserver above confirms this and later previews explicitly.
+    // The observer auto-confirms immediately; wait for the durable restore result,
+    // not dialog visibility (the dialog may close before Playwright samples it).
     await page.waitForFunction(() => document.querySelector("#workspace-project-count")?.textContent === "2");
     await page.waitForFunction(() => document.querySelector("#workspace-history-count")?.textContent === "1");
     await page.waitForFunction(() => document.querySelector("#workspace-favorite-count")?.textContent === "2");
