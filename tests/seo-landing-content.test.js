@@ -133,11 +133,11 @@ test("homepage exposes the preferred Google site name and consistent brand metad
   try {
     await buildSite({ baseUrl, outputDir });
     const html = await readFile(resolve(outputDir, "index.html"), "utf8");
-    assert.match(html, /<title>Ban-Ind Land Calculator Pro – জমির হিসাব সহজে<\\/title>/);
+    assert.match(html, /<title>Ban-Ind Land Calculator Pro – জমির হিসাব সহজে<[/]title>/);
     assert.match(html, /<meta id="meta-description" name="description" content="বাংলাদেশ ও ভারতের জমির পরিমাপ, একক রূপান্তর এবং হিসাবের সহায়ক টুল।">/);
     assert.match(html, /<meta property="og:site_name" content="Ban-Ind Land Calculator Pro">/);
-    assert.match(html, /<strong>Ban-Ind Land Calculator Pro<\\/strong>/);
-    const blocks = [...html.matchAll(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/g)];
+    assert.match(html, /<strong>Ban-Ind Land Calculator Pro<[/]strong>/);
+    const blocks = [...html.matchAll(/<script[^>]*type="application[/]ld[+]json"[^>]*>([\\s\\S]*?)<[/]script>/g)];
     const website = blocks.map(match => JSON.parse(match[1])).find(value => value["@type"] === "WebSite");
     assert.ok(website, "homepage must expose WebSite structured data");
     assert.equal(website.name, "Ban-Ind Land Calculator Pro");
