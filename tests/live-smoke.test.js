@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { runLiveSmokeTest } from "../scripts/smoke-test-deployed.js";
+import { runLiveSmokeTest, GOOGLE_SITE_VERIFICATION_TOKEN } from "../scripts/smoke-test-deployed.js";
 import { INDEXABLE_ROUTES, buildSitemapXml } from "../scripts/generate-sitemap.js";
 import { BILINGUAL_PAIRS, POLICY_PAGE_PAIRS } from "../scripts/bilingual-routes.js";
 const base = "https://apex-global-labs.github.io/Ban-Indlandcalculator/";
@@ -20,7 +20,8 @@ function fixtureFetch({ missingRoute = null, badCanonical = null, badSitemap = f
       const canonical = route === badCanonical ? "https://example.com/wrong" : url.href;
       const pair = BILINGUAL_PAIRS.find(item => item.bn === route || item.en === route || item.hi === route) || POLICY_PAGE_PAIRS.find(item => item.bn === route || item.hi === route);
       const alternates = pair ? `<link rel="alternate" hreflang="bn" href="${new URL(pair.bn, base).href}"><link rel="alternate" hreflang="en" href="${new URL(pair.en, base).href}"><link rel="alternate" hreflang="hi" href="${new URL(pair.hi, base).href}">` : "";
-      const html = `<!doctype html><html lang="${lang}"><head><link rel="canonical" href="${canonical}">${alternates}</head><body>fixture</body></html>`;
+      const verification = route === "" ? `<meta name="google-site-verification" content="${GOOGLE_SITE_VERIFICATION_TOKEN}">` : "";
+      const html = `<!doctype html><html lang="${lang}"><head>${verification}<link rel="canonical" href="${canonical}">${alternates}</head><body>fixture</body></html>`;
       return new Response(html, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
     }
     return new Response("not found", { status: 404, headers: { "content-type": "text/plain" } });
@@ -41,4 +42,23 @@ test("live smoke gate fails when sitemap includes an unapproved URL", async () =
 });
 test("live smoke gate rejects unverified project hosts", async () => {
   await assert.rejects(runLiveSmokeTest({ baseUrl: "https://example.com/", fetchImpl: fixtureFetch() }), /host must be/);
+});
+
+test("live smoke gate fails when homepage verification token is missing", async () => {
+  const fetchImpl = async input => {
+    const url = new URL(input);
+    if (url.href === base) return new Response("<!doctype html><html lang=bn><head></head></html>", { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
+    return fixtureFetch()(input);
+  };
+  await assert.rejects(runLiveSmokeTest({ baseUrl: base, fetchImpl }), /exact Google site verification meta tag is missing or incorrect/);
+});
+test("live smoke gate fails when homepage verification token is incorrect", async () => {
+  const fetchImpl = async input => {
+    const response = await fixtureFetch()(input);
+    const url = new URL(input);
+    if (url.href !== base) return response;
+    const html = (await response.text()).replace(GOOGLE_SITE_VERIFICATION_TOKEN, "incorrect-token");
+    return new Response(html, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
+  };
+  await assert.rejects(runLiveSmokeTest({ baseUrl: base, fetchImpl }), /exact Google site verification meta tag is missing or incorrect/);
 });

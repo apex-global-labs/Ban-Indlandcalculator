@@ -3,6 +3,7 @@ import { BILINGUAL_PAIRS, POLICY_PAGE_PAIRS } from "./bilingual-routes.js";
 
 const REQUIRED_ASSETS = ["styles.css", "pages.css", "pages.js", "src/app.js", "src/calculations.js", "src/hindi-content.js"];
 const CONCURRENCY = 4;
+export const GOOGLE_SITE_VERIFICATION_TOKEN = "8fuhNgt2wYzYkhslL69sNfC5l1v-7NF4NUTamzw9PZ8";
 function assert(condition, message) { if (!condition) throw new Error(message); }
 async function fetchOk(fetchImpl, url, label) {
   const response = await fetchImpl(url, { redirect: "follow", headers: { "user-agent": "Ban-Ind-Land-Calculator-Release-Smoke/1.0" } });
@@ -37,6 +38,10 @@ export async function runLiveSmokeTest({ baseUrl, fetchImpl = fetch, concurrency
         if (item.kind === "page") {
           assert(/text\/html/i.test(contentType), `${item.label}: expected HTML content-type, received ${contentType || "(missing)"}`);
           const html = await response.text();
+          if (item.route === "") {
+            const expectedTag = `<meta name="google-site-verification" content="${GOOGLE_SITE_VERIFICATION_TOKEN}">`;
+            assert(html.includes(expectedTag), "homepage: exact Google site verification meta tag is missing or incorrect");
+          }
           const canonical = [...html.matchAll(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["'][^>]*>/gi)].map(match => match[1]);
           assert(canonical.length === 1, `${item.label}: expected exactly one canonical link, found ${canonical.length}`);
           assert(canonical[0] === item.url, `${item.label}: canonical mismatch (${canonical[0]})`);
