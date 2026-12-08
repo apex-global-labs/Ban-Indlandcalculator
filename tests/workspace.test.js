@@ -82,6 +82,18 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     for (const [name,value] of Object.entries({x1:"0",y1:"0",x2:"20",y2:"0",x3:"20",y3:"10",x4:"0",y4:"10"})) {
       await page.locator("#field-"+name).fill(value);
     }
+    await page.locator(".plot-3d-open").click();
+    const plot3dStage = page.locator(".plot-3d-stage");
+    await plot3dStage.focus();
+    const initialRotation = await page.locator(".plot-3d-control input").nth(0).inputValue();
+    await plot3dStage.press("ArrowRight");
+    assert.notEqual(await page.locator(".plot-3d-control input").nth(0).inputValue(), initialRotation,
+      "the focused 3D preview must support keyboard rotation");
+    await plot3dStage.press("Home");
+    assert.equal(await page.locator(".plot-3d-control input").nth(0).inputValue(), "35",
+      "Home must restore the default 3D view");
+    assert.match(await plot3dStage.getAttribute("aria-label"), /Arrow keys rotate/);
+    assert.match(await plot3dStage.locator(".plot-3d-dimension-label").textContent(), /\d.*×.*\d.*m/);
     await page.locator("#workspace-subdivision-create-plan").click();
     await page.waitForFunction(() => document.querySelectorAll("#workspace-subdivision-list .workspace-subdivision-plan .workspace-subdivision-plot").length === 1);
     assert.equal(await page.locator("#workspace-subdivision-update-plot").isEnabled(),true,
