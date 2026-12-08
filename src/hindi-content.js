@@ -133,6 +133,7 @@ export const HINDI_WORKSPACE = {
   "Land record changes saved.": "भूमि रिकॉर्ड के बदलाव सहेजे गए।",
   "Land record saved in this browser.": "भूमि रिकॉर्ड इसी ब्राउज़र में सहेजा गया।",
   "Editing cancelled.": "संपादन रद्द किया गया।",
+  "Restore cancelled. No records were changed.": "पुनर्स्थापन रद्द कर दिया गया। किसी भी रिकॉर्ड में बदलाव नहीं हुआ।",
   "Clear calculation history stored in this browser? Saved projects will remain.": "क्या इस ब्राउज़र में सहेजा गया गणना इतिहास हटाएँ? सहेजे गए प्रोजेक्ट बने रहेंगे।",
   "Local calculation history cleared.": "स्थानीय गणना इतिहास हटा दिया गया।",
   "Subdivision report HTML exported; open it to print or save as PDF.": "विभाजन रिपोर्ट HTML के रूप में निर्यात की गई; इसे खोलकर प्रिंट करें या PDF के रूप में सहेजें।",
