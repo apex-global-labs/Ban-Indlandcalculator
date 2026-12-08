@@ -1,6 +1,6 @@
 # P4.6 — Existing 3D Feature Expansion
 
-**Status:** First interaction/accessibility enhancement implemented in the P4.3 stacked branch; exact-head regression is pending.
+**Status:** First interaction/accessibility enhancement implemented in integrated Draft PR #96; exact-head regression is pending.
 **Date:** 2026-12-08
 **Reuse rule:** Extend `src/plot-3d.js` only. No new 3D dependency, renderer, geometry engine or registry.
 
