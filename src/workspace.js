@@ -344,6 +344,62 @@ async function exportJson() {
   setStatus(tr("JSON Backup ডাউনলোড হয়েছে। নিরাপদ স্থানে রাখুন।","JSON backup downloaded. Keep it somewhere safe."));
 }
 
+async function showRecoveryKeyDialog(recoveryKey) {
+  const dialog = byId("workspace-recovery-key-dialog");
+  const keyField = byId("workspace-recovery-key-value");
+  const status = byId("workspace-recovery-key-status");
+  const copyButton = byId("workspace-recovery-key-copy");
+  const closeButton = byId("workspace-recovery-key-close");
+  const language = document.documentElement.lang;
+  const labels = language === "bn"
+    ? {title:"আপনার Recovery Key সংরক্ষণ করুন",warning:"এই key একবারই দেখানো হচ্ছে। Backup থেকে আলাদা নিরাপদ স্থানে রাখুন। Backup ও key দুটো যার কাছে থাকবে, সে আপনার তথ্য খুলতে পারবে। Key এবং password দুটোই হারালে backup আর উদ্ধার করা যাবে না।",field:"Recovery Key",copy:"Copy হয়েছে। নিরাপদ স্থানে রাখুন।",fallback:"Key নির্বাচন করা হয়েছে। Copy করে আলাদা নিরাপদ স্থানে রাখুন।",close:"Key সংরক্ষণ করেছি"}
+    : language === "hi"
+      ? {title:"अपनी Recovery Key सुरक्षित रखें",warning:"यह key केवल एक बार दिखाई जाती है। इसे backup से अलग सुरक्षित रखें। backup और key दोनों वाला व्यक्ति आपका डेटा खोल सकता है। दोनों credentials खोने पर backup वापस नहीं मिल सकता।",field:"Recovery Key",copy:"Key copy हो गई। इसे सुरक्षित रखें।",fallback:"Key चुनी गई है। इसे copy करके अलग सुरक्षित रखें।",close:"मैंने key सुरक्षित रख ली है"}
+      : {title:"Save your recovery key",warning:"This key is shown once. Store it separately from your backup. Anyone with both the backup and key can unlock your data. If you lose both the key and password, the backup cannot be recovered.",field:"Recovery key",copy:"Key copied. Store it somewhere safe.",fallback:"The key is selected. Copy it and store it separately.",close:"I have saved the key"};
+  if (!dialog || typeof dialog.showModal !== "function") {
+    window.alert(labels.warning + "\n\n" + recoveryKey);
+    return;
+  }
+  if (dialog.parentElement !== document.body) document.body.append(dialog);
+  byId("workspace-recovery-key-title").textContent = labels.title;
+  byId("workspace-recovery-key-warning").textContent = labels.warning;
+  document.querySelector('label[for="workspace-recovery-key-value"]').textContent = labels.field;
+  copyButton.textContent = language === "bn" ? "Copy Key" : language === "hi" ? "Key कॉपी करें" : "Copy key";
+  closeButton.textContent = labels.close;
+  keyField.value = recoveryKey;
+  status.textContent = "";
+  return new Promise(resolve => {
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      copyButton.removeEventListener("click", onCopy);
+      closeButton.removeEventListener("click", finish);
+      dialog.removeEventListener("cancel", onCancel);
+      if (dialog.open) dialog.close();
+      keyField.value = "";
+      status.textContent = "";
+      resolve();
+    };
+    const onCopy = async () => {
+      try {
+        await navigator.clipboard.writeText(recoveryKey);
+        status.textContent = labels.copy;
+      } catch {
+        keyField.focus();
+        keyField.select();
+        status.textContent = labels.fallback;
+      }
+    };
+    const onCancel = event => { event.preventDefault(); finish(); };
+    copyButton.addEventListener("click", onCopy);
+    closeButton.addEventListener("click", finish);
+    dialog.addEventListener("cancel", onCancel);
+    dialog.showModal();
+    closeButton.focus();
+  });
+}
+
 async function exportEncryptedJson() {
   const password = window.prompt(tr("Encrypted Backup-এর জন্য কমপক্ষে ১২ অক্ষরের একটি পাসওয়ার্ড দিন। এটি কোথাও সংরক্ষণ করা হবে না।","Set a backup password of at least 12 characters. It will not be stored."));
   if (password === null) return;
@@ -352,7 +408,7 @@ async function exportEncryptedJson() {
   if (password !== confirmation) throw new Error(tr("দুইবার দেওয়া পাসওয়ার্ড মেলেনি।","The passwords do not match."));
   const { envelope, recoveryKey } = await encryptBackup(await createBackupSnapshot(), password);
   downloadFile("ban-ind-land-workspace-encrypted-backup.json", JSON.stringify(envelope, null, 2), "application/json");
-  window.alert(tr("আপনার Recovery Key (আলাদা নিরাপদ স্থানে লিখে রাখুন):","Your recovery key (store it separately in a safe place):") + "\n\n" + recoveryKey + "\n\n" + tr("এই key হারালে এবং password ভুলে গেলে ব্যাকআপ আর খোলা যাবে না। Recovery Key কাউকে দেবেন না।","If you lose this key and forget the password, the backup cannot be unlocked. Do not share the recovery key."));
+  await showRecoveryKeyDialog(recoveryKey);
   setStatus(tr("Encrypted Backup তৈরি হয়েছে। Recovery Key আলাদা করে সংরক্ষণ করুন।","Encrypted backup created. Store the recovery key separately."));
 }
 
