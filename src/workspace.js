@@ -340,7 +340,7 @@ async function exportEncryptedJson() {
   if (password !== confirmation) throw new Error(tr("দুইবার দেওয়া পাসওয়ার্ড মেলেনি।","The passwords do not match."));
   const { envelope, recoveryKey } = await encryptBackup(await createBackupSnapshot(), password);
   downloadFile("ban-ind-land-workspace-encrypted-backup.json", JSON.stringify(envelope, null, 2), "application/json");
-  window.alert(tr("আপনার Recovery Key (আলাদা নিরাপদ স্থানে লিখে রাখুন):\n\n","Your recovery key (store it separately in a safe place):\n\n") + recoveryKey + "\n\n" + tr("এই key হারালে এবং password ভুলে গেলে ব্যাকআপ আর খোলা যাবে না। Recovery Key কাউকে দেবেন না।","If you lose this key and forget the password, the backup cannot be unlocked. Do not share the recovery key."));
+  window.alert(tr("আপনার Recovery Key (আলাদা নিরাপদ স্থানে লিখে রাখুন):","Your recovery key (store it separately in a safe place):") + "\n\n" + recoveryKey + "\n\n" + tr("এই key হারালে এবং password ভুলে গেলে ব্যাকআপ আর খোলা যাবে না। Recovery Key কাউকে দেবেন না।","If you lose this key and forget the password, the backup cannot be unlocked. Do not share the recovery key."));
   setStatus(tr("Encrypted Backup তৈরি হয়েছে। Recovery Key আলাদা করে সংরক্ষণ করুন।","Encrypted backup created. Store the recovery key separately."));
 }
 
