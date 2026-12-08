@@ -322,7 +322,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
       buffer: await readFile(backupPath)
     });
     await page.locator("#workspace-restore-preview").waitFor({ state: "visible" });
-    await page.locator("#workspace-restore-confirm").click();
+    // The MutationObserver above confirms this and later previews explicitly.
     await page.waitForFunction(() => document.querySelector("#workspace-project-count")?.textContent === "2");
     await page.waitForFunction(() => document.querySelector("#workspace-history-count")?.textContent === "1");
     await page.waitForFunction(() => document.querySelector("#workspace-favorite-count")?.textContent === "2");
