@@ -38,7 +38,7 @@ test("built output for all 39 calculator pages has localized content and complet
         const title = html.match(/<title>([\\s\\S]*?)<\\/title>/i)?.[1]?.trim() ?? "";
         const description = html.match(/<meta[^>]+name="description"[^>]+content="([^"]*)"/i)?.[1]?.trim() ?? "";
         assert.ok(title.length >= 20 && title.length <= 70, file + " title must be useful and concise");
-        assert.ok(description.length >= 60 && description.length <= 180, file + " meta description must be substantive and snippet-sized");
+        assert.ok(description.length >= 100 && description.length <= 170, file + " meta description must be substantive and snippet-sized");
 
         for (const id of ["tool-title", "tool-description", "formula-explanation", "worked-example", "faq-question", "faq-answer"]) {
           assert.ok(textForId(html, id).length >= 12, file + " must contain meaningful visible content in #" + id);
