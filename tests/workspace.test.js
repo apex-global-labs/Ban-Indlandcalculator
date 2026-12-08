@@ -82,6 +82,18 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     for (const [name,value] of Object.entries({x1:"0",y1:"0",x2:"20",y2:"0",x3:"20",y3:"10",x4:"0",y4:"10"})) {
       await page.locator("#field-"+name).fill(value);
     }
+    await page.locator(".plot-3d-open").click();
+    const plot3dStage = page.locator(".plot-3d-stage");
+    await plot3dStage.focus();
+    const initialRotation = await page.locator(".plot-3d-control input").nth(0).inputValue();
+    await plot3dStage.press("ArrowRight");
+    assert.notEqual(await page.locator(".plot-3d-control input").nth(0).inputValue(), initialRotation,
+      "the focused 3D preview must support keyboard rotation");
+    await plot3dStage.press("Home");
+    assert.equal(await page.locator(".plot-3d-control input").nth(0).inputValue(), "35",
+      "Home must restore the default 3D view");
+    assert.match(await plot3dStage.getAttribute("aria-label"), /Arrow keys/);
+    assert.match(await plot3dStage.locator(".plot-3d-dimension-label").textContent(), /\d.*×.*\d.*(?:m|মি|मीटर)/i);
     await page.locator("#workspace-subdivision-create-plan").click();
     await page.waitForFunction(() => document.querySelectorAll("#workspace-subdivision-list .workspace-subdivision-plan .workspace-subdivision-plot").length === 1);
     assert.equal(await page.locator("#workspace-subdivision-update-plot").isEnabled(),true,
@@ -148,6 +160,9 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     assert.match(subdivisionReportHtml, /Cut lines and inputs|কাটার রেখা ও ইনপুট/);
     assert.match(subdivisionReportHtml, /Area reconciliation|ক্ষেত্রফল মিল/);
     assert.match(subdivisionReportHtml, /Important limitations|গুরুত্বপূর্ণ সীমাবদ্ধতা/);
+    assert.match(subdivisionReportHtml, /Method and data provenance|পদ্ধতি ও তথ্যের উৎস/);
+    assert.match(subdivisionReportHtml, /Coordinate basis|স্থানাঙ্কের ভিত্তি/);
+    assert.match(subdivisionReportHtml, /not been independently verified|স্বাধীনভাবে যাচাই করা হয়নি/);
     assert.match(subdivisionReportHtml, /Plot 2|Plot 3|प्लॉट 2|প্লট 3|প্লট 2|প্লট 3/, "report parent references should be readable plot labels rather than internal IDs");
     const reportPreview = await page.context().newPage();
     await reportPreview.setContent(subdivisionReportHtml);
@@ -277,10 +292,6 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     assert.equal(backup.history.length, 1);
     assert.equal(backup.favorites.length, 1);
 
-    await page.evaluate(() => {
-      window.__backupRecoveryNotice = "";
-      window.alert = message => { window.__backupRecoveryNotice = String(message); };
-    });
     const encryptedDownloadPromise = page.waitForEvent("download");
     await page.locator("#workspace-export-encrypted").click();
     const encryptedDownload = await encryptedDownloadPromise;
@@ -290,9 +301,15 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     assert.equal(encryptedEnvelope.format, "ban-ind-land-encrypted-backup");
     assert.equal(encryptedEnvelope.cipher, "AES-256-GCM");
     assert.ok(!JSON.stringify(encryptedEnvelope).includes("North Field Updated"));
-    const recoveryNotice = await page.evaluate(() => window.__backupRecoveryNotice || "");
-    const recoveryKey = recoveryNotice.match(/[A-Za-z0-9_-]{43}/)?.[0];
-    assert.ok(recoveryKey, "encrypted export must present a 256-bit recovery key once");
+    const recoveryDialog = page.locator("#workspace-recovery-key-dialog");
+    await recoveryDialog.waitFor({ state: "visible" });
+    const recoveryKey = await page.locator("#workspace-recovery-key-value").inputValue();
+    assert.match(recoveryKey, /^[A-Za-z0-9_-]{43}$/, "encrypted export must present a 256-bit recovery key once");
+    assert.equal(await page.locator("#workspace-recovery-key-close").isVisible(), true);
+    await page.locator("#workspace-recovery-key-close").click();
+    await page.waitForFunction(() => !document.querySelector("#workspace-recovery-key-dialog")?.open);
+    assert.equal(await page.locator("#workspace-recovery-key-value").inputValue(), "",
+      "recovery key must be cleared from the dialog after the user closes it");
 
     const reportPromise = page.waitForEvent("download");
     await page.locator("#workspace-export-report").click();
@@ -553,6 +570,40 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     await page.evaluate(() => { window.__printInvoked = false; window.print = () => { window.__printInvoked = true; }; });
     await page.locator("#workspace-print").click();
     assert.equal(await page.evaluate(() => window.__printInvoked), true);
+
+    const readWorkspaceSnapshot = async () => page.evaluate(async () => {
+      const names = ["projects","history","favorites","landRecords","subdivisions","settings"];
+      const request = indexedDB.open("ban-ind-land-workspace",3);
+      const db = await new Promise((resolve,reject)=>{request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});
+      const tx = db.transaction(names,"readonly");
+      const values = await Promise.all(names.map(name => new Promise((resolve,reject) => {
+        const get = tx.objectStore(name).getAll();
+        get.onsuccess=()=>resolve(get.result);get.onerror=()=>reject(get.error);
+      })));
+      db.close();
+      const records = Object.fromEntries(names.map((name,index)=>[name,values[index]]));
+      return { counts: Object.fromEntries(names.slice(0,5).map(name=>[name,records[name].length])), enabled: records.settings.some(item=>item.key==="enabled"&&item.value===true) };
+    });
+    const beforeClear = await readWorkspaceSnapshot();
+    await page.locator("#workspace-clear-all").click();
+    await page.locator("#workspace-clear-all-dialog").waitFor({state:"visible"});
+    assert.equal(await page.locator("#workspace-clear-all-confirm").isDisabled(), true);
+    await page.locator("#workspace-clear-all-confirmation").fill("delete");
+    assert.equal(await page.locator("#workspace-clear-all-confirm").isDisabled(), true,
+      "the destructive action must require the exact confirmation phrase");
+    await page.locator("#workspace-clear-all-cancel").click();
+    await page.locator("#workspace-clear-all-dialog").waitFor({state:"hidden"});
+    assert.deepEqual(await readWorkspaceSnapshot(), beforeClear,
+      "cancelling the data lifecycle dialog must leave all records and settings unchanged");
+
+    await page.locator("#workspace-clear-all").click();
+    await page.locator("#workspace-clear-all-confirmation").fill("DELETE");
+    assert.equal(await page.locator("#workspace-clear-all-confirm").isDisabled(), false);
+    await page.locator("#workspace-clear-all-confirm").click();
+    await page.waitForFunction(() => /All workspace data in this browser has been cleared|এই ব্রাউজারের সব Workspace তথ্য মুছে ফেলা হয়েছে/.test(document.querySelector("#workspace-message")?.textContent || ""));
+    const afterClear = await readWorkspaceSnapshot();
+    assert.deepEqual(afterClear.counts, {projects:0,history:0,favorites:0,landRecords:0,subdivisions:0});
+    assert.equal(afterClear.enabled, true, "clearing user records must preserve the workspace-enabled setting");
     assert.deepEqual(pageErrors, []);
   } finally {
     await browser?.close();

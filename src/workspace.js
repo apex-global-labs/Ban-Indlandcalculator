@@ -59,6 +59,18 @@ const remove = (store, key) => storeRequest(store, "readwrite", objectStore => o
 const clear = store => storeRequest(store, "readwrite", objectStore => objectStore.clear());
 const get = (store, key) => storeRequest(store, "readonly", objectStore => objectStore.get(key));
 
+async function clearAllWorkspaceRecords() {
+  const storeNames = ["projects", "history", "favorites", "landRecords", "subdivisions"];
+  const db = await openDatabase();
+  await new Promise((resolve, reject) => {
+    const tx = db.transaction(storeNames, "readwrite");
+    for (const storeName of storeNames) tx.objectStore(storeName).clear();
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(tx.error || new Error("Could not clear local workspace data."));
+    tx.onabort = () => reject(tx.error || new Error("Local workspace clear was rolled back."));
+  });
+}
+
 function setStatus(message, error = false) {
   const status = byId("workspace-message");
   if (!status) return;
@@ -332,16 +344,80 @@ async function exportJson() {
   setStatus(tr("JSON Backup ডাউনলোড হয়েছে। নিরাপদ স্থানে রাখুন।","JSON backup downloaded. Keep it somewhere safe."));
 }
 
+async function showRecoveryKeyDialog(recoveryKey) {
+  const dialog = byId("workspace-recovery-key-dialog");
+  const keyField = byId("workspace-recovery-key-value");
+  const status = byId("workspace-recovery-key-status");
+  const copyButton = byId("workspace-recovery-key-copy");
+  const closeButton = byId("workspace-recovery-key-close");
+  const language = document.documentElement.lang;
+  const labels = language === "bn"
+    ? {title:"আপনার Recovery Key সংরক্ষণ করুন",warning:"এই key একবারই দেখানো হচ্ছে। Backup থেকে আলাদা নিরাপদ স্থানে রাখুন। Backup ও key দুটো যার কাছে থাকবে, সে আপনার তথ্য খুলতে পারবে। Key এবং password দুটোই হারালে backup আর উদ্ধার করা যাবে না।",field:"Recovery Key",copy:"Copy হয়েছে। নিরাপদ স্থানে রাখুন।",fallback:"Key নির্বাচন করা হয়েছে। Copy করে আলাদা নিরাপদ স্থানে রাখুন।",close:"Key সংরক্ষণ করেছি"}
+    : language === "hi"
+      ? {title:"अपनी Recovery Key सुरक्षित रखें",warning:"यह key केवल एक बार दिखाई जाती है। इसे backup से अलग सुरक्षित रखें। backup और key दोनों वाला व्यक्ति आपका डेटा खोल सकता है। दोनों credentials खोने पर backup वापस नहीं मिल सकता।",field:"Recovery Key",copy:"Key copy हो गई। इसे सुरक्षित रखें।",fallback:"Key चुनी गई है। इसे copy करके अलग सुरक्षित रखें।",close:"मैंने key सुरक्षित रख ली है"}
+      : {title:"Save your recovery key",warning:"This key is shown once. Store it separately from your backup. Anyone with both the backup and key can unlock your data. If you lose both the key and password, the backup cannot be recovered.",field:"Recovery key",copy:"Key copied. Store it somewhere safe.",fallback:"The key is selected. Copy it and store it separately.",close:"I have saved the key"};
+  if (!dialog || typeof dialog.showModal !== "function") {
+    window.alert(labels.warning + "\n\n" + recoveryKey);
+    return;
+  }
+  if (dialog.parentElement !== document.body) document.body.append(dialog);
+  byId("workspace-recovery-key-title").textContent = labels.title;
+  byId("workspace-recovery-key-warning").textContent = labels.warning;
+  document.querySelector('label[for="workspace-recovery-key-value"]').textContent = labels.field;
+  copyButton.textContent = language === "bn" ? "Copy Key" : language === "hi" ? "Key कॉपी करें" : "Copy key";
+  closeButton.textContent = labels.close;
+  keyField.value = recoveryKey;
+  status.textContent = "";
+  return new Promise(resolve => {
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      copyButton.removeEventListener("click", onCopy);
+      closeButton.removeEventListener("click", finish);
+      dialog.removeEventListener("cancel", onCancel);
+      if (dialog.open) dialog.close();
+      keyField.value = "";
+      status.textContent = "";
+      resolve();
+    };
+    const onCopy = async () => {
+      try {
+        await navigator.clipboard.writeText(recoveryKey);
+        status.textContent = labels.copy;
+      } catch {
+        keyField.focus();
+        keyField.select();
+        status.textContent = labels.fallback;
+      }
+    };
+    const onCancel = event => { event.preventDefault(); finish(); };
+    copyButton.addEventListener("click", onCopy);
+    closeButton.addEventListener("click", finish);
+    dialog.addEventListener("cancel", onCancel);
+    dialog.showModal();
+    closeButton.focus();
+  });
+}
+
 async function exportEncryptedJson() {
-  const password = window.prompt(tr("Encrypted Backup-এর জন্য কমপক্ষে ১২ অক্ষরের একটি পাসওয়ার্ড দিন। এটি কোথাও সংরক্ষণ করা হবে না।","Set a backup password of at least 12 characters. It will not be stored."));
+  let password = window.prompt(tr("Encrypted Backup-এর জন্য কমপক্ষে ১২ অক্ষরের একটি পাসওয়ার্ড দিন। এটি কোথাও সংরক্ষণ করা হবে না।","Set a backup password of at least 12 characters. It will not be stored."));
   if (password === null) return;
-  const confirmation = window.prompt(tr("একই পাসওয়ার্ড আবার লিখুন।","Enter the same password again."));
-  if (confirmation === null) return;
-  if (password !== confirmation) throw new Error(tr("দুইবার দেওয়া পাসওয়ার্ড মেলেনি।","The passwords do not match."));
-  const { envelope, recoveryKey } = await encryptBackup(await createBackupSnapshot(), password);
-  downloadFile("ban-ind-land-workspace-encrypted-backup.json", JSON.stringify(envelope, null, 2), "application/json");
-  window.alert(tr("আপনার Recovery Key (আলাদা নিরাপদ স্থানে লিখে রাখুন):","Your recovery key (store it separately in a safe place):") + "\n\n" + recoveryKey + "\n\n" + tr("এই key হারালে এবং password ভুলে গেলে ব্যাকআপ আর খোলা যাবে না। Recovery Key কাউকে দেবেন না।","If you lose this key and forget the password, the backup cannot be unlocked. Do not share the recovery key."));
-  setStatus(tr("Encrypted Backup তৈরি হয়েছে। Recovery Key আলাদা করে সংরক্ষণ করুন।","Encrypted backup created. Store the recovery key separately."));
+  let confirmation = window.prompt(tr("একই পাসওয়ার্ড আবার লিখুন।","Enter the same password again."));
+  if (confirmation === null) { password = ""; return; }
+  try {
+    if (password !== confirmation) throw new Error(tr("দুইবার দেওয়া পাসওয়ার্ড মেলেনি।","The passwords do not match."));
+    const snapshot = await createBackupSnapshot();
+    const { envelope, recoveryKey } = await encryptBackup(snapshot, password);
+    password = "";
+    confirmation = "";
+    downloadFile("ban-ind-land-workspace-encrypted-backup.json", JSON.stringify(envelope, null, 2), "application/json");
+    await showRecoveryKeyDialog(recoveryKey);
+    setStatus(tr("Encrypted Backup তৈরি হয়েছে। Recovery Key আলাদা করে সংরক্ষণ করুন।","Encrypted backup created. Store the recovery key separately."));
+  } finally {
+    password = "";
+    confirmation = "";
+  }
 }
 
 function showRestorePreview(summary) {
@@ -694,9 +770,9 @@ function subdivisionSection() {
 function exportSubdivisionReport(plan) {
   const language=document.documentElement.lang==="bn"?"bn":document.documentElement.lang==="hi"?"hi":"en";
   const labels={
-    bn:{title:"জমি ভাগের পূর্ণাঙ্গ রিপোর্ট",generated:"রিপোর্ট তৈরির সময়",overview:"সারসংক্ষেপ",original:"মূল জমির ক্ষেত্রফল",plots:"প্লটের তালিকা",plot:"প্লট",area:"ক্ষেত্রফল",parent:"পূর্ববর্তী অংশ",status:"অবস্থা",leaf:"চূড়ান্ত অংশ",split:"আরও ভাগ করা হয়েছে",diagram:"জমির ভাগের নকশা",cuts:"কাটার রেখা ও ইনপুট",start:"শুরুর বিন্দু",end:"শেষ বিন্দু",vertices:"মূল জমির স্থানাঙ্ক",reconcile:"ক্ষেত্রফল মিল",total:"চূড়ান্ত অংশগুলোর যোগফল",difference:"পার্থক্য",limitations:"গুরুত্বপূর্ণ সীমাবদ্ধতা",disclaimer:"এটি প্রদত্ত স্থানাঙ্ক ও জ্যামিতিক গণনার ভিত্তিতে তৈরি আনুমানিক পরিকল্পনা। এটি ভূমি জরিপ, দলিল, খতিয়ান, মালিকানা বা আইনি সীমানার প্রমাণ নয়। আইনগত কাজে স্থানীয় ভূমি রেকর্ড ও লাইসেন্সপ্রাপ্ত জরিপকারীর পরিমাপ অনুসরণ করুন।",print:"Print / Save PDF",export:"এই HTML রিপোর্ট সংরক্ষণ করুন",back:"রিপোর্ট তৈরি হয়েছে। ব্রাউজারে Print / Save PDF ব্যবহার করুন।"},
-    en:{title:"Complete Land Subdivision Report",generated:"Generated",overview:"Overview",original:"Original plot area",plots:"Plot register",plot:"Plot",area:"Area",parent:"Parent plot",status:"Status",leaf:"Final plot",split:"Further subdivided",diagram:"Subdivision diagram",cuts:"Cut lines and inputs",start:"Start point",end:"End point",vertices:"Original plot coordinates",reconcile:"Area reconciliation",total:"Sum of final plots",difference:"Difference",limitations:"Important limitations",disclaimer:"This is an approximate planning report based on supplied coordinates and geometric calculations. It is not a land survey, deed, khatian, proof of ownership, or legal boundary certification. For legal purposes, follow local land records and measurements by a licensed surveyor.",print:"Print / Save PDF",export:"Save this HTML report",back:"Report generated. Use the browser Print / Save PDF option."},
-    hi:{title:"भूमि विभाजन की पूर्ण रिपोर्ट",generated:"रिपोर्ट तैयार",overview:"सारांश",original:"मूल भूखंड का क्षेत्रफल",plots:"भूखंड सूची",plot:"भूखंड",area:"क्षेत्रफल",parent:"मूल भाग",status:"स्थिति",leaf:"अंतिम भाग",split:"आगे विभाजित",diagram:"विभाजन का नक्शा",cuts:"कट रेखाएँ और इनपुट",start:"प्रारंभ बिंदु",end:"अंतिम बिंदु",vertices:"मूल भूखंड निर्देशांक",reconcile:"क्षेत्रफल मिलान",total:"अंतिम भूखंडों का योग",difference:"अंतर",limitations:"महत्वपूर्ण सीमाएँ",disclaimer:"यह दिए गए निर्देशांकों और ज्यामितीय गणना पर आधारित एक अनुमानित योजना रिपोर्ट है। यह भूमि सर्वेक्षण, दस्तावेज़, खतियान, स्वामित्व या कानूनी सीमा का प्रमाण नहीं है। कानूनी उपयोग के लिए स्थानीय भूमि अभिलेख और लाइसेंस प्राप्त सर्वेक्षक के माप का पालन करें।",print:"प्रिंट / PDF सहेजें",export:"यह HTML रिपोर्ट सहेजें",back:"रिपोर्ट तैयार है। ब्राउज़र में प्रिंट / PDF सहेजें चुनें।"}
+    bn:{title:"জমি ভাগের পূর্ণাঙ্গ রিপোর্ট",generated:"রিপোর্ট তৈরির সময়",overview:"সারসংক্ষেপ",original:"মূল জমির ক্ষেত্রফল",plots:"প্লটের তালিকা",plot:"প্লট",area:"ক্ষেত্রফল",parent:"পূর্ববর্তী অংশ",status:"অবস্থা",leaf:"চূড়ান্ত অংশ",split:"আরও ভাগ করা হয়েছে",diagram:"জমির ভাগের নকশা",cuts:"কাটার রেখা ও ইনপুট",start:"শুরুর বিন্দু",end:"শেষ বিন্দু",vertices:"মূল জমির স্থানাঙ্ক",reconcile:"ক্ষেত্রফল মিল",total:"চূড়ান্ত অংশগুলোর যোগফল",difference:"পার্থক্য",methodTitle:"পদ্ধতি ও তথ্যের উৎস",coordinateBasis:"স্থানাঙ্কের ভিত্তি",coordinateBasisText:"ব্যবহারকারীর দেওয়া স্থানীয় Cartesian X/Y স্থানাঙ্ক, মিটারে; কোনো geodetic CRS দাবি করা হচ্ছে না।",methodText:"বহুভুজের ক্ষেত্রফল Shoelace সূত্রে এবং ভাগের ক্ষেত্রফল বিদ্যমান polygon-split গণনায় নির্ণীত।",sourceText:"স্থানাঙ্ক ও কাটার রেখা ব্যবহারকারী দিয়েছেন; স্বাধীনভাবে যাচাই করা হয়নি।",uncertaintyText:"দেখানো দশমিক ঘর কেবল গণনার ফল; মূল পরিমাপের নির্ভুলতার নিশ্চয়তা নয়।",limitations:"গুরুত্বপূর্ণ সীমাবদ্ধতা",disclaimer:"এটি প্রদত্ত স্থানাঙ্ক ও জ্যামিতিক গণনার ভিত্তিতে তৈরি আনুমানিক পরিকল্পনা। এটি ভূমি জরিপ, দলিল, খতিয়ান, মালিকানা বা আইনি সীমানার প্রমাণ নয়। আইনগত কাজে স্থানীয় ভূমি রেকর্ড ও লাইসেন্সপ্রাপ্ত জরিপকারীর পরিমাপ অনুসরণ করুন।",print:"Print / Save PDF",export:"এই HTML রিপোর্ট সংরক্ষণ করুন",back:"রিপোর্ট তৈরি হয়েছে। ব্রাউজারে Print / Save PDF ব্যবহার করুন।"},
+    en:{title:"Complete Land Subdivision Report",generated:"Generated",overview:"Overview",original:"Original plot area",plots:"Plot register",plot:"Plot",area:"Area",parent:"Parent plot",status:"Status",leaf:"Final plot",split:"Further subdivided",diagram:"Subdivision diagram",cuts:"Cut lines and inputs",start:"Start point",end:"End point",vertices:"Original plot coordinates",reconcile:"Area reconciliation",total:"Sum of final plots",difference:"Difference",methodTitle:"Method and data provenance",coordinateBasis:"Coordinate basis",coordinateBasisText:"User-supplied local Cartesian X/Y coordinates in metres; no geodetic CRS is asserted.",methodText:"Polygon area uses the shoelace formula; subdivision areas use the existing polygon-split calculation.",sourceText:"Coordinates and cut-line endpoints were supplied by the user and have not been independently verified.",uncertaintyText:"Displayed decimal places describe calculation output only; they do not establish source-measurement accuracy.",limitations:"Important limitations",disclaimer:"This is an approximate planning report based on supplied coordinates and geometric calculations. It is not a land survey, deed, khatian, proof of ownership, or legal boundary certification. For legal purposes, follow local land records and measurements by a licensed surveyor.",print:"Print / Save PDF",export:"Save this HTML report",back:"Report generated. Use the browser Print / Save PDF option."},
+    hi:{title:"भूमि विभाजन की पूर्ण रिपोर्ट",generated:"रिपोर्ट तैयार",overview:"सारांश",original:"मूल भूखंड का क्षेत्रफल",plots:"भूखंड सूची",plot:"भूखंड",area:"क्षेत्रफल",parent:"मूल भाग",status:"स्थिति",leaf:"अंतिम भाग",split:"आगे विभाजित",diagram:"विभाजन का नक्शा",cuts:"कट रेखाएँ और इनपुट",start:"प्रारंभ बिंदु",end:"अंतिम बिंदु",vertices:"मूल भूखंड निर्देशांक",reconcile:"क्षेत्रफल मिलान",total:"अंतिम भूखंडों का योग",difference:"अंतर",methodTitle:"गणना पद्धति और डेटा स्रोत",coordinateBasis:"निर्देशांक आधार",coordinateBasisText:"उपयोगकर्ता द्वारा दिए गए स्थानीय Cartesian X/Y निर्देशांक मीटर में; किसी geodetic CRS का दावा नहीं किया गया है।",methodText:"बहुभुज क्षेत्रफल के लिए Shoelace सूत्र और विभाजन क्षेत्रफल के लिए मौजूदा polygon-split गणना उपयोग होती है।",sourceText:"निर्देशांक और कट रेखा के बिंदु उपयोगकर्ता ने दिए हैं; इनका स्वतंत्र सत्यापन नहीं हुआ है।",uncertaintyText:"दिखाए गए दशमलव केवल गणना परिणाम हैं; वे मूल माप की सटीकता प्रमाणित नहीं करते।",limitations:"महत्वपूर्ण सीमाएँ",disclaimer:"यह दिए गए निर्देशांकों और ज्यामितीय गणना पर आधारित एक अनुमानित योजना रिपोर्ट है। यह भूमि सर्वेक्षण, दस्तावेज़, खतियान, स्वामित्व या कानूनी सीमा का प्रमाण नहीं है। कानूनी उपयोग के लिए स्थानीय भूमि अभिलेख और लाइसेंस प्राप्त सर्वेक्षक के माप का पालन करें।",print:"प्रिंट / PDF सहेजें",export:"यह HTML रिपोर्ट सहेजें",back:"रिपोर्ट तैयार है। ब्राउज़र में प्रिंट / PDF सहेजें चुनें।"}
   }[language];
   const numberFormat=new Intl.NumberFormat(language==="bn"?"bn-BD":language==="hi"?"hi-IN-u-nu-deva":"en-IN",{maximumFractionDigits:4});
   const fmt=value=>numberFormat.format(value);
@@ -716,7 +792,7 @@ function exportSubdivisionReport(plan) {
   const plotRows=plan.plots.map(plot=>'<tr><td>'+escapeHtml(plot.label||labels.plot)+'</td><td>'+escapeHtml(plot.parentId?(plotById.get(plot.parentId)?.label||labels.plot):"—")+'</td><td>'+fmt(plot.areaM2)+' m²</td><td>'+escapeHtml(plot.children.length===2?labels.split:labels.leaf)+'</td></tr>').join("");
   const cutRows=(plan.cuts||[]).map((cut,index)=>'<tr><td>'+(index+1)+'</td><td>'+escapeHtml(plotById.get(cut.parentPlotId)?.label||labels.plot)+'</td><td>('+fmt(cut.start.x)+', '+fmt(cut.start.y)+')</td><td>('+fmt(cut.end.x)+', '+fmt(cut.end.y)+')</td></tr>').join("");
   const vertexRows=root.vertices.map((point,index)=>'<tr><td>'+(index+1)+'</td><td>'+fmt(point.x)+'</td><td>'+fmt(point.y)+'</td></tr>').join("");
-  const html='<!doctype html><html lang="'+language+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeHtml(labels.title)+'</title><style>body{font:15px/1.6 system-ui,sans-serif;max-width:1000px;margin:28px auto;padding:0 18px;color:#18251d}h1,h2{color:#174b35}h2{font-size:1.15rem;border-bottom:1px solid #ccd8cf;padding-bottom:5px;margin-top:28px}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{text-align:start;padding:8px;border:1px solid #d5ded8;overflow-wrap:anywhere}th{background:#f2f6f3}svg{display:block;width:100%;height:auto;max-height:520px;border:1px solid #d5ded8;border-radius:12px;background:#f8fbf9}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.toolbar button{padding:10px 14px;border:1px solid #285a3e;border-radius:8px;background:#174b35;color:white;font:inherit;cursor:pointer}.notice{padding:14px;border-left:4px solid #b45309;background:#fff8eb}footer{margin:28px 0;color:#526258;border-top:1px solid #ccd8cf;padding-top:12px}@media print{body{margin:0;max-width:none}.toolbar{display:none}h2{break-after:avoid}table,svg{break-inside:avoid}}</style></head><body><h1>'+escapeHtml(labels.title)+'</h1><p><strong>'+escapeHtml(plan.name)+'</strong></p><p>'+escapeHtml(labels.generated)+': '+escapeHtml(new Date().toLocaleString(language==="bn"?"bn-BD":language==="hi"?"hi-IN":"en-IN"))+'</p><div class="toolbar"><button type="button" onclick="window.print()">'+escapeHtml(labels.print)+'</button></div><h2>'+escapeHtml(labels.overview)+'</h2><p>'+escapeHtml(labels.original)+': <strong>'+fmt(plan.rootAreaM2)+' m²</strong></p><h2>'+escapeHtml(labels.diagram)+'</h2><svg viewBox="0 0 770 460" role="img" aria-label="'+escapeHtml(labels.diagram)+'"><defs><clipPath id="plot-boundary"><polygon points="'+polygonPoints+'"/></clipPath></defs><polygon points="'+polygonPoints+'" fill="#d9eadf" stroke="#24543a" stroke-width="3"/><g clip-path="url(#plot-boundary)">'+cutLines+'</g></svg><h2>'+escapeHtml(labels.plots)+'</h2><table><thead><tr><th>'+escapeHtml(labels.plot)+'</th><th>'+escapeHtml(labels.parent)+'</th><th>'+escapeHtml(labels.area)+'</th><th>'+escapeHtml(labels.status)+'</th></tr></thead><tbody>'+plotRows+'</tbody></table><h2>'+escapeHtml(labels.cuts)+'</h2><table><thead><tr><th>#</th><th>'+escapeHtml(labels.parent)+'</th><th>'+escapeHtml(labels.start)+'</th><th>'+escapeHtml(labels.end)+'</th></tr></thead><tbody>'+cutRows+'</tbody></table><h2>'+escapeHtml(labels.vertices)+'</h2><table><thead><tr><th>#</th><th>X (m)</th><th>Y (m)</th></tr></thead><tbody>'+vertexRows+'</tbody></table><h2>'+escapeHtml(labels.reconcile)+'</h2><p>'+escapeHtml(labels.original)+': '+fmt(plan.rootAreaM2)+' m²</p><p>'+escapeHtml(labels.total)+': '+fmt(leafArea)+' m²</p><p>'+escapeHtml(labels.difference)+': '+fmt(difference)+' m²</p><h2>'+escapeHtml(labels.limitations)+'</h2><p class="notice">'+escapeHtml(labels.disclaimer)+'</p><footer>'+escapeHtml(labels.back)+'</footer></body></html>';
+  const html='<!doctype html><html lang="'+language+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeHtml(labels.title)+'</title><style>body{font:15px/1.6 system-ui,sans-serif;max-width:1000px;margin:28px auto;padding:0 18px;color:#18251d}h1,h2{color:#174b35}h2{font-size:1.15rem;border-bottom:1px solid #ccd8cf;padding-bottom:5px;margin-top:28px}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{text-align:start;padding:8px;border:1px solid #d5ded8;overflow-wrap:anywhere}th{background:#f2f6f3}svg{display:block;width:100%;height:auto;max-height:520px;border:1px solid #d5ded8;border-radius:12px;background:#f8fbf9}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.toolbar button{padding:10px 14px;border:1px solid #285a3e;border-radius:8px;background:#174b35;color:white;font:inherit;cursor:pointer}.notice{padding:14px;border-left:4px solid #b45309;background:#fff8eb}footer{margin:28px 0;color:#526258;border-top:1px solid #ccd8cf;padding-top:12px}@media print{body{margin:0;max-width:none}.toolbar{display:none}h2{break-after:avoid}table,svg{break-inside:avoid}}</style></head><body><h1>'+escapeHtml(labels.title)+'</h1><p><strong>'+escapeHtml(plan.name)+'</strong></p><p>'+escapeHtml(labels.generated)+': '+escapeHtml(new Date().toLocaleString(language==="bn"?"bn-BD":language==="hi"?"hi-IN":"en-IN"))+'</p><div class="toolbar"><button type="button" onclick="window.print()">'+escapeHtml(labels.print)+'</button></div><h2>'+escapeHtml(labels.overview)+'</h2><p>'+escapeHtml(labels.original)+': <strong>'+fmt(plan.rootAreaM2)+' m²</strong></p><h2>'+escapeHtml(labels.methodTitle)+'</h2><ul><li><strong>'+escapeHtml(labels.coordinateBasis)+':</strong> '+escapeHtml(labels.coordinateBasisText)+'</li><li>'+escapeHtml(labels.methodText)+'</li><li>'+escapeHtml(labels.sourceText)+'</li><li>'+escapeHtml(labels.uncertaintyText)+'</li></ul><h2>'+escapeHtml(labels.diagram)+'</h2><svg viewBox="0 0 770 460" role="img" aria-label="'+escapeHtml(labels.diagram)+'"><defs><clipPath id="plot-boundary"><polygon points="'+polygonPoints+'"/></clipPath></defs><polygon points="'+polygonPoints+'" fill="#d9eadf" stroke="#24543a" stroke-width="3"/><g clip-path="url(#plot-boundary)">'+cutLines+'</g></svg><h2>'+escapeHtml(labels.plots)+'</h2><table><thead><tr><th>'+escapeHtml(labels.plot)+'</th><th>'+escapeHtml(labels.parent)+'</th><th>'+escapeHtml(labels.area)+'</th><th>'+escapeHtml(labels.status)+'</th></tr></thead><tbody>'+plotRows+'</tbody></table><h2>'+escapeHtml(labels.cuts)+'</h2><table><thead><tr><th>#</th><th>'+escapeHtml(labels.parent)+'</th><th>'+escapeHtml(labels.start)+'</th><th>'+escapeHtml(labels.end)+'</th></tr></thead><tbody>'+cutRows+'</tbody></table><h2>'+escapeHtml(labels.vertices)+'</h2><table><thead><tr><th>#</th><th>X (m)</th><th>Y (m)</th></tr></thead><tbody>'+vertexRows+'</tbody></table><h2>'+escapeHtml(labels.reconcile)+'</h2><p>'+escapeHtml(labels.original)+': '+fmt(plan.rootAreaM2)+' m²</p><p>'+escapeHtml(labels.total)+': '+fmt(leafArea)+' m²</p><p>'+escapeHtml(labels.difference)+': '+fmt(difference)+' m²</p><h2>'+escapeHtml(labels.limitations)+'</h2><p class="notice">'+escapeHtml(labels.disclaimer)+'</p><footer>'+escapeHtml(labels.back)+'</footer></body></html>';
   downloadFile("ban-ind-land-subdivision-report-"+new Date().toISOString().slice(0,10)+".html",html,"text/html;charset=utf-8");
   setStatus(tr("ভাগের পূর্ণাঙ্গ রিপোর্ট HTML তৈরি হয়েছে; খুলে Print / Save PDF করতে পারবেন।","Subdivision report HTML exported; open it to print or save as PDF."));
 }
@@ -982,6 +1058,67 @@ async function initWorkspace() {
     await renderDashboard();
     setStatus(tr("স্থানীয় History মুছে ফেলা হয়েছে।","Local calculation history cleared."));
   });
+  const clearAllDialog = byId("workspace-clear-all-dialog");
+  const clearAllInput = byId("workspace-clear-all-confirmation");
+  const clearAllConfirm = byId("workspace-clear-all-confirm");
+  const clearAllButton = byId("workspace-clear-all");
+  const clearAllCancel = byId("workspace-clear-all-cancel");
+  if (clearAllDialog && clearAllInput && clearAllConfirm && clearAllButton && clearAllCancel &&
+      byId("workspace-portability-note") && byId("workspace-clear-all-title") && byId("workspace-clear-all-warning") && byId("workspace-clear-all-label")) {
+  const setClearAllDialogText = () => {
+    byId("workspace-clear-all-title").textContent = tr("সব স্থানীয় Workspace তথ্য মুছবেন?","Clear all local workspace data?");
+    byId("workspace-clear-all-warning").textContent = tr(
+      "এতে এই ব্রাউজারের Saved Projects, History, Favorites, Land Records এবং Subdivision Plans স্থায়ীভাবে মুছে যাবে। আগে Backup Export করুন। এই কাজ Undo করা যাবে না। App settings এবং Workspace চালু থাকার সেটিং থাকবে।",
+      "This permanently removes saved projects, calculation history, favourites, land records and subdivision plans from this browser profile. Export a backup first. This cannot be undone. Your app settings and the workspace-enabled setting will remain."
+    );
+    byId("workspace-clear-all-label").textContent = tr("নিশ্চিত করতে DELETE লিখুন","Type DELETE to confirm");
+    clearAllCancel.textContent = tr("বাতিল","Cancel");
+    clearAllConfirm.textContent = tr("সব স্থানীয় তথ্য মুছুন","Delete all local data");
+  };
+  byId("workspace-portability-note").textContent = tr(
+    "আপনার তথ্য এই Browser Profile-এই থাকে। অন্য Device-এ নিতে Backup Export করে ফাইলটি নিজে Transfer করুন, তারপর অন্য Device-এ Restore করুন। Automatic Cloud Sync নেই।",
+    "Your data stays in this browser profile. To move devices, export a backup and transfer the file yourself, then restore it on the other device. There is no automatic cloud sync."
+  );
+  clearAllButton.textContent = tr("সব স্থানীয় তথ্য মুছুন","Clear all local data");
+  clearAllButton.addEventListener("click", () => {
+    setClearAllDialogText();
+    clearAllInput.value = "";
+    clearAllConfirm.disabled = true;
+    if (typeof clearAllDialog.showModal === "function") {
+      clearAllDialog.showModal();
+      clearAllInput.focus();
+    } else if (window.confirm(tr("এই ব্রাউজারের সব Workspace তথ্য স্থায়ীভাবে মুছে যাবে। আগে Backup Export করুন। চালিয়ে যাবেন?","All workspace data in this browser will be permanently deleted. Export a backup first. Continue?")) &&
+      window.prompt(tr("নিশ্চিত করতে DELETE লিখুন","Type DELETE to confirm")) === "DELETE") {
+      clearAllWorkspaceRecords().then(async () => {
+        await renderDashboard();
+        await renderSubdivisions();
+        resetLandForm();
+        setStatus(tr("এই ব্রাউজারের সব Workspace তথ্য মুছে ফেলা হয়েছে।","All workspace data in this browser has been cleared."));
+      }).catch(error => setStatus(error.message, true));
+    }
+  });
+  clearAllInput.addEventListener("input", () => { clearAllConfirm.disabled = clearAllInput.value !== "DELETE"; });
+  clearAllCancel.addEventListener("click", () => clearAllDialog.close());
+  clearAllConfirm.addEventListener("click", async () => {
+    if (clearAllInput.value !== "DELETE") return;
+    clearAllConfirm.disabled = true;
+    clearAllButton.disabled = true;
+    try {
+      await clearAllWorkspaceRecords();
+      clearAllDialog.close();
+      await renderDashboard();
+      await renderSubdivisions();
+      resetLandForm();
+      setStatus(tr("এই ব্রাউজারের সব Workspace তথ্য মুছে ফেলা হয়েছে।","All workspace data in this browser has been cleared."));
+    } catch (error) {
+      setStatus(error.message || "Could not clear local workspace data.", true);
+    } finally {
+      clearAllButton.disabled = false;
+      clearAllInput.value = "";
+    }
+  });
+  }
+
   try {
     await openDatabase();
     const setting = await get("settings", "enabled");
