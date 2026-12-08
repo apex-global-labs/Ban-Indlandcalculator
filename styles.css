@@ -224,3 +224,6 @@ html[lang="hi"] body { font-family:"Noto Sans Devanagari","Noto Sans",system-ui,
 .gis-status{min-height:24px;margin:12px 0 0;padding:9px;border-radius:8px;background:var(--surface-2);color:var(--ink);font-size:13px;overflow-wrap:anywhere}
 .gis-disclaimer{margin:16px 0 0;padding:11px 13px;border:1px solid #e7d9b6;border-radius:9px;background:#fffaf0;color:#6f5927;font-size:12px}
 @media(max-width:760px){.gis-section{margin:20px 14px;padding:18px 14px}.gis-grid{grid-template-columns:1fr}.gis-actions button{flex:1 1 100%}}
+
+.gis-preview{display:block;width:100%;height:auto;max-height:320px;margin-top:12px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2)}
+.gis-preview:empty{display:none}
