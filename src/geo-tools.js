@@ -31,11 +31,49 @@ function formatMetric(value) {
   return new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(value);
 }
 
+function renderPreview(vertices) {
+  const svg = byId("gis-preview");
+  if (!svg) return;
+  const ns = "http://www.w3.org/2000/svg";
+  svg.replaceChildren();
+  const xs = vertices.map(point => point.x), ys = vertices.map(point => point.y);
+  const minX = Math.min(...xs), maxX = Math.max(...xs);
+  const minY = Math.min(...ys), maxY = Math.max(...ys);
+  const spanX = Math.max(maxX - minX, 0.01), spanY = Math.max(maxY - minY, 0.01);
+  const scale = Math.min(520 / spanX, 280 / spanY);
+  const offsetX = (600 - spanX * scale) / 2;
+  const offsetY = (360 - spanY * scale) / 2;
+  const mapped = vertices.map(point => ({
+    x: offsetX + (point.x - minX) * scale,
+    y: offsetY + (maxY - point.y - spanY / 2) * scale
+  }));
+  const polygon = document.createElementNS(ns, "polygon");
+  polygon.setAttribute("points", mapped.map(point => point.x + "," + point.y).join(" "));
+  polygon.setAttribute("fill", "#2c8b61");
+  polygon.setAttribute("fill-opacity", "0.18");
+  polygon.setAttribute("stroke", "#176443");
+  polygon.setAttribute("stroke-width", "3");
+  polygon.setAttribute("stroke-linejoin", "round");
+  svg.append(polygon);
+  mapped.forEach((point, index) => {
+    const circle = document.createElementNS(ns, "circle");
+    circle.setAttribute("cx", String(point.x));
+    circle.setAttribute("cy", String(point.y));
+    circle.setAttribute("r", "5");
+    circle.setAttribute("fill", "#c18b2c");
+    const title = document.createElementNS(ns, "title");
+    title.textContent = "Point " + (index + 1);
+    circle.append(title);
+    svg.append(circle);
+  });
+}
+
 byId("gis-calculate")?.addEventListener("click", () => {
   try {
     const positions = parseCoordinateLines(coordinateInput.value);
     const plot = projectWgs84Polygon(positions);
     exportPolygons = [plot.coordinates];
+    renderPreview(plot.vertices);
     exportButton.disabled = false;
     result.textContent = `আনুমানিক ক্ষেত্রফল: ${formatMetric(plot.areaSquareMetres)} m² • পরিসীমা: ${formatMetric(plot.perimeterMetres)} m • ${plot.vertices.length} points • Local AEQD / WGS84`;
   } catch (error) {
@@ -90,6 +128,7 @@ byId("gis-import")?.addEventListener("click", () => {
   try {
     const polygons = importGeoJSON(byId("gis-json").value);
     exportPolygons = polygons.map(plot => plot.coordinates);
+    renderPreview(polygons[0].vertices);
     coordinateInput.value = polygons[0].coordinates.map(([lon, lat]) => `${lon}, ${lat}`).join("\n");
     exportButton.disabled = false;
     const summary = polygons.map((plot, index) =>
