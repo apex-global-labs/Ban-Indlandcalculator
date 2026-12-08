@@ -6,7 +6,7 @@ import { join } from "node:path";
 const root = process.cwd();
 
 test("calculator and public-page runtime do not add network, tracking, or persistent-storage APIs", async () => {
-  const runtimeFiles = ["src/app.js", "pages.js"];
+  const runtimeFiles = ["src/app.js", "src/geo-tools.js", "pages.js"];
   const forbiddenApis = [
     ["fetch", /\bfetch\s*\(/i],
     ["XMLHttpRequest", /\bXMLHttpRequest\b/],
@@ -26,6 +26,16 @@ test("calculator and public-page runtime do not add network, tracking, or persis
       assert.doesNotMatch(source, pattern, `${file} must not use ${api}`);
     }
   }
+});
+
+test("GPS is one-shot, user-activated and never watched or uploaded", async () => {
+  const ui = await readFile(join(root, "src/geo-tools.js"), "utf8");
+  const helper = await readFile(join(root, "src/geolocation.js"), "utf8");
+  assert.match(ui, /gis-capture-gps[\s\S]*?addEventListener\("click"/);
+  assert.match(ui, /captureCurrentPosition\(\)/);
+  assert.match(helper, /getCurrentPosition/);
+  assert.doesNotMatch(helper, /watchPosition|clearWatch|fetch\s*\(|XMLHttpRequest|sendBeacon|indexedDB|localStorage/);
+  assert.match(helper, /maximumAge:\s*0/);
 });
 
 test("runtime script tags stay first-party; external font requests are explicit", async () => {
