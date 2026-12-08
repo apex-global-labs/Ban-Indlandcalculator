@@ -15,7 +15,7 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
   const outputDir = resolve(tempRoot, "dist");
   try {
     const result = await buildSite({ baseUrl, outputDir });
-    assert.equal(result.routeCount, 50);
+    assert.equal(result.routeCount, 54);
     assert.equal(result.baseUrl, baseUrl);
 
     for (const route of INDEXABLE_ROUTES) {
@@ -24,6 +24,7 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
       const canonical = [...html.matchAll(/<link\s+rel="canonical"\s+href="([^"]+)">/g)];
       assert.equal(canonical.length, 1, file + " must have exactly one canonical");
       assert.equal(canonical[0][1], new URL(route, baseUrl).href, file + " canonical must be self-referencing");
+      assert.match(html, /data-authority-guides/, file + " must link to the four public authority guides");
       const isCalculatorRoute = route === "" || route === "en/" || route === "hi/" || route.startsWith("calculators/") || route.startsWith("en/calculators/") || route.startsWith("hi/calculators/");
       if (isCalculatorRoute) {
         assert.doesNotMatch(html, /<a class="brand"[^>]*(?:aria-label|data-i18n-aria-label)=/i, file + " brand accessible name must come from visible text without a conflicting aria-label");
@@ -34,7 +35,7 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
         assert.equal((html.match(/data-critical-css/g) || []).length, 0, file + " content pages must not receive calculator critical CSS");
         assert.ok(html.includes("pages.css"), file + " must retain its content stylesheet");
       }
-      assert.equal((html.match(/hreflang=/g) || []).length, (BILINGUAL_PAIRS.some(pair => pair.bn === route || pair.en === route || pair.hi === route) || POLICY_PAGE_PAIRS.some(pair => pair.bn === route || pair.hi === route)) ? 3 : 0);
+      assert.equal((html.match(/hreflang=/g) || []).length, (BILINGUAL_PAIRS.some(pair => pair.bn === route || pair.en === route || pair.hi === route) || POLICY_PAGE_PAIRS.some(pair => pair.bn === route || pair.hi === route)) ? 4 : 0);
     }
 
     for (const pair of [...BILINGUAL_PAIRS, ...POLICY_PAGE_PAIRS]) {
@@ -58,7 +59,7 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
     }
 
     const sitemap = await readFile(join(outputDir, "sitemap.xml"), "utf8");
-    assert.equal((sitemap.match(/<loc>/g) || []).length, 50);
+    assert.equal((sitemap.match(/<loc>/g) || []).length, 54);
     for (const route of ["hi/about.html", "hi/contact.html", "hi/privacy.html", "hi/disclaimer.html"]) await access(join(outputDir, route));
     await access(join(outputDir, "src/app.js"));
     await access(join(outputDir, "src/workspace.js"));
@@ -96,6 +97,13 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
     await access(join(outputDir, "calculators/multi-plot-area.html"));
     await access(join(outputDir, "en/calculators/multi-plot-area.html"));
     await access(join(outputDir, "privacy.html"));
+    for (const guide of ["bangladesh-land-units.html", "assam-land-units.html", "coordinate-polygon-measurement.html", "land-measurement-checklist.html"]) {
+      const guidePath = join(outputDir, "guides", guide);
+      await access(guidePath);
+      const guideHtml = await readFile(guidePath, "utf8");
+      assert.match(guideHtml, /data-authority-guides/);
+      assert.match(guideHtml, /<link rel="canonical"/);
+    }
     await assert.rejects(access(join(outputDir, "docs")), /ENOENT/);
     await assert.rejects(access(join(outputDir, "tests")), /ENOENT/);
   } finally {

@@ -8,7 +8,7 @@ import { HINDI_UI, HINDI_TOOL_CONTENT } from "../src/hindi-content.js";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC_FILES = [
   "index.html", "about.html", "contact.html", "privacy.html", "disclaimer.html",
-  "styles.css", "pages.css", "pages.js", "robots.txt", "src", "calculators", "en", "hi", "manifest.webmanifest", "service-worker.js", "offline.html", "icons"
+  "styles.css", "pages.css", "pages.js", "robots.txt", "src", "calculators", "en", "hi", "guides", "manifest.webmanifest", "service-worker.js", "offline.html", "icons"
 ];
 
 function routeFile(route) {
@@ -64,8 +64,26 @@ function seoHeadLinks(route, baseUrl) {
     tags.push(`<link rel="alternate" hreflang="bn" href="${publicUrl(pair.bn, baseUrl)}">`);
     tags.push(`<link rel="alternate" hreflang="en" href="${publicUrl(pair.en, baseUrl)}">`);
     tags.push(`<link rel="alternate" hreflang="hi" href="${publicUrl(pair.hi, baseUrl)}">`);
+    tags.push(`<link rel="alternate" hreflang="x-default" href="${publicUrl(pair.en, baseUrl)}">`);
   }
   return tags.join("\n  ");
+}
+
+// Reuse the existing build pipeline to expose the four public authority guides from every indexable page.
+function authorityGuideNav(route) {
+  const segments = route.split("/").filter(Boolean);
+  const parentDepth = route.endsWith("/") ? segments.length : Math.max(0, segments.length - 1);
+  const prefix = "../".repeat(parentDepth);
+  const language = route.startsWith("en/") ? "en" : route.startsWith("hi/") ? "hi" : "bn";
+  const labels = language === "en"
+    ? ["Bangladesh land units (Bangla)", "Assam land units (Bangla)", "Coordinate polygon guide (Bangla)", "Land measurement checklist (Bangla)"]
+    : language === "hi"
+      ? ["बांग्लादेश भूमि इकाइयाँ (बांग्ला)", "असम भूमि इकाइयाँ (बांग्ला)", "निर्देशांक बहुभुज मार्गदर्शिका (बांग्ला)", "भूमि मापन जाँचसूची (बांग्ला)"]
+      : ["বাংলাদেশের ভূমি একক", "আসামের ভূমি একক", "স্থানাঙ্কে জমির ক্ষেত্রফল", "জমি মাপার চেকলিস্ট"];
+  const routes = ["bangladesh-land-units.html", "assam-land-units.html", "coordinate-polygon-measurement.html", "land-measurement-checklist.html"];
+  const aria = language === "en" ? "Land measurement guides" : language === "hi" ? "भूमि मापन मार्गदर्शिकाएँ" : "জমি মাপার নির্দেশিকা";
+  const links = routes.map((path, index) => '<a href="' + prefix + 'guides/' + path + '">' + labels[index] + '</a>').join("");
+  return '<nav class="footer-links" data-authority-guides aria-label="' + aria + '">' + links + '</nav>';
 }
 
 export async function buildSite({ baseUrl, outputDir = resolve(ROOT, "dist") }) {
@@ -96,6 +114,7 @@ export async function buildSite({ baseUrl, outputDir = resolve(ROOT, "dist") }) 
     if (headClose < 0) throw new Error(`Missing </head> in indexable route: ${routeFile(route)}`);
     const tags = seoHeadLinks(route, normalizedBase);
     html = html.slice(0, headClose) + "  " + tags + "\n" + html.slice(headClose);
+    if (!html.includes("data-authority-guides")) html = html.replace("</footer>", authorityGuideNav(route) + "\n</footer>");
     await writeFile(file, html, "utf8");
   }
 

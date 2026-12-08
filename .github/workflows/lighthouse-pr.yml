@@ -5,6 +5,8 @@ on:
     paths:
       - "index.html"
       - "calculators/**"
+      - "guides/**"
+      - "hi/**"
       - "en/**"
       - "styles.css"
       - "critical.css"

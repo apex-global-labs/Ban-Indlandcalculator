@@ -5,15 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#12372a">
   <link rel="manifest" href="../../manifest.webmanifest">
-  <meta id="meta-description" name="description" content="बांग्लादेश के Shotok, Katha, Chotak और Bigha सहित वर्ग फुट, वर्ग मीटर, एकड़ व हेक्टेयर में भूमि क्षेत्रफल बदलें।">
+  <meta id="meta-description" name="description" content="बांग्लादेश और असम की चयनित क्षेत्रीय प्रोफ़ाइल सहित भूमि इकाइयाँ बदलें। वर्ग फुट के मान, सूत्र और स्थानीय भूमि रिकॉर्ड की सावधानियाँ देखें।">
+  <link rel="canonical" href="https://apex-global-labs.github.io/Ban-Indlandcalculator/hi/calculators/area-converter.html">
+  <link rel="alternate" hreflang="bn" href="https://apex-global-labs.github.io/Ban-Indlandcalculator/calculators/area-converter.html">
+  <link rel="alternate" hreflang="en" href="https://apex-global-labs.github.io/Ban-Indlandcalculator/en/calculators/area-converter.html">
+  <link rel="alternate" hreflang="hi" href="https://apex-global-labs.github.io/Ban-Indlandcalculator/hi/calculators/area-converter.html">
+  <link rel="alternate" hreflang="x-default" href="https://apex-global-labs.github.io/Ban-Indlandcalculator/en/calculators/area-converter.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ban-Ind Land Calculator Pro">
   <meta property="og:title" content="भूमि इकाई रूपांतरण कैलकुलेटर | Ban-Ind Land Calculator">
-  <meta property="og:description" content="बांग्लादेश के Shotok, Katha, Chotak और Bigha सहित वर्ग फुट, वर्ग मीटर, एकड़ व हेक्टेयर में भूमि क्षेत्रफल बदलें।">
+  <meta property="og:description" content="वर्ग मीटर, वर्ग फुट, एकड़ और हेक्टेयर के बीच भूमि क्षेत्रफल बदलें। रूपांतरण सूत्र, उदाहरण और समर्थित इकाइयों की सीमाएँ जानें।">
   <meta property="og:locale" content="hi_IN">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="भूमि इकाई रूपांतरण कैलकुलेटर | Ban-Ind Land Calculator">
-  <meta name="twitter:description" content="बांग्लादेश के Shotok, Katha, Chotak और Bigha सहित वर्ग फुट, वर्ग मीटर, एकड़ व हेक्टेयर में भूमि क्षेत्रफल बदलें।">
+  <meta name="twitter:description" content="वर्ग मीटर, वर्ग फुट, एकड़ और हेक्टेयर के बीच भूमि क्षेत्रफल बदलें। रूपांतरण सूत्र, उदाहरण और समर्थित इकाइयों की सीमाएँ जानें।">
   <title>भूमि इकाई रूपांतरण कैलकुलेटर | Ban-Ind Land Calculator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -91,7 +96,7 @@
 
     <section class="calculator-panel">
       <div class="panel-intro"><div><p class="eyebrow" id="tool-kicker">कैलकुलेटर</p><h2 id="tool-title">Area unit converter</h2></div><span class="panel-icon" id="tool-icon">⇄</span></div>
-      <p class="tool-description" id="tool-description">Convert a known area into another internationally defined unit.</p>
+      <p class="tool-description" id="tool-description">बांग्लादेश और असम की चयनित क्षेत्रीय प्रोफ़ाइल सहित भूमि क्षेत्रफल की इकाइयाँ बदलें।</p>
       <form id="calculator-form" novalidate></form>
       <div id="result" class="result-card" role="status" aria-live="polite" aria-atomic="true">
         <span class="result-label" data-i18n="resultLabel">गणना का परिणाम</span>
@@ -102,18 +107,22 @@
 
     <section class="how-section">
       <h2 data-i18n="howTitle">इस गणना के बारे में</h2>
-      <p id="formula-explanation">Formula: result = input area × source unit m² factor ÷ target unit m² factor. Only internationally defined m², ft², acre and hectare are included. Regional units will be added only after source verification.</p>
+      <p id="formula-explanation">सूत्र: परिणाम = इनपुट क्षेत्रफल × स्रोत इकाई का m² गुणक ÷ लक्ष्य इकाई का m² गुणक। अंतरराष्ट्रीय इकाइयाँ डिफ़ॉल्ट हैं। बांग्लादेश प्रोफ़ाइल: 1 Shotok = 435.6, 1 Katha = 720, 1 Chotak = 45 और 1 Bigha = 14,400 वर्ग फुट। असम प्रोफ़ाइल: 1 Lessa = 144, 1 Katha = 2,880 और 1 Bigha = 14,400 वर्ग फुट।</p>
     </section>
     <section class="how-section" aria-labelledby="example-title">
       <h2 id="example-title" data-i18n="exampleTitle">हल किया हुआ उदाहरण</h2>
-      <p id="worked-example">उदाहरण: 1 Katha = 720 वर्ग फुट; 1 Bigha = 14,400 वर्ग फुट = 20 Katha।</p>
+      <p id="worked-example">उदाहरण: 1 Acre = 43,560 वर्ग फुट। बांग्लादेश प्रोफ़ाइल में 1 Bigha = 20 Katha = 14,400 वर्ग फुट; असम प्रोफ़ाइल में 1 Bigha = 5 Katha = 100 Lessa = 14,400 वर्ग फुट।</p>
     </section>
     <section class="how-section" aria-labelledby="faq-title">
       <h2 id="faq-title" data-i18n="faqTitle">अक्सर पूछे जाने वाले प्रश्न</h2>
-      <h3 id="faq-question">क्या यहाँ बांग्लादेश के Katha, Chotak और Bigha बदल सकते हैं?</h3>
-      <p id="faq-answer">हाँ। प्रकाशित प्रचलित मानों के अनुसार 1 Katha = 720 वर्ग फुट, 1 Chotak = 45 वर्ग फुट और 1 Bigha = 14,400 वर्ग फुट। Kani, Gonda, Kora, Kranti और Til को स्रोतों में विरोधाभास और स्थानीय भिन्नता के कारण शामिल नहीं किया गया है।</p>
+      <h3 id="faq-question">क्या बांग्लादेश और असम की भूमि इकाइयाँ समान हैं?</h3>
+      <p id="faq-answer">नहीं। सही क्षेत्रीय प्रोफ़ाइल चुनें। बांग्लादेश में 1 Katha = 720, 1 Chotak = 45, 1 Shotok = 435.6 और 1 Bigha = 14,400 वर्ग फुट है। असम में 1 Katha = 2,880, 1 Lessa = 144 और 1 Bigha = 14,400 वर्ग फुट है। असम का मान केवल असम के लिए है; दस्तावेज़ और स्थानीय भूमि रिकॉर्ड से पुष्टि करें। Kani, Gonda, Kora, Kranti और Til समर्थित नहीं हैं।</p>
     </section>
-  </main>
+    <section class="how-section" aria-labelledby="unit-sources-title">
+    <h2 id="unit-sources-title">क्षेत्रीय इकाई स्रोत</h2>
+    <p>बांग्लादेश के चुने हुए मानों के लिए <a href="https://minland.gov.bd/pages/static-pages/694032ae35ce18e1c0560717" rel="noopener noreferrer">भूमि मंत्रालय की मापन संदर्भ सामग्री</a> और <a href="https://www.bb.org.bd/pub/monthly/econtrds/etnov2024.pdf#page=135" rel="noopener noreferrer">Bangladesh Bank Economic Trends Appendix</a> देखें। असम की Bigha-Katha-Lessa पद्धति के लिए <a href="https://www.lbsnaa.gov.in/pdfs/1770357039_Glossary%20of%20Revenue%20Terms.pdf#page=44" rel="noopener noreferrer">Glossary of Revenue Terms — Assam</a> देखें। यदि स्थानीय दस्तावेज़ में अलग मान हो, तो लागू भूमि रिकॉर्ड का पालन करें।</p>
+  </section>
+</main>
 
   <footer class="site-footer">
     <div><strong>Ban-Ind Land Calculator Pro</strong><p data-i18n="footerLine">बांग्लादेश और भारत के लिए सहायक भूमि-गणना उपकरण।</p>
