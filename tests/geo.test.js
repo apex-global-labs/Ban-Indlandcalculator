@@ -13,6 +13,7 @@ test("WGS84 positions enforce longitude-latitude order and geographic bounds", (
   assert.throws(() => validateWgs84Position([23, 90]), /latitude/);
   assert.throws(() => validateWgs84Position([181, 23]), /longitude/);
   assert.throws(() => validateWgs84Position(["90", 23]), /finite decimal degrees/);
+  assert.throws(() => validateWgs84Position([90, 23, 12]), /2D longitude-latitude/);
 });
 
 test("local metric projection calculates a small WGS84 plot with explicit CRS metadata", () => {
