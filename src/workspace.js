@@ -936,6 +936,7 @@ async function initWorkspace() {
         const backup = await decryptBackup(parsed, credential, method);
         await restoreJson(file, backup);
       } else {
+        if (file.size > 5 * 1024 * 1024) throw new Error(tr("সাধারণ JSON Backup ৫ MB-এর বেশি হতে পারবে না।","Plain JSON backup must be 5 MB or smaller."));
         await restoreJson(file, parsed);
       }
     } catch (error) { setStatus(error.message || "Could not restore this backup.", true); }
