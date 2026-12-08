@@ -40,7 +40,15 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     const workspaceRequests = [];
     page.on("request", request => { if (new URL(request.url()).pathname.endsWith("/src/workspace.js")) workspaceRequests.push(request.url()); });
     page.on("pageerror", error => pageErrors.push(error.message));
-    page.on("dialog", dialog => dialog.accept());
+    const promptAnswers = [];
+    const dialogMessages = [];
+    page.on("dialog", async dialog => {
+      dialogMessages.push({ type: dialog.type, message: dialog.message });
+      const answer = dialog.type === "prompt"
+        ? (promptAnswers.length ? promptAnswers.shift() : dialog.message.includes("Unlock method") ? "password" : "a sufficiently long test password")
+        : undefined;
+      await dialog.accept(answer);
+    });
     await page.goto(baseUrl);
     await page.locator("#workspace-enable").waitFor();
     assert.equal(await page.locator("#workspace-panel").isVisible(), false);
@@ -269,6 +277,19 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     assert.equal(backup.history.length, 1);
     assert.equal(backup.favorites.length, 1);
 
+    const encryptedDownloadPromise = page.waitForEvent("download");
+    await page.locator("#workspace-export-encrypted").click();
+    const encryptedDownload = await encryptedDownloadPromise;
+    assert.equal(encryptedDownload.suggestedFilename(), "ban-ind-land-workspace-encrypted-backup.json");
+    const encryptedPath = await encryptedDownload.path();
+    const encryptedEnvelope = JSON.parse(await readFile(encryptedPath, "utf8"));
+    assert.equal(encryptedEnvelope.format, "ban-ind-land-encrypted-backup");
+    assert.equal(encryptedEnvelope.cipher, "AES-256-GCM");
+    assert.ok(!JSON.stringify(encryptedEnvelope).includes("North Field Updated"));
+    const recoveryNotice = dialogMessages.findLast(item => item.type === "alert")?.message || "";
+    const recoveryKey = recoveryNotice.match(/[A-Za-z0-9_-]{43}/)?.[0];
+    assert.ok(recoveryKey, "encrypted export must present a 256-bit recovery key once");
+
     const reportPromise = page.waitForEvent("download");
     await page.locator("#workspace-export-report").click();
     const reportDownload = await reportPromise;
@@ -342,6 +363,45 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     await page.waitForFunction(() => document.querySelector("#workspace-favorite-count")?.textContent === "1");
     await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "1");
     await page.waitForFunction(() => document.querySelectorAll("#workspace-subdivision-list .workspace-subdivision-plan").length === 1);
+
+    // A wrong password must fail before the restore preview and before any IndexedDB write.
+    const beforeWrongPassword = await page.locator("#workspace-project-count").textContent();
+    promptAnswers.push("password", "definitely the wrong password");
+    await page.locator("#workspace-import-json").setInputFiles({
+      name: "encrypted-wrong-password.json",
+      mimeType: "application/json",
+      buffer: await readFile(encryptedPath)
+    });
+    await page.waitForFunction(() => /Could not unlock this backup/.test(document.querySelector("#workspace-message")?.textContent || ""));
+    assert.equal(await page.locator("#workspace-project-count").textContent(), beforeWrongPassword);
+
+    // Unlock through the password and then through the independent recovery key.
+    promptAnswers.push("password", "a sufficiently long test password");
+    await page.locator("#workspace-import-json").setInputFiles({
+      name: "encrypted-password-restore.json",
+      mimeType: "application/json",
+      buffer: await readFile(encryptedPath)
+    });
+    await page.waitForFunction(() => /Backup restored|Backup এই ব্রাউজারে Restore/.test(document.querySelector("#workspace-message")?.textContent || ""));
+    promptAnswers.push("recovery", recoveryKey);
+    await page.locator("#workspace-import-json").setInputFiles({
+      name: "encrypted-recovery-restore.json",
+      mimeType: "application/json",
+      buffer: await readFile(encryptedPath)
+    });
+    await page.waitForFunction(() => /Backup restored|Backup এই ব্রাউজারে Restore/.test(document.querySelector("#workspace-message")?.textContent || ""));
+    const secretsPersisted = await page.evaluate(async () => {
+      const names = ["projects","history","favorites","landRecords","subdivisions"];
+      const request = indexedDB.open("ban-ind-land-workspace",3);
+      const db = await new Promise((resolve,reject)=>{request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});
+      const all = await Promise.all(names.map(name => new Promise((resolve,reject) => {
+        const get = db.transaction(name,"readonly").objectStore(name).getAll();
+        get.onsuccess=()=>resolve(get.result);get.onerror=()=>reject(get.error);
+      })));
+      db.close();
+      return JSON.stringify(all).includes("a sufficiently long test password");
+    });
+    assert.equal(secretsPersisted, false, "backup credentials must never be written into workspace records");
 
     const countsBeforeInjectedFailure = await page.evaluate(async () => {
       const request = indexedDB.open("ban-ind-land-workspace", 3);
