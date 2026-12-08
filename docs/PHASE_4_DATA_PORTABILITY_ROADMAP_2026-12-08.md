@@ -124,6 +124,8 @@ Phase 4 is not limited to JSON backup/restore. It includes four workstreams:
 - No provider selection, integration, server, database, account or billing implementation without a separate written proposal and explicit approval.
 - If no safe, genuinely free and sustainable solution exists, document the limitation and leave cloud sync unimplemented.
 
+**Feasibility report:** `docs/P4_4_CLOUD_SYNC_FEASIBILITY.md` documents manual encrypted-file transfer, peer-to-peer constraints, hosted-sync risks, encryption/conflict/deletion requirements and the decision to defer cloud implementation. No provider, account, server or billing has been enabled.
+
 ### P4.5 — Advanced survey and collaboration workflows
 - Improve organization of multiple land records and plots.
 - Extend partition history with provenance and reversible/inspectable steps where safe.
@@ -132,12 +134,16 @@ Phase 4 is not limited to JSON backup/restore. It includes four workstreams:
 - Survey-oriented exports must preserve coordinate reference and metadata; never label outputs as official survey evidence.
 - Keep local/file-based collaboration as the default unless P4.4 receives separate approval.
 
+**Implementation/audit:** `docs/P4_5_ADVANCED_SURVEY_AND_COLLABORATION.md` inventories the existing multi-record workspace, multi-stage subdivision history, JSON/CSV and HTML report features. The subdivision report now includes coordinate basis, method, provenance and uncertainty disclosures. Exact-head report-content tests are pending. Live multi-user collaboration remains out of scope without Cloud Sync approval.
+
 ### P4.6 — Existing 3D feature expansion
 - Audit current 3D implementation before changing it.
 - Improve user interaction, dimensions/labels, partition visualization, touch/mobile rendering, performance, keyboard support and screen-reader alternatives.
 - Reuse existing geometry and calculation data.
 - Add no second 3D renderer, duplicate geometry engine or duplicated registry.
 - Ensure 3D output remains a visualization, not a survey-grade or legal boundary assertion.
+
+**Implementation:** Draft PR #95 extends the existing `src/plot-3d.js` preview with keyboard rotation/zoom/depth controls, Home reset, visible X/Y coordinate-span labels, localized keyboard instructions and visible focus styling. Playwright coverage was added for keyboard interaction and dimensions. Exact-head cross-browser, mobile and Lighthouse QA is pending.
 
 ### P4.7 — Final security, privacy, data-loss and regression QA
 - Threat-model review and independent cryptographic/security review.
