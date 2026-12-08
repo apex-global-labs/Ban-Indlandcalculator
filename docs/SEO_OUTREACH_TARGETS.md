@@ -41,12 +41,14 @@
 
 These are useful for content-gap monitoring. Do not pursue artificial link exchanges or competitor-link schemes.
 
-## Link-worthy assets to complete before outreach
+## Link-worthy assets — public pages now prepared
 
-1. A sourced Bangladesh land-unit guide that separates official published factors from locality-dependent or conflicting units.
-2. An Assam-specific guide that explains why regional land-record units must be selected by jurisdiction and verified against the relevant record.
-3. A coordinate-based polygon area guide explaining ordered vertices, the shoelace method, examples and limitations.
-4. A plot measurement checklist explaining which measurements each calculator requires and when a licensed survey is needed.
+1. [Bangladesh land-unit guide](../guides/bangladesh-land-units.html) separates selected published factors from locality-dependent or conflicting units.
+2. [Assam regional-unit guide](../guides/assam-land-units.html) explains the Assam-only Bigha-Katha-Lessa convention and record verification.
+3. [Coordinate polygon measurement guide](../guides/coordinate-polygon-measurement.html) explains ordered vertices, the shoelace method, examples and projection limitations.
+4. [Land measurement checklist](../guides/land-measurement-checklist.html) covers documents, units, boundaries, inputs and when a licensed survey is needed.
+
+These assets are prepared as site content for the release. They are not endorsements and have not been submitted to any external organization. Outreach remains research-only until the owner approves the exact recipients and message.
 
 ## Tracking fields for any future outreach
 
