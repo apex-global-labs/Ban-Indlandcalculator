@@ -8,7 +8,7 @@
 
 - International units (m², ft², acre and hectare) remain the default and universal baseline.
 - The explicitly opt-in **Bangladesh conventional** profile uses published factors for Decimal/Shotok (435.6 sq ft), Katha (720 sq ft), Chotak (45 sq ft) and Bigha (14,400 sq ft = 20 Katha).
-- The other enabled regional profile is the explicitly opt-in **Assam, India** Bigha/Katha/Lessa profile. The 2022 Assam Government AIRBMP RPF records the Bigha and Katha square-foot values; the Government of India's 2025 Glossary of Revenue Terms for Assam directly records all three factors, including Lessa. Users must still match their own deed/Jamabandi convention.
+- The other enabled regional profile is the explicitly opt-in **Assam, India** Bigha/Katha/Lessa profile. The 2022 Assam Government AIRBMP RPF records the Bigha and Katha square-foot values; the Government of India's Glossary of Revenue Terms for Assam directly records all three factors, including Lessa. Users must still match their own deed/Jamabandi convention.
 - Bangladesh Decimal/Shotok, Katha, Chotak and Bigha are enabled only through the opt-in BD-04/BD-05 profile. Kani, Gonda, Kora, Kranti and Til remain **not enabled** because source chains conflict or depend on locality.
 - Do not enable one universal Katha, Bigha, Kani, Gonda, Biswa, Kanal, Marla or similar factor for either country.
 - Treat Indian local units as state/district/revenue-settlement specific. National metadata and statistical manuals are useful inventories, not current universal legal conversion schedules.
