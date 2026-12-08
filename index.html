@@ -137,9 +137,19 @@
           <section><h3 data-i18n="workspaceRecentHistory">Recent History</h3><div id="workspace-history"></div></section>
           <section><h3 data-i18n="workspaceFavorites">Favorites</h3><div id="workspace-favorites"></div></section>
         </div>
-        <div class="workspace-tools"><button class="secondary-button" id="workspace-export-csv" type="button" data-i18n="workspaceExportCsv">Export CSV</button><button class="secondary-button" id="workspace-export-json" type="button" data-i18n="workspaceJsonBackup">JSON Backup</button><button class="secondary-button" id="workspace-export-encrypted" type="button">Encrypted Backup</button><label class="secondary-button workspace-file-label" for="workspace-import-json"><span data-i18n="workspaceRestoreJson">Restore JSON</span><input id="workspace-import-json" type="file" accept="application/json,.json"></label><button class="secondary-button" id="workspace-export-report" type="button" data-i18n="workspaceReport" disabled>Calculation Report / হিসাবের রিপোর্ট</button><button class="secondary-button" id="workspace-print" type="button" data-i18n="workspacePrint">Print / Save PDF</button><button class="secondary-button" id="workspace-clear-history" type="button" data-i18n="workspaceClearHistory">Clear History</button></div>
+        <div class="workspace-tools"><button class="secondary-button" id="workspace-export-csv" type="button" data-i18n="workspaceExportCsv">Export CSV</button><button class="secondary-button" id="workspace-export-json" type="button" data-i18n="workspaceJsonBackup">JSON Backup</button><button class="secondary-button" id="workspace-export-encrypted" type="button">Encrypted Backup</button><label class="secondary-button workspace-file-label" for="workspace-import-json"><span data-i18n="workspaceRestoreJson">Restore JSON</span><input id="workspace-import-json" type="file" accept="application/json,.json"></label><button class="secondary-button" id="workspace-export-report" type="button" data-i18n="workspaceReport" disabled>Calculation Report / হিসাবের রিপোর্ট</button><button class="secondary-button" id="workspace-print" type="button" data-i18n="workspacePrint">Print / Save PDF</button><button class="secondary-button" id="workspace-clear-history" type="button" data-i18n="workspaceClearHistory">Clear History</button><button class="secondary-button" id="workspace-clear-all" type="button">Clear all local data</button></div>
       </div>
       <p id="workspace-message" class="workspace-message" role="status" aria-live="polite"></p>
+      <dialog id="workspace-clear-all-dialog" aria-labelledby="workspace-clear-all-title" aria-describedby="workspace-clear-all-warning">
+        <h3 id="workspace-clear-all-title">Clear all local workspace data?</h3>
+        <p id="workspace-clear-all-warning">This permanently removes saved projects, calculation history, favourites, land records and subdivision plans from this browser profile. Export a backup first. This cannot be undone. Your app settings and the workspace-enabled setting will remain.</p>
+        <label for="workspace-clear-all-confirmation" id="workspace-clear-all-label">Type DELETE to confirm</label>
+        <input id="workspace-clear-all-confirmation" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <div class="workspace-tools">
+          <button class="secondary-button" id="workspace-clear-all-cancel" type="button">Cancel</button>
+          <button class="primary-button" id="workspace-clear-all-confirm" type="button" disabled>Delete all local data</button>
+        </div>
+      </dialog>
       <dialog id="workspace-restore-preview" aria-labelledby="workspace-restore-preview-title">
         <h3 id="workspace-restore-preview-title">Restore preview</h3>
         <p id="workspace-restore-preview-summary"></p>
