@@ -100,7 +100,7 @@ Phase 4 is not limited to JSON backup/restore. It includes four workstreams:
 
 **Design:** PR #92 — https://github.com/apex-global-labs/Ban-Indlandcalculator/pull/92  
 **Implementation:** Draft PR #94 — https://github.com/apex-global-labs/Ban-Indlandcalculator/pull/94  
-**Status:** First integrated vertical slice in progress. Exact-head browser CI/Lighthouse and independent cryptographic/security/accessibility reviews are required. Current native prompt/alert credential UX is provisional, not final.
+**Status:** Integrated first vertical slice in draft PR #94. Exact-head Core browser CI + build PASS on SHA `fd53f08009443c5c5d30599024954f1a49caad47` (run `48074685495`; Chromium, Firefox, WebKit). Exact-head Lighthouse and dependency-audit evidence are still pending. Native prompt/alert recovery-key UX remains provisional; independent cryptographic/security and accessibility reviews remain open.
 
 ### P4.3 — Data lifecycle and cross-device file transfer
 - Add explicit user-controlled export, selective deletion, clear/reset and lifecycle controls with confirmation and consequences.
@@ -117,7 +117,7 @@ Phase 4 is not limited to JSON backup/restore. It includes four workstreams:
 - Hindi translations and responsive dialog styles included.
 - No automatic sync, account, server or paid service.
 
-**Verification:** Exact-head Chromium/Firefox/WebKit, dependency audit and Lighthouse are running/pending. Do not mark P4.3 complete until all checks and manual accessibility review pass.
+**Exact-head automated verification:** PR #95 SHA `0a9ede50947e91c48dfd3563c533191cd5bf4c08` — Core Chromium/Firefox/WebKit + build PASS (run `48074662571`); dependency audit PASS (run `48074662786`); same-runner Lighthouse comparison PASS (run `48074662412`, three samples per profile and report validation). The PR branch contains the latest optional encrypted-export control guard. Its Git base is one commit behind PR #94's branch tip, so branch ancestry still needs reconciliation before treating the stacked PRs as one integrated candidate. Manual keyboard/screen-reader and cross-profile transfer checks remain open; do not mark P4.3 fully complete.
 ### P4.4 — Cloud sync architecture and feasibility (research only)
 - Evaluate optional account architecture, multi-device sync, conflict resolution, encryption in transit/at rest, user-controlled export/deletion, retention, account recovery, security and abuse protection.
 - Compare zero-cost sustainability and total cost/risk; do not assume free tiers are permanent or suitable.
