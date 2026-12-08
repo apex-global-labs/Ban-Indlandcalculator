@@ -357,8 +357,8 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
       mimeType: "application/json",
       buffer: await readFile(backupPath)
     });
-    await page.locator("#workspace-restore-preview").waitFor({ state: "visible" });
-    await page.locator("#workspace-restore-confirm").click();
+    // The active preview observer confirms this modal; wait for the injected
+    // transaction error instead of racing the short-lived dialog visibility.
     await page.waitForFunction(() => /Injected restore write failure/.test(document.querySelector("#workspace-message")?.textContent || ""));
     const countsAfterInjectedFailure = await page.evaluate(async () => {
       IDBObjectStore.prototype.put = window.__restorePutOriginal;
