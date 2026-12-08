@@ -153,7 +153,7 @@ exportButton?.addEventListener("click", () => {
     document.body.append(anchor);
     anchor.click();
     anchor.remove();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
     fileResult.textContent = "GeoJSON export তৈরি হয়েছে এবং আপনার ডিভাইসে download শুরু হয়েছে।";
   } catch (error) {
     fileResult.textContent = error.message || "GeoJSON export ব্যর্থ হয়েছে।";
