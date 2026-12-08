@@ -336,32 +336,62 @@ async function restoreJson(file) {
   if (parsed.projects.length > 2000 || parsed.history.length > 5000 || parsed.favorites.length > 2000 || (parsed.landRecords?.length || 0) > 2000 || (parsed.subdivisions?.length || 0) > 500) {
     throw new Error(tr("Backup-এ অনুমোদিত সীমার চেয়ে বেশি রেকর্ড আছে।","The backup contains more records than this workspace accepts."));
   }
+
+  // Prepare and validate every accepted record before opening a write transaction.
+  // Existing workspace data remains untouched if parsing or preflight fails.
   const idMap = new Map();
+  const projects = [];
+  const history = [];
+  const favorites = [];
+  const landRecords = [];
+  const subdivisions = [];
+
   for (const source of parsed.projects) {
     if (!plainObject(source) || !ALLOWED_TOOLS.has(source.tool) || !plainObject(source.inputs)) continue;
     const record = makeRecord(source, safeText(source.name, 120));
     record.createdAt = boundedTimestamp(source.createdAt);
     record.updatedAt = Date.now();
-    idMap.set(source.id, record.id);
-    await put("projects", record);
+    projects.push(record);
+    if (typeof source.id === "string" && source.id) idMap.set(source.id, record.id);
   }
   for (const source of parsed.history) {
     if (!plainObject(source) || !ALLOWED_TOOLS.has(source.tool) || !plainObject(source.inputs)) continue;
     const record = makeRecord(source, safeText(source.title, 120));
     record.createdAt = boundedTimestamp(source.createdAt);
-    await put("history", record);
+    history.push(record);
   }
   for (const source of parsed.favorites) {
-    const mapped = idMap.get(source?.projectId);
-    if (mapped) await put("favorites", { id: mapped, projectId: mapped, createdAt: Date.now() });
+    const mapped = plainObject(source) ? idMap.get(source.projectId) : null;
+    if (mapped) favorites.push({ id: mapped, projectId: mapped, createdAt: Date.now() });
   }
   for (const source of parsed.landRecords || []) {
     if (!plainObject(source)) continue;
-    try { await put("landRecords", makeLandRecord(source)); } catch { /* Skip malformed optional records without blocking valid backup data. */ }
+    try { landRecords.push(makeLandRecord(source)); } catch { /* Skip malformed optional records, as before. */ }
   }
   for (const source of parsed.subdivisions || []) {
-    try { await put("subdivisions", validateSubdivisionPlan(source, true)); } catch { /* Ignore malformed optional subdivision records while preserving valid backup data. */ }
+    try { subdivisions.push(validateSubdivisionPlan(source, true)); } catch { /* Skip malformed optional plans, as before. */ }
   }
+
+  const db = await openDatabase();
+  await new Promise((resolve, reject) => {
+    const storeNames = ["projects", "history", "favorites", "landRecords", "subdivisions"];
+    const tx = db.transaction(storeNames, "readwrite");
+    let writeError = null;
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(writeError || tx.error || new Error("Backup restore transaction failed."));
+    tx.onabort = () => reject(writeError || tx.error || new Error("Backup restore was rolled back."));
+    try {
+      for (const record of projects) tx.objectStore("projects").put(record);
+      for (const record of history) tx.objectStore("history").put(record);
+      for (const record of favorites) tx.objectStore("favorites").put(record);
+      for (const record of landRecords) tx.objectStore("landRecords").put(record);
+      for (const record of subdivisions) tx.objectStore("subdivisions").put(record);
+    } catch (error) {
+      writeError = error;
+      tx.abort();
+    }
+  });
+
   await renderDashboard();
   await renderSubdivisions();
   setStatus(parsed.schemaVersion === 1 ? tr("পুরোনো JSON Backup সফলভাবে Restore হয়েছে।","Legacy JSON backup restored successfully.") : tr("Backup এই ব্রাউজারে Restore হয়েছে। আগের রেকর্ড রাখা হয়েছে।","Backup restored into this browser. Existing records were kept."));
