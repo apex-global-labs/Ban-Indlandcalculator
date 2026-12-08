@@ -6,6 +6,7 @@ import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { BILINGUAL_PAIRS } from "../scripts/bilingual-routes.js";
 import { buildSite } from "../scripts/build-site.js";
+import { INDEXABLE_ROUTES } from "../scripts/generate-sitemap.js";
 
 const calculatorPairs = BILINGUAL_PAIRS.filter(pair => pair.tool);
 function routeFile(route) { return route === "" ? "index.html" : route.endsWith("/") ? route + "index.html" : route; }
@@ -63,10 +64,17 @@ test("regional converter copy matches enabled jurisdiction profiles and sourced 
     for (const [html, language] of [[bn, "bn"], [en, "en"], [hi, "hi"]]) {
       const formula = textForId(html, "formula-explanation");
       const answer = textForId(html, "faq-answer");
-      assert.match(formula, /720/);
-      assert.match(formula, /14,400/);
-      assert.match(answer, /2,880/);
-      assert.match(answer, /144/);
+      if (language === "bn") {
+        assert.match(formula, /৭২০/);
+        assert.match(formula, /১৪,৪০০/);
+        assert.match(answer, /২,৮৮০/);
+        assert.match(answer, /১৪৪/);
+      } else {
+        assert.match(formula, /720/);
+        assert.match(formula, /14,400/);
+        assert.match(answer, /2,880/);
+        assert.match(answer, /144/);
+      }
     }
     assert.match(bn, /minland\.gov\.bd/);
     assert.match(bn, /lbsnaa\.gov\.in/);
