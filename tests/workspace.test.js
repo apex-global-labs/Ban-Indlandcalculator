@@ -301,7 +301,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     assert.match(previewText, /Projects: 1/);
     assert.match(previewText, /History: 1/);
     await page.locator("#workspace-restore-cancel").click();
-    await page.waitForFunction(() => document.querySelector("#workspace-message")?.textContent.includes("Restore cancelled"));
+    await page.waitForFunction(() => /Restore cancelled|Restore বাতিল করা হয়েছে/.test(document.querySelector("#workspace-message")?.textContent || ""));
     assert.equal(await page.locator("#workspace-project-count").textContent(), "1",
       "cancelling the import preview must leave existing workspace records untouched");
 
