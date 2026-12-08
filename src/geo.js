@@ -21,8 +21,8 @@ export function validateWgs84Position(position) {
   if (longitude < -180 || longitude > 180 || latitude < -90 || latitude > 90) {
     throw new Error("WGS84 longitude must be between -180 and 180 and latitude between -90 and 90.");
   }
-  if (position.length > 2 && position.slice(2).some(value => !finite(value))) {
-    throw new Error("Optional GeoJSON position dimensions must be finite numbers.");
+  if (position.length !== 2) {
+    throw new Error("Only 2D longitude-latitude positions are supported; altitude dimensions are rejected to avoid data loss.");
   }
   return Object.freeze([longitude, latitude]);
 }
