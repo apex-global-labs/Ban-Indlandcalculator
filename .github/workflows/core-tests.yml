@@ -5,11 +5,13 @@ on:
     branches:
       - feat/core-calculator-rebuild
       - main
+      - feat/phase-4-*
   pull_request:
     branches:
       - main
       - feat/full-implementation-batch-2026-12-05
       - feat/hindi-language-support-rebased
+      - feat/phase-4-encrypted-backup-integration
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}

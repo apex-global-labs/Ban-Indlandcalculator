@@ -14,10 +14,10 @@ function safeNumber(value) {
 export function mountPlot3D(container, getPoints, getAreaText, getLanguage, form, validatePoints) {
   if (!container || typeof getPoints !== "function" || !form) return () => {};
   const labels = () => getLanguage() === "en"
-    ? {heading:"Interactive 3D plot preview",hint:"Visual approximation from the entered 2D coordinates; not a survey or legal boundary.",rotation:"Rotate",zoom:"Zoom",depth:"Extrusion depth",partitions:"Show partition colours",reset:"Reset view",empty:"Enter valid, non-crossing polygon coordinates to preview the plot.",partitionNote:"Partition colours are shown for convex polygons only.",area:"Displayed calculator result",dimensions:"Coordinate span",metres:"m",on:"On",off:"Off"}
+    ? {heading:"Interactive 3D plot preview",hint:"Visual approximation from the entered 2D coordinates; not a survey or legal boundary.",rotation:"Rotate",zoom:"Zoom",depth:"Extrusion depth",partitions:"Show partition colours",reset:"Reset view",empty:"Enter valid, non-crossing polygon coordinates to preview the plot.",partitionNote:"Partition colours are shown for convex polygons only.",area:"Displayed calculator result",dimensions:"Coordinate span",metres:"m",keyHelp:"Use arrow keys to rotate and zoom; plus/minus changes depth; Home resets.",on:"On",off:"Off"}
     : getLanguage() === "hi"
-      ? {heading:"इंटरैक्टिव 3D प्लॉट पूर्वावलोकन",hint:"दर्ज 2D निर्देशांकों पर आधारित अनुमानित दृश्य; यह सर्वेक्षण या कानूनी सीमा नहीं है।",rotation:"घुमाएँ",zoom:"ज़ूम",depth:"ऊँचाई",partitions:"हिस्सों के रंग दिखाएँ",reset:"दृश्य रीसेट करें",empty:"प्लॉट देखने के लिए वैध और बिना स्वयं को काटने वाले बहुभुज निर्देशांक दर्ज करें।",partitionNote:"हिस्सों के रंग केवल उत्तल बहुभुजों में दिखते हैं।",area:"कैलकुलेटर का प्रदर्शित परिणाम",dimensions:"निर्देशांक का विस्तार",metres:"m",on:"चालू",off:"बंद"}
-      : {heading:"ইন্টারঅ্যাকটিভ 3D জমির preview",hint:"প্রদত্ত 2D স্থানাঙ্কের আনুমানিক দৃশ্য; এটি জরিপ বা আইনি সীমানা নয়।",rotation:"ঘোরান",zoom:"জুম",depth:"উচ্চতা",partitions:"ভাগের রং দেখান",reset:"ভিউ রিসেট",empty:"জমির preview দেখতে বৈধ, পরস্পর না-কাটা বহুভুজের স্থানাঙ্ক দিন।",partitionNote:"ভাগের রং শুধু উত্তল বহুভুজে দেখানো হয়।",area:"ক্যালকুলেটরের প্রদর্শিত ফল",dimensions:"স্থানাঙ্কের বিস্তার",metres:"মি",on:"চালু",off:"বন্ধ"};
+      ? {heading:"इंटरैक्टिव 3D प्लॉट पूर्वावलोकन",hint:"दर्ज 2D निर्देशांकों पर आधारित अनुमानित दृश्य; यह सर्वेक्षण या कानूनी सीमा नहीं है।",rotation:"घुमाएँ",zoom:"ज़ूम",depth:"ऊँचाई",partitions:"हिस्सों के रंग दिखाएँ",reset:"दृश्य रीसेट करें",empty:"प्लॉट देखने के लिए वैध और बिना स्वयं को काटने वाले बहुभुज निर्देशांक दर्ज करें।",partitionNote:"हिस्सों के रंग केवल उत्तल बहुभुजों में दिखते हैं।",area:"कैलकुलेटर का प्रदर्शित परिणाम",dimensions:"निर्देशांक का विस्तार",metres:"m",keyHelp:"घुमाने और ज़ूम करने के लिए तीर कुंजियाँ; ऊँचाई के लिए plus/minus; रीसेट के लिए Home।",on:"चालू",off:"बंद"}
+      : {heading:"ইন্টারঅ্যাকটিভ 3D জমির preview",hint:"প্রদত্ত 2D স্থানাঙ্কের আনুমানিক দৃশ্য; এটি জরিপ বা আইনি সীমানা নয়।",rotation:"ঘোরান",zoom:"জুম",depth:"উচ্চতা",partitions:"ভাগের রং দেখান",reset:"ভিউ রিসেট",empty:"জমির preview দেখতে বৈধ, পরস্পর না-কাটা বহুভুজের স্থানাঙ্ক দিন।",partitionNote:"ভাগের রং শুধু উত্তল বহুভুজে দেখানো হয়।",area:"ক্যালকুলেটরের প্রদর্শিত ফল",dimensions:"স্থানাঙ্কের বিস্তার",metres:"মি",keyHelp:"ঘোরানো ও জুমের জন্য Arrow keys; উচ্চতার জন্য plus/minus; রিসেটের জন্য Home।",on:"চালু",off:"বন্ধ"};
   let rotation = 35, zoom = 100, depth = 42, partitions = true;
   const shell = document.createElement("section");
   shell.className = "plot-3d-preview";
@@ -30,6 +30,8 @@ export function mountPlot3D(container, getPoints, getAreaText, getLanguage, form
   controls.className = "plot-3d-controls";
   const stage = document.createElement("div");
   stage.className = "plot-3d-stage";
+  stage.tabIndex = 0;
+  stage.setAttribute("role", "group");
   const status = document.createElement("p");
   status.className = "plot-3d-status";
   status.setAttribute("role", "status");
@@ -74,6 +76,21 @@ export function mountPlot3D(container, getPoints, getAreaText, getLanguage, form
     render();
   });
   controls.append(partitionLabel, reset);
+  stage.addEventListener("keydown", event => {
+    let handled = true;
+    if (event.key === "ArrowLeft") rotation = (rotation - 5 + 360) % 360;
+    else if (event.key === "ArrowRight") rotation = (rotation + 5) % 360;
+    else if (event.key === "ArrowUp") zoom = Math.min(140, zoom + 5);
+    else if (event.key === "ArrowDown") zoom = Math.max(70, zoom - 5);
+    else if (event.key === "+" || event.key === "=") depth = Math.min(80, depth + 2);
+    else if (event.key === "-") depth = Math.max(12, depth - 2);
+    else if (event.key === "Home") { rotation = 35; zoom = 100; depth = 42; partitions = true; partitionInput.checked = true; }
+    else handled = false;
+    if (!handled) return;
+    event.preventDefault();
+    for (const [key, item] of inputs) item.input.value = String(({rotation, zoom, depth})[key]);
+    render();
+  });
   shell.append(heading, hint, controls, stage, status);
   container.replaceChildren(shell);
 
@@ -81,6 +98,7 @@ export function mountPlot3D(container, getPoints, getAreaText, getLanguage, form
     const t = labels();
     heading.textContent = t.heading;
     hint.textContent = t.hint;
+    stage.setAttribute("aria-label", t.heading + ". " + t.keyHelp);
     inputs.get("rotation").text.textContent = t.rotation + ": " + rotation + "°";
     inputs.get("zoom").text.textContent = t.zoom + ": " + zoom + "%";
     inputs.get("depth").text.textContent = t.depth + ": " + depth + "%";
@@ -140,6 +158,7 @@ export function mountPlot3D(container, getPoints, getAreaText, getLanguage, form
     });
     const areaText = String(getAreaText() || "").trim();
     if (areaText && areaText !== "—") svg.append(svgNode("text",{x:300,y:28,"text-anchor":"middle",class:"plot-3d-area-label"},areaText));
+    svg.append(svgNode("text",{x:18,y:312,class:"plot-3d-dimension-label"},t.dimensions + ": " + safeNumber(spanX) + " × " + safeNumber(spanY) + " " + t.metres));
     stage.replaceChildren(svg);
     status.textContent = t.dimensions + ": " + safeNumber(spanX) + " × " + safeNumber(spanY) + " " + t.metres +
       (areaText && areaText !== "—" ? " · " + t.area + ": " + areaText : "");
