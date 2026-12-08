@@ -33,7 +33,8 @@ permissions:
 
 concurrency:
   group: github-pages
-  cancel-in-progress: true
+  # Queue new deploy requests instead of cancelling an active Pages deployment.
+  cancel-in-progress: false
 
 jobs:
   quality:
@@ -82,6 +83,10 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+      # The Pages artifact can take a short time to become visible to the deploy API.
+      # Avoid the transient 'Found 0 artifact(s)' failure after a successful upload.
+      - name: Wait for Pages artifact registration
+        run: sleep 20
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
