@@ -301,6 +301,52 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     await page.waitForFunction(() => document.querySelector("#workspace-favorite-count")?.textContent === "2");
     await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "2");
     await page.waitForFunction(() => document.querySelectorAll("#workspace-subdivision-list .workspace-subdivision-plan").length === 2);
+
+    const countsBeforeInjectedFailure = await page.evaluate(async () => {
+      const request = indexedDB.open("ban-ind-land-workspace", 3);
+      const db = await new Promise((resolve, reject) => { request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
+      const names = ["projects","history","favorites","landRecords","subdivisions"];
+      const counts = await Promise.all(names.map(name => new Promise((resolve, reject) => {
+        const get = db.transaction(name).objectStore(name).count();
+        get.onsuccess = () => resolve(get.result);
+        get.onerror = () => reject(get.error);
+      })));
+      db.close();
+      return counts;
+    });
+    await page.evaluate(() => {
+      const originalPut = IDBObjectStore.prototype.put;
+      let calls = 0;
+      IDBObjectStore.prototype.put = function (...args) {
+        calls += 1;
+        if (calls === 2) throw new Error("Injected restore write failure");
+        return originalPut.apply(this, args);
+      };
+      window.__restorePutOriginal = originalPut;
+    });
+    await page.locator("#workspace-message").evaluate(element => { element.textContent = "pending"; });
+    await page.locator("#workspace-import-json").setInputFiles({
+      name: "injected-atomic-restore-failure.json",
+      mimeType: "application/json",
+      buffer: await readFile(backupPath)
+    });
+    await page.waitForFunction(() => /Injected restore write failure/.test(document.querySelector("#workspace-message")?.textContent || ""));
+    const countsAfterInjectedFailure = await page.evaluate(async () => {
+      IDBObjectStore.prototype.put = window.__restorePutOriginal;
+      delete window.__restorePutOriginal;
+      const request = indexedDB.open("ban-ind-land-workspace", 3);
+      const db = await new Promise((resolve, reject) => { request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
+      const names = ["projects","history","favorites","landRecords","subdivisions"];
+      const counts = await Promise.all(names.map(name => new Promise((resolve, reject) => {
+        const get = db.transaction(name).objectStore(name).count();
+        get.onsuccess = () => resolve(get.result);
+        get.onerror = () => reject(get.error);
+      })));
+      db.close();
+      return counts;
+    });
+    assert.deepEqual(countsAfterInjectedFailure, countsBeforeInjectedFailure,
+      "an injected write failure must abort the whole restore without partially changing any workspace store");
     const mismatchedCutBackup=JSON.parse(JSON.stringify(backup));
     // This case targets only invalid subdivision geometry. Do not re-import
     // projects/history/land records, because restore intentionally merges them.
