@@ -160,6 +160,17 @@
           <button class="primary-button" id="workspace-restore-confirm" type="button">Restore these records</button>
         </div>
       </dialog>
+      <dialog id="workspace-recovery-key-dialog" aria-labelledby="workspace-recovery-key-title" aria-describedby="workspace-recovery-key-warning">
+        <h3 id="workspace-recovery-key-title">Save your recovery key</h3>
+        <p id="workspace-recovery-key-warning">This key is shown once. Store it separately from your backup. Anyone with this key and the backup can unlock your data. If you lose both the key and password, the backup cannot be recovered.</p>
+        <label for="workspace-recovery-key-value">Recovery key</label>
+        <textarea id="workspace-recovery-key-value" rows="3" readonly spellcheck="false"></textarea>
+        <p id="workspace-recovery-key-status" role="status" aria-live="polite"></p>
+        <div class="workspace-tools">
+          <button class="secondary-button" id="workspace-recovery-key-copy" type="button">Copy key</button>
+          <button class="primary-button" id="workspace-recovery-key-close" type="button">I have saved the key</button>
+        </div>
+      </dialog>
     </section>
 
     <section class="how-section">
