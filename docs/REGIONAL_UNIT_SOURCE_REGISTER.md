@@ -8,7 +8,7 @@
 
 - International units (m², ft², acre and hectare) remain the default and universal baseline.
 - The explicitly opt-in **Bangladesh conventional** profile uses published factors for Decimal/Shotok (435.6 sq ft), Katha (720 sq ft), Chotak (45 sq ft) and Bigha (14,400 sq ft = 20 Katha).
-- The other enabled regional profile is the explicitly opt-in **Assam, India** Bigha/Katha/Lessa profile. It follows the 2022 Assam Government AIRBMP project convention and is corroborated by the Government of India's 2025 Glossary of Revenue Terms for Assam. Users must still match their own deed/Jamabandi convention.
+- The other enabled regional profile is the explicitly opt-in **Assam, India** Bigha/Katha/Lessa profile. The 2022 Assam Government AIRBMP RPF records the Bigha and Katha square-foot values; the Government of India's 2025 Glossary of Revenue Terms for Assam directly records all three factors, including Lessa. Users must still match their own deed/Jamabandi convention.
 - Bangladesh Decimal/Shotok, Katha, Chotak and Bigha are enabled only through the opt-in BD-04/BD-05 profile. Kani, Gonda, Kora, Kranti and Til remain **not enabled** because source chains conflict or depend on locality.
 - Do not enable one universal Katha, Bigha, Kani, Gonda, Biswa, Kanal, Marla or similar factor for either country.
 - Treat Indian local units as state/district/revenue-settlement specific. National metadata and statistical manuals are useful inventories, not current universal legal conversion schedules.
@@ -68,8 +68,8 @@
 
 - **Publisher:** Government of Assam, Assam Integrated River Basin Management Program.
 - **Document:** [AIRBMP Resettlement Policy Framework (November 2022)](https://igr.assam.gov.in/sites/default/files/swf_utility_folder/departments/asdma_revenue_uneecopscloud_com_oid_70/menu/document/airbmp_rpf_0.pdf), printed page 28, section 7.2 Terms.
-- **Selected convention:** 1 Assam Bigha = 14,400 sq ft; 1 Katha = 2,880 sq ft; 1 Lessa = 144 sq ft; 1 Bigha = 5 Katha = 100 Lessa.
-- **Independent corroboration:** [Glossary of Revenue Terms — Assam](https://www.lbsnaa.gov.in/pdfs/1770357039_Glossary%20of%20Revenue%20Terms.pdf), Assam area entry 10.2 (printed page 28), gives the same 14,400 / 2,880 / 144 sq ft factors.
+- **RPF evidence:** Section 7.2 Terms (printed page 28) records 1 Bigha = 14,400 sq ft and 1 Katha = 2,880 sq ft; it does not independently state the Lessa factor.
+- **Independent corroboration:** [Glossary of Revenue Terms — Assam](https://www.lbsnaa.gov.in/pdfs/1770357039_Glossary%20of%20Revenue%20Terms.pdf), Assam area entry 10.2 (printed page 28), directly gives 14,400 sq ft/Bigha, 2,880 sq ft/Katha and 144 sq ft/Lessa. The selected 5 Katha = 1 Bigha and 20 Lessa = 1 Katha relationships follow arithmetically from these documented factors.
 - **Conflict disclosure:** The 2009 Assam MDDS metadata source below reports a materially different 2,880 sq ft Assam Bigha and 720 sq ft Katha while retaining 144 sq ft Lessa. Do not assume every Assam land record follows the selected AIRBMP/Glossary convention.
 - **Decision:** Runtime enables this convention only as an explicit “Assam, India (Assam only)” profile and displays a warning to verify the land record. It is not an Assam-wide legal guarantee.
 
