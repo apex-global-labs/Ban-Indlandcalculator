@@ -323,11 +323,25 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     });
     // The observer auto-confirms immediately; wait for the durable restore result,
     // not dialog visibility (the dialog may close before Playwright samples it).
-    await page.waitForFunction(() => document.querySelector("#workspace-project-count")?.textContent === "2");
+    await page.waitForFunction(() => document.querySelector("#workspace-project-count")?.textContent === "1");
     await page.waitForFunction(() => document.querySelector("#workspace-history-count")?.textContent === "1");
-    await page.waitForFunction(() => document.querySelector("#workspace-favorite-count")?.textContent === "2");
-    await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "2");
-    await page.waitForFunction(() => document.querySelectorAll("#workspace-subdivision-list .workspace-subdivision-plan").length === 2);
+    await page.waitForFunction(() => document.querySelector("#workspace-favorite-count")?.textContent === "1");
+    await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "1");
+    await page.waitForFunction(() => document.querySelectorAll("#workspace-subdivision-list .workspace-subdivision-plan").length === 1);
+
+    // Re-importing the exact same backup must be idempotent across all stores.
+    await page.locator("#workspace-message").evaluate(element => { element.textContent = "pending"; });
+    await page.locator("#workspace-import-json").setInputFiles({
+      name: "workspace-backup-repeat.json",
+      mimeType: "application/json",
+      buffer: await readFile(backupPath)
+    });
+    await page.waitForFunction(() => document.querySelector("#workspace-message")?.textContent !== "pending");
+    await page.waitForFunction(() => document.querySelector("#workspace-project-count")?.textContent === "1");
+    await page.waitForFunction(() => document.querySelector("#workspace-history-count")?.textContent === "1");
+    await page.waitForFunction(() => document.querySelector("#workspace-favorite-count")?.textContent === "1");
+    await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "1");
+    await page.waitForFunction(() => document.querySelectorAll("#workspace-subdivision-list .workspace-subdivision-plan").length === 1);
 
     const countsBeforeInjectedFailure = await page.evaluate(async () => {
       const request = indexedDB.open("ban-ind-land-workspace", 3);
@@ -352,10 +366,15 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
       window.__restorePutOriginal = originalPut;
     });
     await page.locator("#workspace-message").evaluate(element => { element.textContent = "pending"; });
+    const atomicFailureBackup = JSON.parse(JSON.stringify(backup));
+    atomicFailureBackup.projects[0].name += " atomic failure";
+    atomicFailureBackup.history[0].result += " atomic failure";
+    atomicFailureBackup.landRecords[0].name += " atomic failure";
+    atomicFailureBackup.subdivisions[0].name += " atomic failure";
     await page.locator("#workspace-import-json").setInputFiles({
       name: "injected-atomic-restore-failure.json",
       mimeType: "application/json",
-      buffer: await readFile(backupPath)
+      buffer: Buffer.from(JSON.stringify(atomicFailureBackup))
     });
     // The active preview observer confirms this modal; wait for the injected
     // transaction error instead of racing the short-lived dialog visibility.
@@ -392,7 +411,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
       buffer:Buffer.from(JSON.stringify(mismatchedCutBackup))
     });
     await page.waitForFunction(()=>document.querySelector("#workspace-message")?.textContent!=="pending");
-    assert.equal(await page.locator("#workspace-subdivision-list .workspace-subdivision-plan").count(),2,
+    assert.equal(await page.locator("#workspace-subdivision-list .workspace-subdivision-plan").count(),1,
       "a cut line that does not reproduce the saved child polygons must not be imported");
 
     await page.locator("#workspace-import-json").setInputFiles({
@@ -400,7 +419,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
       mimeType: "application/json",
       buffer: Buffer.from(JSON.stringify({ schemaVersion: 1, projects: [], history: [], favorites: [] }))
     });
-    await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "2",
+    await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "1",
       { timeout: 5000 });
     assert.match(await page.locator("#workspace-message").textContent(), /Restore|restored/i);
     await page.locator("#workspace-import-json").setInputFiles({
@@ -408,7 +427,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
       mimeType: "application/json",
       buffer: Buffer.from(JSON.stringify({schemaVersion:2,projects:[],history:[],favorites:[],landRecords:[]}))
     });
-    await page.waitForFunction(() => document.querySelectorAll("#workspace-subdivision-list .workspace-subdivision-plan").length === 2);
+    await page.waitForFunction(() => document.querySelectorAll("#workspace-subdivision-list .workspace-subdivision-plan").length === 1);
     assert.match(await page.locator("#workspace-message").textContent(), /Restore|restored/i);
 
     await page.locator("#workspace-land-count").evaluate(element => { element.textContent = "pending"; });
@@ -423,7 +442,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
         ]
       }))
     });
-    await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "2");
+    await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "1");
     assert.equal(await page.locator("#workspace-land-count").textContent(), "2",
       "malformed imported numeric types must be rejected without creating land records");
     await page.locator("#workspace-message").evaluate(element => { element.textContent = "pending"; });
@@ -438,7 +457,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
       }))
     });
     await page.waitForFunction(() => document.querySelector("#workspace-message")?.textContent !== "pending");
-    assert.equal(await page.locator("#workspace-subdivision-list .workspace-subdivision-plan").count(),2,
+    assert.equal(await page.locator("#workspace-subdivision-list .workspace-subdivision-plan").count(),1,
       "malformed subdivision trees must be rejected without damaging existing saved plans");
 
     await page.locator("#workspace-import-json").setInputFiles({
