@@ -14,7 +14,8 @@
 - **Calculator route coverage:** PASS — automated known-answer checks cover all 13 calculator experiences; bilingual input/result/reset/copy checks cover 26 Bengali/English calculator routes; Hindi SEO/formula/example/FAQ content is checked for all 13 tools.
 - **Workspace, reports and exports:** PASS — current main includes root-plan create/edit checks, multi-stage subdivision, report SVG/print checks, Hindi report checks, backup/restore schema checks and malformed-data rejection.
 - **2D/3D, PWA, privacy boundaries:** automated checks PASS in the current three-browser run.
-- **Manual/external acceptance:** NOT VERIFIED — current-build physical-device and assistive-technology session, independent security assessment, and qualified legal/privacy review have not been supplied as evidence.
+- **Physical-device manual acceptance:** USER-CONFIRMED PASS — the user confirms Android and iPhone testing of calculator input, result, reset, navigation and mobile layout. Device models, OS versions and browser versions were not recorded in this conversation.
+- **Remaining manual/external acceptance:** assistive-technology session, independent security assessment, and qualified legal/privacy review remain pending.
 - **Release disposition:** Automated Phase 2 gates PASS. The full human/external acceptance portion remains open; do not label the entire product professionally certified or fully release-accepted.
 
 ## 1. Calculator formula and assumption matrix
@@ -100,15 +101,15 @@ PR #78 is not a safe candidate to merge as-is:
 
 These are not failures of the automated calculation suite, but they prevent an unconditional “fully accepted” claim:
 
-1. **Physical device:** repeat the documented Android/iPhone checks against the current deployed SHA and record device, OS, browser, route and result.
-2. **Assistive technology:** current-build keyboard and screen-reader session (for example, the actual supported screen reader/device combination) must be recorded. Automated Playwright/Lighthouse is not a substitute.
-3. **Independent security review:** no independent penetration/security assessment evidence was found in this audit.
-4. **Qualified legal/privacy review:** regional land-unit disclaimers, data handling and jurisdiction language need qualified review; automated tests cannot certify legal compliance.
-5. **Google Search Console:** deliberately outside Phase 2 and remains paused by the user's direction. Sitemap processing and Google indexing are still pending; do not infer them from deployment smoke.
+1. **Assistive technology:** current-build keyboard and screen-reader session (for example, the actual supported screen reader/device combination) must be recorded. Automated Playwright/Lighthouse is not a substitute.
+2. **Independent security review:** no independent penetration/security assessment evidence was found in this audit.
+3. **Qualified legal/privacy review:** regional land-unit disclaimers, data handling and jurisdiction language need qualified review; automated tests cannot certify legal compliance.
+4. **Google Search Console:** deliberately outside Phase 2 and remains paused by the user's direction. Sitemap processing is still pending; the homepage is now confirmed indexed, but do not infer that the remaining URLs are indexed.
 
 ## Phase 2 disposition
 
 **Automated product, calculation, functional and cross-browser gates: PASS.**  
-**Full manual/external acceptance: PENDING.**
+**Android/iPhone manual device checks: USER-CONFIRMED PASS.**  
+**Remaining assistive-technology, independent security and qualified legal/privacy acceptance: PENDING.**
 
 No production code change, merge or deployment was made as part of this audit. Any subsequent correction must be made on a branch, tested against the same exact head, and presented for approval before merge.
