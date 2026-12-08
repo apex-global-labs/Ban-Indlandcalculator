@@ -443,7 +443,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
       }))
     });
     await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "1");
-    assert.equal(await page.locator("#workspace-land-count").textContent(), "2",
+    assert.equal(await page.locator("#workspace-land-count").textContent(), "1",
       "malformed imported numeric types must be rejected without creating land records");
     await page.locator("#workspace-message").evaluate(element => { element.textContent = "pending"; });
     await page.locator("#workspace-import-json").setInputFiles({
