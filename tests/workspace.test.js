@@ -93,7 +93,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     assert.equal(await page.locator(".plot-3d-control input").nth(0).inputValue(), "35",
       "Home must restore the default 3D view");
     assert.match(await plot3dStage.getAttribute("aria-label"), /Arrow keys/);
-    assert.match(await plot3dStage.locator(".plot-3d-dimension-label").textContent(), /\d.*×.*\d.*m/);
+    assert.match(await plot3dStage.locator(".plot-3d-dimension-label").textContent(), /\d.*×.*\d.*(?:m|মি|मीटर)/i);
     await page.locator("#workspace-subdivision-create-plan").click();
     await page.waitForFunction(() => document.querySelectorAll("#workspace-subdivision-list .workspace-subdivision-plan .workspace-subdivision-plot").length === 1);
     assert.equal(await page.locator("#workspace-subdivision-update-plot").isEnabled(),true,
