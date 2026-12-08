@@ -372,39 +372,87 @@ async function restoreJson(file) {
     throw new Error(tr("Backup-এ অনুমোদিত সীমার চেয়ে বেশি রেকর্ড আছে।","The backup contains more records than this workspace accepts."));
   }
 
-  // Prepare and validate every accepted record before opening a write transaction.
-  // Existing workspace data remains untouched if parsing or preflight fails.
+  // Read current records before preparing the import. Semantic fingerprints prevent
+  // repeated imports from duplicating records even though imported records get new IDs.
+  const [existingProjects, existingHistory, existingFavorites, existingLandRecords, existingSubdivisions] = await Promise.all([
+    getAll("projects"), getAll("history"), getAll("favorites"), getAll("landRecords"), getAll("subdivisions")
+  ]);
+  const canonical = value => {
+    if (Array.isArray(value)) return value.map(canonical);
+    if (plainObject(value)) return Object.fromEntries(Object.keys(value).sort()
+      .filter(key => !["id", "createdAt", "updatedAt"].includes(key))
+      .map(key => [key, canonical(value[key])]));
+    return value;
+  };
+  const fingerprint = value => JSON.stringify(canonical(value));
+  const projectKey = record => fingerprint({
+    tool: record.tool, name: safeText(record.name, 120).trim(),
+    title: safeText(record.title, 120).trim(), inputs: record.inputs, result: record.result
+  });
+  const historyKey = record => fingerprint({
+    tool: record.tool, title: safeText(record.title, 120).trim(),
+    name: safeText(record.name, 120).trim(), inputs: record.inputs, result: record.result
+  });
+  const landKey = record => fingerprint({
+    name: record.name, location: record.location, areaM2: record.areaM2,
+    shareNumerator: record.shareNumerator, shareDenominator: record.shareDenominator, notes: record.notes
+  });
   const idMap = new Map();
-  const projects = [];
-  const history = [];
-  const favorites = [];
-  const landRecords = [];
-  const subdivisions = [];
+  const projects = [], history = [], favorites = [], landRecords = [], subdivisions = [];
+  const duplicate = { projects: 0, history: 0, favorites: 0, landRecords: 0, subdivisions: 0 };
+  const projectSeen = new Map(existingProjects.map(record => [projectKey(record), record]));
+  const historySeen = new Set(existingHistory.map(historyKey));
+  const favoriteSeen = new Set(existingFavorites.map(record => record.projectId));
+  const landSeen = new Set(existingLandRecords.map(landKey));
+  const subdivisionSeen = new Set(existingSubdivisions.map(fingerprint));
 
   for (const source of parsed.projects) {
     if (!plainObject(source) || !ALLOWED_TOOLS.has(source.tool) || !plainObject(source.inputs)) continue;
     const record = makeRecord(source, safeText(source.name, 120));
     record.createdAt = boundedTimestamp(source.createdAt);
     record.updatedAt = Date.now();
-    projects.push(record);
-    if (typeof source.id === "string" && source.id) idMap.set(source.id, record.id);
+    const key = projectKey(record);
+    const match = projectSeen.get(key);
+    if (match) {
+      duplicate.projects++;
+      if (typeof source.id === "string" && source.id) idMap.set(source.id, match.id);
+    } else {
+      projects.push(record);
+      projectSeen.set(key, record);
+      if (typeof source.id === "string" && source.id) idMap.set(source.id, record.id);
+    }
   }
   for (const source of parsed.history) {
     if (!plainObject(source) || !ALLOWED_TOOLS.has(source.tool) || !plainObject(source.inputs)) continue;
     const record = makeRecord(source, safeText(source.title, 120));
     record.createdAt = boundedTimestamp(source.createdAt);
-    history.push(record);
+    const key = historyKey(record);
+    if (historySeen.has(key)) duplicate.history++;
+    else { history.push(record); historySeen.add(key); }
   }
   for (const source of parsed.favorites) {
     const mapped = plainObject(source) ? idMap.get(source.projectId) : null;
-    if (mapped) favorites.push({ id: mapped, projectId: mapped, createdAt: Date.now() });
+    if (!mapped) continue;
+    if (favoriteSeen.has(mapped)) duplicate.favorites++;
+    else {
+      favorites.push({ id: mapped, projectId: mapped, createdAt: Date.now() });
+      favoriteSeen.add(mapped);
+    }
   }
   for (const source of parsed.landRecords || []) {
     if (!plainObject(source)) continue;
-    try { landRecords.push(makeLandRecord(source)); } catch { /* Skip malformed optional records, as before. */ }
+    try {
+      const record = makeLandRecord(source), key = landKey(record);
+      if (landSeen.has(key)) duplicate.landRecords++;
+      else { landRecords.push(record); landSeen.add(key); }
+    } catch { /* Skip malformed optional records, as before. */ }
   }
   for (const source of parsed.subdivisions || []) {
-    try { subdivisions.push(validateSubdivisionPlan(source, true)); } catch { /* Skip malformed optional plans, as before. */ }
+    try {
+      const record = validateSubdivisionPlan(source, true), key = fingerprint(source);
+      if (subdivisionSeen.has(key)) duplicate.subdivisions++;
+      else { subdivisions.push(record); subdivisionSeen.add(key); }
+    } catch { /* Skip malformed optional plans, as before. */ }
   }
 
   const accepted = {
@@ -420,7 +468,8 @@ async function restoreJson(file) {
   };
   const totalAccepted = Object.values(accepted).reduce((sum, count) => sum + count, 0);
   const totalSkipped = Object.values(skipped).reduce((sum, count) => sum + count, 0);
-  const previewText = `Backup preview: ${totalAccepted} records will be added — Projects: ${accepted.projects}, History: ${accepted.history}, Favorites: ${accepted.favorites}, Land records: ${accepted.landRecords}, Subdivision plans: ${accepted.subdivisions}. Invalid or unsupported records skipped: ${totalSkipped}.`;
+  const totalDuplicates = Object.values(duplicate).reduce((sum, count) => sum + count, 0);
+  const previewText = `Backup preview: ${totalAccepted} new records will be added — Projects: ${accepted.projects}, History: ${accepted.history}, Favorites: ${accepted.favorites}, Land records: ${accepted.landRecords}, Subdivision plans: ${accepted.subdivisions}. Duplicates skipped: ${totalDuplicates} (Projects: ${duplicate.projects}, History: ${duplicate.history}, Favorites: ${duplicate.favorites}, Land records: ${duplicate.landRecords}, Subdivision plans: ${duplicate.subdivisions}). Invalid or unsupported records skipped: ${totalSkipped - totalDuplicates}.`;
   const previewWarning = tr(
     "বর্তমান রেকর্ড মুছে ফেলা হবে না। Restore নিশ্চিত করলে Backup-এর গ্রহণযোগ্য রেকর্ডগুলো এই ব্রাউজারে যোগ হবে।",
     "Existing records will not be deleted. Confirming restore adds the accepted backup records to this browser."
