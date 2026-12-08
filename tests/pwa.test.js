@@ -19,6 +19,9 @@ test("PWA manifest and service worker install, cache routes and serve offline pa
   const updatedWorkerSource = productionWorkerSource;
   assert.match(workerSource, /cache\.addAll\(SHELL/);
   assert.match(workerSource, /src\/workspace-loader\.js/, "the lazy loader must be available offline");
+  for (const asset of ["src/geo-tools.js", "src/geo.js", "src/geolocation.js"]) {
+    assert.ok(workerSource.includes(asset), asset + " must be precached for offline GIS tools");
+  }
   assert.match(workerSource, /request\.mode === "navigate"/);
   assert.match(workerSource, /offline\.html/);
 
@@ -74,6 +77,11 @@ test("PWA manifest and service worker install, cache routes and serve offline pa
     assert.ok(!cacheKeys.includes("ban-ind-land-shell-v6"), "the v6 worker must remain waiting until an explicit user update");
     const hasOfflineFallback = await page.evaluate(async () => Boolean(await caches.match(new URL("offline.html", location.href).href)));
     assert.equal(hasOfflineFallback, true);
+    const gisAssetsCached = await page.evaluate(async () =>
+      Promise.all(["src/geo-tools.js", "src/geo.js", "src/geolocation.js"].map(async path =>
+        Boolean(await caches.match(new URL(path, location.href).href))))
+    );
+    assert.deepEqual(gisAssetsCached, [true, true, true], "GIS and GPS modules must be available offline after install");
 
     await context.setOffline(true);
     await page.goto(new URL("hi/calculators/rect-perimeter.html", baseUrl).href);
