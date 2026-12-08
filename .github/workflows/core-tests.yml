@@ -5,6 +5,7 @@ on:
     branches:
       - feat/core-calculator-rebuild
       - main
+      - feat/phase-4-*
   pull_request:
     branches:
       - main
