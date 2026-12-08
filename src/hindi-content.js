@@ -140,7 +140,7 @@ export const HINDI_WORKSPACE = {
   "Set a backup password of at least 12 characters. It will not be stored.": "कम से कम 12 अक्षरों का बैकअप पासवर्ड बनाएँ। इसे कहीं सहेजा नहीं जाएगा।",
   "Enter the same password again.": "वही पासवर्ड दोबारा दर्ज करें।",
   "The passwords do not match.": "दोनों पासवर्ड मेल नहीं खाते।",
-  "Your recovery key (store it separately in a safe place):\\n\\n": "आपकी रिकवरी कुंजी (इसे अलग और सुरक्षित स्थान पर रखें):\n\n",
+  "Your recovery key (store it separately in a safe place):": "आपकी रिकवरी कुंजी (इसे अलग और सुरक्षित स्थान पर रखें):",
   "If you lose this key and forget the password, the backup cannot be unlocked. Do not share the recovery key.": "यदि यह कुंजी खो जाए और पासवर्ड भूल जाएँ, तो बैकअप नहीं खुलेगा। रिकवरी कुंजी किसी के साथ साझा न करें।",
   "Encrypted Backup তৈরি হয়েছে। Recovery Key আলাদা করে সংরক্ষণ করুন।": "एन्क्रिप्टेड बैकअप बन गया है। रिकवरी कुंजी अलग से सुरक्षित रखें।",
   "Encrypted backup created. Store the recovery key separately.": "एन्क्रिप्टेड बैकअप बन गया है। रिकवरी कुंजी अलग से सुरक्षित रखें।",
