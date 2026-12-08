@@ -78,3 +78,32 @@ test("every allowlisted route maps to an existing HTML file in the repository", 
     try { await access(resolve(root, relativeFile)); } catch { assert.fail(`Missing sitemap route file: ${relativeFile}`); }
   }
 });
+
+
+test("robots.txt allows crawling and advertises the exact project sitemap", async () => {
+  const robots = await readFile(new URL("../robots.txt", import.meta.url), "utf8");
+  assert.match(robots, /^User-agent:\s*\*\s*$/m);
+  assert.match(robots, /^Allow:\s*\/\s*$/m);
+  assert.equal(
+    robots.match(/^Sitemap:\s*(\S+)\s*$/m)?.[1],
+    validBase + "sitemap.xml"
+  );
+});
+
+test("each localized homepage links directly to all 13 calculator landing pages", async () => {
+  const calculatorRoutes = INDEXABLE_ROUTES.filter(route => route.startsWith("calculators/"));
+  assert.equal(calculatorRoutes.length, 13);
+  for (const [homepage, directory] of [
+    ["index.html", ""],
+    ["en/index.html", "en/"],
+    ["hi/index.html", "hi/"]
+  ]) {
+    const html = await readFile(new URL("../" + homepage, import.meta.url), "utf8");
+    for (const route of calculatorRoutes) {
+      assert.ok(
+        html.includes('href="./' + route + '"'),
+        homepage + " must link to " + directory + route
+      );
+    }
+  }
+});
