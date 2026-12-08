@@ -69,6 +69,7 @@ function seoHeadLinks(route, baseUrl) {
   return tags.join("\n  ");
 }
 
+// Reuse the existing build pipeline to expose the four public authority guides from every indexable page.
 function authorityGuideNav(route) {
   const segments = route.split("/").filter(Boolean);
   const parentDepth = route.endsWith("/") ? segments.length : Math.max(0, segments.length - 1);
