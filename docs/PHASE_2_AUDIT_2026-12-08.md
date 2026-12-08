@@ -112,8 +112,15 @@ These are not failures of the automated calculation suite, but they prevent an u
 
 ## Phase 2 disposition
 
-**Automated product, calculation, functional and cross-browser gates: PASS.**  
-**Android/iPhone manual device checks: USER-CONFIRMED PASS.**  
-**Remaining screen-reader, dependency/workflow security, independent security and qualified legal/privacy acceptance: PENDING.**
+**PHASE 2 INTERNAL AUDIT SCOPE: COMPLETE — WITH EXPLICIT LIMITATIONS.** The work that can be verified from repository source, automated CI evidence and the user's reported general-device checks has been recorded and classified below. The outstanding items are external/human acceptance follow-ups, not silently waived or represented as passed.
+
+- **Automated product, calculation, functional and cross-browser gates: PASS.**
+- **Android/iPhone general manual device checks: USER-CONFIRMED PASS.**
+- **Accessibility source review and privacy notice/source consistency review: INTERNAL PASS WITH LIMITATIONS.**
+- **Security-oriented source review: PRELIMINARY PASS ONLY; NOT A PENETRATION TEST.**
+- **Actual TalkBack/VoiceOver screen-reader session, dependency vulnerability scan, GitHub Actions security configuration review, independent security assessment and qualified legal/privacy review: PENDING.**
+- **Google Search Console sitemap processing: TRACKED SEPARATELY; NOT A PHASE 2 ACCEPTANCE GATE.**
+
+This means the Phase 2 audit/reporting work is complete to the evidence available; it does **not** mean every external certification or assistive-technology gate has passed.
 
 No production code change, merge or deployment was made as part of this audit. Any subsequent correction must be made on a branch, tested against the same exact head, and presented for approval before merge.
