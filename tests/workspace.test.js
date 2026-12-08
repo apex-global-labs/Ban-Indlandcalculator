@@ -277,6 +277,10 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     assert.equal(backup.history.length, 1);
     assert.equal(backup.favorites.length, 1);
 
+    await page.evaluate(() => {
+      window.__backupRecoveryNotice = "";
+      window.alert = message => { window.__backupRecoveryNotice = String(message); };
+    });
     const encryptedDownloadPromise = page.waitForEvent("download");
     await page.locator("#workspace-export-encrypted").click();
     const encryptedDownload = await encryptedDownloadPromise;
@@ -286,7 +290,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     assert.equal(encryptedEnvelope.format, "ban-ind-land-encrypted-backup");
     assert.equal(encryptedEnvelope.cipher, "AES-256-GCM");
     assert.ok(!JSON.stringify(encryptedEnvelope).includes("North Field Updated"));
-    const recoveryNotice = dialogMessages.findLast(item => item.type === "alert")?.message || "";
+    const recoveryNotice = await page.evaluate(() => window.__backupRecoveryNotice || "");
     const recoveryKey = recoveryNotice.match(/[A-Za-z0-9_-]{43}/)?.[0];
     assert.ok(recoveryKey, "encrypted export must present a 256-bit recovery key once");
 
