@@ -62,14 +62,16 @@ These figures are a proposed allocation, not purchases, invoices or permission t
 - Work is isolated on feat/seo-landing-pages-phase-2 and tracked by draft PR #98.
 - All 39 calculator pages have localized meta descriptions updated on the branch (the first 10 pages were updated in the initial commits; the remaining 29 were updated in a single tree commit).
 - A regression test was added to check all 39 localized calculator pages for language/tool mapping, one H1, title/description presence and visible formula, worked-example and FAQ sections.
-- Existing formula, example and FAQ sections were reused; calculation logic was not changed.
-- The branch is not merged and has not been deployed. Four new Bengali authority guides are being added as public routes, expanding the sitemap from 50 to 54 URLs.
-- Exact-head Core CI and Lighthouse checks are required before considering the implementation release-ready.
+- The full 39-page editorial review is recorded in [SEO_EDITORIAL_AUDIT_2026-12-08.md](SEO_EDITORIAL_AUDIT_2026-12-08.md). It cross-checks formulas/examples against the existing calculation functions and checks Bengali, English and generated Hindi content.
+- Corrected material copy mismatches: regional Area Converter profile claims and the English Polygon Area 3–12 vertex range. Visible Ministry of Land, Bangladesh Bank and Assam glossary source links are included on the converter pages.
+- Four public Bengali authority guides are created: Bangladesh units, Assam units, coordinate/polygon measurement and land measurement checklist. The build copies them, links them from all allowlisted page footers, and includes them in the existing sitemap allowlist.
+- The original 50-route allowlist is now 54 (50 existing routes + 4 guide routes). The branch is not merged and has not been deployed.
+- Exact-head Core CI, browser regression, Lighthouse and post-deployment 54-route live smoke checks are required before release completion.
 
 ### Remaining acceptance criteria
-- Review titles and descriptions for uniqueness, natural language, search intent and snippet fit.
-- Editorially validate formula explanations, examples, FAQs, assumptions and limitations against the existing calculation implementation.
-- Check internal links and related-tool links across all 39 calculator routes and add footer navigation to four public authority guides.
+- Confirm the unique title/description and content-integrity tests pass across the 54-route allowlist.
+- Confirm the semantic editorial checks and guide navigation/source tests pass on the exact final head.
+- Check internal links and related-tool links across all 39 calculator routes and the four public authority guides.
 - Verify rendered metadata, structured data, canonical/hreflang and sitemap in the built output.
 - Pass exact-head CI, browser regression and Lighthouse; then merge and verify the resulting production deployment and live routes.
 - Check Google Search Console separately when its property/data is available; do not equate Lighthouse or HTTP 200 with indexing.
