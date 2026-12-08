@@ -401,15 +401,23 @@ async function showRecoveryKeyDialog(recoveryKey) {
 }
 
 async function exportEncryptedJson() {
-  const password = window.prompt(tr("Encrypted Backup-এর জন্য কমপক্ষে ১২ অক্ষরের একটি পাসওয়ার্ড দিন। এটি কোথাও সংরক্ষণ করা হবে না।","Set a backup password of at least 12 characters. It will not be stored."));
+  let password = window.prompt(tr("Encrypted Backup-এর জন্য কমপক্ষে ১২ অক্ষরের একটি পাসওয়ার্ড দিন। এটি কোথাও সংরক্ষণ করা হবে না।","Set a backup password of at least 12 characters. It will not be stored."));
   if (password === null) return;
-  const confirmation = window.prompt(tr("একই পাসওয়ার্ড আবার লিখুন।","Enter the same password again."));
-  if (confirmation === null) return;
-  if (password !== confirmation) throw new Error(tr("দুইবার দেওয়া পাসওয়ার্ড মেলেনি।","The passwords do not match."));
-  const { envelope, recoveryKey } = await encryptBackup(await createBackupSnapshot(), password);
-  downloadFile("ban-ind-land-workspace-encrypted-backup.json", JSON.stringify(envelope, null, 2), "application/json");
-  await showRecoveryKeyDialog(recoveryKey);
-  setStatus(tr("Encrypted Backup তৈরি হয়েছে। Recovery Key আলাদা করে সংরক্ষণ করুন।","Encrypted backup created. Store the recovery key separately."));
+  let confirmation = window.prompt(tr("একই পাসওয়ার্ড আবার লিখুন।","Enter the same password again."));
+  if (confirmation === null) { password = ""; return; }
+  try {
+    if (password !== confirmation) throw new Error(tr("দুইবার দেওয়া পাসওয়ার্ড মেলেনি।","The passwords do not match."));
+    const snapshot = await createBackupSnapshot();
+    const { envelope, recoveryKey } = await encryptBackup(snapshot, password);
+    password = "";
+    confirmation = "";
+    downloadFile("ban-ind-land-workspace-encrypted-backup.json", JSON.stringify(envelope, null, 2), "application/json");
+    await showRecoveryKeyDialog(recoveryKey);
+    setStatus(tr("Encrypted Backup তৈরি হয়েছে। Recovery Key আলাদা করে সংরক্ষণ করুন।","Encrypted backup created. Store the recovery key separately."));
+  } finally {
+    password = "";
+    confirmation = "";
+  }
 }
 
 function showRestorePreview(summary) {
