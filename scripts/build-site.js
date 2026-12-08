@@ -64,6 +64,7 @@ function seoHeadLinks(route, baseUrl) {
     tags.push(`<link rel="alternate" hreflang="bn" href="${publicUrl(pair.bn, baseUrl)}">`);
     tags.push(`<link rel="alternate" hreflang="en" href="${publicUrl(pair.en, baseUrl)}">`);
     tags.push(`<link rel="alternate" hreflang="hi" href="${publicUrl(pair.hi, baseUrl)}">`);
+    tags.push(`<link rel="alternate" hreflang="x-default" href="${publicUrl(pair.en, baseUrl)}">`);
   }
   return tags.join("\n  ");
 }
