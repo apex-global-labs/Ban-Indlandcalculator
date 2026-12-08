@@ -60,6 +60,10 @@ async function recoveryWrappingKey(recoveryBytes, salt) {
 }
 
 function validateEnvelope(envelope) {
+  let envelopeSize;
+  try { envelopeSize = encoder.encode(JSON.stringify(envelope)).length; }
+  catch { throw new Error("Encrypted backup is invalid or unsupported."); }
+  if (envelopeSize > MAX_ENVELOPE_BYTES) throw new Error("Encrypted backup is too large.");
   if (!envelope || typeof envelope !== "object" || Array.isArray(envelope) ||
       envelope.format !== FORMAT || envelope.version !== VERSION ||
       envelope.cipher !== "AES-256-GCM" || envelope.kdf?.password !== "PBKDF2-SHA-256" ||
@@ -118,7 +122,7 @@ export async function encryptBackup(backup, password) {
     name: "AES-GCM", iv: recoveryIv, additionalData: additionalData("recovery-wrap"), tagLength: 128
   });
 
-  return {
+  const result = {
     recoveryKey: bytesToBase64(recoveryBytes).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, ""),
     envelope: {
       format: FORMAT,
@@ -131,6 +135,9 @@ export async function encryptBackup(backup, password) {
       recoveryWrap: { salt: bytesToBase64(recoverySalt), iv: bytesToBase64(recoveryIv), wrappedKey: bytesToBase64(new Uint8Array(recoveryWrapped)) }
     }
   };
+  dekBytes.fill(0);
+  recoveryBytes.fill(0);
+  return result;
 }
 
 export async function decryptBackup(envelope, credential, method = "password") {
