@@ -15,7 +15,7 @@ function routeFile(route) {
 function textForId(html, id) {
   const escaped = id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const match = html.match(new RegExp('<([a-z][a-z0-9]*)\\b[^>]*\\bid="' + escaped + '"[^>]*>([\\s\\S]*?)</\\1>', "i"));
-  return match?.[2]?.replace(/<[^>]+>/g, " ").replace(/\\s+/g, " ").trim() ?? "";
+  return match?.[2]?.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() ?? "";
 }
 
 test("all 39 localized calculator landing pages have complete, substantive on-page SEO sections", async () => {
@@ -28,7 +28,7 @@ test("all 39 localized calculator landing pages have complete, substantive on-pa
       assert.match(html, new RegExp('<html\\s+lang="' + language + '"'), file + " must declare its page language");
       assert.match(html, new RegExp('data-tool="' + pair.tool + '"'), file + " must map to the correct calculator");
 
-      const title = html.match(/<title>([\\s\\S]*?)<\\/title>/i)?.[1]?.trim() ?? "";
+      const title = html.match(/<title>([\\s\\S]*?)<\/title>/i)?.[1]?.trim() ?? "";
       const description = html.match(/<meta[^>]+name="description"[^>]+content="([^"]*)"/i)?.[1]?.trim() ?? "";
       assert.ok(title.length >= 20 && title.length <= 70, file + " title must be useful and concise");
       assert.ok(description.length >= 100 && description.length <= 170, file + " meta description must be substantive and snippet-sized");
@@ -37,7 +37,7 @@ test("all 39 localized calculator landing pages have complete, substantive on-pa
         assert.ok(textForId(html, id).length >= 12, file + " must contain meaningful visible content in #" + id);
       }
 
-      assert.equal((html.match(/<h1\\b/gi) ?? []).length, 1, file + " must contain exactly one primary heading");
+      assert.equal((html.match(/<h1\b/gi) ?? []).length, 1, file + " must contain exactly one primary heading");
       checked++;
     }
   }
