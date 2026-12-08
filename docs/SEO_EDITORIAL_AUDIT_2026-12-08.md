@@ -60,8 +60,8 @@ Runtime profile: `assam-india`.
 - 1 Bigha = 14,400 sq ft = 5 Katha = 100 Lessa.
 
 Sources:
-- [Government of India / LBSNAA — Glossary of Revenue Terms, Assam, Area entry 10.2](https://www.lbsnaa.gov.in/pdfs/1770357039_Glossary%20of%20Revenue%20Terms.pdf#page=44)
-- [Government of Assam — AIRBMP Resettlement Policy Framework (2022)](https://igr.assam.gov.in/sites/default/files/swf_utility_folder/departments/asdma_revenue_uneecopscloud_com_oid_70/menu/document/airbmp_rpf_0.pdf)
+- [Government of India / LBSNAA — Glossary of Revenue Terms, Assam, Area entry 10.2 (printed page 28)](https://www.lbsnaa.gov.in/pdfs/1770357039_Glossary%20of%20Revenue%20Terms.pdf#page=44) directly lists 14,400 sq ft/Bigha, 2,880 sq ft/Katha and 144 sq ft/Lessa.
+- [Government of Assam — AIRBMP Resettlement Policy Framework (2022), section 7.2 (printed page 28)](https://igr.assam.gov.in/sites/default/files/swf_utility_folder/departments/asdma_revenue_uneecopscloud_com_oid_70/menu/document/airbmp_rpf_0.pdf) corroborates the Bigha and Katha square-foot values; it does not independently list the Lessa factor.
 
 Caveat: Older government metadata reports a conflicting Assam Bigha factor. The runtime profile is explicitly labelled Assam-only and users are told to verify the Bigha-Katha-Lessa basis against their deed/Jamabandi/local record.
 
