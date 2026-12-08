@@ -69,8 +69,11 @@ test("regional converter copy matches enabled jurisdiction profiles and sourced 
       assert.match(answer, /144/);
     }
     assert.match(bn, /minland\.gov\.bd/);
+    assert.match(bn, /lbsnaa\.gov\.in/);
     assert.match(en, /minland\.gov\.bd/);
+    assert.match(en, /lbsnaa\.gov\.in/);
     assert.match(hi, /minland\.gov\.bd/);
+    assert.match(hi, /lbsnaa\.gov\.in/);
   } finally { await rm(outputDir, { recursive: true, force: true }); }
 });
 
