@@ -156,7 +156,7 @@ Phase 4 is not limited to JSON backup/restore. It includes four workstreams:
 - Confirm calculation, GIS, partition and 3D regression suites.
 - Only report PASS with exact-head workflow evidence or explicitly labelled user-confirmed outcomes.
 
-**Evidence ledger:** `docs/P4_7_FINAL_QA_EVIDENCE.md` records verified run IDs, exact commits, current pending gates and the honest completion rule. Integrated candidate PR #96 is awaiting fresh exact-head CI/audit/Lighthouse.
+**Evidence ledger:** `docs/P4_7_FINAL_QA_EVIDENCE.md` records verified run IDs, exact commits, current pending gates and the honest completion rule. Integrated candidate PR #96 latest head `e588c403ede6437565fa5b167e83f27de0d8c3ec`: exact-head dependency audit PASS (run `48081466829`); Core browser matrix/build run `48081466815` and Lighthouse run `48081466847` are in progress.
 
 ## 5. Global acceptance criteria
 
