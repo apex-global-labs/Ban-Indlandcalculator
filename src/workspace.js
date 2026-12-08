@@ -327,6 +327,38 @@ async function exportJson() {
   setStatus(tr("JSON Backup ডাউনলোড হয়েছে। নিরাপদ স্থানে রাখুন।","JSON backup downloaded. Keep it somewhere safe."));
 }
 
+function showRestorePreview(summary) {
+  const dialog = byId("workspace-restore-preview");
+  const summaryNode = byId("workspace-restore-preview-summary");
+  const warningNode = byId("workspace-restore-preview-warning");
+  if (!dialog || typeof dialog.showModal !== "function") {
+    return Promise.resolve(window.confirm(summary.text + "\n\n" + summary.warning));
+  }
+  summaryNode.textContent = summary.text;
+  warningNode.textContent = summary.warning;
+  return new Promise(resolve => {
+    const confirmButton = byId("workspace-restore-confirm");
+    const cancelButton = byId("workspace-restore-cancel");
+    let settled = false;
+    const finish = accepted => {
+      if (settled) return;
+      settled = true;
+      confirmButton.removeEventListener("click", onConfirm);
+      cancelButton.removeEventListener("click", onCancel);
+      dialog.removeEventListener("cancel", onDialogCancel);
+      if (dialog.open) dialog.close();
+      resolve(accepted);
+    };
+    const onConfirm = () => finish(true);
+    const onCancel = () => finish(false);
+    const onDialogCancel = event => { event.preventDefault(); finish(false); };
+    confirmButton.addEventListener("click", onConfirm);
+    cancelButton.addEventListener("click", onCancel);
+    dialog.addEventListener("cancel", onDialogCancel);
+    dialog.showModal();
+  });
+}
+
 async function restoreJson(file) {
   if (file.size > 5 * 1024 * 1024) throw new Error(tr("Backup ফাইল ৫ MB-এর বেশি হতে পারবে না।","Backup file must be 5 MB or smaller."));
   const parsed = JSON.parse(await file.text());
@@ -372,6 +404,30 @@ async function restoreJson(file) {
     try { subdivisions.push(validateSubdivisionPlan(source, true)); } catch { /* Skip malformed optional plans, as before. */ }
   }
 
+  const accepted = {
+    projects: projects.length, history: history.length, favorites: favorites.length,
+    landRecords: landRecords.length, subdivisions: subdivisions.length
+  };
+  const skipped = {
+    projects: parsed.projects.length - projects.length,
+    history: parsed.history.length - history.length,
+    favorites: parsed.favorites.length - favorites.length,
+    landRecords: (parsed.landRecords || []).length - landRecords.length,
+    subdivisions: (parsed.subdivisions || []).length - subdivisions.length
+  };
+  const totalAccepted = Object.values(accepted).reduce((sum, count) => sum + count, 0);
+  const totalSkipped = Object.values(skipped).reduce((sum, count) => sum + count, 0);
+  const previewText = `Backup preview: ${totalAccepted} records will be added — Projects: ${accepted.projects}, History: ${accepted.history}, Favorites: ${accepted.favorites}, Land records: ${accepted.landRecords}, Subdivision plans: ${accepted.subdivisions}. Invalid or unsupported records skipped: ${totalSkipped}.`;
+  const previewWarning = tr(
+    "বর্তমান রেকর্ড মুছে ফেলা হবে না। Restore নিশ্চিত করলে Backup-এর গ্রহণযোগ্য রেকর্ডগুলো এই ব্রাউজারে যোগ হবে।",
+    "Existing records will not be deleted. Confirming restore adds the accepted backup records to this browser."
+  );
+  const confirmed = await showRestorePreview({ text: previewText, warning: previewWarning });
+  if (!confirmed) {
+    setStatus(tr("Restore বাতিল করা হয়েছে। কোনো রেকর্ড পরিবর্তন হয়নি.","Restore cancelled. No records were changed."));
+    return false;
+  }
+
   const db = await openDatabase();
   await new Promise((resolve, reject) => {
     const storeNames = ["projects", "history", "favorites", "landRecords", "subdivisions"];
@@ -395,6 +451,7 @@ async function restoreJson(file) {
   await renderDashboard();
   await renderSubdivisions();
   setStatus(parsed.schemaVersion === 1 ? tr("পুরোনো JSON Backup সফলভাবে Restore হয়েছে।","Legacy JSON backup restored successfully.") : tr("Backup এই ব্রাউজারে Restore হয়েছে। আগের রেকর্ড রাখা হয়েছে।","Backup restored into this browser. Existing records were kept."));
+  return true;
 }
 
 async function enableWorkspace() {
