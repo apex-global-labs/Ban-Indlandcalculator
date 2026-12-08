@@ -22,7 +22,7 @@
   <link rel="preload" as="style" media="(max-width: 700px)" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=optional"></noscript>
   <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./src/app.js"></script>
+  <script type="module" src="./src/app.js"></script>\n  <script type="module" src="./src/geo-tools.js"></script>
   <script type="module" src="./src/workspace-loader.js"></script>
   <script type="module" src="./src/pwa.js"></script>
   <script type="application/ld+json">
@@ -99,6 +99,45 @@
         <strong id="result-value">—</strong>
         <span id="result-detail" class="result-detail" data-i18n="resultHint">তথ্য দিয়ে হিসাব শুরু করুন</span>
       </div>
+    </section>
+
+    <section class="gis-section" id="gis-tools" aria-labelledby="gis-tools-title">
+      <div class="gis-heading">
+        <p class="eyebrow">FREE GIS • LOCAL PROCESSING</p>
+        <h2 id="gis-tools-title">GPS ও GIS জমির টুল / GPS &amp; GIS Land Tools</h2>
+        <p>WGS84 coordinate দিয়ে ছোট প্লটের আনুমানিক ক্ষেত্রফল, GeoJSON import/export এবং আপনার অনুমতিতে একবার GPS capture করুন।</p>
+      </div>
+      <div class="gis-grid">
+        <div class="gis-card">
+          <h3>১. Coordinate দিয়ে হিসাব / Coordinate calculation</h3>
+          <label for="gis-coordinates">প্রতি লাইনে longitude, latitude (decimal degrees)</label>
+          <textarea id="gis-coordinates" rows="5" spellcheck="false" placeholder="90.4125, 23.8103&#10;90.4135, 23.8103&#10;90.4135, 23.8113"></textarea>
+          <div class="gis-actions">
+            <button class="primary-button" id="gis-calculate" type="button">ক্ষেত্রফল হিসাব / Calculate</button>
+            <button class="secondary-button" id="gis-add-gps" type="button" disabled>GPS point যোগ / Add GPS point</button>
+          </div>
+          <p id="gis-result" class="gis-status" role="status" aria-live="polite">কমপক্ষে ৩টি boundary point দিন।</p>
+        </div>
+        <div class="gis-card">
+          <h3>২. GPS location / GPS অবস্থান</h3>
+          <p>শুধু নিচের বোতাম চাপলে browser location permission চাইবে। একবারের reading; background tracking বা upload নেই।</p>
+          <button class="secondary-button" id="gis-capture-gps" type="button">আমার বর্তমান অবস্থান নিন / Capture GPS</button>
+          <p id="gis-gps-result" class="gis-status" role="status" aria-live="polite">GPS এখনো চালু করা হয়নি।</p>
+        </div>
+        <div class="gis-card">
+          <h3>৩. GeoJSON import / export</h3>
+          <label for="gis-file">GeoJSON file (.json / .geojson)</label>
+          <input id="gis-file" type="file" accept=".json,.geojson,application/geo+json,application/json">
+          <label for="gis-json">অথবা GeoJSON text paste করুন / Paste GeoJSON</label>
+          <textarea id="gis-json" rows="5" spellcheck="false" placeholder='{"type":"Polygon","coordinates":[...]} '></textarea>
+          <div class="gis-actions">
+            <button class="primary-button" id="gis-import" type="button">Import GeoJSON</button>
+            <button class="secondary-button" id="gis-export" type="button" disabled>Export GeoJSON</button>
+          </div>
+          <p id="gis-file-result" class="gis-status" role="status" aria-live="polite">WGS84 Polygon ও MultiPolygon সমর্থিত; অন্য CRS বা hole গ্রহণ করা হবে না।</p>
+        </div>
+      </div>
+      <p class="gis-disclaimer">সতর্কতা: ফলাফল ছোট এলাকার জন্য আনুমানিক planning calculation; এটি সরকারি সীমানা, মালিকানা বা survey-grade measurement নয়। Coordinate order: longitude, latitude • CRS: WGS84 (EPSG:4326)।</p>
     </section>
 
     <section class="workspace-section" id="workspace" aria-labelledby="workspace-title">
