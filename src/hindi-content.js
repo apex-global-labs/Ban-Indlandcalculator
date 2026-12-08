@@ -171,5 +171,6 @@ export const HINDI_WORKSPACE = {
   "এই ব্রাউজারের সব Workspace তথ্য মুছে ফেলা হয়েছে।": "इस ब्राउज़र का सभी Workspace डेटा हटा दिया गया है।",
   "All workspace data in this browser has been cleared.": "इस ब्राउज़र का सभी Workspace डेटा हटा दिया गया है।",
   "Clear all local data": "सभी स्थानीय डेटा हटाएँ",
+  "Your data stays in this browser profile. To move devices, export a backup and transfer the file yourself, then restore it on the other device. There is no automatic cloud sync.": "आपका डेटा इसी ब्राउज़र प्रोफ़ाइल में रहता है। दूसरे डिवाइस पर ले जाने के लिए बैकअप निर्यात करें, फ़ाइल स्वयं स्थानांतरित करें और दूसरे डिवाइस पर पुनर्स्थापित करें। स्वचालित Cloud Sync उपलब्ध नहीं है।",
   "Export complete report": "पूरी रिपोर्ट निर्यात करें"
 };
