@@ -932,7 +932,8 @@ async function initWorkspace() {
   });
   byId("workspace-export-csv").addEventListener("click", () => exportCsv().catch(error => setStatus(error.message, true)));
   byId("workspace-export-json").addEventListener("click", () => exportJson().catch(error => setStatus(error.message, true)));
-  byId("workspace-export-encrypted").addEventListener("click", () => exportEncryptedJson().catch(error => setStatus(error.message, true)));
+  const encryptedExportButton = byId("workspace-export-encrypted");
+  if (encryptedExportButton) encryptedExportButton.addEventListener("click", () => exportEncryptedJson().catch(error => setStatus(error.message, true)));
   byId("workspace-import-json").addEventListener("change", async event => {
     const file = event.target.files?.[0];
     if (!file) return;
@@ -998,6 +999,8 @@ async function initWorkspace() {
   const clearAllConfirm = byId("workspace-clear-all-confirm");
   const clearAllButton = byId("workspace-clear-all");
   const clearAllCancel = byId("workspace-clear-all-cancel");
+  if (clearAllDialog && clearAllInput && clearAllConfirm && clearAllButton && clearAllCancel &&
+      byId("workspace-portability-note") && byId("workspace-clear-all-title") && byId("workspace-clear-all-warning") && byId("workspace-clear-all-label")) {
   const setClearAllDialogText = () => {
     byId("workspace-clear-all-title").textContent = tr("সব স্থানীয় Workspace তথ্য মুছবেন?","Clear all local workspace data?");
     byId("workspace-clear-all-warning").textContent = tr(
@@ -1050,6 +1053,8 @@ async function initWorkspace() {
       clearAllInput.value = "";
     }
   });
+  }
+
   try {
     await openDatabase();
     const setting = await get("settings", "enabled");
