@@ -50,3 +50,63 @@ test("built output for all 39 calculator pages has localized content and complet
     assert.equal(checked, 39);
   } finally { await rm(outputDir, { recursive: true, force: true }); }
 });
+
+
+test("regional converter copy matches enabled jurisdiction profiles and sourced factors", async () => {
+  const outputDir = await mkdtemp(join(tmpdir(), "banind-regional-seo-"));
+  const baseUrl = "https://apex-global-labs.github.io/Ban-Indlandcalculator/";
+  try {
+    await buildSite({ baseUrl, outputDir });
+    const bn = await readFile(resolve(outputDir, "calculators/area-converter.html"), "utf8");
+    const en = await readFile(resolve(outputDir, "en/calculators/area-converter.html"), "utf8");
+    const hi = await readFile(resolve(outputDir, "hi/calculators/area-converter.html"), "utf8");
+    for (const [html, language] of [[bn, "bn"], [en, "en"], [hi, "hi"]]) {
+      const formula = textForId(html, "formula-explanation");
+      const answer = textForId(html, "faq-answer");
+      assert.match(formula, /720/);
+      assert.match(formula, /14,400/);
+      assert.match(answer, /2,880/);
+      assert.match(answer, /144/);
+    }
+    assert.match(bn, /minland\.gov\.bd/);
+    assert.match(en, /minland\.gov\.bd/);
+    assert.match(hi, /minland\.gov\.bd/);
+  } finally { await rm(outputDir, { recursive: true, force: true }); }
+});
+
+test("English polygon SEO copy reflects the supported 3-to-12 vertex range", async () => {
+  const outputDir = await mkdtemp(join(tmpdir(), "banind-polygon-seo-"));
+  try {
+    await buildSite({ baseUrl: "https://apex-global-labs.github.io/Ban-Indlandcalculator/", outputDir });
+    const html = await readFile(resolve(outputDir, "en/calculators/polygon-area.html"), "utf8");
+    assert.match(textForId(html, "formula-explanation"), /3 to 12/);
+    assert.match(textForId(html, "faq-answer"), /3 and 12/);
+    assert.match(textForId(html, "faq-answer"), /metres/);
+  } finally { await rm(outputDir, { recursive: true, force: true }); }
+});
+
+test("four authority guides are built, indexed and linked from every allowlisted route", async () => {
+  const outputDir = await mkdtemp(join(tmpdir(), "banind-authority-guides-"));
+  const baseUrl = "https://apex-global-labs.github.io/Ban-Indlandcalculator/";
+  const guides = [
+    ["guides/bangladesh-land-units.html", "minland.gov.bd"],
+    ["guides/assam-land-units.html", "lbsnaa.gov.in"],
+    ["guides/coordinate-polygon-measurement.html", "Shoelace"],
+    ["guides/land-measurement-checklist.html", "survey"]
+  ];
+  try {
+    await buildSite({ baseUrl, outputDir });
+    assert.equal(INDEXABLE_ROUTES.length, 54);
+    for (const [route, evidence] of guides) {
+      assert.ok(INDEXABLE_ROUTES.includes(route), route + " must be in the sitemap allowlist");
+      const html = await readFile(resolve(outputDir, route), "utf8");
+      assert.match(html, new RegExp(evidence, "i"), route + " must contain its authority content");
+      assert.match(html, /<link rel="canonical"/);
+      assert.match(html, /data-authority-guides/);
+    }
+    for (const route of INDEXABLE_ROUTES) {
+      const html = await readFile(resolve(outputDir, route === "" ? "index.html" : route.endsWith("/") ? route + "index.html" : route), "utf8");
+      assert.match(html, /data-authority-guides/, route + " must expose authority guide navigation");
+    }
+  } finally { await rm(outputDir, { recursive: true, force: true }); }
+});
