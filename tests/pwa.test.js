@@ -160,6 +160,8 @@ test("a simulated v8 activation removes legacy v4, v5, v6 and active v7 shell ca
     "unrelated-application-cache"
   ];
   const deleted = [];
+  // The newly installed v8 worker has already created its shell cache before activation.
+  names.push("ban-ind-land-shell-v8");
   const self = {
     registration: { scope: "https://example.test/" },
     location: { origin: "https://example.test" },
