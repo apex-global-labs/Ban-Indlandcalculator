@@ -164,6 +164,48 @@ function profileLabel(key){
   return t("profileInternational");
 }
 function number(value,maximumFractionDigits=12){return formatNumber(value,maximumFractionDigits,language==="bn"?"bn-BD":language==="hi"?"hi-IN-u-nu-deva":"en-IN");}
+
+function mountToolPageLinks(){
+  const nav=document.querySelector("#tool-tabs");
+  if(!nav)return;
+  const slugs={
+    converter:"area-converter",
+    rectangle:"rectangle-area",
+    triangle:"triangle-area",
+    quadrilateral:"quadrilateral-area",
+    ownership:"ownership-share",
+    polygon:"polygon-area",
+    perimeter:"plot-perimeter",
+    rectPerimeter:"rect-perimeter",
+    plotPrice:"plot-price-comparison",
+    mapScale:"map-scale",
+    circleArea:"circle-area",
+    trapezoidArea:"trapezoid-area",
+    multiPlotArea:"multi-plot-area"
+  };
+  const siteRoot=location.pathname.match(/^(.*\/Ban-Indlandcalculator\/)/)?.[1]||"/";
+  const localePath=language==="bn"?"":language+"/";
+  nav.querySelectorAll(".tool-tab[data-tool]").forEach(tab=>{
+    const tool=tab.dataset.tool;
+    const slug=slugs[tool];
+    if(!slug)return;
+    if(tab.tagName!=="A"){
+      const link=document.createElement("a");
+      link.className=tab.className;
+      link.dataset.tool=tool;
+      link.innerHTML=tab.innerHTML;
+      link.setAttribute("aria-label",tab.getAttribute("aria-label")||tab.textContent.trim());
+      tab.replaceWith(link);
+      tab=link;
+    }
+    tab.href=`${siteRoot}${localePath}calculators/${slug}.html`;
+    tab.classList.toggle("active",tool===(document.body.dataset.tool||"converter"));
+    if(document.body.dataset.tool===tool)tab.setAttribute("aria-current","page");
+    else tab.removeAttribute("aria-current");
+    tab.removeAttribute("aria-pressed");
+  });
+}
+
 function mountToolSearch(){
   const nav=document.querySelector("#tool-tabs");
   if(!nav || document.querySelector("#tool-search")) return;
@@ -279,7 +321,7 @@ function renderTool(){
   document.querySelector("#worked-example").textContent=tool.example[language];
   document.querySelector("#faq-question").textContent=tool.faq[language][0];
   document.querySelector("#faq-answer").textContent=tool.faq[language][1];
-  document.querySelectorAll(".tool-tab").forEach(tab => { const selected = tab.dataset.tool === activeTool; tab.setAttribute("aria-pressed", String(selected)); tab.classList.toggle("active", selected); });
+  document.querySelectorAll(".tool-tab").forEach(tab => { const selected = tab.dataset.tool === activeTool; tab.classList.toggle("active", selected); if (document.body.dataset.tool && selected) tab.setAttribute("aria-current", "page"); else tab.removeAttribute("aria-current"); tab.removeAttribute("aria-pressed"); });
   form.setAttribute("aria-labelledby","tool-title");
   form.innerHTML="";
   const grid=document.createElement("div");grid.className="form-grid";
@@ -725,7 +767,8 @@ document.querySelector("#tool-tabs").addEventListener("click",event=>{
   renderTool();
   updateToolSearch();
 });
-document.querySelector("#language-toggle").addEventListener("click",async()=>{language=({bn:"en",en:"hi",hi:"bn"})[language];await applyLanguage();});
+document.querySelector("#language-toggle").addEventListener("click",async()=>{language=({bn:"en",en:"hi",hi:"bn"})[language];await applyLanguage();mountToolPageLinks();});
 document.querySelector("#theme-toggle").addEventListener("click",()=>document.body.classList.toggle("dark"));
 document.querySelector("#year").textContent=new Date().getFullYear();
 await applyLanguage();
+mountToolPageLinks();
