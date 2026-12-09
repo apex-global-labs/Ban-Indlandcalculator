@@ -168,7 +168,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
       assert.equal(await breadcrumb.count(), 1, lang + " " + slug + " should expose one breadcrumb navigation");
       assert.equal(await breadcrumb.locator("ol > li").count(), 2);
       assert.ok((await breadcrumb.locator('li[aria-current="page"]').innerText()).length >= 5);
-      const renderedSchema = JSON.parse(await page.locator('script[type="application/ld+json"]').nth(1).textContent());
+      const renderedSchema = JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
       assert.equal(renderedSchema["@type"], "WebApplication");
       assert.equal(renderedSchema.inLanguage, lang);
       assert.ok((await page.title()).toLowerCase().includes(expectedTitle.toLowerCase()), lang + " " + slug + " title should contain " + expectedTitle + "; got " + await page.title());
