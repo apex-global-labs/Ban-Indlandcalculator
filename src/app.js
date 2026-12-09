@@ -164,6 +164,53 @@ function profileLabel(key){
   return t("profileInternational");
 }
 function number(value,maximumFractionDigits=12){return formatNumber(value,maximumFractionDigits,language==="bn"?"bn-BD":language==="hi"?"hi-IN-u-nu-deva":"en-IN");}
+
+function syncCanonicalUrl(){
+  const canonical=document.querySelector('link[rel="canonical"]');
+  if(canonical)canonical.href=location.href.split("?")[0].split("#")[0];
+}
+
+function mountToolPageLinks(){
+  const nav=document.querySelector("#tool-tabs");
+  if(!nav)return;
+  const slugs={
+    converter:"area-converter",
+    rectangle:"rectangle-area",
+    triangle:"triangle-area",
+    quadrilateral:"quadrilateral-area",
+    ownership:"ownership-share",
+    polygon:"polygon-area",
+    perimeter:"plot-perimeter",
+    rectPerimeter:"rect-perimeter",
+    plotPrice:"plot-price-comparison",
+    mapScale:"map-scale",
+    circleArea:"circle-area",
+    trapezoidArea:"trapezoid-area",
+    multiPlotArea:"multi-plot-area"
+  };
+  const siteRoot=location.pathname.match(/^(.*\/Ban-Indlandcalculator\/)/)?.[1]||"/";
+  const localePath=language==="bn"?"":language+"/";
+  nav.querySelectorAll(".tool-tab[data-tool]").forEach(tab=>{
+    const tool=tab.dataset.tool;
+    const slug=slugs[tool];
+    if(!slug)return;
+    if(tab.tagName!=="A"){
+      const link=document.createElement("a");
+      link.className=tab.className;
+      link.dataset.tool=tool;
+      link.innerHTML=tab.innerHTML;
+      link.setAttribute("aria-label",tab.getAttribute("aria-label")||tab.textContent.trim());
+      tab.replaceWith(link);
+      tab=link;
+    }
+    tab.href=`${siteRoot}${localePath}calculators/${slug}.html`;
+    tab.classList.toggle("active",tool===(document.body.dataset.tool||"converter"));
+    if(document.body.dataset.tool===tool)tab.setAttribute("aria-current","page");
+    else tab.removeAttribute("aria-current");
+    tab.removeAttribute("aria-pressed");
+  });
+}
+
 function mountToolSearch(){
   const nav=document.querySelector("#tool-tabs");
   if(!nav || document.querySelector("#tool-search")) return;
@@ -279,7 +326,7 @@ function renderTool(){
   document.querySelector("#worked-example").textContent=tool.example[language];
   document.querySelector("#faq-question").textContent=tool.faq[language][0];
   document.querySelector("#faq-answer").textContent=tool.faq[language][1];
-  document.querySelectorAll(".tool-tab").forEach(tab => { const selected = tab.dataset.tool === activeTool; tab.setAttribute("aria-pressed", String(selected)); tab.classList.toggle("active", selected); });
+  document.querySelectorAll(".tool-tab").forEach(tab => { const selected = tab.dataset.tool === activeTool; tab.classList.toggle("active", selected); if (document.body.dataset.tool && selected) tab.setAttribute("aria-current", "page"); else tab.removeAttribute("aria-current"); tab.removeAttribute("aria-pressed"); });
   form.setAttribute("aria-labelledby","tool-title");
   form.innerHTML="";
   const grid=document.createElement("div");grid.className="form-grid";
@@ -609,7 +656,7 @@ window.addEventListener("landcalc:restore",event=>{
   if(!validTools.has(record.tool))return;
   const tab=document.querySelector(`.tool-tab[data-tool="${record.tool}"]`);
   if(!tab)return;
-  tab.click();
+  window.dispatchEvent(new CustomEvent("landcalc:select-tool",{detail:{tool:record.tool}}));
   if(record.inputs&&typeof record.inputs==="object"){
     // Restore the profile first so its unit options exist before restoring from/to.
     if(record.inputs.profile && form.elements.namedItem("profile")){
@@ -719,13 +766,50 @@ form.addEventListener("submit",event=>{
 mountToolSearch();
 document.querySelector("#tool-search").addEventListener("input",updateToolSearch);
 document.querySelector("#tool-tabs").addEventListener("click",event=>{
-  const button=event.target.closest("[data-tool]");if(!button)return;
-  activeTool=button.dataset.tool;
-  document.querySelectorAll(".tool-tab").forEach(tab=>tab.classList.toggle("active",tab===button));
+  const link=event.target.closest("a.tool-tab[data-tool]");
+  if(!link)return;
+  if(event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return;
+  event.preventDefault();
+  activeTool=link.dataset.tool;
+  if(link.href && new URL(link.href).origin===location.origin) history.pushState({tool:activeTool},"",link.href);
+  syncCanonicalUrl();
+  document.body.dataset.tool=activeTool;
   renderTool();
+  mountToolPageLinks();
   updateToolSearch();
 });
-document.querySelector("#language-toggle").addEventListener("click",async()=>{language=({bn:"en",en:"hi",hi:"bn"})[language];await applyLanguage();});
+window.addEventListener("popstate",async()=>{
+  const match=location.pathname.match(/\/calculators\/([^/]+)\.html$/);
+  const slugToTool={ "area-converter":"converter","rectangle-area":"rectangle","triangle-area":"triangle","quadrilateral-area":"quadrilateral","ownership-share":"ownership","polygon-area":"polygon","plot-perimeter":"perimeter","rect-perimeter":"rectPerimeter","plot-price-comparison":"plotPrice","map-scale":"mapScale","circle-area":"circleArea","trapezoid-area":"trapezoidArea","multi-plot-area":"multiPlotArea" };
+  const locale=location.pathname.includes("/hi/")?"hi":location.pathname.includes("/en/")?"en":"bn";
+  language=locale;
+  await applyLanguage();
+  activeTool=match ? (slugToTool[match[1]]||"converter") : "converter";
+  if(match)document.body.dataset.tool=activeTool;else delete document.body.dataset.tool;
+  renderTool();
+  mountToolPageLinks();
+  syncCanonicalUrl();
+  updateToolSearch();
+});
+window.addEventListener("landcalc:select-tool",event=>{
+  const tool=event.detail?.tool;
+  if(!validTools.has(tool))return;
+  activeTool=tool;
+  renderTool();
+  mountToolPageLinks();
+  updateToolSearch();
+});
+document.querySelector("#language-toggle").addEventListener("click",async()=>{
+  language=({bn:"en",en:"hi",hi:"bn"})[language];
+  await applyLanguage();
+  mountToolPageLinks();
+  if(document.body.dataset.tool){
+    const activeLink=document.querySelector(`.tool-tab[data-tool="${activeTool}"]`);
+    if(activeLink)history.replaceState({tool:activeTool},"",activeLink.href);
+  }
+  syncCanonicalUrl();
+});
 document.querySelector("#theme-toggle").addEventListener("click",()=>document.body.classList.toggle("dark"));
 document.querySelector("#year").textContent=new Date().getFullYear();
 await applyLanguage();
+mountToolPageLinks();

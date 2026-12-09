@@ -262,7 +262,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     await page.locator("#workspace-land-notes").fill("Field A");
 
     await page.locator("#workspace-projects li button").nth(0).click();
-    assert.equal(await page.locator("body").getAttribute("data-tool"), null,
+    assert.equal(await page.locator("body").getAttribute("data-tool"), "rectPerimeter",
       "the homepage stays a shared entry point; the active calculator is controlled by its selected tab");
     assert.equal(await page.locator("#field-length").inputValue(), "20");
     assert.equal(await page.locator("#field-width").inputValue(), "10");
@@ -325,7 +325,9 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     assert.match(reportHtml, /10/);
     assert.ok(reportHtml.includes("does not establish legal boundaries") || reportHtml.includes("আইনি/দলিলগত সীমানা"));
 
-    await page.reload();
+    // Dedicated calculator routes intentionally keep the calculator-focused page shell.
+    // Return to the homepage before reloading to verify persisted Workspace data there.
+    await page.goto(baseUrl);
     await page.locator("#workspace").scrollIntoViewIfNeeded();
     await page.locator("#workspace-panel").waitFor({state:"visible"});
     await page.waitForFunction(() => document.querySelector("#workspace-land-count")?.textContent === "1",
