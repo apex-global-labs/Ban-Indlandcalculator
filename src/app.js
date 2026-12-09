@@ -319,6 +319,8 @@ function renderTool(){
   currentResultText = "";
   const tool=tools[activeTool];
   document.querySelector("#tool-title").textContent=tool.title[language];
+  const heroHeading=document.querySelector(".hero h1");
+  if(heroHeading && document.body.dataset.tool) heroHeading.textContent=tool.title[language];
   document.querySelector("#tool-kicker").textContent=t("toolKicker");
   document.querySelector("#tool-icon").textContent=tool.icon;
   document.querySelector("#tool-description").textContent=t(tool.description);
@@ -765,19 +767,7 @@ form.addEventListener("submit",event=>{
 });
 mountToolSearch();
 document.querySelector("#tool-search").addEventListener("input",updateToolSearch);
-document.querySelector("#tool-tabs").addEventListener("click",event=>{
-  const link=event.target.closest("a.tool-tab[data-tool]");
-  if(!link)return;
-  if(event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return;
-  event.preventDefault();
-  activeTool=link.dataset.tool;
-  if(link.href && new URL(link.href).origin===location.origin) history.pushState({tool:activeTool},"",link.href);
-  syncCanonicalUrl();
-  document.body.dataset.tool=activeTool;
-  renderTool();
-  mountToolPageLinks();
-  updateToolSearch();
-});
+// Use native anchors: every calculator opens its own HTML document and URL.
 window.addEventListener("popstate",async()=>{
   const match=location.pathname.match(/\/calculators\/([^/]+)\.html$/);
   const slugToTool={ "area-converter":"converter","rectangle-area":"rectangle","triangle-area":"triangle","quadrilateral-area":"quadrilateral","ownership-share":"ownership","polygon-area":"polygon","plot-perimeter":"perimeter","rect-perimeter":"rectPerimeter","plot-price-comparison":"plotPrice","map-scale":"mapScale","circle-area":"circleArea","trapezoid-area":"trapezoidArea","multi-plot-area":"multiPlotArea" };
