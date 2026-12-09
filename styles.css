@@ -298,3 +298,5 @@ body[data-tool] .hero{min-height:210px;padding-top:34px;padding-bottom:34px}body
 .site-header{background:#fff}
 .quiet-button,.icon-button{border-color:#788b7d}
 body.dark .field input,body.dark .field select{border-color:#788b7d}
+
+.dark .site-header{background:#17251e;border-bottom-color:#788b7d}
