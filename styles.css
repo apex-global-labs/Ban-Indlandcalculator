@@ -281,3 +281,9 @@ body{background:radial-gradient(ellipse at 8% 0%,rgba(213,169,71,.10),transparen
 body[data-tool] .hero{min-height:210px;padding-top:34px;padding-bottom:34px}body[data-tool] .hero h1{font-size:clamp(27px,3.7vw,39px)}body[data-tool] .section-heading{margin-top:24px}
 @media(max-width:700px){.site-header{height:68px;padding:0 14px}.brand-mark{width:42px;height:42px;border-radius:13px}.hero{margin:18px 14px 20px;padding:26px 22px;min-height:205px;border-radius:20px}.hero h1{font-size:29px}.hero-art{width:100px}.tool-tabs{gap:8px}.tool-tab{min-height:66px;padding:9px}.tool-tab span{width:32px;height:32px;flex-basis:32px;font-size:19px}.tool-tab b{font-size:12px}.calculator-panel{padding:22px 17px;border-radius:18px}.panel-intro h2{font-size:21px}.how-section{padding:18px 17px}}
 @media(prefers-reduced-motion:reduce){.tool-tab,.header-actions button,.primary-button{transition:none!important}}
+
+/* Keep interactive boundaries at WCAG 1.4.11 contrast while retaining the light palette. */
+:root{--line:#788b7d}
+.tool-tab{border-color:#788b7d}
+.calculator-panel{border-color:#788b7d}
+.field input,.field select{border-color:#788b7d}
