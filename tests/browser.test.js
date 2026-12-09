@@ -1251,6 +1251,8 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   }
 
   // The opt-in local workspace must expose labels and names after activation.
+  await page.goto(baseUrl);
+  await page.locator("#workspace-enable").waitFor();
   await page.locator("#workspace-enable").click();
   await page.locator("#workspace-panel:not([hidden])").waitFor();
   const workspaceFields = await page.locator("#workspace-panel input:not([type=hidden])").evaluateAll(inputs =>
