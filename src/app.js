@@ -761,10 +761,27 @@ form.addEventListener("submit",event=>{
 mountToolSearch();
 document.querySelector("#tool-search").addEventListener("input",updateToolSearch);
 document.querySelector("#tool-tabs").addEventListener("click",event=>{
-  const button=event.target.closest("[data-tool]");if(!button)return;
-  activeTool=button.dataset.tool;
-  document.querySelectorAll(".tool-tab").forEach(tab=>tab.classList.toggle("active",tab===button));
+  const link=event.target.closest("a.tool-tab[data-tool]");
+  if(!link)return;
+  if(event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return;
+  event.preventDefault();
+  activeTool=link.dataset.tool;
+  if(link.href && new URL(link.href).origin===location.origin) history.pushState({tool:activeTool},"",link.href);
+  document.body.dataset.tool=activeTool;
   renderTool();
+  mountToolPageLinks();
+  updateToolSearch();
+});
+window.addEventListener("popstate",async()=>{
+  const match=location.pathname.match(/\/calculators\/([^/]+)\.html$/);
+  const slugToTool={ "area-converter":"converter","rectangle-area":"rectangle","triangle-area":"triangle","quadrilateral-area":"quadrilateral","ownership-share":"ownership","polygon-area":"polygon","plot-perimeter":"perimeter","rect-perimeter":"rectPerimeter","plot-price-comparison":"plotPrice","map-scale":"mapScale","circle-area":"circleArea","trapezoid-area":"trapezoidArea","multi-plot-area":"multiPlotArea" };
+  const locale=location.pathname.includes("/hi/")?"hi":location.pathname.includes("/en/")?"en":"bn";
+  language=locale;
+  await applyLanguage();
+  activeTool=match ? (slugToTool[match[1]]||"converter") : "converter";
+  if(match)document.body.dataset.tool=activeTool;else delete document.body.dataset.tool;
+  renderTool();
+  mountToolPageLinks();
   updateToolSearch();
 });
 document.querySelector("#language-toggle").addEventListener("click",async()=>{language=({bn:"en",en:"hi",hi:"bn"})[language];await applyLanguage();mountToolPageLinks();});
