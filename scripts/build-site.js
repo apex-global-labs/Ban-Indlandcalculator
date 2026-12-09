@@ -117,7 +117,7 @@ export async function buildSite({ baseUrl, outputDir = resolve(ROOT, "dist") }) 
     const isCalculatorRoute = /^(?:en\/|hi\/)?calculators\//.test(route);
     if (isCalculatorRoute) {
       const toolTitle = html.match(/<h2 id="tool-title"[^>]*>([\s\S]*?)<\/h2>/i)?.[1];
-      const toolDescription = html.match(/<p id="tool-description"[^>]*>([\s\S]*?)<\/p>/i)?.[1];
+      const toolDescription = html.match(/<p\b(?=[^>]*\bid="tool-description")[^>]*>([\s\S]*?)<\/p>/i)?.[1];
       if (!toolTitle || !toolDescription) throw new Error("Missing static calculator title or description: " + route);
       html = html.replace(/<h1\b[^>]*data-i18n=["']heroTitle["'][^>]*>[\s\S]*?<\/h1>/i, '<h1 id="calculator-hero-title">' + toolTitle + '</h1>');
       html = html.replace(/<p\b[^>]*data-i18n=["']heroText["'][^>]*>[\s\S]*?<\/p>/i, '<p id="calculator-hero-description">' + toolDescription + '</p>');
