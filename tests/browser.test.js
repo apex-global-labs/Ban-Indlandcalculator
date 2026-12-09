@@ -7,6 +7,12 @@ import { chromium, firefox, webkit } from "playwright";
 import { INDEXABLE_ROUTES } from "../scripts/generate-sitemap.js";
 import { HINDI_TOOL_CONTENT } from "../src/hindi-content.js";
 
+async function clickCalculatorLink(page, selector) {
+  const navigation = page.waitForNavigation({ waitUntil: "domcontentloaded" });
+  await page.locator(selector).click();
+  await navigation;
+}
+
 async function clickLanguageAndWait(page) {
   const current = await page.locator("html").getAttribute("lang");
   const expected = ({ bn: "en", en: "hi", hi: "bn" })[current];
@@ -69,9 +75,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.equal(await page.locator('.tool-tab[data-tool="rectangle"]').getAttribute("href"),
     "/calculators/rectangle-area.html",
     "Bengali homepage tab must point to its dedicated calculator URL");
-  const calculatorNavigation = page.waitForNavigation();
-  await page.locator('.tool-tab[data-tool="rectangle"]').click();
-  await calculatorNavigation;
+  await clickCalculatorLink(page, '.tool-tab[data-tool="rectangle"]');
   await page.waitForURL(/\/calculators\/rectangle-area\.html$/);
   assert.equal(await page.locator("body").getAttribute("data-tool"), "rectangle",
     "selecting a calculator tab must navigate to the matching dedicated page");
