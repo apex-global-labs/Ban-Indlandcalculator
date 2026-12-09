@@ -7,6 +7,12 @@ import { chromium, firefox, webkit } from "playwright";
 import { INDEXABLE_ROUTES } from "../scripts/generate-sitemap.js";
 import { HINDI_TOOL_CONTENT } from "../src/hindi-content.js";
 
+async function pressEnterForCalculatorNavigation(page) {
+  const navigation = page.waitForNavigation({ waitUntil: "domcontentloaded" });
+  await page.keyboard.press("Enter");
+  await navigation;
+}
+
 async function clickCalculatorLink(page, selector) {
   const navigation = page.waitForNavigation({ waitUntil: "domcontentloaded" });
   await page.locator(selector).click();
@@ -674,7 +680,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
 
   // Keyboard activates a calculator tab and submits a complete calculation.
   await page.locator('[data-tool="rectangle"]').focus();
-  await page.keyboard.press("Enter");
+  await pressEnterForCalculatorNavigation(page);
   assert.equal(await page.locator("#tool-title").innerText(), "Rectangle land area");
   await page.locator("#field-length").focus();
   await page.keyboard.type("12");
@@ -697,7 +703,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     const tool = keyboardToolOrder[index];
     const focusedTool = await page.evaluate(() => document.activeElement?.dataset.tool || "");
     assert.equal(focusedTool, tool, `Keyboard Tab should reach ${tool} in navigation order`);
-    await page.keyboard.press("Enter");
+    await pressEnterForCalculatorNavigation(page);
     await page.waitForFunction(tool => document.body.dataset.tool === tool, tool);
     assert.equal(await page.locator(`.tool-tab[data-tool="${tool}"]`).getAttribute("aria-current"), "page");
     assert.equal(await page.locator('.tool-tab[aria-current="page"]').count(), 1,
@@ -716,7 +722,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   for (const scenario of keyboardForms) {
     const tab = page.locator(`.tool-tab[data-tool="${scenario.tool}"]`);
     await tab.focus();
-    await page.keyboard.press("Enter");
+    await pressEnterForCalculatorNavigation(page);
     const controls = page.locator("#calculator-form input, #calculator-form select");
     const count = await controls.count();
     assert.ok(count > 0, `${scenario.tool} should render form controls`);
