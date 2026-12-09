@@ -304,3 +304,5 @@ body.dark .field input,body.dark .field select{border-color:#788b7d}
 .dark .tool-count{color:#a7b9ad}
 .dark .field label{color:#d1ded5}
 .dark .how-section{background-color:#20342a;background-image:linear-gradient(120deg,#17251e,#20342a)}
+
+.dark .header-actions button:hover{border-color:#788b7d}
