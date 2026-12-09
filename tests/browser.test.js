@@ -5,6 +5,7 @@ import { readFile } from "node:fs/promises";
 import { extname, join, normalize, relative as relativePath, isAbsolute } from "node:path";
 import { chromium, firefox, webkit } from "playwright";
 import { INDEXABLE_ROUTES } from "../scripts/generate-sitemap.js";
+import { buildSite } from "../scripts/build-site.js";
 import { HINDI_TOOL_CONTENT } from "../src/hindi-content.js";
 
 async function clickLanguageAndWait(page) {
@@ -15,19 +16,21 @@ async function clickLanguageAndWait(page) {
 }
 
 const root = process.cwd();
+const siteRoot = join(root, "dist");
 let server;
 let browser;
 let baseUrl;
 
 test("browser smoke: all thirteen calculators, language, theme and mobile layout", async (t) => {
+  await buildSite({ baseUrl: "https://apex-global-labs.github.io/Ban-Indlandcalculator/", outputDir: siteRoot });
   server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
       const projectPrefix = "/Ban-Indlandcalculator";
       const sitePath = pathname === projectPrefix ? "/" : pathname.startsWith(projectPrefix + "/") ? pathname.slice(projectPrefix.length) : pathname;
       const relative = sitePath === "/" ? "index.html" : sitePath.endsWith("/") ? sitePath.replace(/^\/+/, "") + "index.html" : sitePath.replace(/^\/+/, "");
-      const filePath = normalize(join(root, relative));
-      const pathFromRoot = relativePath(root, filePath);
+      const filePath = normalize(join(siteRoot, relative));
+      const pathFromRoot = relativePath(siteRoot, filePath);
       if (pathFromRoot.startsWith("..") || isAbsolute(pathFromRoot)) throw new Error("Invalid path");
       const body = await readFile(filePath);
       const mime = extname(filePath) === ".html" ? "text/html" :
@@ -181,6 +184,9 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
       await page.locator("#tool-title").waitFor();
       assert.equal(await page.locator("html").getAttribute("lang"), lang);
       assert.equal(await page.locator("body").getAttribute("data-tool"), tool);
+      const expectedH1 = lang === "hi" ? HINDI_TOOL_CONTENT[tool].title : sourceHtml.match(/<h2 id="tool-title"[^>]*>([\\s\\S]*?)<\\/h2>/i)?.[1];
+      assert.equal((await page.locator("#calculator-hero-title").innerText()).toLowerCase(), expectedH1.toLowerCase(),
+        lang + " " + slug + " must expose its own tool-specific H1");
       const breadcrumb = page.locator('nav.breadcrumbs[aria-label]');
       assert.equal(await breadcrumb.count(), 1, lang + " " + slug + " should expose one breadcrumb navigation");
       assert.equal(await breadcrumb.locator("ol > li").count(), 2);
@@ -667,7 +673,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
 
   // Keyboard activates a calculator tab and submits a complete calculation.
   await page.locator('[data-tool="rectangle"]').focus();
-  await page.keyboard.press("Enter");
+  await Promise.all([page.waitForNavigation({ waitUntil: "domcontentloaded" }), page.keyboard.press("Enter")]);
   assert.equal(await page.locator("#tool-title").innerText(), "Rectangle land area");
   await page.locator("#field-length").focus();
   await page.keyboard.type("12");
@@ -678,25 +684,28 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   await page.keyboard.press("Enter");
   assert.match(await page.locator("#result-value").innerText(), /96 m²/);
 
-  // Keyboard-only traversal and activation for every calculator tab.
-  // Start after the header controls and use Tab/Space only (no pointer activation).
+  // Keyboard-only traversal reaches every calculator link in order.
+  await page.goto(baseUrl);
+  await page.locator("#tool-title").waitFor();
   await page.locator("#theme-toggle").focus();
   await page.keyboard.press("Tab");
   assert.equal(await page.evaluate(() => document.activeElement?.id), "tool-search",
-    "Keyboard Tab should reach calculator search before calculator tabs");
+    "Keyboard Tab should reach calculator search before calculator links");
   await page.keyboard.press("Tab");
   const keyboardToolOrder = ["converter", "rectangle", "triangle", "quadrilateral", "ownership", "polygon", "perimeter", "rectPerimeter", "plotPrice", "mapScale", "circleArea", "trapezoidArea", "multiPlotArea"];
   for (let index = 0; index < keyboardToolOrder.length; index++) {
     const tool = keyboardToolOrder[index];
-    const focusedTool = await page.evaluate(() => document.activeElement?.dataset.tool || "");
-    assert.equal(focusedTool, tool, `Keyboard Tab should reach ${tool} in navigation order`);
-    await page.keyboard.press("Enter");
-    await page.waitForFunction(tool => document.body.dataset.tool === tool, tool);
-    assert.equal(await page.locator(`.tool-tab[data-tool="${tool}"]`).getAttribute("aria-current"), "page");
-    assert.equal(await page.locator('.tool-tab[aria-current="page"]').count(), 1,
-      "Exactly one calculator link should identify the current page");
+    assert.equal(await page.evaluate(() => document.activeElement?.dataset.tool || ""), tool,
+      `Keyboard Tab should reach ${tool} in navigation order`);
     if (index < keyboardToolOrder.length - 1) await page.keyboard.press("Tab");
   }
+  // Enter on a focused calculator link must perform a full document navigation.
+  await page.locator("#theme-toggle").focus();
+  await page.locator('.tool-tab[data-tool="rectangle"]').focus();
+  await Promise.all([page.waitForNavigation({ waitUntil: "domcontentloaded" }), page.keyboard.press("Enter")]);
+  assert.equal(await page.locator("body").getAttribute("data-tool"), "rectangle");
+  await page.goto(baseUrl);
+  await page.locator("#tool-title").waitFor();
 
   // Keyboard traversal reaches every generated field in DOM order and submits via Enter.
   const keyboardForms = [
@@ -709,7 +718,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   for (const scenario of keyboardForms) {
     const tab = page.locator(`.tool-tab[data-tool="${scenario.tool}"]`);
     await tab.focus();
-    await page.keyboard.press("Enter");
+    await Promise.all([page.waitForNavigation({ waitUntil: "domcontentloaded" }), page.keyboard.press("Enter")]);
     const controls = page.locator("#calculator-form input, #calculator-form select");
     const count = await controls.count();
     assert.ok(count > 0, `${scenario.tool} should render form controls`);
@@ -749,7 +758,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   // Keyboard validation recovery: announce the error, return to the invalid field,
   // correct it, and submit successfully without using the pointer.
   await page.locator('.tool-tab[data-tool="ownership"]').focus();
-  await page.keyboard.press("Space");
+  await Promise.all([page.waitForNavigation({ waitUntil: "domcontentloaded" }), page.keyboard.press("Enter")]);
   await page.locator("#field-totalArea").fill("80");
   await page.locator("#field-numerator").fill("5");
   await page.locator("#field-denominator").fill("4");

@@ -54,7 +54,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     assert.equal(await page.locator("#workspace-panel").isVisible(), false);
     assert.ok(workspaceRequests.length <= 1, "workspace module should load at most once during initial startup");
 
-    await page.locator('.tool-tab[data-tool="rectPerimeter"]').click();
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent("landcalc:select-tool", { detail: { tool: "rectPerimeter" } })));
     await page.locator("#field-length").fill("20");
     await page.locator("#field-width").fill("10");
     await page.locator('#calculator-form button[type="submit"]').click();
@@ -78,7 +78,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     await page.waitForFunction(() => window.__landcalcWorkspaceReady === true);
     assert.equal(workspaceRequests.length, 1, "workspace module should load on explicit interaction");
     assert.equal(await page.locator("#workspace-export-report").isEnabled(), true, "cached result must remain available to report export after lazy initialization");
-    await page.locator('.tool-tab[data-tool="polygon"]').click();
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent("landcalc:select-tool", { detail: { tool: "polygon" } })));
     for (const [name,value] of Object.entries({x1:"0",y1:"0",x2:"20",y2:"0",x3:"20",y3:"10",x4:"0",y4:"10"})) {
       await page.locator("#field-"+name).fill(value);
     }
@@ -188,7 +188,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
 
 
 
-    await page.locator('.tool-tab[data-tool="rectPerimeter"]').click();
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent("landcalc:select-tool", { detail: { tool: "rectPerimeter" } })));
     await page.locator("#field-length").fill("20");
     await page.locator("#field-width").fill("10");
     await page.locator('#calculator-form button[type="submit"]').click();

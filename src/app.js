@@ -11,7 +11,7 @@ const translations = {
     eyebrow:"BANGLADESH & INDIA • LAND TOOLS", heroTitle:"জমির মাপ ও হিসাব করুন সহজে",
     heroText:"দৈর্ঘ্য, প্রস্থ, ত্রিভুজ, জমির একক এবং মালিকানার অংশ—সব হিসাব এক জায়গায়।",
     notice:"ফলাফল প্রাথমিক হিসাবের জন্য। জমির সীমানা, দলিল বা আইনি কাজে ব্যবহারের আগে লাইসেন্সধারী সার্ভেয়ার/সংশ্লিষ্ট কর্তৃপক্ষের মাধ্যমে যাচাই করুন।",
-    coreTools:"CORE TOOLS", chooseTool:"প্রয়োজনীয় ক্যালকুলেটর", toolCount:"১৩টি টুল",toolSearchLabel:"ক্যালকুলেটর খুঁজুন",toolSearchPlaceholder:"নাম লিখে খুঁজুন (যেমন: ত্রিভুজ)",toolSearchEmpty:"কোনো ক্যালকুলেটর পাওয়া যায়নি।",toolSearchCount:"মিলেছে:",
+    coreTools:"CORE TOOLS", relatedTools:"সম্পর্কিত ক্যালকুলেটর", chooseTool:"প্রয়োজনীয় ক্যালকুলেটর", toolCount:"১৩টি টুল",toolSearchLabel:"ক্যালকুলেটর খুঁজুন",toolSearchPlaceholder:"নাম লিখে খুঁজুন (যেমন: ত্রিভুজ)",toolSearchEmpty:"কোনো ক্যালকুলেটর পাওয়া যায়নি।",toolSearchCount:"মিলেছে:",
     tabConverter:"একক রূপান্তর",tabRectangle:"আয়তাকার জমি",tabTriangle:"ত্রিভুজের ক্ষেত্রফল",tabQuad:"চার বাহু + কর্ণ",tabOwnership:"মালিকানার অংশ",tabPolygon:"বহুভুজের ক্ষেত্রফল",tabPerimeter:"জমির পরিসীমা",tabRectPerimeter:"আয়তক্ষেত্রের পরিসীমা",tabPlotPrice:"প্লটের দাম তুলনা",tabMapScale:"মানচিত্রের স্কেল",tabCircleArea:"বৃত্তাকার জমির ক্ষেত্রফল",tabTrapezoidArea:"ট্রাপিজিয়ামের ক্ষেত্রফল",tabMultiPlotArea:"একাধিক প্লটের মোট ক্ষেত্রফল",
     resultLabel:"হিসাবের ফলাফল",resultHint:"তথ্য দিয়ে হিসাব শুরু করুন",howTitle:"হিসাব সম্পর্কে জানুন",exampleTitle:"উদাহরণ",faqTitle:"সাধারণ প্রশ্ন",
     footerLine:"বাংলাদেশ ও ভারতের জমির হিসাবের সহায়ক টুল।",workspaceTitle:"আমার জমির হিসাবের Workspace",workspaceBadge:"শুধু এই ব্রাউজারে",workspaceIntro:"ঐচ্ছিকভাবে চালু করলে Saved Projects, History ও Favorites এই ডিভাইসের ব্রাউজারেই থাকবে। কোনো অ্যাকাউন্ট বা অ্যাপ-সার্ভারে আপলোড হবে না।",workspaceEnable:"Local Workspace চালু করুন",workspaceProjectName:"প্রজেক্টের নাম",workspaceProjectPlaceholder:"যেমন: উত্তর পাশের জমি",workspaceSaveProject:"বর্তমান হিসাব Save করুন",workspaceProjectCount:"Saved Projects",workspaceHistoryCount:"History",workspaceFavoriteCount:"Favorites",workspaceLandTitle:"আমার জমির রেকর্ড",workspaceLandIntro:"রেকর্ড, অবস্থান, ক্ষেত্রফল ও আপনার ভগ্নাংশের অংশ সংরক্ষণ করুন। সব তথ্য শুধু এই ব্রাউজারে থাকবে; এটি দলিল বা আইনি মালিকানা যাচাই করে না।",workspaceLandName:"রেকর্ডের নাম",workspaceLandLocation:"এলাকা / পরিচিতি",workspaceLandArea:"মোট ক্ষেত্রফল (m²)",workspaceLandNumerator:"আপনার অংশের লব",workspaceLandDenominator:"মোট অংশের হর",workspaceLandNotes:"নোট (ঐচ্ছিক)",workspaceLandSave:"রেকর্ড সংরক্ষণ",workspaceLandCancel:"সম্পাদনা বাতিল",workspaceLandCount:"রেকর্ড",workspaceLandTotal:"মোট ক্ষেত্রফল",workspaceOwnedTotal:"আপনার অংশের মোট ক্ষেত্রফল",workspaceLandSearch:"রেকর্ড খুঁজুন",workspaceLandSearchPlaceholder:"নাম, এলাকা বা নোট",workspaceSavedProjects:"Saved Projects",workspaceRecentHistory:"Recent History",workspaceFavorites:"Favorites",workspaceExportCsv:"Export CSV",workspaceJsonBackup:"JSON Backup",workspaceRestoreJson:"Restore JSON",workspaceReport:"Calculation Report / হিসাবের রিপোর্ট",workspacePrint:"Print / Save PDF",workspaceClearHistory:"Clear History",skipLink:"মূল কনটেন্টে যান",brandTagline:"পরিষ্কার ও ব্যবহারিক জমির হিসাব",brandHome:"Ban-Ind Land Calculator Pro হোম",themeToggle:"থিম পরিবর্তন",toolNavLabel:"ক্যালকুলেটর টুল",workspaceEyebrow:"স্থানীয় • ব্যক্তিগত",pwaInstall:"App Install করুন",footerInfo:"তথ্য ও নীতিমালা",footerCalculators:"ক্যালকুলেটর",footerAbout:"পরিচিতি",footerContact:"যোগাযোগ",footerPrivacy:"গোপনীয়তা",footerDisclaimer:"দাবিত্যাগ",toolKicker:"ক্যালকুলেটর",home:"হোম",breadcrumb:"পথনির্দেশ",
@@ -322,6 +322,10 @@ function renderTool(){
   document.querySelector("#tool-kicker").textContent=t("toolKicker");
   document.querySelector("#tool-icon").textContent=tool.icon;
   document.querySelector("#tool-description").textContent=t(tool.description);
+  const calculatorHeroTitle=document.querySelector("#calculator-hero-title");
+  const calculatorHeroDescription=document.querySelector("#calculator-hero-description");
+  if(document.body.dataset.tool && calculatorHeroTitle)calculatorHeroTitle.textContent=tool.title[language];
+  if(document.body.dataset.tool && calculatorHeroDescription)calculatorHeroDescription.textContent=t(tool.description);
   document.querySelector("#formula-explanation").textContent=t(tool.formula);
   document.querySelector("#worked-example").textContent=tool.example[language];
   document.querySelector("#faq-question").textContent=tool.faq[language][0];
@@ -765,19 +769,7 @@ form.addEventListener("submit",event=>{
 });
 mountToolSearch();
 document.querySelector("#tool-search").addEventListener("input",updateToolSearch);
-document.querySelector("#tool-tabs").addEventListener("click",event=>{
-  const link=event.target.closest("a.tool-tab[data-tool]");
-  if(!link)return;
-  if(event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return;
-  event.preventDefault();
-  activeTool=link.dataset.tool;
-  if(link.href && new URL(link.href).origin===location.origin) history.pushState({tool:activeTool},"",link.href);
-  syncCanonicalUrl();
-  document.body.dataset.tool=activeTool;
-  renderTool();
-  mountToolPageLinks();
-  updateToolSearch();
-});
+// Calculator anchors use native document navigation so every tool opens its own HTML page.
 window.addEventListener("popstate",async()=>{
   const match=location.pathname.match(/\/calculators\/([^/]+)\.html$/);
   const slugToTool={ "area-converter":"converter","rectangle-area":"rectangle","triangle-area":"triangle","quadrilateral-area":"quadrilateral","ownership-share":"ownership","polygon-area":"polygon","plot-perimeter":"perimeter","rect-perimeter":"rectPerimeter","plot-price-comparison":"plotPrice","map-scale":"mapScale","circle-area":"circleArea","trapezoid-area":"trapezoidArea","multi-plot-area":"multiPlotArea" };
@@ -813,3 +805,12 @@ document.querySelector("#theme-toggle").addEventListener("click",()=>document.bo
 document.querySelector("#year").textContent=new Date().getFullYear();
 await applyLanguage();
 mountToolPageLinks();
+if(document.body.dataset.tool){
+  const main=document.querySelector("#main-content");
+  const heading=document.querySelector(".section-heading");
+  const nav=document.querySelector("#tool-tabs");
+  if(main && heading && nav){
+    heading.querySelector("h2").textContent=language==="bn"?"সম্পর্কিত ক্যালকুলেটর":language==="hi"?"संबंधित कैलकुलेटर":"Related calculators";
+    main.append(heading,nav);
+  }
+}
