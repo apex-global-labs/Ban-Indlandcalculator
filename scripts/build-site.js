@@ -55,10 +55,10 @@ function localizeHindiCalculatorHtml(html, tool) {
 }
 
 function promoteCalculatorLandingHeading(html) {
-  if (!/<body\\b[^>]*\\bdata-tool=/.test(html)) return html;
-  const toolTitle = html.match(/<h2\\b[^>]*\\bid="tool-title"[^>]*>([\\s\\S]*?)<\\/h2>/i)?.[1]?.trim();
+  if (!/<body\b[^>]*\bdata-tool=/.test(html)) return html;
+  const toolTitle = html.match(/<h2\b[^>]*\bid="tool-title"[^>]*>([\s\S]*?)<\/h2>/i)?.[1]?.trim();
   if (!toolTitle) throw new Error("Calculator landing page is missing its tool-specific title.");
-  return html.replace(/<h1\\b[^>]*data-i18n=["']heroTitle["'][^>]*>[\\s\\S]*?<\\/h1>/i, '<h1>' + toolTitle + '</h1>');
+  return html.replace(/<h1\b[^>]*data-i18n=["']heroTitle["'][^>]*>[\s\S]*?<\/h1>/i, '<h1>' + toolTitle + '</h1>');
 }
 
 function seoHeadLinks(route, baseUrl) {
