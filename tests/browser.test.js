@@ -78,7 +78,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.ok((await page.locator("#worked-example").innerText()).startsWith("Example:"));
   assert.match(await page.locator("#faq-question").innerText(), /Katha, Chotak and Bigha/);
   assert.match(await page.locator("#formula-explanation").innerText(), /m²/);
-  const englishHomeSchema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  const englishHomeSchema = JSON.parse(await page.locator('script[type="application/ld+json"]').nth(0).textContent());
   assert.equal(englishHomeSchema["@type"], "WebApplication");
   assert.equal(englishHomeSchema.inLanguage, "en");
   assert.ok(englishHomeSchema.name && englishHomeSchema.description);
@@ -168,7 +168,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
       assert.equal(await breadcrumb.count(), 1, lang + " " + slug + " should expose one breadcrumb navigation");
       assert.equal(await breadcrumb.locator("ol > li").count(), 2);
       assert.ok((await breadcrumb.locator('li[aria-current="page"]').innerText()).length >= 5);
-      const renderedSchema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+      const renderedSchema = JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
       assert.equal(renderedSchema["@type"], "WebApplication");
       assert.equal(renderedSchema.inLanguage, lang);
       assert.ok((await page.title()).toLowerCase().includes(expectedTitle.toLowerCase()), lang + " " + slug + " title should contain " + expectedTitle + "; got " + await page.title());
@@ -185,7 +185,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.equal(staticSeoDescriptions.size, 39, "all thirty-nine localized calculator routes must have unique static meta descriptions");
   await page.goto(baseUrl);
   await page.locator("#tool-title").waitFor();
-  const homeSchema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  const homeSchema = JSON.parse(await page.locator('script[type="application/ld+json"]').nth(1).textContent());
   assert.equal(homeSchema["@type"], "WebApplication");
   assert.equal(homeSchema.inLanguage, "bn");
   assert.ok(homeSchema.name && homeSchema.description);
@@ -476,7 +476,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.equal(await page.locator("#tool-title").innerText(), "भूमि स्वामित्व हिस्से की गणना");
   assert.match(await page.locator("#meta-description").getAttribute("content"), /भूमि क्षेत्रफल|हिस्से/);
   assert.equal(await page.locator("#workspace-title").innerText(), "मेरी भूमि गणना Workspace");
-  const hindiHomeSchema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  const hindiHomeSchema = JSON.parse(await page.locator('script[type="application/ld+json"]').nth(1).textContent());
   assert.equal(hindiHomeSchema.inLanguage, "hi");
   await clickLanguageAndWait(page);
   assert.equal(await page.locator("html").getAttribute("lang"), "bn");

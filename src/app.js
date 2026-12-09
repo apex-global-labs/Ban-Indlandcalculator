@@ -241,7 +241,11 @@ async function applyLanguage(){
   if(twitterDescription) twitterDescription.content = localizedDescription;
   const ogLocale = document.querySelector('meta[property="og:locale"]');
   if(ogLocale) ogLocale.content = language === "bn" ? "bn_BD" : language === "hi" ? "hi_IN" : "en_US";
-  const schemaScript = document.querySelector('script[type="application/ld+json"]');
+  const schemaScripts = [...document.querySelectorAll('script[type="application/ld+json"]')];
+  const schemaScript = schemaScripts.find(script => {
+    try { return JSON.parse(script.textContent)["@type"] === "WebApplication"; }
+    catch { return false; }
+  });
   if(schemaScript) {
     try {
       const schema = JSON.parse(schemaScript.textContent);
