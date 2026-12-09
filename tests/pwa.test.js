@@ -174,7 +174,7 @@ test("a simulated v8 activation removes legacy v4, v5, v6 and active v7 shell ca
       names = names.filter(existing => existing !== name);
       return true;
     },
-    open: async () => ({ addAll: async () => {} })
+    open: async name => { if (!names.includes(name)) names.push(name); return { addAll: async () => {} }; }
   };
 
   runInNewContext(simulatedV8, { self, caches, URL });
