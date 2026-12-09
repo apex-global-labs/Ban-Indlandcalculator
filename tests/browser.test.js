@@ -709,7 +709,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   for (const scenario of keyboardForms) {
     const tab = page.locator(`.tool-tab[data-tool="${scenario.tool}"]`);
     await tab.focus();
-    await page.keyboard.press("Space");
+    await page.keyboard.press("Enter");
     const controls = page.locator("#calculator-form input, #calculator-form select");
     const count = await controls.count();
     assert.ok(count > 0, `${scenario.tool} should render form controls`);
