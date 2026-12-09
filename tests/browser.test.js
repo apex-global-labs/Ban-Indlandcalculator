@@ -484,7 +484,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   await clickLanguageAndWait(page);
   assert.equal(await page.locator("html").getAttribute("lang"), "en");
   assert.equal(await page.locator("#tool-title").innerText(), "Ownership share calculator");
-  assert.equal(await page.title(), "Ban-Ind Land Calculator Pro | Land Area Calculators");
+  assert.equal(await page.title(), "Land Ownership Share Calculator | Ban-Ind Land Calculator");
   const englishHomeDescription = await page.locator("#meta-description").getAttribute("content");
   assert.ok(englishHomeDescription.length >= 100 && !/[\u0980-\u09FF]/.test(englishHomeDescription),
     "Homepage should expose English SEO metadata when English is selected");
