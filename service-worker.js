@@ -1,4 +1,4 @@
-const CACHE_NAME = "ban-ind-land-shell-v6";
+const CACHE_NAME = "ban-ind-land-shell-v7";
 const BASE = new URL("./", self.registration.scope);
 const SHELL = [
   "", "index.html", "en/index.html", "hi/index.html", "offline.html",
@@ -62,24 +62,22 @@ self.addEventListener("fetch", event => {
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
-    if (request.mode === "navigate") {
-      try {
-        const response = await fetch(request);
-        if (response.ok) await cache.put(request, response.clone());
-        return response;
-      } catch {
-        return await cache.match(request) ||
-          await cache.match(new URL("offline.html", BASE).href) ||
-          await cache.match(new URL("index.html", BASE).href);
-      }
-    }
-    const cached = await cache.match(request);
-    if (cached) return cached;
+    // Always revalidate same-origin documents and assets while online. The previous
+    // cache-first branch kept old CSS/JS indefinitely after a hard refresh, causing
+    // the new branding to appear briefly and then revert on the next navigation.
     try {
-      const response = await fetch(request);
-      if (response.ok && response.type === "basic") await cache.put(request, response.clone());
+      const response = await fetch(request, { cache: "no-cache" });
+      if (response.ok && response.type === "basic") {
+        await cache.put(request, response.clone());
+      }
       return response;
     } catch {
+      const cached = await cache.match(request);
+      if (cached) return cached;
+      if (request.mode === "navigate") {
+        return await cache.match(new URL("offline.html", BASE).href) ||
+          await cache.match(new URL("index.html", BASE).href);
+      }
       return new Response("Offline resource unavailable.", { status: 503, headers: { "content-type": "text/plain; charset=utf-8" } });
     }
   })());
