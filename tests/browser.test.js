@@ -181,7 +181,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
       await page.locator("#tool-title").waitFor();
       assert.equal(await page.locator("html").getAttribute("lang"), lang);
       assert.equal(await page.locator("body").getAttribute("data-tool"), tool);
-      assert.equal((await page.locator("#calculator-hero-title").innerText()).toLowerCase(), expectedTitle.toLowerCase(),
+      assert.equal((await page.locator("#calculator-hero-title").innerText()).toLowerCase(), (lang === "hi" ? HINDI_TOOL_CONTENT[tool].title : expectedTitle).toLowerCase(),
         lang + " " + slug + " must expose its own tool-specific H1");
       const breadcrumb = page.locator('nav.breadcrumbs[aria-label]');
       assert.equal(await breadcrumb.count(), 1, lang + " " + slug + " should expose one breadcrumb navigation");
