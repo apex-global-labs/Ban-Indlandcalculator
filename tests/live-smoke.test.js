@@ -9,6 +9,7 @@ function fixtureFetch({ missingRoute = null, badCanonical = null, badSitemap = f
   return async input => {
     const url = new URL(input);
     const route = url.href.startsWith(base) ? url.href.slice(base.length) : null;
+    if (route === "robots.txt") return new Response(`User-agent: *\nAllow: /\nSitemap: ${new URL("sitemap.xml", base).href}\n`, { status: 200, headers: { "content-type": "text/plain" } });
     if (route === "sitemap.xml") {
       const body = badSitemap ? buildSitemapXml(base).replace("</urlset>", "<url><loc>https://example.com/rogue</loc></url></urlset>") : buildSitemapXml(base);
       return new Response(body, { status: 200, headers: { "content-type": "application/xml" } });
