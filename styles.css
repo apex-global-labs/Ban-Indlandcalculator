@@ -307,7 +307,7 @@ body.dark .field input,body.dark .field select{border-color:#788b7d}
 
 .dark .header-actions button:hover{border-color:#788b7d}
 
-body.dark .quiet-button,body.dark .icon-button,body.dark .quiet-button:hover,body.dark .icon-button:hover{border-color:#a7b9ad!important}
+body.dark .quiet-button,body.dark .icon-button,body.dark .quiet-button:hover,body.dark .icon-button:hover,.dark .quiet-button,.dark .icon-button{border-color:#d1ded5!important}
 
 
 /* Stable, responsive footer layout: keep navigation groups inside the footer
