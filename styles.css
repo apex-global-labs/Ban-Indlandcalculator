@@ -261,7 +261,7 @@ html[lang="hi"] body { font-family:"Noto Sans Devanagari","Noto Sans",system-ui,
 body[data-tool] .hero{max-width:1040px;margin-top:24px;margin-bottom:20px;min-height:190px;padding:30px 38px;border-radius:20px}
 body[data-tool] .hero h1{max-width:700px;font-size:clamp(27px,3.7vw,39px)}
 body[data-tool] .hero-copy>p:last-child{max-width:720px}
-body[data-tool] .section-heading,body[data-tool] #tool-tabs,body[data-tool] .tool-search{display:none!important}
+body[data-tool] .section-heading{max-width:1040px;margin:30px auto 14px;padding:0 2px}body[data-tool] .tool-tabs{max-width:1040px;margin:0 auto 36px;grid-template-columns:repeat(4,minmax(0,1fr)}body[data-tool] .tool-search{max-width:1040px}
 body[data-tool] .notice{max-width:1040px;margin-bottom:22px}
 body[data-tool] .calculator-panel{max-width:1040px;padding:30px 34px}
 body[data-tool] .how-section{max-width:1040px}
@@ -276,3 +276,8 @@ body[data-tool] .tool-description{font-size:15px;line-height:1.7;max-width:850px
  body[data-tool] .calculator-panel{padding:22px 18px}
  body[data-tool] .panel-intro h2{font-size:21px}
 }
+
+body[data-tool] .section-heading .eyebrow{color:var(--green)}
+body[data-tool] .tool-tabs{gap:10px}
+body[data-tool] .tool-tab{min-height:62px}
+@media(max-width:700px){body[data-tool] .section-heading,body[data-tool] .tool-tabs,body[data-tool] .tool-search{margin-left:14px;margin-right:14px}body[data-tool] .tool-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
