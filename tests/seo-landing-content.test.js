@@ -11,7 +11,7 @@ import { INDEXABLE_ROUTES } from "../scripts/generate-sitemap.js";
 const calculatorPairs = BILINGUAL_PAIRS.filter(pair => pair.tool);
 function routeFile(route) { return route === "" ? "index.html" : route.endsWith("/") ? route + "index.html" : route; }
 function textForId(html, id) {
-  const match = html.match(new RegExp('<([a-z][a-z0-9]*)\\b[^>]*\\bid="' + id + '"[^>]*>([\s\S]*?)</\\1>', "i"));
+  const match = html.match(new RegExp('<([a-z][a-z0-9]*)\\b[^>]*\\bid="' + id + '"[^>]*>([\\s\\S]*?)</\\1>', "i"));
   return match?.[2]?.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() ?? "";
 }
 test("built output for all 39 calculator pages has localized content and complete SEO head links", async () => {
