@@ -5,6 +5,7 @@ import { readFile } from "node:fs/promises";
 import { extname, join, normalize, relative as relativePath, isAbsolute } from "node:path";
 import { chromium, firefox, webkit } from "playwright";
 import { INDEXABLE_ROUTES } from "../scripts/generate-sitemap.js";
+import { buildSite } from "../scripts/build-site.js";
 import { HINDI_TOOL_CONTENT } from "../src/hindi-content.js";
 
 async function clickLanguageAndWait(page) {
@@ -15,19 +16,21 @@ async function clickLanguageAndWait(page) {
 }
 
 const root = process.cwd();
+const siteRoot = join(root, "dist");
 let server;
 let browser;
 let baseUrl;
 
 test("browser smoke: all thirteen calculators, language, theme and mobile layout", async (t) => {
+  await buildSite({ baseUrl: "https://apex-global-labs.github.io/Ban-Indlandcalculator/", outputDir: siteRoot });
   server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
       const projectPrefix = "/Ban-Indlandcalculator";
       const sitePath = pathname === projectPrefix ? "/" : pathname.startsWith(projectPrefix + "/") ? pathname.slice(projectPrefix.length) : pathname;
       const relative = sitePath === "/" ? "index.html" : sitePath.endsWith("/") ? sitePath.replace(/^\/+/, "") + "index.html" : sitePath.replace(/^\/+/, "");
-      const filePath = normalize(join(root, relative));
-      const pathFromRoot = relativePath(root, filePath);
+      const filePath = normalize(join(siteRoot, relative));
+      const pathFromRoot = relativePath(siteRoot, filePath);
       if (pathFromRoot.startsWith("..") || isAbsolute(pathFromRoot)) throw new Error("Invalid path");
       const body = await readFile(filePath);
       const mime = extname(filePath) === ".html" ? "text/html" :
