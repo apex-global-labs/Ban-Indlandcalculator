@@ -54,6 +54,13 @@ function localizeHindiCalculatorHtml(html, tool) {
   return html;
 }
 
+function promoteCalculatorLandingHeading(html) {
+  if (!/<body\b[^>]*\bdata-tool=/.test(html)) return html;
+  const toolTitle = html.match(/<h2\b[^>]*\bid="tool-title"[^>]*>([\s\S]*?)<\/h2>/i)?.[1]?.trim();
+  if (!toolTitle) throw new Error("Calculator landing page is missing its tool-specific title.");
+  return html.replace(/<h1\b[^>]*data-i18n=["']heroTitle["'][^>]*>[\s\S]*?<\/h1>/i, '<h1>' + toolTitle + '</h1>');
+}
+
 function seoHeadLinks(route, baseUrl) {
   const tags = [
     `<link rel="canonical" href="${publicUrl(route, baseUrl)}">`,
@@ -114,6 +121,8 @@ export async function buildSite({ baseUrl, outputDir = resolve(ROOT, "dist") }) 
     if (headClose < 0) throw new Error(`Missing </head> in indexable route: ${routeFile(route)}`);
     const tags = seoHeadLinks(route, normalizedBase);
     html = html.slice(0, headClose) + "  " + tags + "\n" + html.slice(headClose);
+    html = promoteCalculatorLandingHeading(html);
+    html = html.replaceAll("<strong>Ban-Ind Land Calculator</strong>", "<strong>Ban-Ind Land Calculator Pro</strong>");
     if (!html.includes("data-authority-guides")) html = html.replace("</footer>", authorityGuideNav(route) + "\n</footer>");
     await writeFile(file, html, "utf8");
   }

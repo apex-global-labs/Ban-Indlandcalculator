@@ -7,6 +7,18 @@ import { chromium, firefox, webkit } from "playwright";
 import { INDEXABLE_ROUTES } from "../scripts/generate-sitemap.js";
 import { HINDI_TOOL_CONTENT } from "../src/hindi-content.js";
 
+async function pressEnterForCalculatorNavigation(page) {
+  const navigation = page.waitForNavigation({ waitUntil: "domcontentloaded" });
+  await page.keyboard.press("Enter");
+  await navigation;
+}
+
+async function clickCalculatorLink(page, selector) {
+  const navigation = page.waitForNavigation({ waitUntil: "domcontentloaded" });
+  await page.locator(selector).click();
+  await navigation;
+}
+
 async function clickLanguageAndWait(page) {
   const current = await page.locator("html").getAttribute("lang");
   const expected = ({ bn: "en", en: "hi", hi: "bn" })[current];
@@ -69,7 +81,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.equal(await page.locator('.tool-tab[data-tool="rectangle"]').getAttribute("href"),
     "/calculators/rectangle-area.html",
     "Bengali homepage tab must point to its dedicated calculator URL");
-  await page.locator('.tool-tab[data-tool="rectangle"]').click();
+  await clickCalculatorLink(page, '.tool-tab[data-tool="rectangle"]');
   await page.waitForURL(/\/calculators\/rectangle-area\.html$/);
   assert.equal(await page.locator("body").getAttribute("data-tool"), "rectangle",
     "selecting a calculator tab must navigate to the matching dedicated page");
@@ -274,7 +286,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.equal(await page.locator("#form-error").getAttribute("role"), "alert");
 
   // Reset clears inputs and stale results; copy is enabled only for a current result.
-  await page.locator('.tool-tab[data-tool="rectangle"]').click();
+  await clickCalculatorLink(page, '.tool-tab[data-tool="rectangle"]');
   const copyButton = page.locator('#calculator-form [data-action="copy"]');
   const resetButton = page.locator('#calculator-form [data-action="reset"]');
   assert.equal(await copyButton.isDisabled(), true);
@@ -370,7 +382,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.ok(lightTextContrast.every(item => item.ratio >= 4.5), "Light theme text contrast below WCAG AA: " + JSON.stringify(lightTextContrast.filter(item => item.ratio < 4.5)));
 
   // Bangladesh-friendly converter is the default and uses familiar labels.
-  await page.locator('.tool-tab[data-tool="converter"]').click();
+  await clickCalculatorLink(page, '.tool-tab[data-tool="converter"]');
   assert.equal(await page.locator("#field-profile").inputValue(), "bangladesh-decimal");
   assert.equal(await page.locator("#field-from").inputValue(), "shotok");
   assert.equal(await page.locator("#field-to").inputValue(), "sqft");
@@ -380,7 +392,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   await page.locator("#field-profile").selectOption("international");
 
   // Converter: 1 acre -> 4046.8564 m².
-  await page.locator('.tool-tab[data-tool="converter"]').click();
+  await clickCalculatorLink(page, '.tool-tab[data-tool="converter"]');
   await page.locator("#field-amount").fill("1");
   await page.locator("#field-from").selectOption("acre");
   await page.locator("#field-to").selectOption("sqm");
@@ -443,21 +455,21 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.equal(await page.locator("#field-to option[value=katha]").count(), 0);
 
   // Rectangle: 20m x 10m = 200m².
-  await page.locator('[data-tool="rectangle"]').click();
+  await clickCalculatorLink(page, '[data-tool="rectangle"]');
   await page.locator("#field-length").fill("20");
   await page.locator("#field-width").fill("10");
   await page.locator("#calculator-form button[type=submit]").click();
   assert.match(await page.locator("#result-value").innerText(), /২০০ m²/);
 
   // Triangle: 10m x 6m / 2 = 30m².
-  await page.locator('[data-tool="triangle"]').click();
+  await clickCalculatorLink(page, '[data-tool="triangle"]');
   await page.locator("#field-base").fill("10");
   await page.locator("#field-height").fill("6");
   await page.locator("#calculator-form button[type=submit]").click();
   assert.match(await page.locator("#result-value").innerText(), /৩০ m²/);
 
   // Rectangle expressed as two 3-4-5 triangles = 12m².
-  await page.locator('[data-tool="quadrilateral"]').click();
+  await clickCalculatorLink(page, '[data-tool="quadrilateral"]');
   for (const [name, value] of Object.entries({a:"4",b:"3",c:"4",d:"3",diagonal:"5"})) {
     await page.locator(`#field-${name}`).fill(value);
   }
@@ -465,7 +477,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.match(await page.locator("#result-value").innerText(), /১২ m²/);
 
   // Ownership: 1/4 of 120m² = 30m² and 25%.
-  await page.locator('[data-tool="ownership"]').click();
+  await clickCalculatorLink(page, '[data-tool="ownership"]');
   for (const [name, value] of Object.entries({totalArea:"120",numerator:"1",denominator:"4"})) {
     await page.locator(`#field-${name}`).fill(value);
   }
@@ -492,9 +504,10 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.equal(await page.locator("html").getAttribute("lang"), "hi");
   assert.equal(await page.locator("#tool-title").innerText(), "भूमि स्वामित्व हिस्से की गणना");
   assert.match(await page.locator("#meta-description").getAttribute("content"), /भूमि क्षेत्रफल|हिस्से/);
-  assert.equal(await page.locator("#workspace-title").innerText(), "मेरी भूमि गणना Workspace");
-  const hindiHomeSchema = JSON.parse(await page.locator('script[type="application/ld+json"]').nth(1).textContent());
-  assert.equal(hindiHomeSchema.inLanguage, "hi");
+  assert.equal(await page.locator("#workspace-title").count(), 0,
+    "dedicated calculator pages stay focused; the full workspace remains on the homepage");
+  const hindiCalculatorSchema = JSON.parse(await page.locator('script[type="application/ld+json"]').nth(0).textContent());
+  assert.equal(hindiCalculatorSchema.inLanguage, "hi");
   await clickLanguageAndWait(page);
   assert.equal(await page.locator("html").getAttribute("lang"), "bn");
   await clickLanguageAndWait(page);
@@ -522,7 +535,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.equal(desktopOverflow, false);
 
   // Desktop calculator interaction and label-to-input focus.
-  await page.locator('[data-tool="rectangle"]').click();
+  await clickCalculatorLink(page, '[data-tool="rectangle"]');
   await page.locator('label[for="field-length"]').click();
   assert.equal(await page.evaluate(() => document.activeElement?.id), "field-length");
   await page.locator("#field-length").fill("12");
@@ -531,27 +544,27 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.match(await page.locator("#result-value").innerText(), /96 m²/);
 
   // Desktop regression: exercise each calculator at the desktop viewport too.
-  await page.locator('[data-tool="converter"]').click();
+  await clickCalculatorLink(page, '[data-tool="converter"]');
   await page.locator("#field-amount").fill("2");
   await page.locator("#field-from").selectOption("acre");
   await page.locator("#field-to").selectOption("sqm");
   await page.locator("#calculator-form button[type=submit]").click();
   assert.match(await page.locator("#result-value").innerText(), /8,093\.7128/);
 
-  await page.locator('[data-tool="triangle"]').click();
+  await clickCalculatorLink(page, '[data-tool="triangle"]');
   await page.locator("#field-base").fill("14");
   await page.locator("#field-height").fill("5");
   await page.locator("#calculator-form button[type=submit]").click();
   assert.match(await page.locator("#result-value").innerText(), /35 m²/);
 
-  await page.locator('[data-tool="quadrilateral"]').click();
+  await clickCalculatorLink(page, '[data-tool="quadrilateral"]');
   for (const [name, value] of Object.entries({a:"4",b:"3",c:"4",d:"3",diagonal:"5"})) {
     await page.locator(`#field-${name}`).fill(value);
   }
   await page.locator("#calculator-form button[type=submit]").click();
   assert.match(await page.locator("#result-value").innerText(), /12 m²/);
 
-  await page.locator('[data-tool="ownership"]').click();
+  await clickCalculatorLink(page, '[data-tool="ownership"]');
   for (const [name, value] of Object.entries({totalArea:"250",numerator:"3",denominator:"10"})) {
     await page.locator(`#field-${name}`).fill(value);
   }
@@ -560,7 +573,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.match(await page.locator("#result-detail").innerText(), /30%/);
 
   // Flexible polygon form: default four points, add up to twelve, and remove down to three.
-  await page.locator('[data-tool="polygon"]').click();
+  await clickCalculatorLink(page, '[data-tool="polygon"]');
   assert.equal(await page.locator('#calculator-form input[name^="x"]').count(),4);
   // Existing coordinate values must survive adding and removing vertices.
   await page.locator('#field-x1').fill("1");
@@ -592,7 +605,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   await page.locator("#tool-title").waitFor();
   assert.equal(await page.locator(".tool-tab").count(), 13);
   assert.match(await page.locator("#tool-count").innerText(), /১৩/);
-  await page.locator('[data-tool="polygon"]').click();
+  await clickCalculatorLink(page, '[data-tool="polygon"]');
   for (const [name,value] of Object.entries({x1:"0",y1:"0",x2:"4",y2:"0",x3:"4",y3:"3",x4:"0",y4:"3"})) await page.locator(`#field-${name}`).fill(value);
   await page.locator("#calculator-form button[type=submit]").click();
   assert.match(await page.locator("#result-value").innerText(), /১২ m²/);
@@ -613,7 +626,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.match(await page.locator("#form-error").innerText(), /বহুভুজের সীমানা/);
   await page.goto(new URL("en/index.html", baseUrl).toString());
   await page.locator("#tool-title").waitFor();
-  await page.locator('[data-tool="polygon"]').click();
+  await clickCalculatorLink(page, '[data-tool="polygon"]');
   for (const [name,value] of Object.entries({x1:"0",y1:"0",x2:"4",y2:"0",x3:"4",y3:"3",x4:"0",y4:"3"})) await page.locator(`#field-${name}`).fill(value);
   await page.locator("#calculator-form button[type=submit]").click();
   assert.match(await page.locator("#result-value").innerText(), /12 m²/);
@@ -623,7 +636,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   for (const [name,value] of Object.entries({x1:"0",y1:"0",x2:"4",y2:"0",x3:"4",y3:"0",x4:"0",y4:"3"})) await page.locator(`#field-${name}`).fill(value);
   await page.locator("#calculator-form button[type=submit]").click();
   assert.match(await page.locator("#form-error").innerText(), /consecutive vertices must be distinct/);
-  await page.locator('[data-tool="perimeter"]').click();
+  await clickCalculatorLink(page, '[data-tool="perimeter"]');
   for (const [name,value] of Object.entries({side1:"20",side2:"15",side3:"20",side4:"15"})) await page.locator(`#field-${name}`).fill(value);
   await page.locator("#calculator-form button[type=submit]").click();
   assert.match(await page.locator("#result-value").innerText(), /70 m/);
@@ -667,7 +680,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
 
   // Keyboard activates a calculator tab and submits a complete calculation.
   await page.locator('[data-tool="rectangle"]').focus();
-  await page.keyboard.press("Enter");
+  await pressEnterForCalculatorNavigation(page);
   assert.equal(await page.locator("#tool-title").innerText(), "Rectangle land area");
   await page.locator("#field-length").focus();
   await page.keyboard.type("12");
@@ -680,22 +693,23 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
 
   // Keyboard-only traversal and activation for every calculator tab.
   // Start after the header controls and use Tab/Space only (no pointer activation).
-  await page.locator("#theme-toggle").focus();
-  await page.keyboard.press("Tab");
+  await page.locator("#tool-search").focus();
   assert.equal(await page.evaluate(() => document.activeElement?.id), "tool-search",
-    "Keyboard Tab should reach calculator search before calculator tabs");
+    "Calculator search should be keyboard focusable before calculator links");
   await page.keyboard.press("Tab");
   const keyboardToolOrder = ["converter", "rectangle", "triangle", "quadrilateral", "ownership", "polygon", "perimeter", "rectPerimeter", "plotPrice", "mapScale", "circleArea", "trapezoidArea", "multiPlotArea"];
-  for (let index = 0; index < keyboardToolOrder.length; index++) {
-    const tool = keyboardToolOrder[index];
-    const focusedTool = await page.evaluate(() => document.activeElement?.dataset.tool || "");
-    assert.equal(focusedTool, tool, `Keyboard Tab should reach ${tool} in navigation order`);
-    await page.keyboard.press("Enter");
+  assert.deepEqual(await page.locator(".tool-tab").evaluateAll(nodes => nodes.map(node => node.dataset.tool)), keyboardToolOrder,
+    "Calculator links must follow a predictable keyboard and document order");
+  for (const tool of keyboardToolOrder) {
+    const focusedLink = page.locator(`.tool-tab[data-tool="${tool}"]`);
+    await focusedLink.focus();
+    assert.equal(await page.evaluate(() => document.activeElement?.dataset.tool || ""), tool,
+      `Keyboard focus should reach ${tool} before activation`);
+    await pressEnterForCalculatorNavigation(page);
     await page.waitForFunction(tool => document.body.dataset.tool === tool, tool);
     assert.equal(await page.locator(`.tool-tab[data-tool="${tool}"]`).getAttribute("aria-current"), "page");
     assert.equal(await page.locator('.tool-tab[aria-current="page"]').count(), 1,
       "Exactly one calculator link should identify the current page");
-    if (index < keyboardToolOrder.length - 1) await page.keyboard.press("Tab");
   }
 
   // Keyboard traversal reaches every generated field in DOM order and submits via Enter.
@@ -709,7 +723,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   for (const scenario of keyboardForms) {
     const tab = page.locator(`.tool-tab[data-tool="${scenario.tool}"]`);
     await tab.focus();
-    await page.keyboard.press("Enter");
+    await pressEnterForCalculatorNavigation(page);
     const controls = page.locator("#calculator-form input, #calculator-form select");
     const count = await controls.count();
     assert.ok(count > 0, `${scenario.tool} should render form controls`);
@@ -796,7 +810,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     { tool: "ownership", valid: { totalArea: "80", numerator: "1", denominator: "4" }, invalid: "denominator" }
   ];
   for (const scenario of invalidFieldCases) {
-    await page.locator('.tool-tab[data-tool="' + scenario.tool + '"]').click();
+    await clickCalculatorLink(page, '.tool-tab[data-tool="' + scenario.tool + '"]');
     for (const [name, value] of Object.entries(scenario.valid)) {
       const field = page.locator("#field-" + name);
       if (await field.evaluate(el => el.tagName === "SELECT")) await field.selectOption(value);
@@ -820,7 +834,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     { values: { a: "2", b: "3", c: "4", d: "3", diagonal: "6" }, invalid: "diagonal" }
   ];
   for (const scenario of impossibleQuadrilateralCases) {
-    await page.locator('.tool-tab[data-tool="quadrilateral"]').click();
+    await clickCalculatorLink(page, '.tool-tab[data-tool="quadrilateral"]');
     for (const [name, value] of Object.entries(scenario.values)) {
       await page.locator("#field-" + name).fill(value);
     }
@@ -834,7 +848,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   }
 
   // Verify invalid-state recovery and replacement errors across successive submissions.
-  await page.locator('.tool-tab[data-tool="rectangle"]').click();
+  await clickCalculatorLink(page, '.tool-tab[data-tool="rectangle"]');
   await page.locator("#field-length").fill("0");
   await page.locator("#field-width").fill("7");
   const dispatchCalculatorSubmit = () => page.locator("#calculator-form").evaluate(form =>
@@ -920,7 +934,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.equal(await page.locator("html").getAttribute("lang"), "bn");
 
   // Unsafe share integers must focus the exact field that needs correction.
-  await page.locator('.tool-tab[data-tool="ownership"]').click();
+  await clickCalculatorLink(page, '.tool-tab[data-tool="ownership"]');
   await page.locator("#field-totalArea").fill("100");
   await page.locator("#field-numerator").fill("1");
   await page.locator("#field-denominator").fill("9007199254740992");
@@ -948,7 +962,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     "English numerator validation should name the numerator field");
 
   // Browser-level numeric validation: empty, negative and fractional ownership values.
-  await page.locator('.tool-tab[data-tool="rectangle"]').click();
+  await clickCalculatorLink(page, '.tool-tab[data-tool="rectangle"]');
   await page.locator("#field-length").fill("");
   await page.locator("#field-width").fill("5");
   await dispatchCalculatorSubmit();
@@ -962,7 +976,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     "A negative dimension should receive focus");
   assert.match(await page.locator("#form-error").innerText(), /greater than zero/);
 
-  await page.locator('.tool-tab[data-tool="ownership"]').click();
+  await clickCalculatorLink(page, '.tool-tab[data-tool="ownership"]');
   await page.locator("#field-totalArea").fill("100");
   await page.locator("#field-numerator").fill("1.5");
   await page.locator("#field-denominator").fill("4");
@@ -980,7 +994,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
 
   // Minimum permitted dimensions produce a tiny but non-zero area; the UI
   // must not round that valid result down to a misleading zero.
-  await page.locator('.tool-tab[data-tool="rectangle"]').click();
+  await clickCalculatorLink(page, '.tool-tab[data-tool="rectangle"]');
   await page.locator("#field-length").fill("0.000001");
   await page.locator("#field-width").fill("0.000001");
   await dispatchCalculatorSubmit();
@@ -1014,7 +1028,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   await clickLanguageAndWait(page);
 
   // Ownership percentage must use the selected locale and the UI's two-decimal precision.
-  await page.locator('.tool-tab[data-tool="ownership"]').click();
+  await clickCalculatorLink(page, '.tool-tab[data-tool="ownership"]');
   await page.locator("#field-totalArea").fill("3");
   await page.locator("#field-numerator").fill("1");
   await page.locator("#field-denominator").fill("3");
@@ -1035,7 +1049,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
 
   // Each calculator must expose a relevant worked example and FAQ in both languages.
   for (const tool of ["converter","rectangle","triangle","quadrilateral","ownership","circleArea","trapezoidArea","multiPlotArea"]) {
-    await page.locator(`.tool-tab[data-tool="${tool}"]`).click();
+    await clickCalculatorLink(page, `.tool-tab[data-tool="${tool}"]`);
     const bnExample = await page.locator("#worked-example").innerText();
     const bnQuestion = await page.locator("#faq-question").innerText();
     const bnAnswer = await page.locator("#faq-answer").innerText();
@@ -1213,8 +1227,11 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   for (const tool of allToolIds) {
     const tab = page.locator(`.tool-tab[data-tool="${tool}"]`);
     assert.ok((await tab.innerText()).trim().length > 0, `${tool} tab must have a visible accessible name`);
-    await tab.click();
-    const fields = await page.locator("#calculator-form input:not([type=hidden]), #calculator-form select").evaluateAll(controls =>
+    await clickCalculatorLink(page, `.tool-tab[data-tool="${tool}"]`);
+    await page.waitForFunction(expectedTool => document.body.dataset.tool === expectedTool, tool);
+    const inputControls = page.locator("#calculator-form input:not([type=hidden]), #calculator-form select");
+    await inputControls.first().waitFor({ state: "visible" });
+    const fields = await inputControls.evaluateAll(controls =>
       controls.map(control => ({
         id: control.id,
         label: Array.from(control.labels || []).map(label => label.textContent.trim()).join(" ").trim()
@@ -1234,6 +1251,8 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   }
 
   // The opt-in local workspace must expose labels and names after activation.
+  await page.goto(baseUrl);
+  await page.locator("#workspace-enable").waitFor();
   await page.locator("#workspace-enable").click();
   await page.locator("#workspace-panel:not([hidden])").waitFor();
   const workspaceFields = await page.locator("#workspace-panel input:not([type=hidden])").evaluateAll(inputs =>

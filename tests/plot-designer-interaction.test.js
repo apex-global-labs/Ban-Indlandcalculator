@@ -38,7 +38,7 @@ test("2D plot designer synchronizes SVG, keyboard, dynamic vertices and stale-re
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
     await page.goto(baseUrl);
-    await page.locator('.tool-tab[data-tool="polygon"]').click();
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent("landcalc:select-tool", {detail:{tool:"polygon"}})));
     const coordinates = {x1:"0",y1:"0",x2:"8",y2:"0",x3:"8",y3:"6",x4:"0",y4:"6"};
     for (const [name,value] of Object.entries(coordinates)) await page.locator(`#field-${name}`).fill(value);
 
