@@ -1227,7 +1227,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   for (const tool of allToolIds) {
     const tab = page.locator(`.tool-tab[data-tool="${tool}"]`);
     assert.ok((await tab.innerText()).trim().length > 0, `${tool} tab must have a visible accessible name`);
-    await tab.click();
+    await clickCalculatorLink(page, `.tool-tab[data-tool="${tool}"]`);
     const fields = await page.locator("#calculator-form input:not([type=hidden]), #calculator-form select").evaluateAll(controls =>
       controls.map(control => ({
         id: control.id,
