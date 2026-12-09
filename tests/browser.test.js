@@ -64,9 +64,26 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   page.on("pageerror", error => pageErrors.push(error.message));
   await page.goto(baseUrl);
   await page.locator("#tool-title").waitFor();
+  assert.equal(await page.locator('.tool-tab[data-tool="rectangle"]').evaluate(node => node.tagName), "A",
+    "calculator tabs must be real navigation links, not in-place buttons");
+  assert.equal(await page.locator('.tool-tab[data-tool="rectangle"]').getAttribute("href"),
+    new URL("calculators/rectangle-area.html", baseUrl).toString(),
+    "Bengali homepage tab must point to its dedicated calculator URL");
+  await page.locator('.tool-tab[data-tool="rectangle"]').click();
+  await page.waitForURL(/\/calculators\/rectangle-area\.html$/);
+  assert.equal(await page.locator("body").getAttribute("data-tool"), "rectangle",
+    "selecting a calculator tab must navigate to the matching dedicated page");
+  assert.equal(await page.locator('.tool-tab[data-tool="triangle"]').getAttribute("href"),
+    new URL("calculators/triangle-area.html", baseUrl).toString(),
+    "related calculator navigation must stay on the Bengali route family");
+  await page.goto(baseUrl);
+  await page.locator("#tool-title").waitFor();
   assert.equal(await page.locator("a.brand").getAttribute("aria-label"), null,
     "brand accessible name must be provided by its visible text");
   await clickLanguageAndWait(page);
+  assert.equal(await page.locator('.tool-tab[data-tool="rectangle"]').getAttribute("href"),
+    new URL("en/calculators/rectangle-area.html", baseUrl).toString(),
+    "switching language must update calculator navigation to the selected language");
   assert.equal(await page.locator("a.brand").getAttribute("aria-label"), null,
     "changing language must not restore an overriding brand aria-label");
   // The English landing page is a separate crawlable URL with English source metadata and content.
