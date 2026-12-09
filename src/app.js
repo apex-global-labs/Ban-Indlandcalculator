@@ -165,6 +165,11 @@ function profileLabel(key){
 }
 function number(value,maximumFractionDigits=12){return formatNumber(value,maximumFractionDigits,language==="bn"?"bn-BD":language==="hi"?"hi-IN-u-nu-deva":"en-IN");}
 
+function syncCanonicalUrl(){
+  const canonical=document.querySelector('link[rel="canonical"]');
+  if(canonical)canonical.href=location.href.split("?")[0].split("#")[0];
+}
+
 function mountToolPageLinks(){
   const nav=document.querySelector("#tool-tabs");
   if(!nav)return;
@@ -767,6 +772,7 @@ document.querySelector("#tool-tabs").addEventListener("click",event=>{
   event.preventDefault();
   activeTool=link.dataset.tool;
   if(link.href && new URL(link.href).origin===location.origin) history.pushState({tool:activeTool},"",link.href);
+  syncCanonicalUrl();
   document.body.dataset.tool=activeTool;
   renderTool();
   mountToolPageLinks();
@@ -782,9 +788,27 @@ window.addEventListener("popstate",async()=>{
   if(match)document.body.dataset.tool=activeTool;else delete document.body.dataset.tool;
   renderTool();
   mountToolPageLinks();
+  syncCanonicalUrl();
   updateToolSearch();
 });
-document.querySelector("#language-toggle").addEventListener("click",async()=>{language=({bn:"en",en:"hi",hi:"bn"})[language];await applyLanguage();mountToolPageLinks();});
+window.addEventListener("landcalc:select-tool",event=>{
+  const tool=event.detail?.tool;
+  if(!validTools.has(tool))return;
+  activeTool=tool;
+  renderTool();
+  mountToolPageLinks();
+  updateToolSearch();
+});
+document.querySelector("#language-toggle").addEventListener("click",async()=>{
+  language=({bn:"en",en:"hi",hi:"bn"})[language];
+  await applyLanguage();
+  mountToolPageLinks();
+  if(document.body.dataset.tool){
+    const activeLink=document.querySelector(`.tool-tab[data-tool="${activeTool}"]`);
+    if(activeLink)history.replaceState({tool:activeTool},"",activeLink.href);
+  }
+  syncCanonicalUrl();
+});
 document.querySelector("#theme-toggle").addEventListener("click",()=>document.body.classList.toggle("dark"));
 document.querySelector("#year").textContent=new Date().getFullYear();
 await applyLanguage();
