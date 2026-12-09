@@ -110,6 +110,18 @@ export async function buildSite({ baseUrl, outputDir = resolve(ROOT, "dist") }) 
     if (!hasExpectedStylesheet) {
       throw new Error("Missing expected stylesheet in indexable route: " + routeFile(route));
     }
+    const routeDepth = route.split("/").filter(Boolean).length - (route.endsWith("/") ? 0 : 1);
+    const assetPrefix = "../".repeat(Math.max(0, routeDepth));
+    html = html.replace(/<span class="brand-mark"[^>]*>[\s\S]*?<\/span>/i,
+      '<img class="brand-logo" src="' + assetPrefix + 'icons/brand-mark.svg" alt="" width="48" height="48" decoding="async">');
+    const isCalculatorRoute = /^(?:en\/|hi\/)?calculators\//.test(route);
+    if (isCalculatorRoute) {
+      const toolTitle = html.match(/<h2 id="tool-title"[^>]*>([\s\S]*?)<\/h2>/i)?.[1];
+      const toolDescription = html.match(/<p id="tool-description"[^>]*>([\s\S]*?)<\/p>/i)?.[1];
+      if (!toolTitle || !toolDescription) throw new Error("Missing static calculator title or description: " + route);
+      html = html.replace(/<h1\b[^>]*data-i18n=["']heroTitle["'][^>]*>[\s\S]*?<\/h1>/i, '<h1 id="calculator-hero-title">' + toolTitle + '</h1>');
+      html = html.replace(/<p\b[^>]*data-i18n=["']heroText["'][^>]*>[\s\S]*?<\/p>/i, '<p id="calculator-hero-description">' + toolDescription + '</p>');
+    }
     const headClose = html.indexOf("</head>");
     if (headClose < 0) throw new Error(`Missing </head> in indexable route: ${routeFile(route)}`);
     const tags = seoHeadLinks(route, normalizedBase);

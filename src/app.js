@@ -322,6 +322,10 @@ function renderTool(){
   document.querySelector("#tool-kicker").textContent=t("toolKicker");
   document.querySelector("#tool-icon").textContent=tool.icon;
   document.querySelector("#tool-description").textContent=t(tool.description);
+  const calculatorHeroTitle=document.querySelector("#calculator-hero-title");
+  const calculatorHeroDescription=document.querySelector("#calculator-hero-description");
+  if(document.body.dataset.tool && calculatorHeroTitle)calculatorHeroTitle.textContent=tool.title[language];
+  if(document.body.dataset.tool && calculatorHeroDescription)calculatorHeroDescription.textContent=t(tool.description);
   document.querySelector("#formula-explanation").textContent=t(tool.formula);
   document.querySelector("#worked-example").textContent=tool.example[language];
   document.querySelector("#faq-question").textContent=tool.faq[language][0];
@@ -765,19 +769,7 @@ form.addEventListener("submit",event=>{
 });
 mountToolSearch();
 document.querySelector("#tool-search").addEventListener("input",updateToolSearch);
-document.querySelector("#tool-tabs").addEventListener("click",event=>{
-  const link=event.target.closest("a.tool-tab[data-tool]");
-  if(!link)return;
-  if(event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return;
-  event.preventDefault();
-  activeTool=link.dataset.tool;
-  if(link.href && new URL(link.href).origin===location.origin) history.pushState({tool:activeTool},"",link.href);
-  syncCanonicalUrl();
-  document.body.dataset.tool=activeTool;
-  renderTool();
-  mountToolPageLinks();
-  updateToolSearch();
-});
+// Calculator anchors use native document navigation so every tool opens its own HTML page.
 window.addEventListener("popstate",async()=>{
   const match=location.pathname.match(/\/calculators\/([^/]+)\.html$/);
   const slugToTool={ "area-converter":"converter","rectangle-area":"rectangle","triangle-area":"triangle","quadrilateral-area":"quadrilateral","ownership-share":"ownership","polygon-area":"polygon","plot-perimeter":"perimeter","rect-perimeter":"rectPerimeter","plot-price-comparison":"plotPrice","map-scale":"mapScale","circle-area":"circleArea","trapezoid-area":"trapezoidArea","multi-plot-area":"multiPlotArea" };
