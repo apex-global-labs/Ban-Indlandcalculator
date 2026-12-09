@@ -1228,7 +1228,10 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     const tab = page.locator(`.tool-tab[data-tool="${tool}"]`);
     assert.ok((await tab.innerText()).trim().length > 0, `${tool} tab must have a visible accessible name`);
     await clickCalculatorLink(page, `.tool-tab[data-tool="${tool}"]`);
-    const fields = await page.locator("#calculator-form input:not([type=hidden]), #calculator-form select").evaluateAll(controls =>
+    await page.waitForFunction(expectedTool => document.body.dataset.tool === expectedTool, tool);
+    const inputControls = page.locator("#calculator-form input:not([type=hidden]), #calculator-form select");
+    await inputControls.first().waitFor({ state: "visible" });
+    const fields = await inputControls.evaluateAll(controls =>
       controls.map(control => ({
         id: control.id,
         label: Array.from(control.labels || []).map(label => label.textContent.trim()).join(" ").trim()
