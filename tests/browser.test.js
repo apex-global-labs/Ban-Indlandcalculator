@@ -78,7 +78,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.ok((await page.locator("#worked-example").innerText()).startsWith("Example:"));
   assert.match(await page.locator("#faq-question").innerText(), /Katha, Chotak and Bigha/);
   assert.match(await page.locator("#formula-explanation").innerText(), /m²/);
-  const englishHomeSchema = JSON.parse(await page.locator('script[type="application/ld+json"]').nth(1).textContent());
+  const englishHomeSchema = JSON.parse(await page.locator('script[type="application/ld+json"]').nth(0).textContent());
   assert.equal(englishHomeSchema["@type"], "WebApplication");
   assert.equal(englishHomeSchema.inLanguage, "en");
   assert.ok(englishHomeSchema.name && englishHomeSchema.description);
