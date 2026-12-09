@@ -15,10 +15,13 @@ test("PWA manifest and service worker install, cache routes and serve offline pa
   assert.equal(manifest.display, "standalone");
   assert.ok(manifest.icons.some(icon => icon.src === "./icons/icon.svg" && icon.sizes === "any"));
   const productionWorkerSource = await readFile(join(root, "service-worker.js"), "utf8");
-  const workerSource = productionWorkerSource.replace("ban-ind-land-shell-v5", "ban-ind-land-shell-v4");
+  const workerSource = productionWorkerSource.replace("ban-ind-land-shell-v6", "ban-ind-land-shell-v4");
   const updatedWorkerSource = productionWorkerSource;
   assert.match(workerSource, /cache\.addAll\(SHELL/);
   assert.match(workerSource, /src\/workspace-loader\.js/, "the lazy loader must be available offline");
+  for (const asset of ["src/geo-tools.js", "src/geo.js", "src/geolocation.js"]) {
+    assert.ok(workerSource.includes(asset), asset + " must be precached for offline GIS tools");
+  }
   assert.match(workerSource, /request\.mode === "navigate"/);
   assert.match(workerSource, /offline\.html/);
 
@@ -71,9 +74,14 @@ test("PWA manifest and service worker install, cache routes and serve offline pa
     await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
     const cacheKeys = await page.evaluate(() => caches.keys());
     assert.ok(cacheKeys.includes("ban-ind-land-shell-v4"));
-    assert.ok(!cacheKeys.includes("ban-ind-land-shell-v5"), "the v5 worker must remain waiting until an explicit user update");
+    assert.ok(!cacheKeys.includes("ban-ind-land-shell-v6"), "the v6 worker must remain waiting until an explicit user update");
     const hasOfflineFallback = await page.evaluate(async () => Boolean(await caches.match(new URL("offline.html", location.href).href)));
     assert.equal(hasOfflineFallback, true);
+    const gisAssetsCached = await page.evaluate(async () =>
+      Promise.all(["src/geo-tools.js", "src/geo.js", "src/geolocation.js"].map(async path =>
+        Boolean(await caches.match(new URL(path, location.href).href))))
+    );
+    assert.deepEqual(gisAssetsCached, [true, true, true], "GIS and GPS modules must be available offline after install");
 
     await context.setOffline(true);
     await page.goto(new URL("hi/calculators/rect-perimeter.html", baseUrl).href);
@@ -104,7 +112,7 @@ test("PWA manifest and service worker install, cache routes and serve offline pa
     assert.ok(pageLoadCount > loadCountBeforeUpdate, "the page reloads after user approval");
     await page.waitForFunction(async () => {
       const keys=await caches.keys();
-      return keys.includes("ban-ind-land-shell-v5") && !keys.includes("ban-ind-land-shell-v4");
+      return keys.includes("ban-ind-land-shell-v6") && !keys.includes("ban-ind-land-shell-v4");
     });
     assert.equal(await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).waiting), null);
     assert.deepEqual(errors, []);
@@ -123,7 +131,7 @@ test("service worker updates wait for an explicit user activation request", asyn
   const installHandler = workerSource.match(/self\.addEventListener\("install",[\s\S]*?\n\}\);/)?.[0] || "";
   assert.ok(installHandler, "service worker install handler must be present");
   assert.doesNotMatch(installHandler, /skipWaiting/, "new workers must not activate without user approval");
-  assert.match(workerSource, /ban-ind-land-shell-v5/, "new shell version must use an isolated cache");
+  assert.match(workerSource, /ban-ind-land-shell-v6/, "new shell version must use an isolated cache");
   assert.match(workerSource, /names\.filter\(name => name\.startsWith\("ban-ind-land-shell-"\) && name !== CACHE_NAME\)/);
   assert.match(pwaSource, /registration\.waiting/);
   assert.match(pwaSource, /navigator\.serviceWorker\.controller/);
@@ -135,19 +143,20 @@ test("service worker updates wait for an explicit user activation request", asyn
 });
 
 
-test("a simulated v6 activation removes both legacy v4 and active v5 shell caches", async () => {
+test("a simulated v7 activation removes legacy v4, v5 and active v6 shell caches", async () => {
   const source = await readFile(join(root, "service-worker.js"), "utf8");
-  const simulatedV6 = source.replace(
-    'const CACHE_NAME = "ban-ind-land-shell-v5";',
-    'const CACHE_NAME = "ban-ind-land-shell-v6";'
+  const simulatedV7 = source.replace(
+    'const CACHE_NAME = "ban-ind-land-shell-v6";',
+    'const CACHE_NAME = "ban-ind-land-shell-v7";'
   );
-  assert.notEqual(simulatedV6, source, "the simulated worker must use a new v6 cache name");
+  assert.notEqual(simulatedV7, source, "the simulated worker must use a new v7 cache name");
 
   const handlers = {};
   let names = [
     "ban-ind-land-shell-v4",
     "ban-ind-land-shell-v5",
     "ban-ind-land-shell-v6",
+    "ban-ind-land-shell-v7",
     "unrelated-application-cache"
   ];
   const deleted = [];
@@ -168,13 +177,13 @@ test("a simulated v6 activation removes both legacy v4 and active v5 shell cache
     open: async () => ({ addAll: async () => {} })
   };
 
-  runInNewContext(simulatedV6, { self, caches, URL });
+  runInNewContext(simulatedV7, { self, caches, URL });
   assert.equal(typeof handlers.activate, "function", "the worker must register an activate handler");
 
   let activation;
   handlers.activate({ waitUntil: promise => { activation = promise; } });
   await activation;
 
-  assert.deepEqual(deleted.sort(), ["ban-ind-land-shell-v4", "ban-ind-land-shell-v5"]);
-  assert.deepEqual(names.sort(), ["ban-ind-land-shell-v6", "unrelated-application-cache"]);
+  assert.deepEqual(deleted.sort(), ["ban-ind-land-shell-v4", "ban-ind-land-shell-v5", "ban-ind-land-shell-v6"]);
+  assert.deepEqual(names.sort(), ["ban-ind-land-shell-v7", "unrelated-application-cache"]);
 });
