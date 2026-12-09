@@ -15,7 +15,7 @@ test("PWA manifest and service worker install, cache routes and serve offline pa
   assert.equal(manifest.display, "standalone");
   assert.ok(manifest.icons.some(icon => icon.src === "./icons/icon.svg" && icon.sizes === "any"));
   const productionWorkerSource = await readFile(join(root, "service-worker.js"), "utf8");
-  const workerSource = productionWorkerSource.replace("ban-ind-land-shell-v6", "ban-ind-land-shell-v4");
+  const workerSource = productionWorkerSource.replace("ban-ind-land-shell-v7", "ban-ind-land-shell-v4");
   const updatedWorkerSource = productionWorkerSource;
   assert.match(workerSource, /cache\.addAll\(SHELL/);
   assert.match(workerSource, /src\/workspace-loader\.js/, "the lazy loader must be available offline");
@@ -112,7 +112,7 @@ test("PWA manifest and service worker install, cache routes and serve offline pa
     assert.ok(pageLoadCount > loadCountBeforeUpdate, "the page reloads after user approval");
     await page.waitForFunction(async () => {
       const keys=await caches.keys();
-      return keys.includes("ban-ind-land-shell-v6") && !keys.includes("ban-ind-land-shell-v4");
+      return keys.includes("ban-ind-land-shell-v7") && !keys.includes("ban-ind-land-shell-v4");
     });
     assert.equal(await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).waiting), null);
     assert.deepEqual(errors, []);
@@ -131,7 +131,7 @@ test("service worker updates wait for an explicit user activation request", asyn
   const installHandler = workerSource.match(/self\.addEventListener\("install",[\s\S]*?\n\}\);/)?.[0] || "";
   assert.ok(installHandler, "service worker install handler must be present");
   assert.doesNotMatch(installHandler, /skipWaiting/, "new workers must not activate without user approval");
-  assert.match(workerSource, /ban-ind-land-shell-v6/, "new shell version must use an isolated cache");
+  assert.match(workerSource, /ban-ind-land-shell-v7/, "new shell version must use an isolated cache");
   assert.match(workerSource, /names\.filter\(name => name\.startsWith\("ban-ind-land-shell-"\) && name !== CACHE_NAME\)/);
   assert.match(pwaSource, /registration\.waiting/);
   assert.match(pwaSource, /navigator\.serviceWorker\.controller/);
@@ -143,13 +143,13 @@ test("service worker updates wait for an explicit user activation request", asyn
 });
 
 
-test("a simulated v7 activation removes legacy v4, v5 and active v6 shell caches", async () => {
+test("a simulated v8 activation removes legacy v4, v5, v6 and active v7 shell caches", async () => {
   const source = await readFile(join(root, "service-worker.js"), "utf8");
-  const simulatedV7 = source.replace(
-    'const CACHE_NAME = "ban-ind-land-shell-v6";',
-    'const CACHE_NAME = "ban-ind-land-shell-v7";'
+  const simulatedV8 = source.replace(
+    'const CACHE_NAME = "ban-ind-land-shell-v7";',
+    'const CACHE_NAME = "ban-ind-land-shell-v8";'
   );
-  assert.notEqual(simulatedV7, source, "the simulated worker must use a new v7 cache name");
+  assert.notEqual(simulatedV8, source, "the simulated worker must use a new v8 cache name");
 
   const handlers = {};
   let names = [
@@ -160,6 +160,8 @@ test("a simulated v7 activation removes legacy v4, v5 and active v6 shell caches
     "unrelated-application-cache"
   ];
   const deleted = [];
+  // The newly installed v8 worker has already created its shell cache before activation.
+  names.push("ban-ind-land-shell-v8");
   const self = {
     registration: { scope: "https://example.test/" },
     location: { origin: "https://example.test" },
@@ -174,16 +176,16 @@ test("a simulated v7 activation removes legacy v4, v5 and active v6 shell caches
       names = names.filter(existing => existing !== name);
       return true;
     },
-    open: async () => ({ addAll: async () => {} })
+    open: async name => { if (!names.includes(name)) names.push(name); return { addAll: async () => {} }; }
   };
 
-  runInNewContext(simulatedV7, { self, caches, URL });
+  runInNewContext(simulatedV8, { self, caches, URL });
   assert.equal(typeof handlers.activate, "function", "the worker must register an activate handler");
 
   let activation;
   handlers.activate({ waitUntil: promise => { activation = promise; } });
   await activation;
 
-  assert.deepEqual(deleted.sort(), ["ban-ind-land-shell-v4", "ban-ind-land-shell-v5", "ban-ind-land-shell-v6"]);
-  assert.deepEqual(names.sort(), ["ban-ind-land-shell-v7", "unrelated-application-cache"]);
+  assert.deepEqual(deleted.sort(), ["ban-ind-land-shell-v4", "ban-ind-land-shell-v5", "ban-ind-land-shell-v6", "ban-ind-land-shell-v7"]);
+  assert.deepEqual(names.sort(), ["ban-ind-land-shell-v8", "unrelated-application-cache"]);
 });

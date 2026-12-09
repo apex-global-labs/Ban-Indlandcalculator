@@ -307,4 +307,76 @@ body.dark .field input,body.dark .field select{border-color:#788b7d}
 
 .dark .header-actions button:hover{border-color:#788b7d}
 
-body.dark .quiet-button,body.dark .icon-button,body.dark .quiet-button:hover,body.dark .icon-button:hover{border-color:#788b7d!important}
+body.dark .quiet-button,body.dark .icon-button,body.dark .quiet-button:hover,body.dark .icon-button:hover,.dark .quiet-button,.dark .icon-button{border-color:#d1ded5!important}
+
+
+/* Stable, responsive footer layout: keep navigation groups inside the footer
+   column and prevent the guide links injected by the site builder becoming
+   an accidental third flex column. */
+.site-footer{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:start;
+  gap:16px;
+  padding-top:30px;
+  padding-bottom:28px;
+}
+.site-footer>div{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:10px;
+  min-width:0;
+}
+.site-footer>div>strong{font-size:17px;letter-spacing:-.01em}
+.site-footer>div>p{margin:0;max-width:64ch;line-height:1.65}
+.site-footer .footer-links{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px 10px;
+  min-width:0;
+  margin:4px 0 0;
+  padding:12px 0 0;
+  border-top:1px solid rgba(230,238,232,.2);
+}
+.site-footer .footer-links a{
+  display:inline-flex;
+  align-items:center;
+  min-height:38px;
+  max-width:100%;
+  padding:5px 9px;
+  border:1px solid rgba(230,238,232,.2);
+  border-radius:9px;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+  text-decoration:none;
+}
+.site-footer .footer-links a:hover{
+  background:rgba(255,255,255,.09);
+  border-color:rgba(243,213,140,.65);
+}
+.site-footer .footer-meta{
+  grid-column:1/-1;
+  justify-self:start;
+  margin:0;
+  padding-top:14px;
+  border-top:1px solid rgba(230,238,232,.2);
+  text-align:left;
+  color:#d3e1d7;
+  line-height:1.6;
+}
+.site-footer>[data-authority-guides]{
+  grid-column:1/-1;
+  min-width:0;
+}
+@media(min-width:900px){
+  .site-footer{grid-template-columns:minmax(0,1fr) auto;column-gap:32px}
+  .site-footer>div{grid-column:1/-1}
+  .site-footer .footer-meta{grid-column:1/-1}
+}
+@media(max-width:700px){
+  .site-footer{gap:12px;padding:24px 16px}
+  .site-footer .footer-links{gap:6px;margin-top:2px;padding-top:10px}
+  .site-footer .footer-links a{min-height:40px;font-size:12px;padding:6px 8px}
+  .site-footer .footer-meta{font-size:12px}
+}
