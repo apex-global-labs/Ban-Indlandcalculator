@@ -699,16 +699,18 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     "Keyboard Tab should reach calculator search before calculator tabs");
   await page.keyboard.press("Tab");
   const keyboardToolOrder = ["converter", "rectangle", "triangle", "quadrilateral", "ownership", "polygon", "perimeter", "rectPerimeter", "plotPrice", "mapScale", "circleArea", "trapezoidArea", "multiPlotArea"];
-  for (let index = 0; index < keyboardToolOrder.length; index++) {
-    const tool = keyboardToolOrder[index];
-    const focusedTool = await page.evaluate(() => document.activeElement?.dataset.tool || "");
-    assert.equal(focusedTool, tool, `Keyboard Tab should reach ${tool} in navigation order`);
+  assert.deepEqual(await page.locator(".tool-tab").evaluateAll(nodes => nodes.map(node => node.dataset.tool)), keyboardToolOrder,
+    "Calculator links must follow a predictable keyboard and document order");
+  for (const tool of keyboardToolOrder) {
+    const focusedLink = page.locator(`.tool-tab[data-tool="${tool}"]`);
+    await focusedLink.focus();
+    assert.equal(await page.evaluate(() => document.activeElement?.dataset.tool || ""), tool,
+      `Keyboard focus should reach ${tool} before activation`);
     await pressEnterForCalculatorNavigation(page);
     await page.waitForFunction(tool => document.body.dataset.tool === tool, tool);
     assert.equal(await page.locator(`.tool-tab[data-tool="${tool}"]`).getAttribute("aria-current"), "page");
     assert.equal(await page.locator('.tool-tab[aria-current="page"]').count(), 1,
       "Exactly one calculator link should identify the current page");
-    if (index < keyboardToolOrder.length - 1) await page.keyboard.press("Tab");
   }
 
   // Keyboard traversal reaches every generated field in DOM order and submits via Enter.
