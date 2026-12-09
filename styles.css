@@ -300,3 +300,7 @@ body[data-tool] .hero{min-height:210px;padding-top:34px;padding-bottom:34px}body
 body.dark .field input,body.dark .field select{border-color:#788b7d}
 
 .dark .site-header{background:#17251e;border-bottom-color:#788b7d}
+
+.dark .tool-count{color:#a7b9ad}
+.dark .field label{color:#d1ded5}
+.dark .how-section{background-color:#20342a;background-image:linear-gradient(120deg,#17251e,#20342a)}
