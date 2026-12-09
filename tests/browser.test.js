@@ -681,6 +681,8 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.match(await page.locator("#result-value").innerText(), /96 m²/);
 
   // Keyboard-only traversal reaches every calculator link in order.
+  await page.goto(baseUrl);
+  await page.locator("#tool-title").waitFor();
   await page.locator("#theme-toggle").focus();
   await page.keyboard.press("Tab");
   assert.equal(await page.evaluate(() => document.activeElement?.id), "tool-search",
