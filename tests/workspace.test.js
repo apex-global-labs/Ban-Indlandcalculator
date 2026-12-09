@@ -262,7 +262,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
     await page.locator("#workspace-land-notes").fill("Field A");
 
     await page.locator("#workspace-projects li button").nth(0).click();
-    assert.equal(await page.locator("#tool-title").innerText(), "আয়তক্ষেত্রের পরিসীমা",
+    assert.ok((await page.locator('.tool-tab[data-tool="rectPerimeter"]').getAttribute("class")).includes("active"),
       "restoring a saved project selects its calculator without leaving the homepage");
     assert.equal(await page.locator("#field-length").inputValue(), "20");
     assert.equal(await page.locator("#field-width").inputValue(), "10");
