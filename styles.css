@@ -293,3 +293,8 @@ body[data-tool] .hero{min-height:210px;padding-top:34px;padding-bottom:34px}body
 .tool-count{color:#596b60}
 .result-card{background-color:#0b3525;background-image:linear-gradient(120deg,#0b3525,#176b49)}
 .site-footer{background-color:#082b1d;background-image:linear-gradient(120deg,#082b1d,#103d2b)}
+
+/* Header controls and dark-theme form fields remain distinguishable against both surfaces. */
+.site-header{background:#fff}
+.quiet-button,.icon-button{border-color:#788b7d}
+body.dark .field input,body.dark .field select{border-color:#788b7d}
