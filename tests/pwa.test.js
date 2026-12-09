@@ -145,11 +145,11 @@ test("service worker updates wait for an explicit user activation request", asyn
 
 test("a simulated v8 activation removes legacy v4, v5, v6 and active v7 shell caches", async () => {
   const source = await readFile(join(root, "service-worker.js"), "utf8");
-  const simulatedV7 = source.replace(
+  const simulatedV8 = source.replace(
     'const CACHE_NAME = "ban-ind-land-shell-v7";',
-    'const CACHE_NAME = "ban-ind-land-shell-v7";'
+    'const CACHE_NAME = "ban-ind-land-shell-v8";'
   );
-  assert.notEqual(simulatedV7, source, "the simulated worker must use a new v7 cache name");
+  assert.notEqual(simulatedV8, source, "the simulated worker must use a new v8 cache name");
 
   const handlers = {};
   let names = [
@@ -177,7 +177,7 @@ test("a simulated v8 activation removes legacy v4, v5, v6 and active v7 shell ca
     open: async () => ({ addAll: async () => {} })
   };
 
-  runInNewContext(simulatedV7, { self, caches, URL });
+  runInNewContext(simulatedV8, { self, caches, URL });
   assert.equal(typeof handlers.activate, "function", "the worker must register an activate handler");
 
   let activation;
