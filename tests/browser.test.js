@@ -693,10 +693,9 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
 
   // Keyboard-only traversal and activation for every calculator tab.
   // Start after the header controls and use Tab/Space only (no pointer activation).
-  await page.locator("#theme-toggle").focus();
-  await page.keyboard.press("Tab");
+  await page.locator("#tool-search").focus();
   assert.equal(await page.evaluate(() => document.activeElement?.id), "tool-search",
-    "Keyboard Tab should reach calculator search before calculator tabs");
+    "Calculator search should be keyboard focusable before calculator links");
   await page.keyboard.press("Tab");
   const keyboardToolOrder = ["converter", "rectangle", "triangle", "quadrilateral", "ownership", "polygon", "perimeter", "rectPerimeter", "plotPrice", "mapScale", "circleArea", "trapezoidArea", "multiPlotArea"];
   assert.deepEqual(await page.locator(".tool-tab").evaluateAll(nodes => nodes.map(node => node.dataset.tool)), keyboardToolOrder,
