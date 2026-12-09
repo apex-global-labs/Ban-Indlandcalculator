@@ -67,14 +67,14 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.equal(await page.locator('.tool-tab[data-tool="rectangle"]').evaluate(node => node.tagName), "A",
     "calculator tabs must be real navigation links, not in-place buttons");
   assert.equal(await page.locator('.tool-tab[data-tool="rectangle"]').getAttribute("href"),
-    "calculators/rectangle-area.html",
+    "/calculators/rectangle-area.html",
     "Bengali homepage tab must point to its dedicated calculator URL");
   await page.locator('.tool-tab[data-tool="rectangle"]').click();
   await page.waitForURL(/\/calculators\/rectangle-area\.html$/);
   assert.equal(await page.locator("body").getAttribute("data-tool"), "rectangle",
     "selecting a calculator tab must navigate to the matching dedicated page");
   assert.equal(await page.locator('.tool-tab[data-tool="triangle"]').getAttribute("href"),
-    "calculators/triangle-area.html",
+    "/calculators/triangle-area.html",
     "related calculator navigation must stay on the Bengali route family");
   await page.goto(baseUrl);
   await page.locator("#tool-title").waitFor();
@@ -82,7 +82,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     "brand accessible name must be provided by its visible text");
   await clickLanguageAndWait(page);
   assert.equal(await page.locator('.tool-tab[data-tool="rectangle"]').getAttribute("href"),
-    "en/calculators/rectangle-area.html",
+    "/en/calculators/rectangle-area.html",
     "switching language must update calculator navigation to the selected language");
   assert.equal(await page.locator("a.brand").getAttribute("aria-label"), null,
     "changing language must not restore an overriding brand aria-label");
@@ -190,7 +190,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
       assert.equal(renderedSchema.inLanguage, lang);
       assert.ok((await page.title()).toLowerCase().includes(expectedTitle.toLowerCase()), lang + " " + slug + " title should contain " + expectedTitle + "; got " + await page.title());
       assert.ok((await page.locator('meta[name="description"]').getAttribute("content")).length >= 35);
-      assert.equal(await page.locator(".tool-tab[data-tool=\"" + tool + "\"]").getAttribute("aria-pressed"), "true");
+      assert.equal(await page.locator(".tool-tab[data-tool=\"" + tool + "\"]").getAttribute("aria-current"), "page");
       assert.ok((await page.locator("#worked-example").innerText()).length >= 40);
       assert.ok((await page.locator("#faq-question").innerText()).length >= 12);
       assert.ok((await page.locator("#faq-answer").innerText()).length >= 10, lang + " " + slug + " FAQ answer should contain a meaningful localized response");
@@ -220,7 +220,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     name: tab.innerText.trim(), current: tab.getAttribute("aria-current"), href: tab.getAttribute("href")
   })));
   assert.ok(tabSemantics.every(tab => tab.name.length > 0 && tab.href));
-  assert.equal(tabSemantics.filter(tab => tab.current === "page").length, 1);
+  assert.equal(tabSemantics.filter(tab => tab.current === "page").length, 0, "homepage tabs are calculator links, not a dedicated calculator page");
 
   // Bilingual calculator search: localized labels, live filtering, no-results and reset.
   const searchInput = page.locator("#tool-search");
@@ -690,10 +690,11 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     const tool = keyboardToolOrder[index];
     const focusedTool = await page.evaluate(() => document.activeElement?.dataset.tool || "");
     assert.equal(focusedTool, tool, `Keyboard Tab should reach ${tool} in navigation order`);
-    await page.keyboard.press("Space");
-    assert.equal(await page.locator(`.tool-tab[data-tool="${tool}"]`).getAttribute("aria-pressed"), "true");
-    assert.equal(await page.locator('.tool-tab[aria-pressed="true"]').count(), 1,
-      "Exactly one calculator tab should be marked pressed");
+    await page.keyboard.press("Enter");
+    await page.waitForFunction(tool => document.body.dataset.tool === tool, tool);
+    assert.equal(await page.locator(`.tool-tab[data-tool="${tool}"]`).getAttribute("aria-current"), "page");
+    assert.equal(await page.locator('.tool-tab[aria-current="page"]').count(), 1,
+      "Exactly one calculator link should identify the current page");
     if (index < keyboardToolOrder.length - 1) await page.keyboard.press("Tab");
   }
 
@@ -1117,17 +1118,17 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   // original URL when requesting it so language query parameters are exercised.
   for (const route of [
     "calculators/area-converter.html",
-    "calculators/rectangle-area.html",
-    "calculators/triangle-area.html",
+    "/calculators/rectangle-area.html",
+    "/calculators/triangle-area.html",
     "calculators/quadrilateral-area.html",
     "calculators/ownership-share.html",
     "en/calculators/area-converter.html",
-    "en/calculators/rectangle-area.html",
+    "/en/calculators/rectangle-area.html",
     "en/calculators/triangle-area.html",
     "en/calculators/quadrilateral-area.html",
     "en/calculators/ownership-share.html",
     "hi/calculators/area-converter.html",
-    "hi/calculators/rectangle-area.html",
+    "/hi/calculators/rectangle-area.html",
     "hi/calculators/triangle-area.html",
     "hi/calculators/quadrilateral-area.html",
     "hi/calculators/ownership-share.html"
