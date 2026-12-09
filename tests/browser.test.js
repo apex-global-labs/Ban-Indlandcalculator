@@ -494,9 +494,10 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.equal(await page.locator("html").getAttribute("lang"), "hi");
   assert.equal(await page.locator("#tool-title").innerText(), "भूमि स्वामित्व हिस्से की गणना");
   assert.match(await page.locator("#meta-description").getAttribute("content"), /भूमि क्षेत्रफल|हिस्से/);
-  assert.equal(await page.locator("#workspace-title").innerText(), "मेरी भूमि गणना Workspace");
-  const hindiHomeSchema = JSON.parse(await page.locator('script[type="application/ld+json"]').nth(1).textContent());
-  assert.equal(hindiHomeSchema.inLanguage, "hi");
+  assert.equal(await page.locator("#workspace-title").count(), 0,
+    "dedicated calculator pages stay focused; the full workspace remains on the homepage");
+  const hindiCalculatorSchema = JSON.parse(await page.locator('script[type="application/ld+json"]').nth(0).textContent());
+  assert.equal(hindiCalculatorSchema.inLanguage, "hi");
   await clickLanguageAndWait(page);
   assert.equal(await page.locator("html").getAttribute("lang"), "bn");
   await clickLanguageAndWait(page);
