@@ -1118,17 +1118,17 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   // original URL when requesting it so language query parameters are exercised.
   for (const route of [
     "calculators/area-converter.html",
-    "/calculators/rectangle-area.html",
-    "/calculators/triangle-area.html",
+    "calculators/rectangle-area.html",
+    "calculators/triangle-area.html",
     "calculators/quadrilateral-area.html",
     "calculators/ownership-share.html",
     "en/calculators/area-converter.html",
-    "/en/calculators/rectangle-area.html",
+    "en/calculators/rectangle-area.html",
     "en/calculators/triangle-area.html",
     "en/calculators/quadrilateral-area.html",
     "en/calculators/ownership-share.html",
     "hi/calculators/area-converter.html",
-    "/hi/calculators/rectangle-area.html",
+    "hi/calculators/rectangle-area.html",
     "hi/calculators/triangle-area.html",
     "hi/calculators/quadrilateral-area.html",
     "hi/calculators/ownership-share.html"
