@@ -67,14 +67,14 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.equal(await page.locator('.tool-tab[data-tool="rectangle"]').evaluate(node => node.tagName), "A",
     "calculator tabs must be real navigation links, not in-place buttons");
   assert.equal(await page.locator('.tool-tab[data-tool="rectangle"]').getAttribute("href"),
-    new URL("calculators/rectangle-area.html", baseUrl).toString(),
+    "calculators/rectangle-area.html",
     "Bengali homepage tab must point to its dedicated calculator URL");
   await page.locator('.tool-tab[data-tool="rectangle"]').click();
   await page.waitForURL(/\/calculators\/rectangle-area\.html$/);
   assert.equal(await page.locator("body").getAttribute("data-tool"), "rectangle",
     "selecting a calculator tab must navigate to the matching dedicated page");
   assert.equal(await page.locator('.tool-tab[data-tool="triangle"]').getAttribute("href"),
-    new URL("calculators/triangle-area.html", baseUrl).toString(),
+    "calculators/triangle-area.html",
     "related calculator navigation must stay on the Bengali route family");
   await page.goto(baseUrl);
   await page.locator("#tool-title").waitFor();
@@ -82,7 +82,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     "brand accessible name must be provided by its visible text");
   await clickLanguageAndWait(page);
   assert.equal(await page.locator('.tool-tab[data-tool="rectangle"]').getAttribute("href"),
-    new URL("en/calculators/rectangle-area.html", baseUrl).toString(),
+    "en/calculators/rectangle-area.html",
     "switching language must update calculator navigation to the selected language");
   assert.equal(await page.locator("a.brand").getAttribute("aria-label"), null,
     "changing language must not restore an overriding brand aria-label");
@@ -217,10 +217,10 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   // Screen-reader semantics: tool controls expose names and selected state;
   // result and validation messages use appropriate live announcement roles.
   const tabSemantics = await page.locator(".tool-tab").evaluateAll(tabs => tabs.map(tab => ({
-    name: tab.innerText.trim(), pressed: tab.getAttribute("aria-pressed")
+    name: tab.innerText.trim(), current: tab.getAttribute("aria-current"), href: tab.getAttribute("href")
   })));
-  assert.ok(tabSemantics.every(tab => tab.name.length > 0 && tab.pressed !== null));
-  assert.equal(tabSemantics.filter(tab => tab.pressed === "true").length, 1);
+  assert.ok(tabSemantics.every(tab => tab.name.length > 0 && tab.href));
+  assert.equal(tabSemantics.filter(tab => tab.current === "page").length, 1);
 
   // Bilingual calculator search: localized labels, live filtering, no-results and reset.
   const searchInput = page.locator("#tool-search");
