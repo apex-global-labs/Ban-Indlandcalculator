@@ -656,7 +656,7 @@ window.addEventListener("landcalc:restore",event=>{
   if(!validTools.has(record.tool))return;
   const tab=document.querySelector(`.tool-tab[data-tool="${record.tool}"]`);
   if(!tab)return;
-  tab.click();
+  window.dispatchEvent(new CustomEvent("landcalc:select-tool",{detail:{tool:record.tool}}));
   if(record.inputs&&typeof record.inputs==="object"){
     // Restore the profile first so its unit options exist before restoring from/to.
     if(record.inputs.profile && form.elements.namedItem("profile")){
