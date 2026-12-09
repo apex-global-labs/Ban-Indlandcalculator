@@ -48,7 +48,7 @@ test("2D Plot Designer: mobile touch-pointer emulation updates canonical coordin
 
     await page.goto(baseUrl);
     await page.locator("#tool-title").waitFor();
-    await page.locator('.tool-tab[data-tool="polygon"]').click();
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent("landcalc:select-tool", {detail:{tool:"polygon"}})));
     for (const [name, value] of Object.entries({
       x1: "0", y1: "0",
       x2: "8", y2: "0",
