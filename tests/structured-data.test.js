@@ -22,11 +22,14 @@ test("all homepage and calculator routes expose valid localized WebApplication J
     assert.ok(lang === "bn" || lang === "en" || lang === "hi", file + " must declare a supported document language");
 
     const blocks = [...html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
-    assert.equal(blocks.length, 1, file + " must contain exactly one JSON-LD block");
+    const expectedBlocks = route === "" ? 2 : 1;
+    assert.equal(blocks.length, expectedBlocks, file + " must contain its expected JSON-LD blocks");
 
     let schema;
     try {
-      schema = JSON.parse(blocks[0][1]);
+      const appBlock = blocks.find(block => JSON.parse(block[1])["@type"] === "WebApplication");
+      assert.ok(appBlock, file + " must include WebApplication JSON-LD");
+      schema = JSON.parse(appBlock[1]);
     } catch (error) {
       assert.fail(file + " has invalid JSON-LD: " + error.message);
     }
