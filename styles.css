@@ -306,3 +306,5 @@ body.dark .field input,body.dark .field select{border-color:#788b7d}
 .dark .how-section{background-color:#20342a;background-image:linear-gradient(120deg,#17251e,#20342a)}
 
 .dark .header-actions button:hover{border-color:#788b7d}
+
+body.dark .quiet-button,body.dark .icon-button,body.dark .quiet-button:hover,body.dark .icon-button:hover{border-color:#788b7d!important}
