@@ -669,7 +669,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
 
   // Keyboard activates a calculator tab and submits a complete calculation.
   await page.locator('[data-tool="rectangle"]').focus();
-  await page.keyboard.press("Enter");
+  await Promise.all([page.waitForNavigation({ waitUntil: "domcontentloaded" }), page.keyboard.press("Enter")]);
   assert.equal(await page.locator("#tool-title").innerText(), "Rectangle land area");
   await page.locator("#field-length").focus();
   await page.keyboard.type("12");
@@ -714,7 +714,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   for (const scenario of keyboardForms) {
     const tab = page.locator(`.tool-tab[data-tool="${scenario.tool}"]`);
     await tab.focus();
-    await page.keyboard.press("Enter");
+    await Promise.all([page.waitForNavigation({ waitUntil: "domcontentloaded" }), page.keyboard.press("Enter")]);
     const controls = page.locator("#calculator-form input, #calculator-form select");
     const count = await controls.count();
     assert.ok(count > 0, `${scenario.tool} should render form controls`);
@@ -754,7 +754,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   // Keyboard validation recovery: announce the error, return to the invalid field,
   // correct it, and submit successfully without using the pointer.
   await page.locator('.tool-tab[data-tool="ownership"]').focus();
-  await page.keyboard.press("Enter");
+  await Promise.all([page.waitForNavigation({ waitUntil: "domcontentloaded" }), page.keyboard.press("Enter")]);
   await page.locator("#field-totalArea").fill("80");
   await page.locator("#field-numerator").fill("5");
   await page.locator("#field-denominator").fill("4");
