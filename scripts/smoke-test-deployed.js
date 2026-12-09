@@ -16,9 +16,9 @@ export async function runLiveSmokeTest({ baseUrl, fetchImpl = fetch, concurrency
   const robotsUrl = new URL("robots.txt", base).href;
   const robotsResponse = await fetchOk(fetchImpl, robotsUrl, "robots.txt");
   const robotsText = await robotsResponse.text();
-  assert(/^\\s*User-agent:\\s*\\*\\s*$/im.test(robotsText), "robots.txt must define the wildcard user-agent");
-  assert(/^\\s*Allow:\\s*\\/\\s*$/im.test(robotsText), "robots.txt must allow crawling");
-  const sitemapDirective = robotsText.match(/^\\s*Sitemap:\\s*(\\S+)\\s*$/im)?.[1];
+  assert(/^\s*User-agent:\s*\*\s*$/im.test(robotsText), "robots.txt must define the wildcard user-agent");
+  assert(/^\s*Allow:\s*\/\s*$/im.test(robotsText), "robots.txt must allow crawling");
+  const sitemapDirective = robotsText.match(/^\s*Sitemap:\s*(\S+)\s*$/im)?.[1];
   assert(sitemapDirective === sitemapUrl, "robots.txt must advertise the exact submitted sitemap URL");
   const sitemapResponse = await fetchOk(fetchImpl, sitemapUrl, "sitemap.xml");
   const sitemapType = sitemapResponse.headers.get("content-type") || "";
