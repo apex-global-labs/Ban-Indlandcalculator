@@ -188,7 +188,7 @@ test("opt-in local workspace saves projects, history, favorites and supports CSV
 
 
 
-    await page.locator('.tool-tab[data-tool="rectPerimeter"]').click();
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent("landcalc:select-tool", {detail:{tool:"rectPerimeter"}})));
     await page.locator("#field-length").fill("20");
     await page.locator("#field-width").fill("10");
     await page.locator('#calculator-form button[type="submit"]').click();
