@@ -40,7 +40,7 @@ test("3D plot preview is lazy, interactive, multilingual and derived from valid 
     page.on("pageerror", error => pageErrors.push(error.message));
     page.on("request", request => { if (request.url().endsWith("/src/plot-3d.js")) moduleRequests.push(request.url()); });
     await page.goto(baseUrl);
-    await page.locator('.tool-tab[data-tool="polygon"]').click();
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent("landcalc:select-tool", {detail:{tool:"polygon"}})));
     const coordinates = {x1:"0",y1:"0",x2:"8",y2:"0",x3:"8",y3:"6",x4:"0",y4:"6"};
     for (const [name,value] of Object.entries(coordinates)) await page.locator(`#field-${name}`).fill(value);
 
