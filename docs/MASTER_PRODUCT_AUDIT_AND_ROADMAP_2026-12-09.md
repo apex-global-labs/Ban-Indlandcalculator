@@ -3,6 +3,7 @@
 **Updated:** 2026-12-09  
 **Repository:** https://github.com/apex-global-labs/Ban-Indlandcalculator  
 **Production:** https://apex-global-labs.github.io/Ban-Indlandcalculator/  
+**GIS release commit:** `80d2916bd9bc6c48ab08624c952ba5ab5aa17442` (PR #103 merged; post-merge release verification in progress)  
 **Scope:** 13 calculators; Bengali, English and Hindi localized content; Bangladesh and Assam land-unit profiles.  
 **Cost policy:** Zero-cost-first. No paid map provider, API, server, account service, cloud-sync provider, paid backlink or recurring service is approved by this document.
 
@@ -14,7 +15,7 @@ This document consolidates the Phase 2 accuracy/trust audit, Phase 3 GIS/GPS fea
 |---|---|---|
 | Phase 2 — calculator accuracy, trust and UX | Product implementation and current-main automated coverage are recorded as complete for the audited scope | Historical automated runs refer to their exact historical commit; do not treat them as tests of later commits. User-confirmed device checks remain labelled as such. |
 | Phase 2 — accessibility/security/privacy acceptance | Partially complete; external acceptance gates remain explicit | Source review is not a screen-reader session or penetration test. Do not claim legal/privacy certification. |
-| Phase 3 — GIS/GPS/GeoJSON | Provider-free candidate is in PR #101, awaiting exact-head CI and release gate | PR #89 is stale and must not be merged. The new candidate is rebuilt on the current SEO-branded main. |
+| Phase 3 — GIS/GPS/GeoJSON | PR #103 merged to main; post-merge browser/release verification and GitHub Pages deployment are in progress | Exact-head PR checks passed: Chromium, Firefox, WebKit, dependency audit and Lighthouse comparison. Live release is not marked complete until post-merge checks and production smoke verification finish. |
 | Phase 4 — portability and advanced local workflows | User-confirmed phase completion; implementation uses local-first workflows | User confirmation of manual/independent reviews is not an independently retrieved report. |
 | Optional cloud sync | Not approved / not implemented | Requires a separate architecture, privacy, security, operating-cost and explicit approval decision. |
 
@@ -43,8 +44,8 @@ This document consolidates the Phase 2 accuracy/trust audit, Phase 3 GIS/GPS fea
 
 ## 3. Phase 3 — GIS, GeoJSON and one-shot GPS
 
-### Provider-free implementation candidate
-PR #101 proposes:
+### Provider-free implementation
+PR #103 delivers:
 - WGS84 longitude/latitude validation and a local azimuthal-equidistant approximation for small plots (20 km limit).
 - GeoJSON Polygon/MultiPolygon import/export with strict rejection of unsupported CRS, polygon holes and 3D altitude coordinates.
 - Manual coordinate entry, local SVG boundary preview and approximate area/perimeter output.
@@ -57,7 +58,7 @@ PR #101 proposes:
 - The local projection is an approximation for small areas and is not geodesic cadastral measurement or survey-grade output.
 - Browser location accuracy depends on the device and permission; it is not survey-grade.
 - User must review coordinate order (longitude, latitude), CRS (WGS84 / EPSG:4326), polygon closure and boundary order.
-- The candidate must pass the complete required CI/security/browser checks on its exact head before merge and production deployment.
+- The merged release passed exact-head PR CI/security/browser/Lighthouse checks. Post-merge browser/release verification and live GitHub Pages smoke checks are separate release gates and must be recorded when completed.
 
 ## 4. Phase 4 — data portability and advanced workflows
 
@@ -89,7 +90,9 @@ Before any future production release:
 ## 6. Current release references
 
 - Current production baseline before the GIS candidate: `68a9fe2b09061fee527f74dd7e3ce9fe6f8d4f35`.
-- GIS candidate PR: [#101](https://github.com/apex-global-labs/Ban-Indlandcalculator/pull/101).
+- GIS release PR: [#103](https://github.com/apex-global-labs/Ban-Indlandcalculator/pull/103) — merged by squash.
+- Merge commit: `80d2916bd9bc6c48ab08624c952ba5ab5aa17442`.
+- Exact-head PR checks: Chromium/Firefox/WebKit browser suite PASS; dependency security audit PASS; three-sample Lighthouse comparison PASS. Post-merge release checks and GitHub Pages deployment must be verified separately.
 - Superseded GIS draft: PR #89; do not merge it.
 - Phase 2, Phase 3 and Phase 4 draft documents are consolidated by this file; historical evidence remains historical and must not be silently re-labelled as current-head QA.
 
