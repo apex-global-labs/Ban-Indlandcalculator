@@ -11,7 +11,7 @@ createServer(async (request, response) => {
     const url = new URL(request.url || "/", "http://127.0.0.1");
     let pathname = decodeURIComponent(url.pathname);
     if (pathname.endsWith("/")) pathname += "index.html";
-    const file = normalize(join(root, pathname));
+    const file = normalize(join(root, pathname.replace(/^\\/+/, "")));
     const fromRoot = relative(root, file);
     if (fromRoot.startsWith("..") || isAbsolute(fromRoot)) throw new Error("Invalid path");
     const body = await readFile(file);
