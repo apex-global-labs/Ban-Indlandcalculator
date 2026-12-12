@@ -6,7 +6,8 @@ A Bengali-first, mobile-first land calculation web app for Bangladesh and India.
 
 ## Current release
 
-- **Current application release commit:** `f00d2949fa21899bb9a1b375665e6b2353d0b043` (PR #73).
+- **Current application release commit:** `985dac76a44d25f67e46b4c8d1e408d6ccfe18f0` (PR #107).
+- Historical snapshot (PR #72/#73, as of 2026-12-07): the commit below (`f00d2949fa21899bb9a1b375665e6b2353d0b043`) was then the current release and is retained here only as a historical record, not the current state.
 - PR #72 delivered the opt-in Bangladesh Decimal/Shotok, Katha, Chotak and Bigha profile; PR #73 corrected the PWA shell cache rollover from v3 to v4.
 - PR #73 exact-head Core CI [47786863023](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47786863023), dependency audit [47786863094](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47786863094), and Lighthouse comparison [47786863124](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47786863124) PASS.
 - PR #73 post-merge Core CI [47788567770](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47788567770) and Pages release [47788567556](https://github.com/apex-global-labs/Ban-Indlandcalculator/actions/runs/47788567556) PASS; the release workflow completed Chromium, Firefox and WebKit checks, deployment, and public route/asset/SEO smoke.
