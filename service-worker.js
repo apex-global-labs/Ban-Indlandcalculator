@@ -31,7 +31,10 @@ const SHELL = [
   "hi/calculators/map-scale.html",
   "hi/calculators/circle-area.html",
   "hi/calculators/trapezoid-area.html",
-  "hi/calculators/multi-plot-area.html"
+  "hi/calculators/multi-plot-area.html",
+  "hi/about.html", "hi/contact.html", "hi/privacy.html", "hi/disclaimer.html",
+  "guides/bangladesh-land-units.html", "guides/assam-land-units.html",
+  "guides/coordinate-polygon-measurement.html", "guides/land-measurement-checklist.html"
 ];
 
 self.addEventListener("install", event => {
@@ -62,9 +65,6 @@ self.addEventListener("fetch", event => {
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
-    // Always revalidate same-origin documents and assets while online. The previous
-    // cache-first branch kept old CSS/JS indefinitely after a hard refresh, causing
-    // the new branding to appear briefly and then revert on the next navigation.
     try {
       const response = await fetch(request, { cache: "no-cache" });
       if (response.ok && response.type === "basic") {

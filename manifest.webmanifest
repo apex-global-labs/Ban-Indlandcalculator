@@ -2,7 +2,7 @@
   "name": "Ban-Ind Land Calculator Pro",
   "short_name": "Ban-Ind Land",
   "description": "Bilingual land measurement and calculation tools.",
-  "lang": "en",
+  "lang": "bn",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
