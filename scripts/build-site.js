@@ -128,8 +128,18 @@ export async function buildSite({ baseUrl, outputDir = resolve(ROOT, "dist") }) 
     html = html.slice(0, headClose) + "  " + tags + "\n" + html.slice(headClose);
     html = promoteCalculatorLandingHeading(html);
     html = html.replaceAll("<strong>Ban-Ind Land Calculator</strong>", "<strong>Ban-Ind Land Calculator Pro</strong>");
-    if (!html.includes("data-authority-guides")) html = html.replace("</footer>", authorityGuideNav(route) + "\n</footer>");
+    const footerMeta = html.match(/<p class="footer-meta">[\\s\\S]*?<\\/p>/i)?.[0]
+      ?.replace(/<span[^>]*data-i18n=["']maintainer["'][^>]*>[\\s\\S]*?<\\/span>/i, "<span>Ban-Ind Land Calculator Pro</span>");
+    if (footerMeta) html = html.replace(/<p class="footer-meta">[\\s\\S]*?<\\/p>/i, "");
+    html = html.replace(/(href=["'][^"']*calculators\\/[a-z0-9-]+)\\.html(["'])/gi, "$1/$2");
+    if (!html.includes("data-authority-guides")) html = html.replace("</footer>", authorityGuideNav(route) + "\\n</footer>");
+    if (footerMeta) html = html.replace("</footer>", footerMeta + "\\n</footer>");
     await writeFile(file, html, "utf8");
+    if (sourceFile !== file) {
+      const cleanUrl = publicUrl(route, normalizedBase);
+      const redirect = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="' + cleanUrl + '"><meta http-equiv="refresh" content="0;url=' + cleanUrl + '"><title>Page moved</title></head><body><p>This calculator has moved to <a href="' + cleanUrl + '">its clean URL</a>.</p><script>location.replace(' + JSON.stringify(cleanUrl) + ');</script></body></html>';
+      await writeFile(sourceFile, redirect, "utf8");
+    }
   }
 
   await writeFile(join(outputDir, "sitemap.xml"), buildSitemapXml(normalizedBase), "utf8");
