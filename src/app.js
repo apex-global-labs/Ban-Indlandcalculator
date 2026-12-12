@@ -779,7 +779,7 @@ mountToolSearch();
 document.querySelector("#tool-search").addEventListener("input",updateToolSearch);
 // Use native anchors: every calculator opens its own HTML document and URL.
 window.addEventListener("popstate",async()=>{
-  const match=location.pathname.match(/\/calculators\/([^/]+)\.html$/);
+  const match=location.pathname.match(/\/calculators\/([^/]+)\/?$/) || location.pathname.match(/\/calculators\/([^/]+)\.html$/);
   const slugToTool={ "area-converter":"converter","rectangle-area":"rectangle","triangle-area":"triangle","quadrilateral-area":"quadrilateral","ownership-share":"ownership","polygon-area":"polygon","plot-perimeter":"perimeter","rect-perimeter":"rectPerimeter","plot-price-comparison":"plotPrice","map-scale":"mapScale","circle-area":"circleArea","trapezoid-area":"trapezoidArea","multi-plot-area":"multiPlotArea" };
   const locale=location.pathname.includes("/hi/")?"hi":location.pathname.includes("/en/")?"en":"bn";
   language=locale;
