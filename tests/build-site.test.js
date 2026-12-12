@@ -88,6 +88,10 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
     await access(join(outputDir, "src/pwa.js"));
     await access(join(outputDir, "manifest.webmanifest"));
     await access(join(outputDir, "service-worker.js"));
+    const offlineHtml = await readFile(join(outputDir, "offline.html"), "utf8");
+    assert.doesNotMatch(offlineHtml, /href=["'][^"']*\\.html(?:[?#"'])/i, "offline page must not link to .html routes");
+    const builtManifest = JSON.parse(await readFile(join(outputDir, "manifest.webmanifest"), "utf8"));
+    assert.equal(builtManifest.start_url, "./", "PWA must start at the clean homepage URL");
     await access(join(outputDir, "offline.html"));
     await access(join(outputDir, "icons/icon.svg"));
     await access(join(outputDir, "calculators/area-converter.html"));
