@@ -68,8 +68,6 @@ jobs:
           set -euo pipefail
           node candidate/scripts/serve-static.js baseline/dist 4173 > /tmp/landcalc-baseline.log 2>&1 &
           node candidate/scripts/serve-static.js candidate/dist 4174 > /tmp/landcalc-candidate.log 2>&1 &
-          for route in / /calculators/area-converter/ /calculators/polygon-area/ /calculators/plot-perimeter/; do
-          done
           for attempt in {1..30}; do
             if curl --fail --silent http://127.0.0.1:4173/ > /dev/null && curl --fail --silent http://127.0.0.1:4174/ > /dev/null; then
               for route in / /calculators/area-converter/ /calculators/polygon-area/ /calculators/plot-perimeter/; do
