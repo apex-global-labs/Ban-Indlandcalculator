@@ -44,18 +44,18 @@ export const INDEXABLE_ROUTES = Object.freeze([
   "hi/calculators/circle-area/",
   "hi/calculators/trapezoid-area/",
   "hi/calculators/multi-plot-area/",
-  "about.html",
-  "contact.html",
-  "privacy.html",
-  "disclaimer.html",
-  "hi/about.html",
-  "hi/contact.html",
-  "hi/privacy.html",
-  "hi/disclaimer.html",
-  "guides/bangladesh-land-units.html",
-  "guides/assam-land-units.html",
-  "guides/coordinate-polygon-measurement.html",
-  "guides/land-measurement-checklist.html"
+  "about/",
+  "contact/",
+  "privacy/",
+  "disclaimer/",
+  "hi/about/",
+  "hi/contact/",
+  "hi/privacy/",
+  "hi/disclaimer/",
+  "guides/bangladesh-land-units/",
+  "guides/assam-land-units/",
+  "guides/coordinate-polygon-measurement/",
+  "guides/land-measurement-checklist/"
 ]);
 
 const EXPECTED_HOST = "apex-global-labs.github.io";
