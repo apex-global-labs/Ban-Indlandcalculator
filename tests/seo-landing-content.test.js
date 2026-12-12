@@ -58,9 +58,9 @@ test("regional converter copy matches enabled jurisdiction profiles and sourced 
   const baseUrl = "https://apex-global-labs.github.io/Ban-Indlandcalculator/";
   try {
     await buildSite({ baseUrl, outputDir });
-    const bn = await readFile(resolve(outputDir, "calculators/area-converter.html"), "utf8");
-    const en = await readFile(resolve(outputDir, "en/calculators/area-converter.html"), "utf8");
-    const hi = await readFile(resolve(outputDir, "hi/calculators/area-converter.html"), "utf8");
+    const bn = await readFile(resolve(outputDir, "calculators/area-converter/index.html"), "utf8");
+    const en = await readFile(resolve(outputDir, "en/calculators/area-converter/index.html"), "utf8");
+    const hi = await readFile(resolve(outputDir, "hi/calculators/area-converter/index.html"), "utf8");
     for (const [html, language] of [[bn, "bn"], [en, "en"], [hi, "hi"]]) {
       const formula = textForId(html, "formula-explanation");
       const answer = textForId(html, "faq-answer");
@@ -89,7 +89,7 @@ test("English polygon SEO copy reflects the supported 3-to-12 vertex range", asy
   const outputDir = await mkdtemp(join(tmpdir(), "banind-polygon-seo-"));
   try {
     await buildSite({ baseUrl: "https://apex-global-labs.github.io/Ban-Indlandcalculator/", outputDir });
-    const html = await readFile(resolve(outputDir, "en/calculators/polygon-area.html"), "utf8");
+    const html = await readFile(resolve(outputDir, "en/calculators/polygon-area/index.html"), "utf8");
     assert.match(textForId(html, "formula-explanation"), /3 to 12/);
     assert.match(textForId(html, "faq-answer"), /3 and 12/);
     assert.match(textForId(html, "faq-answer"), /metres/);
