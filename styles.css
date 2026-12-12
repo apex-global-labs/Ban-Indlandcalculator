@@ -403,3 +403,11 @@ main,.calculator-panel,.calculator-panel form,.form-grid,.field,.result-card,
   .site-footer .footer-links{width:100%;min-width:0}
   .site-footer .footer-links a{max-width:100%;overflow-wrap:anywhere}
 }
+
+
+/* Release gate fix: keep the quiet control boundary compliant even while hovered in dark mode. */
+body.dark .header-actions .quiet-button,
+body.dark .header-actions .quiet-button:hover,
+body.dark .header-actions .quiet-button:focus-visible {
+  border-color: #d1ded5 !important;
+}
