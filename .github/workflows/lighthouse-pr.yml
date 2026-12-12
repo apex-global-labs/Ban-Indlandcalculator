@@ -56,6 +56,11 @@ jobs:
       - name: Build baseline and candidate
         run: |
           SITEMAP_BASE_URL=https://apex-global-labs.github.io/Ban-Indlandcalculator/ npm --prefix baseline run build
+          # Baseline predates clean directory routes; create equivalent preview aliases.
+          for slug in area-converter polygon-area plot-perimeter; do
+            mkdir -p "baseline/dist/calculators/${slug}"
+            cp "baseline/dist/calculators/${slug}.html" "baseline/dist/calculators/${slug}/index.html"
+          done
           SITEMAP_BASE_URL=https://apex-global-labs.github.io/Ban-Indlandcalculator/ npm --prefix candidate run build
       - name: Start both local production previews
         shell: bash
@@ -63,6 +68,10 @@ jobs:
           set -euo pipefail
           node candidate/scripts/serve-static.js baseline/dist 4173 > /tmp/landcalc-baseline.log 2>&1 &
           node candidate/scripts/serve-static.js candidate/dist 4174 > /tmp/landcalc-candidate.log 2>&1 &
+          for route in / /calculators/area-converter/ /calculators/polygon-area/ /calculators/plot-perimeter/; do
+            curl --fail --silent "http://127.0.0.1:4173${route}" >/dev/null || { echo "Baseline preview missing ${route}"; exit 1; }
+            curl --fail --silent "http://127.0.0.1:4174${route}" >/dev/null || { echo "Candidate preview missing ${route}"; exit 1; }
+          done
           for attempt in {1..30}; do
             if curl --fail --silent http://127.0.0.1:4173/ > /dev/null && curl --fail --silent http://127.0.0.1:4174/ > /dev/null; then exit 0; fi
             sleep 1
