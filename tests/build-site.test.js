@@ -28,10 +28,10 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
       const footerGuidePosition = html.indexOf("data-authority-guides");
       const footerMetaPosition = html.indexOf('class="footer-meta"');
       assert.ok(footerMetaPosition > footerGuidePosition, file + " copyright/maintainer line must be the final footer row");
-      assert.match(html, /© <span id="year"><\\/span> <span>Ban-Ind Land Calculator Pro<\\/span>/, file + " must show the brand, not the raw maintainer translation key");
+      assert.ok(html.includes('© <span id="year"></span> <span>Ban-Ind Land Calculator Pro</span>'), file + " must show the brand, not the raw maintainer translation key");
       if (/^(?:en\\/|hi\\/)?calculators\\//.test(route)) {
-        assert.match(route, /\\/$/, file + " calculator routes must be clean trailing-slash URLs");
-        assert.doesNotMatch(html, /href=["'][^"']*calculators\\/[a-z0-9-]+\\.html["']/i, file + " must not link to .html calculator URLs");
+        assert.ok(route.endsWith("/"), file + " calculator routes must be clean trailing-slash URLs");
+        assert.doesNotMatch(html, /href="[^"]*calculators\/[a-z0-9-]+\.html"/i, file + " must not link to .html calculator URLs");
       }
       const isCalculatorRoute = route === "" || route === "en/" || route === "hi/" || route.startsWith("calculators/") || route.startsWith("en/calculators/") || route.startsWith("hi/calculators/");
       if (isCalculatorRoute) {
@@ -182,7 +182,7 @@ test("production build emits complete Hindi calculator content in raw HTML and m
       assert.ok(html.includes("<h1>" + page.h1 + "</h1>"), page.file + " must contain its localized main heading");
       assert.ok(html.includes(page.body), page.file + " must contain meaningful Hindi body content");
     }
-    const quadrilateral = await readFile(join(outputDir, "hi/calculators/quadrilateral-area.html"), "utf8");
+    const quadrilateral = await readFile(join(outputDir, "hi/calculators/quadrilateral-area/index.html"), "utf8");
     assert.ok(quadrilateral.includes("किसी भी दो भुजाओं का योग तीसरी भुजा से बड़ा होना चाहिए"), "Hindi quadrilateral formula must disclose triangle inequalities");
   } finally {
     await rm(tempRoot, { recursive: true, force: true });
