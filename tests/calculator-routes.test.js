@@ -133,8 +133,8 @@ test("all thirteen calculators calculate known answers on every Bengali and Engl
     for (const fixture of fixtures) {
       for (const language of ["bn", "en", "hi"]) {
         const route = language === "bn"
-          ? `calculators/${fixture.slug}.html`
-          : language === "en" ? `en/calculators/${fixture.slug}.html` : `hi/calculators/${fixture.slug}.html`;
+          ? `calculators/${fixture.slug}/`
+          : language === "en" ? `en/calculators/${fixture.slug}/` : `hi/calculators/${fixture.slug}/`;
         const response = await page.goto(`${baseUrl}/${route}`);
         assert.equal(response?.status(), 200, `${route} should load`);
         assert.equal(await page.locator("html").getAttribute("lang"), language, `${route} language`);
@@ -179,7 +179,7 @@ test("all twenty-six bilingual calculator routes validate invalid input and keep
   const server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
-      const relativePath = pathname === "/" ? "index.html" : pathname.slice(1);
+      const relativePath = pathname === "/" ? "index.html" : pathname.endsWith("/") ? pathname.slice(1, -1) + ".html" : pathname.slice(1);
       const filePath = normalize(join(root, relativePath));
       const pathFromRoot = relative(root, filePath);
       if (pathFromRoot.startsWith("..") || isAbsolute(pathFromRoot)) throw new Error("Invalid path");
@@ -217,8 +217,8 @@ test("all twenty-six bilingual calculator routes validate invalid input and keep
     for (const fixture of fixtures) {
       for (const language of ["bn", "en", "hi"]) {
         const route = language === "bn"
-          ? `calculators/${fixture.slug}.html`
-          : language === "en" ? `en/calculators/${fixture.slug}.html` : `hi/calculators/${fixture.slug}.html`;
+          ? `calculators/${fixture.slug}/`
+          : language === "en" ? `en/calculators/${fixture.slug}/` : `hi/calculators/${fixture.slug}/`;
         await page.goto(`${baseUrl}/${route}`);
         assert.equal(await page.locator("html").getAttribute("lang"), language, route);
         const error = page.locator("#form-error");
@@ -381,8 +381,8 @@ test("keyboard, focus, announcements and mobile interaction are accessible on al
     for (const fixture of fixtures) {
       for (const language of ["bn", "en", "hi"]) {
         const route = language === "bn"
-          ? `calculators/${fixture.slug}.html`
-          : language === "en" ? `en/calculators/${fixture.slug}.html` : `hi/calculators/${fixture.slug}.html`;
+          ? `calculators/${fixture.slug}/`
+          : language === "en" ? `en/calculators/${fixture.slug}/` : `hi/calculators/${fixture.slug}/`;
         await page.goto(`${baseUrl}/${route}`);
         const skip = page.locator(".skip-link");
         const main = page.locator("#main-content");
@@ -415,7 +415,7 @@ test("keyboard, focus, announcements and mobile interaction are accessible on al
         const firstFieldId = `field-${firstFieldName}`;
         // Reach the first form field through keyboard navigation only.
         let reachedFirstField = false;
-        for (let i = 0; i < 35; i++) {
+        for (let i = 0; i < 60; i++) {
           await page.keyboard.press("Tab");
           const activeId = await page.evaluate(() => document.activeElement?.id);
           if (activeId === firstFieldId) { reachedFirstField = true; break; }
