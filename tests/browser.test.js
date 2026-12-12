@@ -82,7 +82,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     "/calculators/rectangle-area/",
     "Bengali homepage tab must point to its dedicated calculator URL");
   await clickCalculatorLink(page, '.tool-tab[data-tool="rectangle"]');
-  await page.waitForURL(/\/calculators\/rectangle-area\.html$/);
+  await page.waitForURL(/\/calculators\/rectangle-area\/$/);
   assert.equal(await page.locator("body").getAttribute("data-tool"), "rectangle",
     "selecting a calculator tab must navigate to the matching dedicated page");
   assert.equal(await page.locator('.tool-tab[data-tool="triangle"]').getAttribute("href"),
