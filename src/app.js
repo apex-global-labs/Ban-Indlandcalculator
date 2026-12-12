@@ -213,7 +213,7 @@ function mountToolPageLinks(){
       tab.replaceWith(link);
       tab=link;
     }
-    tab.href=`${siteRoot}${localePath}calculators/${slug}.html`;
+    tab.href=`${siteRoot}${localePath}calculators/${slug}/`;
     tab.classList.toggle("active",tool===(document.body.dataset.tool||"converter"));
     if(document.body.dataset.tool===tool)tab.setAttribute("aria-current","page");
     else tab.removeAttribute("aria-current");
