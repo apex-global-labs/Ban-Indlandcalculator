@@ -69,11 +69,15 @@ jobs:
           node candidate/scripts/serve-static.js baseline/dist 4173 > /tmp/landcalc-baseline.log 2>&1 &
           node candidate/scripts/serve-static.js candidate/dist 4174 > /tmp/landcalc-candidate.log 2>&1 &
           for route in / /calculators/area-converter/ /calculators/polygon-area/ /calculators/plot-perimeter/; do
-            curl --fail --silent "http://127.0.0.1:4173${route}" >/dev/null || { echo "Baseline preview missing ${route}"; exit 1; }
-            curl --fail --silent "http://127.0.0.1:4174${route}" >/dev/null || { echo "Candidate preview missing ${route}"; exit 1; }
           done
           for attempt in {1..30}; do
-            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null && curl --fail --silent http://127.0.0.1:4174/ > /dev/null; then exit 0; fi
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null && curl --fail --silent http://127.0.0.1:4174/ > /dev/null; then
+              for route in / /calculators/area-converter/ /calculators/polygon-area/ /calculators/plot-perimeter/; do
+                curl --fail --silent "http://127.0.0.1:4173${route}" >/dev/null || { echo "Baseline preview missing ${route}"; exit 1; }
+                curl --fail --silent "http://127.0.0.1:4174${route}" >/dev/null || { echo "Candidate preview missing ${route}"; exit 1; }
+              done
+              exit 0
+            fi
             sleep 1
           done
           cat /tmp/landcalc-baseline.log /tmp/landcalc-candidate.log
