@@ -100,21 +100,21 @@ test("four authority guides are built, indexed and linked from every allowlisted
   const outputDir = await mkdtemp(join(tmpdir(), "banind-authority-guides-"));
   const baseUrl = "https://apex-global-labs.github.io/Ban-Indlandcalculator/";
   const guides = [
-    ["guides/bangladesh-land-units.html", "minland.gov.bd"],
-    ["guides/assam-land-units.html", "lbsnaa.gov.in"],
-    ["guides/coordinate-polygon-measurement.html", "Shoelace"],
-    ["guides/land-measurement-checklist.html", "survey"]
+    ["guides/bangladesh-land-units/", "minland.gov.bd"],
+    ["guides/assam-land-units/", "lbsnaa.gov.in"],
+    ["guides/coordinate-polygon-measurement/", "Shoelace"],
+    ["guides/land-measurement-checklist/", "survey"]
   ];
   try {
     await buildSite({ baseUrl, outputDir });
     assert.equal(INDEXABLE_ROUTES.length, 54);
-    const assam = await readFile(resolve(outputDir, "guides/assam-land-units.html"), "utf8");
+    const assam = await readFile(resolve(outputDir, "guides/assam-land-units/"), "utf8");
     assert.match(assam, /lbsnaa\.gov\.in/);
     assert.match(assam, /igr\.assam\.gov\.in/);
     assert.match(assam, /Lessa-র ১৪৪ ft² মানটি Glossary-তেই সরাসরি পাওয়া যায়/);
     for (const [route, evidence] of guides) {
       assert.ok(INDEXABLE_ROUTES.includes(route), route + " must be in the sitemap allowlist");
-      const html = await readFile(resolve(outputDir, route), "utf8");
+      const html = await readFile(resolve(outputDir, route.endsWith("/") ? route + "index.html" : route), "utf8");
       assert.match(html, new RegExp(evidence, "i"), route + " must contain its authority content");
       assert.match(html, /<link rel="canonical"/);
       assert.match(html, /data-authority-guides/);
