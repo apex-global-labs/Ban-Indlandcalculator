@@ -171,8 +171,13 @@ function syncCanonicalUrl(){
     const cleanPath=location.pathname.replace(/index\.html$/i,"");
     history.replaceState(history.state,"",cleanPath+location.search+location.hash);
   }
-  const canonical=document.querySelector('link[rel="canonical"]');
-  if(canonical)canonical.href=location.origin+location.pathname;
+  let canonical=document.querySelector('link[rel="canonical"]');
+  if(!canonical){
+    canonical=document.createElement("link");
+    canonical.rel="canonical";
+    document.head.append(canonical);
+  }
+  canonical.href=location.origin+location.pathname;
 }
 
 function mountToolPageLinks(){
@@ -808,3 +813,4 @@ document.querySelector("#theme-toggle").addEventListener("click",()=>document.bo
 document.querySelector("#year").textContent=new Date().getFullYear();
 await applyLanguage();
 mountToolPageLinks();
+syncCanonicalUrl();
