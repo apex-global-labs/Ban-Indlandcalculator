@@ -56,20 +56,8 @@ jobs:
       - name: Build baseline and candidate
         run: |
           SITEMAP_BASE_URL=https://apex-global-labs.github.io/Ban-Indlandcalculator/ npm --prefix baseline run build
-          # Baseline predates clean directory routes; create equivalent preview aliases
-          # and rebase legacy relative assets one directory deeper.
-          node --input-type=module <<'NODE'
-          import { readFile, writeFile, mkdir } from "node:fs/promises";
-          import { join } from "node:path";
-          for (const slug of ["area-converter", "polygon-area", "plot-perimeter"]) {
-            const source = join("baseline/dist/calculators", slug + ".html");
-            const targetDir = join("baseline/dist/calculators", slug);
-            await mkdir(targetDir, { recursive: true });
-            let html = await readFile(source, "utf8");
-            html = html.replace(/\b(href|src)=(['"])(\.\.\/)/g, (_match, attr, quote, prefix) => attr + "=" + quote + "../" + prefix);
-            await writeFile(join(targetDir, "index.html"), html, "utf8");
-          }
-          NODE
+          # Both baseline and candidate builds generate clean directory routes.
+          # Do not overwrite baseline route index.html with legacy .html redirect pages.
           SITEMAP_BASE_URL=https://apex-global-labs.github.io/Ban-Indlandcalculator/ npm --prefix candidate run build
       - name: Start both local production previews
         shell: bash
@@ -94,13 +82,34 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p lighthouse-pr-reports
+          run_lighthouse() {
+            local report_path="$1"
+            shift
+            local attempt status
+            for attempt in 1 2 3; do
+              echo "Lighthouse attempt ${attempt}/3: ${report_path} | URL: $1"
+              set +e
+              npx --yes lighthouse@12.8.2 "$@" --output-path="${report_path}" --chrome-flags="--headless=new --no-sandbox --disable-dev-shm-usage --disable-gpu" --quiet > /tmp/lighthouse-current.log 2>&1
+              status=$?
+              set -e
+              cat /tmp/lighthouse-current.log
+              if [ "$status" -eq 0 ]; then return 0; fi
+              if grep -q "NO_FCP" /tmp/lighthouse-current.log && [ "$attempt" -lt 3 ]; then
+                echo "Transient NO_FCP; waiting before retrying the same URL/profile."
+                sleep 4
+                continue
+              fi
+              echo "Lighthouse failed for report ${report_path} (exit ${status}); not suppressing this failure."
+              return "$status"
+            done
+          }
           while IFS='|' read -r slug route; do
             for sample in 1 2 3; do
               for target in baseline candidate; do
                 if [ "$target" = baseline ]; then port=4173; else port=4174; fi
                 url="http://127.0.0.1:${port}/${route}"
-                npx --yes lighthouse@12.8.2 "$url" --output html --output json --output-path="lighthouse-pr-reports/${target}-${slug}-mobile-s${sample}" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --quiet
-                npx --yes lighthouse@12.8.2 "$url" --preset=desktop --output=html,json --output-path="lighthouse-pr-reports/${target}-${slug}-desktop-s${sample}" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --quiet
+                run_lighthouse "lighthouse-pr-reports/${target}-${slug}-mobile-s${sample}" "$url" --output html --output json
+                run_lighthouse "lighthouse-pr-reports/${target}-${slug}-desktop-s${sample}" "$url" --preset=desktop --output=html,json
               done
             done
           done <<'ROUTES'
