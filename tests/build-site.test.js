@@ -25,6 +25,14 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
       assert.equal(canonical.length, 1, file + " must have exactly one canonical");
       assert.equal(canonical[0][1], new URL(route, baseUrl).href, file + " canonical must be self-referencing");
       assert.match(html, /data-authority-guides/, file + " must link to the four public authority guides");
+      const footerGuidePosition = html.indexOf("data-authority-guides");
+      const footerMetaPosition = html.indexOf('class="footer-meta"');
+      assert.ok(footerMetaPosition > footerGuidePosition, file + " copyright/maintainer line must be the final footer row");
+      assert.match(html, /© <span id="year"><\\/span> <span>Ban-Ind Land Calculator Pro<\\/span>/, file + " must show the brand, not the raw maintainer translation key");
+      if (/^(?:en\\/|hi\\/)?calculators\\//.test(route)) {
+        assert.match(route, /\\/$/, file + " calculator routes must be clean trailing-slash URLs");
+        assert.doesNotMatch(html, /href=["'][^"']*calculators\\/[a-z0-9-]+\\.html["']/i, file + " must not link to .html calculator URLs");
+      }
       const isCalculatorRoute = route === "" || route === "en/" || route === "hi/" || route.startsWith("calculators/") || route.startsWith("en/calculators/") || route.startsWith("hi/calculators/");
       if (isCalculatorRoute) {
         assert.doesNotMatch(html, /<a class="brand"[^>]*(?:aria-label|data-i18n-aria-label)=/i, file + " brand accessible name must come from visible text without a conflicting aria-label");
@@ -77,6 +85,7 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
     await access(join(outputDir, "offline.html"));
     await access(join(outputDir, "icons/icon.svg"));
     await access(join(outputDir, "calculators/area-converter.html"));
+    await access(join(outputDir, "calculators/area-converter/index.html"));
     await access(join(outputDir, "en/calculators/ownership-share.html"));
     await access(join(outputDir, "hi/index.html"));
     await access(join(outputDir, "hi/calculators/ownership-share.html"));
