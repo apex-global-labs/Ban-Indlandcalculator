@@ -12,9 +12,9 @@ test("Lighthouse PR workflow takes three paired samples for every route and view
 
   for (const route of [
     "homepage|",
-    "area-converter|calculators/area-converter.html",
-    "polygon-area|calculators/polygon-area.html",
-    "plot-perimeter|calculators/plot-perimeter.html"
+    "area-converter|calculators/area-converter/",
+    "polygon-area|calculators/polygon-area/",
+    "plot-perimeter|calculators/plot-perimeter/"
   ]) {
     assert.ok(workflow.includes(route), `workflow must include ${route}`);
   }
