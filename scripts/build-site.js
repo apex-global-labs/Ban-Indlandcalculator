@@ -91,7 +91,7 @@ function authorityGuideNav(route) {
     : language === "hi"
       ? ["बांग्लादेश भूमि इकाइयाँ (बांग्ला)", "असम भूमि इकाइयाँ (बांग्ला)", "निर्देशांक बहुभुज मार्गदर्शिका (बांग्ला)", "भूमि मापन जाँचसूची (बांग्ला)"]
       : ["বাংলাদেশের ভূমি একক", "আসামের ভূমি একক", "স্থানাঙ্কে জমির ক্ষেত্রফল", "জমি মাপার চেকলিস্ট"];
-  const routes = ["bangladesh-land-units.html", "assam-land-units.html", "coordinate-polygon-measurement.html", "land-measurement-checklist.html"];
+  const routes = ["bangladesh-land-units/", "assam-land-units/", "coordinate-polygon-measurement/", "land-measurement-checklist/"];
   const aria = language === "en" ? "Land measurement guides" : language === "hi" ? "भूमि मापन मार्गदर्शिकाएँ" : "জমি মাপার নির্দেশিকা";
   const links = routes.map((path, index) => '<a href="' + prefix + 'guides/' + path + '">' + labels[index] + '</a>').join("");
   return '<nav class="footer-links" data-authority-guides aria-label="' + aria + '">' + links + '</nav>';
