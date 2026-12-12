@@ -10,7 +10,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 
 function routeFile(route) {
-  return route === "" ? "index.html" : route.endsWith("/") ? route + "index.html" : route;
+  return route === "" ? "index.html" : route === "en/" ? "en/index.html" : route === "hi/" ? "hi/index.html" : route.endsWith("/") ? route.slice(0, -1) + ".html" : route;
 }
 
 function extractTitle(html) {

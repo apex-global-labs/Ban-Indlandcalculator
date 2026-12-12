@@ -25,12 +25,25 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
       assert.equal(canonical.length, 1, file + " must have exactly one canonical");
       assert.equal(canonical[0][1], new URL(route, baseUrl).href, file + " canonical must be self-referencing");
       assert.match(html, /data-authority-guides/, file + " must link to the four public authority guides");
+      const localAnchors = [...html.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["']/gi)].map(match => match[1]);
+      for (const href of localAnchors) {
+        const target = new URL(href, new URL(route, baseUrl));
+        if (target.origin === new URL(baseUrl).origin) assert.doesNotMatch(target.pathname, /\.html$/i, file + " must not expose internal .html links: " + href);
+      }
+      const footerGuidePosition = html.indexOf("data-authority-guides");
+      const footerMetaPosition = html.indexOf('class="footer-meta"');
+      assert.ok(footerMetaPosition > footerGuidePosition, file + " copyright/maintainer line must be the final footer row");
+      assert.ok(html.includes('© <span id="year">2026</span> <span>Ban-Ind Land Calculator Pro</span>'), file + " must show the brand, not the raw maintainer translation key");
+      if (/^(?:en\/|hi\/)?calculators\//.test(route)) {
+        assert.ok(route.endsWith("/"), file + " calculator routes must be clean trailing-slash URLs");
+        assert.doesNotMatch(html, /href="[^"]*calculators\/[a-z0-9-]+\.html"/i, file + " must not link to .html calculator URLs");
+      }
       const isCalculatorRoute = route === "" || route === "en/" || route === "hi/" || route.startsWith("calculators/") || route.startsWith("en/calculators/") || route.startsWith("hi/calculators/");
       if (isCalculatorRoute) {
         assert.doesNotMatch(html, /<a class="brand"[^>]*(?:aria-label|data-i18n-aria-label)=/i, file + " brand accessible name must come from visible text without a conflicting aria-label");
         assert.equal((html.match(/data-critical-css/g) || []).length, 0, file + " must not inline the experimental critical CSS while layout stability is restored");
-        const expectedStylesheetHref = route.startsWith("en/calculators/") || route.startsWith("hi/calculators/") ? "../../styles.css" : route.startsWith("calculators/") ? "../styles.css" : route === "en/" || route === "hi/" ? "../styles.css" : "styles.css";
-        assert.ok(html.includes(`href="${expectedStylesheetHref}"`) || html.includes(`href="./${expectedStylesheetHref}"`), file + " must load the stable full stylesheet in normal document flow");
+        const stylesheetHrefs = [...html.matchAll(/<link[^>]*rel="stylesheet"[^>]*href="([^"]+)"/gi)].map(match => match[1]);
+        assert.ok(stylesheetHrefs.some(href => new URL(href, new URL(route, baseUrl)).pathname.endsWith("/styles.css")), file + " must load the stable full stylesheet in normal document flow");
       } else {
         assert.equal((html.match(/data-critical-css/g) || []).length, 0, file + " content pages must not receive calculator critical CSS");
         assert.ok(html.includes("pages.css"), file + " must retain its content stylesheet");
@@ -40,7 +53,8 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
 
     for (const pair of [...BILINGUAL_PAIRS, ...POLICY_PAGE_PAIRS]) {
       const bnFile = pair.bn === "" ? "index.html" : pair.bn.endsWith("/") ? pair.bn + "index.html" : pair.bn;
-      const enFile = pair.en.endsWith("/") ? pair.en + "index.html" : pair.en.split("?")[0];
+      const enPath = pair.en.split("?")[0];
+      const enFile = enPath.endsWith("/") ? enPath + "index.html" : enPath;
       const hiFile = pair.hi.endsWith("/") ? pair.hi + "index.html" : pair.hi;
       const [bnHtml, enHtml, hiHtml] = await Promise.all([
         readFile(join(outputDir, bnFile), "utf8"),
@@ -74,9 +88,14 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
     await access(join(outputDir, "src/pwa.js"));
     await access(join(outputDir, "manifest.webmanifest"));
     await access(join(outputDir, "service-worker.js"));
+    const offlineHtml = await readFile(join(outputDir, "offline.html"), "utf8");
+    assert.doesNotMatch(offlineHtml, /href=["'][^"']*\.html(?:[?#"'])/i, "offline page must not link to .html routes");
+    const builtManifest = JSON.parse(await readFile(join(outputDir, "manifest.webmanifest"), "utf8"));
+    assert.equal(builtManifest.start_url, "./", "PWA must start at the clean homepage URL");
     await access(join(outputDir, "offline.html"));
     await access(join(outputDir, "icons/icon.svg"));
     await access(join(outputDir, "calculators/area-converter.html"));
+    await access(join(outputDir, "calculators/area-converter/index.html"));
     await access(join(outputDir, "en/calculators/ownership-share.html"));
     await access(join(outputDir, "hi/index.html"));
     await access(join(outputDir, "hi/calculators/ownership-share.html"));
@@ -98,8 +117,13 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
     await access(join(outputDir, "en/calculators/multi-plot-area.html"));
     await access(join(outputDir, "privacy.html"));
     for (const guide of ["bangladesh-land-units.html", "assam-land-units.html", "coordinate-polygon-measurement.html", "land-measurement-checklist.html"]) {
-      const guidePath = join(outputDir, "guides", guide);
-      await access(guidePath);
+      const slug = guide.replace(/\.html$/i, "");
+      const legacyRedirect = join(outputDir, "guides", guide);
+      const guidePath = join(outputDir, "guides", slug, "index.html");
+      await access(legacyRedirect);
+      const redirectHtml = await readFile(legacyRedirect, "utf8");
+      assert.match(redirectHtml, /name="robots" content="noindex"/);
+      assert.match(redirectHtml, /<meta http-equiv="refresh"/);
       const guideHtml = await readFile(guidePath, "utf8");
       assert.match(guideHtml, /data-authority-guides/);
       assert.match(guideHtml, /<link rel="canonical"/);
@@ -128,7 +152,7 @@ test("production build emits complete Hindi calculator content in raw HTML and m
   try {
     await buildSite({ baseUrl, outputDir });
     for (const pair of BILINGUAL_PAIRS.filter(item => item.tool)) {
-      const file = pair.hi;
+      const file = pair.hi.endsWith("/") ? pair.hi + "index.html" : pair.hi;
       const html = await readFile(join(outputDir, file), "utf8");
       const content = HINDI_TOOL_CONTENT[pair.tool];
       const suffix = pair.tool === "quadrilateral" ? "Quad" : pair.tool[0].toUpperCase() + pair.tool.slice(1);
@@ -160,10 +184,10 @@ test("production build emits complete Hindi calculator content in raw HTML and m
     ]) assert.ok(homepage.includes(value), "Hindi homepage must contain raw Hindi content: " + value);
 
     const policyExpectations = [
-      { file: "hi/about.html", title: "हमारे बारे में | Ban-Ind Land Calculator Pro", description: "Ban-Ind Land Calculator Pro का उद्देश्य, सुविधाएँ और सीमाएँ जानें।", h1: "हमारे बारे में", body: "बांग्लादेश और भारत के लोगों के लिए बनाया गया एक स्वतंत्र भूमि मापन और गणना सहायक" },
-      { file: "hi/contact.html", title: "संपर्क | Ban-Ind Land Calculator Pro", description: "Ban-Ind Land Calculator Pro में समस्या रिपोर्ट करने या सुधार का सुझाव देने के तरीके।", h1: "संपर्क करें", body: "वर्तमान में सत्यापित सार्वजनिक संपर्क माध्यम GitHub Issues है।" },
-      { file: "hi/privacy.html", title: "गोपनीयता नीति | Ban-Ind Land Calculator Pro", description: "Ban-Ind Land Calculator Pro कैलकुलेटर इनपुट, स्थानीय Workspace और तृतीय-पक्ष सेवाओं को कैसे संभालता है।", h1: "गोपनीयता नीति", body: "इसी उपकरण के इसी ब्राउज़र की IndexedDB में सहेजे जाते हैं।" },
-      { file: "hi/disclaimer.html", title: "उपयोग की शर्तें और अस्वीकरण | Ban-Ind Land Calculator Pro", description: "भूमि गणना के परिणामों की सीमाएँ, सटीकता और कानूनी सावधानियाँ।", h1: "उपयोग की शर्तें और अस्वीकरण", body: "दोनों त्रिभुज वैध होने चाहिए और विकर्ण आकृति के अंदर होना चाहिए।" }
+      { file: "hi/about/index.html", title: "हमारे बारे में | Ban-Ind Land Calculator Pro", description: "Ban-Ind Land Calculator Pro का उद्देश्य, सुविधाएँ और सीमाएँ जानें।", h1: "हमारे बारे में", body: "बांग्लादेश और भारत के लोगों के लिए बनाया गया एक स्वतंत्र भूमि मापन और गणना सहायक" },
+      { file: "hi/contact/index.html", title: "संपर्क | Ban-Ind Land Calculator Pro", description: "Ban-Ind Land Calculator Pro में समस्या रिपोर्ट करने या सुधार का सुझाव देने के तरीके।", h1: "संपर्क करें", body: "वर्तमान में सत्यापित सार्वजनिक संपर्क माध्यम GitHub Issues है।" },
+      { file: "hi/privacy/index.html", title: "गोपनीयता नीति | Ban-Ind Land Calculator Pro", description: "Ban-Ind Land Calculator Pro कैलकुलेटर इनपुट, स्थानीय Workspace और तृतीय-पक्ष सेवाओं को कैसे संभालता है।", h1: "गोपनीयता नीति", body: "इसी उपकरण के इसी ब्राउज़र की IndexedDB में सहेजे जाते हैं।" },
+      { file: "hi/disclaimer/index.html", title: "उपयोग की शर्तें और अस्वीकरण | Ban-Ind Land Calculator Pro", description: "भूमि गणना के परिणामों की सीमाएँ, सटीकता और कानूनी सावधानियाँ।", h1: "उपयोग की शर्तें और अस्वीकरण", body: "दोनों त्रिभुज वैध होने चाहिए और विकर्ण आकृति के अंदर होना चाहिए।" }
     ];
     for (const page of policyExpectations) {
       const html = await readFile(join(outputDir, page.file), "utf8");
@@ -173,7 +197,7 @@ test("production build emits complete Hindi calculator content in raw HTML and m
       assert.ok(html.includes("<h1>" + page.h1 + "</h1>"), page.file + " must contain its localized main heading");
       assert.ok(html.includes(page.body), page.file + " must contain meaningful Hindi body content");
     }
-    const quadrilateral = await readFile(join(outputDir, "hi/calculators/quadrilateral-area.html"), "utf8");
+    const quadrilateral = await readFile(join(outputDir, "hi/calculators/quadrilateral-area/index.html"), "utf8");
     assert.ok(quadrilateral.includes("किसी भी दो भुजाओं का योग तीसरी भुजा से बड़ा होना चाहिए"), "Hindi quadrilateral formula must disclose triangle inequalities");
   } finally {
     await rm(tempRoot, { recursive: true, force: true });

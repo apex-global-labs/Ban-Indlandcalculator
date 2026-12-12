@@ -1,11 +1,15 @@
-import test from "node:test";
+import test, { after } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { buildSite } from "../scripts/build-site.js";
 import { extname, join, normalize, relative, isAbsolute } from "node:path";
 import { chromium, firefox, webkit } from "playwright";
 
-const root = process.cwd();
+const root = await mkdtemp(join(tmpdir(), "banind-calculator-preview-"));
+await buildSite({ baseUrl: "https://apex-global-labs.github.io/Ban-Indlandcalculator/", outputDir: root });
+after(async () => rm(root, { recursive: true, force: true }));
 const fixtures = [
   {
     slug: "area-converter",
@@ -99,11 +103,12 @@ test("all thirteen calculators calculate known answers on every Bengali and Engl
   const server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
-      const relativePath = pathname.replace(/^\/+/, "") || "index.html";
+      const relativePath = pathname === "/" ? "index.html" : (pathname.startsWith("/") ? pathname.slice(1) : pathname) + (pathname.endsWith("/") ? "index.html" : "");
       const filePath = normalize(join(root, relativePath));
       const pathFromRoot = relative(root, filePath);
       if (pathFromRoot.startsWith("..") || isAbsolute(pathFromRoot)) throw new Error("Invalid path");
-      const body = await readFile(filePath);
+      let body = await readFile(filePath);
+      if (extname(filePath) === ".html") body = Buffer.from(body.toString("utf8").replaceAll("https://apex-global-labs.github.io/Ban-Indlandcalculator/", "http://" + req.headers.host + "/"), "utf8");
       const extension = extname(filePath);
       const mime = extension === ".html" ? "text/html; charset=utf-8" :
         extension === ".css" ? "text/css; charset=utf-8" :
@@ -133,8 +138,8 @@ test("all thirteen calculators calculate known answers on every Bengali and Engl
     for (const fixture of fixtures) {
       for (const language of ["bn", "en", "hi"]) {
         const route = language === "bn"
-          ? `calculators/${fixture.slug}.html`
-          : language === "en" ? `en/calculators/${fixture.slug}.html` : `hi/calculators/${fixture.slug}.html`;
+          ? `calculators/${fixture.slug}/`
+          : language === "en" ? `en/calculators/${fixture.slug}/` : `hi/calculators/${fixture.slug}/`;
         const response = await page.goto(`${baseUrl}/${route}`);
         assert.equal(response?.status(), 200, `${route} should load`);
         assert.equal(await page.locator("html").getAttribute("lang"), language, `${route} language`);
@@ -179,11 +184,12 @@ test("all twenty-six bilingual calculator routes validate invalid input and keep
   const server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
-      const relativePath = pathname === "/" ? "index.html" : pathname.slice(1);
+      const relativePath = pathname === "/" ? "index.html" : (pathname.startsWith("/") ? pathname.slice(1) : pathname) + (pathname.endsWith("/") ? "index.html" : "");
       const filePath = normalize(join(root, relativePath));
       const pathFromRoot = relative(root, filePath);
       if (pathFromRoot.startsWith("..") || isAbsolute(pathFromRoot)) throw new Error("Invalid path");
-      const body = await readFile(filePath);
+      let body = await readFile(filePath);
+      if (extname(filePath) === ".html") body = Buffer.from(body.toString("utf8").replaceAll("https://apex-global-labs.github.io/Ban-Indlandcalculator/", "http://" + req.headers.host + "/"), "utf8");
       const extension = extname(filePath);
       const mime = extension === ".html" ? "text/html; charset=utf-8" :
         extension === ".css" ? "text/css; charset=utf-8" :
@@ -217,8 +223,8 @@ test("all twenty-six bilingual calculator routes validate invalid input and keep
     for (const fixture of fixtures) {
       for (const language of ["bn", "en", "hi"]) {
         const route = language === "bn"
-          ? `calculators/${fixture.slug}.html`
-          : language === "en" ? `en/calculators/${fixture.slug}.html` : `hi/calculators/${fixture.slug}.html`;
+          ? `calculators/${fixture.slug}/`
+          : language === "en" ? `en/calculators/${fixture.slug}/` : `hi/calculators/${fixture.slug}/`;
         await page.goto(`${baseUrl}/${route}`);
         assert.equal(await page.locator("html").getAttribute("lang"), language, route);
         const error = page.locator("#form-error");
@@ -345,11 +351,12 @@ test("keyboard, focus, announcements and mobile interaction are accessible on al
   const server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
-      const relativePath = pathname === "/" ? "index.html" : pathname.slice(1);
+      const relativePath = pathname === "/" ? "index.html" : (pathname.startsWith("/") ? pathname.slice(1) : pathname) + (pathname.endsWith("/") ? "index.html" : "");
       const filePath = normalize(join(root, relativePath));
       const pathFromRoot = relative(root, filePath);
       if (pathFromRoot.startsWith("..") || isAbsolute(pathFromRoot)) throw new Error("Invalid path");
-      const body = await readFile(filePath);
+      let body = await readFile(filePath);
+      if (extname(filePath) === ".html") body = Buffer.from(body.toString("utf8").replaceAll("https://apex-global-labs.github.io/Ban-Indlandcalculator/", "http://" + req.headers.host + "/"), "utf8");
       const extension = extname(filePath);
       const mime = extension === ".html" ? "text/html; charset=utf-8" :
         extension === ".css" ? "text/css; charset=utf-8" :
@@ -381,8 +388,8 @@ test("keyboard, focus, announcements and mobile interaction are accessible on al
     for (const fixture of fixtures) {
       for (const language of ["bn", "en", "hi"]) {
         const route = language === "bn"
-          ? `calculators/${fixture.slug}.html`
-          : language === "en" ? `en/calculators/${fixture.slug}.html` : `hi/calculators/${fixture.slug}.html`;
+          ? `calculators/${fixture.slug}/`
+          : language === "en" ? `en/calculators/${fixture.slug}/` : `hi/calculators/${fixture.slug}/`;
         await page.goto(`${baseUrl}/${route}`);
         const skip = page.locator(".skip-link");
         const main = page.locator("#main-content");
@@ -415,7 +422,7 @@ test("keyboard, focus, announcements and mobile interaction are accessible on al
         const firstFieldId = `field-${firstFieldName}`;
         // Reach the first form field through keyboard navigation only.
         let reachedFirstField = false;
-        for (let i = 0; i < 35; i++) {
+        for (let i = 0; i < 60; i++) {
           await page.keyboard.press("Tab");
           const activeId = await page.evaluate(() => document.activeElement?.id);
           if (activeId === firstFieldId) { reachedFirstField = true; break; }

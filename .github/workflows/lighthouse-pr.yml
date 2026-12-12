@@ -56,6 +56,20 @@ jobs:
       - name: Build baseline and candidate
         run: |
           SITEMAP_BASE_URL=https://apex-global-labs.github.io/Ban-Indlandcalculator/ npm --prefix baseline run build
+          # Baseline predates clean directory routes; create equivalent preview aliases
+          # and rebase legacy relative assets one directory deeper.
+          node --input-type=module <<'NODE'
+          import { readFile, writeFile, mkdir } from "node:fs/promises";
+          import { join } from "node:path";
+          for (const slug of ["area-converter", "polygon-area", "plot-perimeter"]) {
+            const source = join("baseline/dist/calculators", slug + ".html");
+            const targetDir = join("baseline/dist/calculators", slug);
+            await mkdir(targetDir, { recursive: true });
+            let html = await readFile(source, "utf8");
+            html = html.replace(/\b(href|src)=(['"])(\.\.\/)/g, (_match, attr, quote, prefix) => attr + "=" + quote + "../" + prefix);
+            await writeFile(join(targetDir, "index.html"), html, "utf8");
+          }
+          NODE
           SITEMAP_BASE_URL=https://apex-global-labs.github.io/Ban-Indlandcalculator/ npm --prefix candidate run build
       - name: Start both local production previews
         shell: bash
@@ -64,7 +78,13 @@ jobs:
           node candidate/scripts/serve-static.js baseline/dist 4173 > /tmp/landcalc-baseline.log 2>&1 &
           node candidate/scripts/serve-static.js candidate/dist 4174 > /tmp/landcalc-candidate.log 2>&1 &
           for attempt in {1..30}; do
-            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null && curl --fail --silent http://127.0.0.1:4174/ > /dev/null; then exit 0; fi
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null && curl --fail --silent http://127.0.0.1:4174/ > /dev/null; then
+              for route in / /calculators/area-converter/ /calculators/polygon-area/ /calculators/plot-perimeter/; do
+                curl --fail --silent "http://127.0.0.1:4173${route}" >/dev/null || { echo "Baseline preview missing ${route}"; exit 1; }
+                curl --fail --silent "http://127.0.0.1:4174${route}" >/dev/null || { echo "Candidate preview missing ${route}"; exit 1; }
+              done
+              exit 0
+            fi
             sleep 1
           done
           cat /tmp/landcalc-baseline.log /tmp/landcalc-candidate.log
@@ -85,9 +105,9 @@ jobs:
             done
           done <<'ROUTES'
           homepage|
-          area-converter|calculators/area-converter.html
-          polygon-area|calculators/polygon-area.html
-          plot-perimeter|calculators/plot-perimeter.html
+          area-converter|calculators/area-converter/
+          polygon-area|calculators/polygon-area/
+          plot-perimeter|calculators/plot-perimeter/
           ROUTES
       - name: Validate report inventory and write three-sample median summary
         run: node candidate/scripts/summarize-lighthouse-comparison.js lighthouse-pr-reports

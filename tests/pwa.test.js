@@ -11,7 +11,7 @@ const root = process.cwd();
 test("PWA manifest and service worker install, cache routes and serve offline pages", async () => {
   const manifest = JSON.parse(await readFile(join(root, "manifest.webmanifest"), "utf8"));
   assert.equal(manifest.scope, "./");
-  assert.equal(manifest.start_url, "./index.html");
+  assert.equal(manifest.start_url, "./");
   assert.equal(manifest.display, "standalone");
   assert.ok(manifest.icons.some(icon => icon.src === "./icons/icon.svg" && icon.sizes === "any"));
   const productionWorkerSource = await readFile(join(root, "service-worker.js"), "utf8");
