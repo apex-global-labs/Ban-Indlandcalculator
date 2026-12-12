@@ -10,8 +10,8 @@ test("Lighthouse PR workflow takes three paired samples for every route and view
   // The baseline build already emits clean directory routes; never replace them with legacy redirect HTML.
   assert.doesNotMatch(workflow, /Baseline predates clean directory routes/);
   assert.doesNotMatch(workflow, /baseline\/dist\/calculators/);
-  assert.match(workflow, /--output-path=.*-mobile-s\$\{sample\}/);
-  assert.match(workflow, /--output-path=.*-desktop-s\$\{sample\}/);
+  assert.match(workflow, /lighthouse-pr-reports\/\$\{target\}-\$\{slug\}-mobile-s\$\{sample\}/);
+  assert.match(workflow, /lighthouse-pr-reports\/\$\{target\}-\$\{slug\}-desktop-s\$\{sample\}/);
 
   for (const route of [
     "homepage|",
