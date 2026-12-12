@@ -85,9 +85,9 @@ jobs:
             done
           done <<'ROUTES'
           homepage|
-          area-converter|calculators/area-converter.html
-          polygon-area|calculators/polygon-area.html
-          plot-perimeter|calculators/plot-perimeter.html
+          area-converter|calculators/area-converter/
+          polygon-area|calculators/polygon-area/
+          plot-perimeter|calculators/plot-perimeter/
           ROUTES
       - name: Validate report inventory and write three-sample median summary
         run: node candidate/scripts/summarize-lighthouse-comparison.js lighthouse-pr-reports
