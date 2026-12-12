@@ -113,7 +113,7 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
     await access(join(outputDir, "en/calculators/multi-plot-area.html"));
     await access(join(outputDir, "privacy.html"));
     for (const guide of ["bangladesh-land-units.html", "assam-land-units.html", "coordinate-polygon-measurement.html", "land-measurement-checklist.html"]) {
-      const slug = guide.replace(/\\.html$/i, "");
+      const slug = guide.replace(/\.html$/i, "");
       const legacyRedirect = join(outputDir, "guides", guide);
       const guidePath = join(outputDir, "guides", slug, "index.html");
       await access(legacyRedirect);
