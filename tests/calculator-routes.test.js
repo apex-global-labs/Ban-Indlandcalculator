@@ -345,7 +345,7 @@ test("keyboard, focus, announcements and mobile interaction are accessible on al
   const server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
-      const relativePath = pathname === "/" ? "index.html" : pathname.slice(1);
+      const relativePath = pathname === "/" ? "index.html" : pathname.endsWith("/") ? pathname.slice(1, -1) + ".html" : pathname.slice(1);
       const filePath = normalize(join(root, relativePath));
       const pathFromRoot = relative(root, filePath);
       if (pathFromRoot.startsWith("..") || isAbsolute(pathFromRoot)) throw new Error("Invalid path");
