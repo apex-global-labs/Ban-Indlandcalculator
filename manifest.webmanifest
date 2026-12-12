@@ -3,7 +3,7 @@
   "short_name": "Ban-Ind Land",
   "description": "Bilingual land measurement and calculation tools.",
   "lang": "bn",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f5f7f2",
