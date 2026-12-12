@@ -17,8 +17,8 @@ export const BILINGUAL_PAIRS = Object.freeze([
 
 
 export const POLICY_PAGE_PAIRS = Object.freeze([
-  { name: "about", bn: "about.html", en: "about.html?lang=en", hi: "hi/about.html" },
-  { name: "contact", bn: "contact.html", en: "contact.html?lang=en", hi: "hi/contact.html" },
-  { name: "privacy", bn: "privacy.html", en: "privacy.html?lang=en", hi: "hi/privacy.html" },
-  { name: "disclaimer", bn: "disclaimer.html", en: "disclaimer.html?lang=en", hi: "hi/disclaimer.html" }
+  { name: "about", bn: "about/", en: "about/?lang=en", hi: "hi/about/" },
+  { name: "contact", bn: "contact/", en: "contact/?lang=en", hi: "hi/contact/" },
+  { name: "privacy", bn: "privacy/", en: "privacy/?lang=en", hi: "hi/privacy/" },
+  { name: "disclaimer", bn: "disclaimer/", en: "disclaimer/?lang=en", hi: "hi/disclaimer/" }
 ]);
