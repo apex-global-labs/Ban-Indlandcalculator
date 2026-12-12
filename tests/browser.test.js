@@ -128,8 +128,8 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   await page.goto(baseUrl);
   await page.locator("#tool-title").waitFor();
   assert.equal(await page.locator(".footer-links a[href]").evaluateAll(anchors => anchors.filter(anchor => /\\/calculators\\/[a-z0-9-]+\\/$/.test(new URL(anchor.href).pathname)).length), 13);
-  await page.goto(new URL("en/index.html", baseUrl).toString());
-  assert.equal(await page.locator('.footer-links a[href^="./calculators/"]').count(), 13);
+  await page.goto(new URL("en/", baseUrl).toString());
+  assert.equal(await page.locator(".footer-links a[href]").evaluateAll(anchors => anchors.filter(anchor => /\\/calculators\\/[a-z0-9-]+\\/$/.test(new URL(anchor.href).pathname)).length), 13);
   // Every calculator has a dedicated Bengali and English URL with unique metadata,
   // correct active tool, worked example, FAQ and related-tool navigation.
   const staticSeoTitles = new Set();
@@ -277,7 +277,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.equal(await page.locator(".tool-tab:not([hidden])").count(), 13);
   assert.equal(await page.locator("#tool-search-status").innerText(), "");
 
-  await page.goto(new URL("en/index.html", baseUrl).toString());
+  await page.goto(new URL("en/", baseUrl).toString());
   await page.locator("#tool-title").waitFor();
   const englishSearch = page.locator("#tool-search");
   assert.equal(await page.locator('label[for="tool-search"]').innerText(), "Find a calculator");
@@ -637,7 +637,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   for (const [name,value] of Object.entries({x1:"0",y1:"0",x2:"4",y2:"3",x3:"0",y3:"3",x4:"4",y4:"0"})) await page.locator(`#field-${name}`).fill(value);
   await page.locator("#calculator-form button[type=submit]").click();
   assert.match(await page.locator("#form-error").innerText(), /বহুভুজের সীমানা/);
-  await page.goto(new URL("en/index.html", baseUrl).toString());
+  await page.goto(new URL("en/", baseUrl).toString());
   await page.locator("#tool-title").waitFor();
   await clickCalculatorLink(page, '[data-tool="polygon"]');
   for (const [name,value] of Object.entries({x1:"0",y1:"0",x2:"4",y2:"0",x3:"4",y3:"3",x4:"0",y4:"3"})) await page.locator(`#field-${name}`).fill(value);
