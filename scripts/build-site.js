@@ -163,6 +163,10 @@ export async function buildSite({ baseUrl, outputDir = resolve(ROOT, "dist") }) 
     }
   }
 
+  const offlinePath = join(outputDir, "offline.html");
+  const offlineHtml = await readFile(offlinePath, "utf8");
+  await writeFile(offlinePath, rewriteLocalReferences(offlineHtml, "offline.html", normalizedBase), "utf8");
+
   await writeFile(join(outputDir, "sitemap.xml"), buildSitemapXml(normalizedBase), "utf8");
   return { outputDir, routeCount: INDEXABLE_ROUTES.length, baseUrl: normalizedBase };
 }
