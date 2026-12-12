@@ -137,7 +137,7 @@ test("production build emits complete Hindi calculator content in raw HTML and m
   try {
     await buildSite({ baseUrl, outputDir });
     for (const pair of BILINGUAL_PAIRS.filter(item => item.tool)) {
-      const file = pair.hi;
+      const file = pair.hi.endsWith("/") ? pair.hi + "index.html" : pair.hi;
       const html = await readFile(join(outputDir, file), "utf8");
       const content = HINDI_TOOL_CONTENT[pair.tool];
       const suffix = pair.tool === "quadrilateral" ? "Quad" : pair.tool[0].toUpperCase() + pair.tool.slice(1);
