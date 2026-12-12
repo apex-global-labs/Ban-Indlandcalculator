@@ -33,10 +33,10 @@ test("live smoke gate verifies all allowlisted pages, 5 assets and sitemap", asy
   assert.deepEqual(result, { baseUrl: base, checkedPages: 54, checkedAssets: 6, sitemapUrls: 54 });
 });
 test("live smoke gate fails when a published route is missing", async () => {
-  await assert.rejects(runLiveSmokeTest({ baseUrl: base, fetchImpl: fixtureFetch({ missingRoute: "calculators/polygon-area.html" }) }), /expected HTTP 200, received 404/);
+  await assert.rejects(runLiveSmokeTest({ baseUrl: base, fetchImpl: fixtureFetch({ missingRoute: "calculators/polygon-area/" }) }), /expected HTTP 200, received 404/);
 });
 test("live smoke gate fails on incorrect canonical metadata", async () => {
-  await assert.rejects(runLiveSmokeTest({ baseUrl: base, fetchImpl: fixtureFetch({ badCanonical: "en/calculators/area-converter.html" }) }), /canonical mismatch/);
+  await assert.rejects(runLiveSmokeTest({ baseUrl: base, fetchImpl: fixtureFetch({ badCanonical: "en/calculators/area-converter/" }) }), /canonical mismatch/);
 });
 test("live smoke gate fails when sitemap includes an unapproved URL", async () => {
   await assert.rejects(runLiveSmokeTest({ baseUrl: base, fetchImpl: fixtureFetch({ badSitemap: true }) }), /expected 54 URLs, found 55/);
