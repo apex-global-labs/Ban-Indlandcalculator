@@ -108,7 +108,7 @@ test("four authority guides are built, indexed and linked from every allowlisted
   try {
     await buildSite({ baseUrl, outputDir });
     assert.equal(INDEXABLE_ROUTES.length, 54);
-    const assam = await readFile(resolve(outputDir, "guides/assam-land-units/"), "utf8");
+    const assam = await readFile(resolve(outputDir, "guides/assam-land-units/index.html"), "utf8");
     assert.match(assam, /lbsnaa\.gov\.in/);
     assert.match(assam, /igr\.assam\.gov\.in/);
     assert.match(assam, /Lessa-র ১৪৪ ft² মানটি Glossary-তেই সরাসরি পাওয়া যায়/);
