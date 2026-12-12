@@ -80,7 +80,7 @@ test("each built localized homepage links directly to all 13 clean calculator la
       const prefix = directory === "hi/" ? "hi/" : directory;
       const routes = INDEXABLE_ROUTES.filter(route => route.startsWith(prefix + "calculators/"));
       assert.equal(routes.length, 13);
-      for (const route of routes) assert.ok(html.includes('href="./' + route + '"') || html.includes('href="' + route + '"'), homepage + " must link to " + route);
+      for (const route of routes) { const localRoute = directory ? "calculators/" + route.split("/").pop() : route; assert.ok(html.includes('href="./' + localRoute + '"') || html.includes('href="' + localRoute + '"'), homepage + " must link to " + route); }
       assert.doesNotMatch(html, /href=["'][^"']*calculators\/[a-z0-9-]+\.html["']/i);
     }
   } finally { await rm(outputDir, { recursive: true, force: true }); }
