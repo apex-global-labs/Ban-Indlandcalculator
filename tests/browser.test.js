@@ -41,7 +41,20 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
       const filePath = normalize(join(root, relative));
       const pathFromRoot = relativePath(root, filePath);
       if (pathFromRoot.startsWith("..") || isAbsolute(pathFromRoot)) throw new Error("Invalid path");
-      const body = await readFile(filePath);
+      let body = await readFile(filePath);
+      if (extname(filePath) === ".html") {
+        const localBase = pathname === projectPrefix || pathname.startsWith(projectPrefix + "/") ? baseUrl + projectPrefix + "/" : baseUrl + "/";
+        const sourceUrl = new URL(relative, localBase);
+        body = Buffer.from(body.toString("utf8").replace(/\b(href|src)=(['"])(.*?)\2/gi, (match, attribute, quote, value) => {
+          if (!value || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(value)) return match;
+          let target;
+          try { target = new URL(value, sourceUrl); } catch { return match; }
+          if (target.origin !== sourceUrl.origin) return match;
+          if (/\/index\.html$/i.test(target.pathname)) target.pathname = target.pathname.replace(/index\.html$/i, "");
+          else if (/\.html$/i.test(target.pathname)) target.pathname = target.pathname.replace(/\.html$/i, "") + "/";
+          return attribute + "=" + quote + target.href + quote;
+        }), "utf8");
+      }
       const mime = extname(filePath) === ".html" ? "text/html" :
         extname(filePath) === ".css" ? "text/css" :
         extname(filePath) === ".js" ? "text/javascript" : "application/octet-stream";
@@ -111,10 +124,10 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.equal(englishHomeSchema["@type"], "WebApplication");
   assert.equal(englishHomeSchema.inLanguage, "en");
   assert.ok(englishHomeSchema.name && englishHomeSchema.description);
-  assert.equal(await page.locator('.footer-links a[href="../index.html"]').count(), 1);
+  assert.equal(await page.locator("a[href]").evaluateAll(anchors => anchors.filter(anchor => new URL(anchor.href).pathname === "/").length), 1);
   await page.goto(baseUrl);
   await page.locator("#tool-title").waitFor();
-  assert.equal(await page.locator('.footer-links a[href^="./calculators/"]').count(), 13);
+  assert.equal(await page.locator(".footer-links a[href]").evaluateAll(anchors => anchors.filter(anchor => /\\/calculators\\/[a-z0-9-]+\\/$/.test(new URL(anchor.href).pathname)).length), 13);
   await page.goto(new URL("en/index.html", baseUrl).toString());
   assert.equal(await page.locator('.footer-links a[href^="./calculators/"]').count(), 13);
   // Every calculator has a dedicated Bengali and English URL with unique metadata,
@@ -189,7 +202,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
       assert.ok(staticDescription.length >= 50, lang + " " + slug + " must have a useful source-level meta description");
       staticSeoTitles.add(staticTitle);
       staticSeoDescriptions.add(staticDescription);
-      await page.goto(new URL(pathPrefix + slug + ".html", baseUrl).toString(), { waitUntil: "domcontentloaded" });
+      await page.goto(new URL(pathPrefix + slug + "/", baseUrl).toString(), { waitUntil: "domcontentloaded" });
       await page.locator("#tool-title").waitFor();
       assert.equal(await page.locator("html").getAttribute("lang"), lang);
       assert.equal(await page.locator("body").getAttribute("data-tool"), tool);
@@ -1084,7 +1097,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     await page.goto(`${baseUrl}/${path}`, { waitUntil: "domcontentloaded" });
     await page.locator('main [data-language-content="bn"] h1').waitFor();
     assert.equal(await page.locator('main [data-language-content="bn"] h1').innerText(), heading, `${path} should expose its Bengali page heading`);
-    assert.equal(await page.locator('a[href="./index.html"]').count() > 0, true, `${path} should link back home`);
+    assert.equal(await page.locator("a[href]").evaluateAll(anchors => anchors.some(anchor => new URL(anchor.href).pathname === "/")), true, `${path} should link back home`);
     assert.equal(await page.locator("html").getAttribute("lang"), "bn", `${path} should declare Bengali document language`);
     assert.ok((await page.title()).trim().length >= 15, `${path} should have a descriptive title`);
     const description = await page.locator('meta[name="description"]').getAttribute("content");
@@ -1113,8 +1126,8 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   const publicFooterText = await page.locator("footer").innerText();
   assert.doesNotMatch(publicFooterText, /Mohsin|Tushar|মোহসিন|তুষার/i,
     "The public footer must not expose personal identity details without explicit approval");
-  for (const path of ["about.html", "contact.html", "privacy.html", "disclaimer.html"]) {
-    assert.equal(await page.locator(`footer a[href="./${path}"]`).count(), 1, `Homepage footer should link to ${path}`);
+  for (const path of ["about/", "contact/", "privacy/", "disclaimer/"]) {
+    assert.equal(await page.locator("footer a[href]").evaluateAll((anchors, expected) => anchors.filter(anchor => new URL(anchor.href).pathname === "/" + expected).length, path), 1, "Homepage footer should link to " + path);
   }
 
   // Search crawlers may access public pages; sitemap is intentionally omitted
@@ -1131,21 +1144,21 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   // Ignore query/hash when checking the backing static file, but preserve the
   // original URL when requesting it so language query parameters are exercised.
   for (const route of [
-    "calculators/area-converter.html",
-    "calculators/rectangle-area.html",
-    "calculators/triangle-area.html",
-    "calculators/quadrilateral-area.html",
-    "calculators/ownership-share.html",
-    "en/calculators/area-converter.html",
-    "en/calculators/rectangle-area.html",
-    "en/calculators/triangle-area.html",
-    "en/calculators/quadrilateral-area.html",
-    "en/calculators/ownership-share.html",
-    "hi/calculators/area-converter.html",
-    "hi/calculators/rectangle-area.html",
-    "hi/calculators/triangle-area.html",
-    "hi/calculators/quadrilateral-area.html",
-    "hi/calculators/ownership-share.html"
+    "calculators/area-converter/",
+    "calculators/rectangle-area/",
+    "calculators/triangle-area/",
+    "calculators/quadrilateral-area/",
+    "calculators/ownership-share/",
+    "en/calculators/area-converter/",
+    "en/calculators/rectangle-area/",
+    "en/calculators/triangle-area/",
+    "en/calculators/quadrilateral-area/",
+    "en/calculators/ownership-share/",
+    "hi/calculators/area-converter/",
+    "hi/calculators/rectangle-area/",
+    "hi/calculators/triangle-area/",
+    "hi/calculators/quadrilateral-area/",
+    "hi/calculators/ownership-share/"
   ]) {
     await page.goto(`${baseUrl}/${route}`, { waitUntil: "domcontentloaded" });
     const hrefs = await page.locator("a[href]").evaluateAll(anchors =>
@@ -1167,14 +1180,14 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.equal(await page.locator("html").getAttribute("lang"), "bn");
   const projectStylesheet = await page.locator('link[rel="stylesheet"][href*="styles.css"]').getAttribute("href");
   assert.ok(projectStylesheet && new URL(projectStylesheet, page.url()).pathname.startsWith("/Ban-Indlandcalculator/"));
-  await page.goto(`${projectSite}calculators/area-converter.html`);
+  await page.goto(`${projectSite}calculators/area-converter/`);
   await page.locator("#tool-title").waitFor();
   assert.equal(await page.locator('body[data-tool="converter"]').count(), 1);
-  await page.goto(`${projectSite}en/calculators/ownership-share.html`);
+  await page.goto(`${projectSite}en/calculators/ownership-share/`);
   await page.locator("#tool-title").waitFor();
   assert.equal(await page.locator("html").getAttribute("lang"), "en");
   assert.equal(await page.locator('body[data-tool="ownership"]').count(), 1);
-  await page.goto(`${projectSite}hi/calculators/ownership-share.html`);
+  await page.goto(`${projectSite}hi/calculators/ownership-share/`);
   await page.locator("#tool-title").waitFor();
   assert.equal(await page.locator("html").getAttribute("lang"), "hi");
   assert.equal(await page.locator('body[data-tool="ownership"]').count(), 1);
