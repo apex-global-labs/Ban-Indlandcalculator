@@ -35,7 +35,7 @@ test("sitemap contains only unique approved clean calculator URLs", () => {
   assert.ok(locs.includes(validBase + "hi/calculators/ownership-share/"));
   assert.ok(locs.includes(validBase + "calculators/polygon-area/"));
   assert.ok(locs.includes(validBase + "calculators/plot-perimeter/"));
-  assert.ok(locs.includes(validBase + "privacy.html"));
+  assert.ok(locs.includes(validBase + "privacy/"));
   for (const loc of locs) {
     const url = new URL(loc);
     assert.equal(url.protocol, "https:");
@@ -80,7 +80,12 @@ test("each built localized homepage links directly to all 13 clean calculator la
       const prefix = directory === "hi/" ? "hi/" : directory;
       const routes = INDEXABLE_ROUTES.filter(route => route.startsWith(prefix + "calculators/"));
       assert.equal(routes.length, 13);
-      for (const route of routes) { const localRoute = directory ? "calculators/" + route.split("/").pop() : route; assert.ok(html.includes('href="./' + localRoute + '"') || html.includes('href="' + localRoute + '"'), homepage + " must link to " + route); }
+      const hrefs = [...html.matchAll(/href=["']([^"']+)["']/g)].map(match => match[1]);
+      for (const route of routes) {
+        const expected = new URL(route, validBase).href;
+        const resolved = hrefs.map(href => { try { return new URL(href, new URL(directory || "", validBase)).href; } catch { return ""; } });
+        assert.ok(resolved.includes(expected), homepage + " must link to " + route);
+      }
       assert.doesNotMatch(html, /href=["'][^"']*calculators\/[a-z0-9-]+\.html["']/i);
     }
   } finally { await rm(outputDir, { recursive: true, force: true }); }
