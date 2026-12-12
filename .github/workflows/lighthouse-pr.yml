@@ -56,20 +56,8 @@ jobs:
       - name: Build baseline and candidate
         run: |
           SITEMAP_BASE_URL=https://apex-global-labs.github.io/Ban-Indlandcalculator/ npm --prefix baseline run build
-          # Baseline predates clean directory routes; create equivalent preview aliases
-          # and rebase legacy relative assets one directory deeper.
-          node --input-type=module <<'NODE'
-          import { readFile, writeFile, mkdir } from "node:fs/promises";
-          import { join } from "node:path";
-          for (const slug of ["area-converter", "polygon-area", "plot-perimeter"]) {
-            const source = join("baseline/dist/calculators", slug + ".html");
-            const targetDir = join("baseline/dist/calculators", slug);
-            await mkdir(targetDir, { recursive: true });
-            let html = await readFile(source, "utf8");
-            html = html.replace(/\b(href|src)=(['"])(\.\.\/)/g, (_match, attr, quote, prefix) => attr + "=" + quote + "../" + prefix);
-            await writeFile(join(targetDir, "index.html"), html, "utf8");
-          }
-          NODE
+          # Both baseline and candidate builds generate clean directory routes.
+          # Do not overwrite baseline route index.html with legacy .html redirect pages.
           SITEMAP_BASE_URL=https://apex-global-labs.github.io/Ban-Indlandcalculator/ npm --prefix candidate run build
       - name: Start both local production previews
         shell: bash
