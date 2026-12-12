@@ -18,7 +18,7 @@ test("every indexable route has a unique non-empty title and meta description", 
   const descriptions = new Map();
 
   for (const route of INDEXABLE_ROUTES) {
-    const file = route === "" ? "index.html" : route.endsWith("/") ? route.slice(0, -1) + ".html" : route;
+    const file = route === "" ? "index.html" : route === "en/" ? "en/index.html" : route === "hi/" ? "hi/index.html" : route.endsWith("/") ? route.slice(0, -1) + ".html" : route;
     const html = await readFile(resolve(root, file), "utf8");
     const title = extractSingle(html, /<title>([^<]*)<\/title>/gi, "title", file);
     const description = extractSingle(
