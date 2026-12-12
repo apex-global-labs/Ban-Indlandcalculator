@@ -22,6 +22,25 @@ function publicUrl(route, baseUrl) {
   return new URL(route, baseUrl).href;
 }
 
+function rewriteLocalReferences(html, sourceRoute, baseUrl) {
+  const sourceUrl = new URL(sourceRoute || "index.html", baseUrl);
+  return html.replace(/\b(href|src)=(['"])(.*?)\2/gi, (match, attribute, quote, value) => {
+    if (!value || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(value)) return match;
+    let target;
+    try { target = new URL(value, sourceUrl); } catch { return match; }
+    if (target.origin !== sourceUrl.origin) return match;
+    if (/\/index\.html$/i.test(target.pathname)) target.pathname = target.pathname.replace(/index\.html$/i, "");
+    else if (/\.html$/i.test(target.pathname)) target.pathname = target.pathname.replace(/\.html$/i, "") + "/";
+    return attribute + "=" + quote + target.href + quote;
+  });
+}
+
+function ensureCalculatorFormName(html) {
+  if (!/<body\b[^>]*\bdata-tool=/.test(html)) return html;
+  return html.replace(/<form\b(?=[^>]*\bid=["']calculator-form["'])[^>]*>/i, tag =>
+    /\baria-labelledby=/i.test(tag) ? tag : tag.replace(/>$/, ' aria-labelledby="tool-title">'));
+}
+
 function escapeHtml(value) {
   return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 }
@@ -81,10 +100,7 @@ function seoHeadLinks(route, baseUrl) {
 }
 
 // Reuse the existing build pipeline to expose the four public authority guides from every indexable page.
-function authorityGuideNav(route) {
-  const segments = route.split("/").filter(Boolean);
-  const parentDepth = route.endsWith("/") ? segments.length : Math.max(0, segments.length - 1);
-  const prefix = "../".repeat(parentDepth);
+function authorityGuideNav(route, baseUrl) {
   const language = route.startsWith("en/") ? "en" : route.startsWith("hi/") ? "hi" : "bn";
   const labels = language === "en"
     ? ["Bangladesh land units (Bangla)", "Assam land units (Bangla)", "Coordinate polygon guide (Bangla)", "Land measurement checklist (Bangla)"]
@@ -93,7 +109,7 @@ function authorityGuideNav(route) {
       : ["বাংলাদেশের ভূমি একক", "আসামের ভূমি একক", "স্থানাঙ্কে জমির ক্ষেত্রফল", "জমি মাপার চেকলিস্ট"];
   const routes = ["bangladesh-land-units/", "assam-land-units/", "coordinate-polygon-measurement/", "land-measurement-checklist/"];
   const aria = language === "en" ? "Land measurement guides" : language === "hi" ? "भूमि मापन मार्गदर्शिकाएँ" : "জমি মাপার নির্দেশিকা";
-  const links = routes.map((path, index) => '<a href="' + prefix + 'guides/' + path + '">' + labels[index] + '</a>').join("");
+  const links = routes.map((path, index) => '<a href="' + publicUrl("guides/" + path, baseUrl) + '">' + labels[index] + '</a>').join("");
   return '<nav class="footer-links" data-authority-guides aria-label="' + aria + '">' + links + '</nav>';
 }
 
@@ -129,12 +145,16 @@ export async function buildSite({ baseUrl, outputDir = resolve(ROOT, "dist") }) 
     html = html.slice(0, headClose) + "  " + tags + "\n" + html.slice(headClose);
     html = promoteCalculatorLandingHeading(html);
     html = html.replaceAll("<strong>Ban-Ind Land Calculator</strong>", "<strong>Ban-Ind Land Calculator Pro</strong>");
-    const footerMeta = html.match(/<p class="footer-meta">[\s\S]*?<\/p>/i)?.[0]
-      ?.replace(/<span[^>]*data-i18n=["']maintainer["'][^>]*>[\s\S]*?<\/span>/i, "<span>Ban-Ind Land Calculator Pro</span>");
+    let footerMeta = html.match(/<p class="footer-meta">[\s\S]*?<\/p>/i)?.[0]
+      ?.replace(/<span[^>]*data-i18n=["']maintainer["'][^>]*>[\s\S]*?<\/span>/i, "<span>Ban-Ind Land Calculator Pro</span>")
+      ?.replace(/<span id="year"><\/span>/i, '<span id="year">2026</span>');
     if (footerMeta) html = html.replace(/<p class="footer-meta">[\s\S]*?<\/p>/i, "");
-    html = html.replace(/(href=["'][^"']+?)\.html(["'])/gi, "$1/$2");
-    if (!html.includes("data-authority-guides")) html = html.replace("</footer>", authorityGuideNav(route) + "\n</footer>");
-    if (footerMeta) html = html.replace("</footer>", footerMeta + "\n</footer>");
+    html = ensureCalculatorFormName(html);
+    html = rewriteLocalReferences(html, sourceRouteFile(route), normalizedBase);
+    if (!html.includes("data-authority-guides")) html = html.replace("</footer>", authorityGuideNav(route, normalizedBase) + "\n</footer>");
+    if (!footerMeta) footerMeta = '<p class="footer-meta">© <span id="year">2026</span> <span>Ban-Ind Land Calculator Pro</span></p>';
+    if (!/<\/footer>/i.test(html)) throw new Error("Missing footer in indexable route: " + route);
+    html = html.replace(/<\/footer>/i, footerMeta + "\n</footer>");
     await writeFile(file, html, "utf8");
     if (sourceFile !== file) {
       const cleanUrl = publicUrl(route, normalizedBase);

@@ -25,10 +25,15 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
       assert.equal(canonical.length, 1, file + " must have exactly one canonical");
       assert.equal(canonical[0][1], new URL(route, baseUrl).href, file + " canonical must be self-referencing");
       assert.match(html, /data-authority-guides/, file + " must link to the four public authority guides");
+      const localAnchors = [...html.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["']/gi)].map(match => match[1]);
+      for (const href of localAnchors) {
+        const target = new URL(href, new URL(route, baseUrl));
+        if (target.origin === new URL(baseUrl).origin) assert.doesNotMatch(target.pathname, /\.html$/i, file + " must not expose internal .html links: " + href);
+      }
       const footerGuidePosition = html.indexOf("data-authority-guides");
       const footerMetaPosition = html.indexOf('class="footer-meta"');
       assert.ok(footerMetaPosition > footerGuidePosition, file + " copyright/maintainer line must be the final footer row");
-      assert.ok(html.includes('© <span id="year"></span> <span>Ban-Ind Land Calculator Pro</span>'), file + " must show the brand, not the raw maintainer translation key");
+      assert.ok(html.includes('© <span id="year">2026</span> <span>Ban-Ind Land Calculator Pro</span>'), file + " must show the brand, not the raw maintainer translation key");
       if (/^(?:en\/|hi\/)?calculators\//.test(route)) {
         assert.ok(route.endsWith("/"), file + " calculator routes must be clean trailing-slash URLs");
         assert.doesNotMatch(html, /href="[^"]*calculators\/[a-z0-9-]+\.html"/i, file + " must not link to .html calculator URLs");
@@ -37,8 +42,8 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
       if (isCalculatorRoute) {
         assert.doesNotMatch(html, /<a class="brand"[^>]*(?:aria-label|data-i18n-aria-label)=/i, file + " brand accessible name must come from visible text without a conflicting aria-label");
         assert.equal((html.match(/data-critical-css/g) || []).length, 0, file + " must not inline the experimental critical CSS while layout stability is restored");
-        const expectedStylesheetHref = route.startsWith("en/calculators/") || route.startsWith("hi/calculators/") ? "../../styles.css" : route.startsWith("calculators/") ? "../styles.css" : route === "en/" || route === "hi/" ? "../styles.css" : "styles.css";
-        assert.ok(html.includes(`href="${expectedStylesheetHref}"`) || html.includes(`href="./${expectedStylesheetHref}"`), file + " must load the stable full stylesheet in normal document flow");
+        const stylesheetHrefs = [...html.matchAll(/<link[^>]*rel="stylesheet"[^>]*href="([^"]+)"/gi)].map(match => match[1]);
+        assert.ok(stylesheetHrefs.some(href => new URL(href, new URL(route, baseUrl)).pathname.endsWith("/styles.css")), file + " must load the stable full stylesheet in normal document flow");
       } else {
         assert.equal((html.match(/data-critical-css/g) || []).length, 0, file + " content pages must not receive calculator critical CSS");
         assert.ok(html.includes("pages.css"), file + " must retain its content stylesheet");
@@ -169,10 +174,10 @@ test("production build emits complete Hindi calculator content in raw HTML and m
     ]) assert.ok(homepage.includes(value), "Hindi homepage must contain raw Hindi content: " + value);
 
     const policyExpectations = [
-      { file: "hi/about.html", title: "हमारे बारे में | Ban-Ind Land Calculator Pro", description: "Ban-Ind Land Calculator Pro का उद्देश्य, सुविधाएँ और सीमाएँ जानें।", h1: "हमारे बारे में", body: "बांग्लादेश और भारत के लोगों के लिए बनाया गया एक स्वतंत्र भूमि मापन और गणना सहायक" },
-      { file: "hi/contact.html", title: "संपर्क | Ban-Ind Land Calculator Pro", description: "Ban-Ind Land Calculator Pro में समस्या रिपोर्ट करने या सुधार का सुझाव देने के तरीके।", h1: "संपर्क करें", body: "वर्तमान में सत्यापित सार्वजनिक संपर्क माध्यम GitHub Issues है।" },
-      { file: "hi/privacy.html", title: "गोपनीयता नीति | Ban-Ind Land Calculator Pro", description: "Ban-Ind Land Calculator Pro कैलकुलेटर इनपुट, स्थानीय Workspace और तृतीय-पक्ष सेवाओं को कैसे संभालता है।", h1: "गोपनीयता नीति", body: "इसी उपकरण के इसी ब्राउज़र की IndexedDB में सहेजे जाते हैं।" },
-      { file: "hi/disclaimer.html", title: "उपयोग की शर्तें और अस्वीकरण | Ban-Ind Land Calculator Pro", description: "भूमि गणना के परिणामों की सीमाएँ, सटीकता और कानूनी सावधानियाँ।", h1: "उपयोग की शर्तें और अस्वीकरण", body: "दोनों त्रिभुज वैध होने चाहिए और विकर्ण आकृति के अंदर होना चाहिए।" }
+      { file: "hi/about/index.html", title: "हमारे बारे में | Ban-Ind Land Calculator Pro", description: "Ban-Ind Land Calculator Pro का उद्देश्य, सुविधाएँ और सीमाएँ जानें।", h1: "हमारे बारे में", body: "बांग्लादेश और भारत के लोगों के लिए बनाया गया एक स्वतंत्र भूमि मापन और गणना सहायक" },
+      { file: "hi/contact/index.html", title: "संपर्क | Ban-Ind Land Calculator Pro", description: "Ban-Ind Land Calculator Pro में समस्या रिपोर्ट करने या सुधार का सुझाव देने के तरीके।", h1: "संपर्क करें", body: "वर्तमान में सत्यापित सार्वजनिक संपर्क माध्यम GitHub Issues है।" },
+      { file: "hi/privacy/index.html", title: "गोपनीयता नीति | Ban-Ind Land Calculator Pro", description: "Ban-Ind Land Calculator Pro कैलकुलेटर इनपुट, स्थानीय Workspace और तृतीय-पक्ष सेवाओं को कैसे संभालता है।", h1: "गोपनीयता नीति", body: "इसी उपकरण के इसी ब्राउज़र की IndexedDB में सहेजे जाते हैं।" },
+      { file: "hi/disclaimer/index.html", title: "उपयोग की शर्तें और अस्वीकरण | Ban-Ind Land Calculator Pro", description: "भूमि गणना के परिणामों की सीमाएँ, सटीकता और कानूनी सावधानियाँ।", h1: "उपयोग की शर्तें और अस्वीकरण", body: "दोनों त्रिभुज वैध होने चाहिए और विकर्ण आकृति के अंदर होना चाहिए।" }
     ];
     for (const page of policyExpectations) {
       const html = await readFile(join(outputDir, page.file), "utf8");

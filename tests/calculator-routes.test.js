@@ -1,11 +1,15 @@
-import test from "node:test";
+import test, { after } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { buildSite } from "../scripts/build-site.js";
 import { extname, join, normalize, relative, isAbsolute } from "node:path";
 import { chromium, firefox, webkit } from "playwright";
 
-const root = process.cwd();
+const root = await mkdtemp(join(tmpdir(), "banind-calculator-preview-"));
+await buildSite({ baseUrl: "https://apex-global-labs.github.io/Ban-Indlandcalculator/", outputDir: root });
+after(async () => rm(root, { recursive: true, force: true }));
 const fixtures = [
   {
     slug: "area-converter",
@@ -99,7 +103,7 @@ test("all thirteen calculators calculate known answers on every Bengali and Engl
   const server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
-      const relativePath = pathname.replace(/^\/+/, "") || "index.html";
+      const relativePath = pathname === "/" ? "index.html" : (pathname.startsWith("/") ? pathname.slice(1) : pathname) + (pathname.endsWith("/") ? "index.html" : "");
       const filePath = normalize(join(root, relativePath));
       const pathFromRoot = relative(root, filePath);
       if (pathFromRoot.startsWith("..") || isAbsolute(pathFromRoot)) throw new Error("Invalid path");
@@ -179,7 +183,7 @@ test("all twenty-six bilingual calculator routes validate invalid input and keep
   const server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
-      const relativePath = pathname === "/" ? "index.html" : pathname.endsWith("/") ? pathname.slice(1, -1) + ".html" : pathname.slice(1);
+      const relativePath = pathname === "/" ? "index.html" : (pathname.startsWith("/") ? pathname.slice(1) : pathname) + (pathname.endsWith("/") ? "index.html" : "");
       const filePath = normalize(join(root, relativePath));
       const pathFromRoot = relative(root, filePath);
       if (pathFromRoot.startsWith("..") || isAbsolute(pathFromRoot)) throw new Error("Invalid path");
@@ -345,7 +349,7 @@ test("keyboard, focus, announcements and mobile interaction are accessible on al
   const server = createServer(async (req, res) => {
     try {
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
-      const relativePath = pathname === "/" ? "index.html" : pathname.endsWith("/") ? pathname.slice(1, -1) + ".html" : pathname.slice(1);
+      const relativePath = pathname === "/" ? "index.html" : (pathname.startsWith("/") ? pathname.slice(1) : pathname) + (pathname.endsWith("/") ? "index.html" : "");
       const filePath = normalize(join(root, relativePath));
       const pathFromRoot = relative(root, filePath);
       if (pathFromRoot.startsWith("..") || isAbsolute(pathFromRoot)) throw new Error("Invalid path");
