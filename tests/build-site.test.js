@@ -29,7 +29,7 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
       const footerMetaPosition = html.indexOf('class="footer-meta"');
       assert.ok(footerMetaPosition > footerGuidePosition, file + " copyright/maintainer line must be the final footer row");
       assert.ok(html.includes('© <span id="year"></span> <span>Ban-Ind Land Calculator Pro</span>'), file + " must show the brand, not the raw maintainer translation key");
-      if (/^(?:en\\/|hi\\/)?calculators\\//.test(route)) {
+      if (/^(?:en\/|hi\/)?calculators\//.test(route)) {
         assert.ok(route.endsWith("/"), file + " calculator routes must be clean trailing-slash URLs");
         assert.doesNotMatch(html, /href="[^"]*calculators\/[a-z0-9-]+\.html"/i, file + " must not link to .html calculator URLs");
       }
