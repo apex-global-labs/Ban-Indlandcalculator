@@ -53,7 +53,8 @@ test("production build emits canonical, reciprocal hreflang and sitemap in isola
 
     for (const pair of [...BILINGUAL_PAIRS, ...POLICY_PAGE_PAIRS]) {
       const bnFile = pair.bn === "" ? "index.html" : pair.bn.endsWith("/") ? pair.bn + "index.html" : pair.bn;
-      const enFile = pair.en.endsWith("/") ? pair.en + "index.html" : pair.en.split("?")[0];
+      const enPath = pair.en.split("?")[0];
+      const enFile = enPath.endsWith("/") ? enPath + "index.html" : enPath;
       const hiFile = pair.hi.endsWith("/") ? pair.hi + "index.html" : pair.hi;
       const [bnHtml, enHtml, hiHtml] = await Promise.all([
         readFile(join(outputDir, bnFile), "utf8"),
