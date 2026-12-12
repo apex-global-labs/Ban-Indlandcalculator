@@ -107,7 +107,8 @@ test("all thirteen calculators calculate known answers on every Bengali and Engl
       const filePath = normalize(join(root, relativePath));
       const pathFromRoot = relative(root, filePath);
       if (pathFromRoot.startsWith("..") || isAbsolute(pathFromRoot)) throw new Error("Invalid path");
-      const body = await readFile(filePath);
+      let body = await readFile(filePath);
+      if (extname(filePath) === ".html") body = Buffer.from(body.toString("utf8").replaceAll("https://apex-global-labs.github.io/Ban-Indlandcalculator/", "http://" + req.headers.host + "/"), "utf8");
       const extension = extname(filePath);
       const mime = extension === ".html" ? "text/html; charset=utf-8" :
         extension === ".css" ? "text/css; charset=utf-8" :
@@ -187,7 +188,8 @@ test("all twenty-six bilingual calculator routes validate invalid input and keep
       const filePath = normalize(join(root, relativePath));
       const pathFromRoot = relative(root, filePath);
       if (pathFromRoot.startsWith("..") || isAbsolute(pathFromRoot)) throw new Error("Invalid path");
-      const body = await readFile(filePath);
+      let body = await readFile(filePath);
+      if (extname(filePath) === ".html") body = Buffer.from(body.toString("utf8").replaceAll("https://apex-global-labs.github.io/Ban-Indlandcalculator/", "http://" + req.headers.host + "/"), "utf8");
       const extension = extname(filePath);
       const mime = extension === ".html" ? "text/html; charset=utf-8" :
         extension === ".css" ? "text/css; charset=utf-8" :
@@ -353,7 +355,8 @@ test("keyboard, focus, announcements and mobile interaction are accessible on al
       const filePath = normalize(join(root, relativePath));
       const pathFromRoot = relative(root, filePath);
       if (pathFromRoot.startsWith("..") || isAbsolute(pathFromRoot)) throw new Error("Invalid path");
-      const body = await readFile(filePath);
+      let body = await readFile(filePath);
+      if (extname(filePath) === ".html") body = Buffer.from(body.toString("utf8").replaceAll("https://apex-global-labs.github.io/Ban-Indlandcalculator/", "http://" + req.headers.host + "/"), "utf8");
       const extension = extname(filePath);
       const mime = extension === ".html" ? "text/html; charset=utf-8" :
         extension === ".css" ? "text/css; charset=utf-8" :
