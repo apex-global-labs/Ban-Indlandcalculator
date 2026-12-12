@@ -79,14 +79,14 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.equal(await page.locator('.tool-tab[data-tool="rectangle"]').evaluate(node => node.tagName), "A",
     "calculator tabs must be real navigation links, not in-place buttons");
   assert.equal(await page.locator('.tool-tab[data-tool="rectangle"]').getAttribute("href"),
-    "/calculators/rectangle-area.html",
+    "/calculators/rectangle-area/",
     "Bengali homepage tab must point to its dedicated calculator URL");
   await clickCalculatorLink(page, '.tool-tab[data-tool="rectangle"]');
   await page.waitForURL(/\/calculators\/rectangle-area\.html$/);
   assert.equal(await page.locator("body").getAttribute("data-tool"), "rectangle",
     "selecting a calculator tab must navigate to the matching dedicated page");
   assert.equal(await page.locator('.tool-tab[data-tool="triangle"]').getAttribute("href"),
-    "/calculators/triangle-area.html",
+    "/calculators/triangle-area/",
     "related calculator navigation must stay on the Bengali route family");
   await page.goto(baseUrl);
   await page.locator("#tool-title").waitFor();
@@ -94,12 +94,12 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
     "brand accessible name must be provided by its visible text");
   await clickLanguageAndWait(page);
   assert.equal(await page.locator('.tool-tab[data-tool="rectangle"]').getAttribute("href"),
-    "/en/calculators/rectangle-area.html",
+    "/en/calculators/rectangle-area/",
     "switching language must update calculator navigation to the selected language");
   assert.equal(await page.locator("a.brand").getAttribute("aria-label"), null,
     "changing language must not restore an overriding brand aria-label");
   // The English landing page is a separate crawlable URL with English source metadata and content.
-  await page.goto(new URL("en/index.html", baseUrl).toString());
+  await page.goto(new URL("en/", baseUrl).toString());
   await page.locator("#tool-title").waitFor();
   assert.equal(await page.locator("html").getAttribute("lang"), "en");
   assert.ok((await page.title()).includes("Land Area Calculators"));
