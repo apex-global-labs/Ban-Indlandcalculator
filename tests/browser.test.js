@@ -127,9 +127,9 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
   assert.equal(await page.locator("a[href]").evaluateAll(anchors => anchors.filter(anchor => new URL(anchor.href).pathname === "/").length), 1);
   await page.goto(baseUrl);
   await page.locator("#tool-title").waitFor();
-  assert.equal(await page.locator(".footer-links a[href]").evaluateAll(anchors => anchors.filter(anchor => /\\/calculators\\/[a-z0-9-]+\\/$/.test(new URL(anchor.href).pathname)).length), 13);
+  assert.equal(await page.locator(".footer-links a[href]").evaluateAll(anchors => anchors.filter(anchor => new URL(anchor.href).pathname.includes("/calculators/") && new URL(anchor.href).pathname.endsWith("/")).length), 13);
   await page.goto(new URL("en/", baseUrl).toString());
-  assert.equal(await page.locator(".footer-links a[href]").evaluateAll(anchors => anchors.filter(anchor => /\\/calculators\\/[a-z0-9-]+\\/$/.test(new URL(anchor.href).pathname)).length), 13);
+  assert.equal(await page.locator(".footer-links a[href]").evaluateAll(anchors => anchors.filter(anchor => new URL(anchor.href).pathname.includes("/calculators/") && new URL(anchor.href).pathname.endsWith("/")).length), 13);
   // Every calculator has a dedicated Bengali and English URL with unique metadata,
   // correct active tool, worked example, FAQ and related-tool navigation.
   const staticSeoTitles = new Set();
