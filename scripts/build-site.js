@@ -109,6 +109,7 @@ export async function buildSite({ baseUrl, outputDir = resolve(ROOT, "dist") }) 
   for (const route of INDEXABLE_ROUTES) {
     const sourceFile = join(outputDir, sourceRouteFile(route));
     const file = join(outputDir, routeFile(route));
+    await mkdir(dirname(file), { recursive: true });
     let html = await readFile(sourceFile, "utf8");
     const hindiRoute = BILINGUAL_PAIRS.find(item => item.hi === route && item.tool);
     if (hindiRoute) html = localizeHindiCalculatorHtml(html, hindiRoute.tool);
