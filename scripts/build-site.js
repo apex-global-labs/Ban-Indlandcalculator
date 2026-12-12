@@ -14,6 +14,10 @@ const PUBLIC_FILES = [
 function routeFile(route) {
   return route === "" ? "index.html" : route.endsWith("/") ? route + "index.html" : route;
 }
+function sourceRouteFile(route) {
+  if (/^(?:en\/|hi\/)?calculators\/.+\/$/.test(route)) return route.slice(0, -1) + ".html";
+  return routeFile(route);
+}
 function publicUrl(route, baseUrl) {
   return new URL(route, baseUrl).href;
 }
@@ -103,8 +107,9 @@ export async function buildSite({ baseUrl, outputDir = resolve(ROOT, "dist") }) 
   }
 
   for (const route of INDEXABLE_ROUTES) {
+    const sourceFile = join(outputDir, sourceRouteFile(route));
     const file = join(outputDir, routeFile(route));
-    let html = await readFile(file, "utf8");
+    let html = await readFile(sourceFile, "utf8");
     const hindiRoute = BILINGUAL_PAIRS.find(item => item.hi === route && item.tool);
     if (hindiRoute) html = localizeHindiCalculatorHtml(html, hindiRoute.tool);
     html = html.replace(/\n?\s*<link\s+rel=["']canonical["'][^>]*>/gi, "");
