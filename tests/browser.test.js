@@ -37,7 +37,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
       const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
       const projectPrefix = "/Ban-Indlandcalculator";
       const sitePath = pathname === projectPrefix ? "/" : pathname.startsWith(projectPrefix + "/") ? pathname.slice(projectPrefix.length) : pathname;
-      const relative = sitePath === "/" ? "index.html" : sitePath.endsWith("/") ? sitePath.replace(/^\/+/, "") + "index.html" : sitePath.replace(/^\/+/, "");
+      const relative = sitePath === "/" ? "index.html" : sitePath === "/en/" ? "en/index.html" : sitePath === "/hi/" ? "hi/index.html" : sitePath.endsWith("/") ? sitePath.replace(/^\/+/, "").slice(0, -1) + ".html" : sitePath.replace(/^\/+/, "");
       const filePath = normalize(join(root, relative));
       const pathFromRoot = relativePath(root, filePath);
       if (pathFromRoot.startsWith("..") || isAbsolute(pathFromRoot)) throw new Error("Invalid path");
