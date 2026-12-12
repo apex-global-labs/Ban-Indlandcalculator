@@ -403,3 +403,11 @@ main,.calculator-panel,.calculator-panel form,.form-grid,.field,.result-card,
   .site-footer .footer-links{width:100%;min-width:0}
   .site-footer .footer-links a{max-width:100%;overflow-wrap:anywhere}
 }
+
+/* Ensure dark-mode header controls retain WCAG non-text contrast in every theme state. */
+body.dark .site-header .quiet-button,
+body.dark .site-header .quiet-button:hover,
+body.dark .site-header .icon-button,
+body.dark .site-header .icon-button:hover {
+  border: 1px solid #d1ded5 !important;
+}

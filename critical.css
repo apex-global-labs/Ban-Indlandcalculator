@@ -14,3 +14,11 @@
 .skip-link{position:absolute;left:12px;top:8px;z-index:1000;transform:translateY(-160%);padding:10px 14px;border-radius:8px;background:var(--surface);color:var(--ink);border:2px solid var(--focus);font-weight:700;text-decoration:none}
 .skip-link:focus{transform:translateY(0);outline:3px solid var(--focus);outline-offset:3px}
 #main-content:focus{outline:3px solid var(--focus);outline-offset:4px}
+
+/* Ensure dark-mode header controls retain WCAG non-text contrast in every theme state. */
+body.dark .site-header .quiet-button,
+body.dark .site-header .quiet-button:hover,
+body.dark .site-header .icon-button,
+body.dark .site-header .icon-button:hover {
+  border: 1px solid #d1ded5 !important;
+}
