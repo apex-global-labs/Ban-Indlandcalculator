@@ -380,3 +380,26 @@ body.dark .quiet-button,body.dark .icon-button,body.dark .quiet-button:hover,bod
   .site-footer .footer-links a{min-height:40px;font-size:12px;padding:6px 8px}
   .site-footer .footer-meta{font-size:12px}
 }
+
+
+/* Mobile layout hardening: prevent calculator fields and cards from widening
+   the page, and keep every field in a single readable column on phones. */
+html,body{max-width:100%;overflow-x:hidden}
+main,.calculator-panel,.calculator-panel form,.form-grid,.field,.result-card,
+.how-section,.workspace-section,.gis-section,.site-footer,.site-footer>div{min-width:0;max-width:100%}
+.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.field{min-width:0}
+.field input,.field select{width:100%;min-width:0;max-width:100%}
+@media(max-width:760px){
+  .form-grid{grid-template-columns:minmax(0,1fr)!important}
+  .form-grid>.field{grid-column:1/-1;width:100%;min-width:0}
+  .calculator-panel{width:auto;overflow:hidden}
+  .form-actions{width:100%;min-width:0}
+  .form-actions>*{max-width:100%}
+  .result-card{overflow-wrap:anywhere}
+  .site-footer{display:grid!important;grid-template-columns:minmax(0,1fr)!important;justify-items:stretch!important}
+  .site-footer>div{width:100%;grid-column:1/-1}
+  .site-footer .footer-meta{grid-column:1/-1;justify-self:start!important;text-align:left!important;width:100%;margin:0!important}
+  .site-footer .footer-links{width:100%;min-width:0}
+  .site-footer .footer-links a{max-width:100%;overflow-wrap:anywhere}
+}
