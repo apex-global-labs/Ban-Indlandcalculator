@@ -15,7 +15,7 @@ function routeFile(route) {
   return route === "" ? "index.html" : route.endsWith("/") ? route + "index.html" : route;
 }
 function sourceRouteFile(route) {
-  if (/^(?:en\/|hi\/)?calculators\/.+\/$/.test(route)) return route.slice(0, -1) + ".html";
+  if (route.endsWith("/") && route !== "") return route.slice(0, -1) + ".html";
   return routeFile(route);
 }
 function publicUrl(route, baseUrl) {
