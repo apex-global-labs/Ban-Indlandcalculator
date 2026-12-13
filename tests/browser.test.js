@@ -204,6 +204,7 @@ test("browser smoke: all thirteen calculators, language, theme and mobile layout
       staticSeoDescriptions.add(staticDescription);
       await page.goto(new URL(pathPrefix + slug + "/", baseUrl).toString(), { waitUntil: "domcontentloaded" });
       await page.locator("#tool-title").waitFor();
+      await page.locator(".tool-tab[data-tool=\"" + tool + "\"][aria-current=\"page\"]").waitFor({ state: "attached" });
       assert.equal(await page.locator("html").getAttribute("lang"), lang);
       assert.equal(await page.locator("body").getAttribute("data-tool"), tool);
       const breadcrumb = page.locator('nav.breadcrumbs[aria-label]');
