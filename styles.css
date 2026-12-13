@@ -406,8 +406,8 @@ main,.calculator-panel,.calculator-panel form,.form-grid,.field,.result-card,
 
 
 /* Release gate fix: keep the quiet control boundary compliant even while hovered in dark mode. */
-body.dark .header-actions .quiet-button,
-body.dark .header-actions .quiet-button:hover,
-body.dark .header-actions .quiet-button:focus-visible {
+body.dark .quiet-button,
+body.dark .quiet-button:hover,
+body.dark .quiet-button:focus-visible {
   border-color: #d1ded5 !important;
 }
