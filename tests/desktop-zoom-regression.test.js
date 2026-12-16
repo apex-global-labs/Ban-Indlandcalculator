@@ -7,7 +7,7 @@ import { chromium, firefox, webkit } from "playwright";
 
 const root = process.cwd();
 const zoomLevels = [80, 90, 100, 110, 125, 150, 175];
-const physicalDesktopWidth = 1920;
+const physicalDesktopWidth = 1366;
 
 test("desktop browser zoom keeps all calculator tools visible without horizontal overflow", async (t) => {
   const server = createServer(async (req, res) => {
