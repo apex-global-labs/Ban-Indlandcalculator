@@ -460,3 +460,14 @@ body.dark .quiet-button:focus-visible {
     overflow: visible;
   }
 }
+
+
+/* Final dark-mode control boundary override: outrank hover and component rules. */
+body.dark .header-actions button.quiet-button,
+body.dark .header-actions button.icon-button,
+body.dark .header-actions button.quiet-button:hover,
+body.dark .header-actions button.icon-button:hover,
+body.dark .header-actions button.quiet-button:focus-visible,
+body.dark .header-actions button.icon-button:focus-visible {
+  border: 2px solid #d1ded5 !important;
+}
