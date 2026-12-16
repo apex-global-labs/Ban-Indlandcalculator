@@ -411,3 +411,63 @@ body.dark .quiet-button:hover,
 body.dark .quiet-button:focus-visible {
   border-color: #d1ded5 !important;
 }
+
+
+/* Browser-zoom responsive layout: let calculator navigation reflow at
+   intermediate desktop widths instead of retaining five cramped columns. */
+.tool-tabs {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.tool-tab {
+  min-width: 0;
+}
+.tool-tab b {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+  .tool-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: minmax(70px, auto);
+  }
+  .tool-tab {
+    height: auto;
+    min-height: 70px;
+    overflow: visible;
+  }
+  .tool-tab b {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 700px) {
+  .tool-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(66px, auto);
+  }
+  .tool-tab {
+    height: auto;
+    min-height: 66px;
+    overflow: visible;
+  }
+  .tool-tab:last-child {
+    grid-column: auto;
+  }
+  .tool-tab b {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+
+/* Final dark-mode control boundary override: outrank hover and component rules. */
+body.dark .header-actions button.quiet-button,
+body.dark .header-actions button.icon-button,
+body.dark .header-actions button.quiet-button:hover,
+body.dark .header-actions button.icon-button:hover,
+body.dark .header-actions button.quiet-button:focus-visible,
+body.dark .header-actions button.icon-button:focus-visible {
+  border: 2px solid #d1ded5 !important;
+}
